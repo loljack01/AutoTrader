@@ -105,3 +105,25 @@ test 16 et jugé sur les séances à venir.
   reprend pas la hausse jusqu'à 8189,5 (−18,5 de moins que la base sur ce trade).
 - Limites : quatre séances ; la version minute a été conçue aujourd'hui en regardant le 25/11 et le 27/11,
   donc ce résultat n'est pas indépendant. Seul le suivi en avant du test 16, à partir du 30/11, jugera.
+
+## Contre quelle tendance ? (29/11, relecture des trades des deux versions, sans filtre simulé)
+
+Chaque trade classé « avec » ou « contre » cinq tendances mesurées au moment de l'entrée (net en points) :
+
+| Tendance | 15 min : avec / contre | Minute : avec / contre |
+|---|---|---|
+| Jour (cours contre l'ouverture) | −31,2 / +27,0 | +13,2 / +8,0 |
+| Prix moyen pondéré du jour | +16,2 / −20,5 | −25,8 / +67,0 |
+| **Dernière heure (cours contre 60 min avant)** | **+87,8 (19) / −99,0 (18)** | **+106,2 (20) / −102,5 (25)** |
+| Pente de la moyenne exponentielle 20 en 15 min | +31,2 / −35,5 | +51,8 / −10,5 |
+| Structure (sommets et creux de 12 points) | −39,0 / +30,2 | −14,0 / +35,2 |
+
+- Seule la **tendance de la dernière heure** sépare nettement gagnants et perdants, dans les deux versions ;
+  la tendance du jour, le prix moyen pondéré et la structure ne départagent pas, ou se contredisent d'une
+  version à l'autre.
+- L'effet passe surtout par les cassures : dans le sens de la dernière heure, +132,5 (7 trades, 15 min) et
+  +87,5 (7, minute) ; contre, −63 (3) et −50,5 (6). Et par les rejets (puts après une heure de hausse, calls
+  après une heure de baisse) dans la version minute : −47,5 sur 12 trades.
+- Quatre séances, environ 50 trades par version, découpage choisi après coup : piste pour un test (« pas de
+  trade contre le mouvement de la dernière heure »), à décider un dimanche et à figer avant calcul ; rien
+  n'est modifié dans le test 16.
