@@ -385,3 +385,11 @@
     29/11/2026, « Je lève la limite »)** : calcul d'information seulement, sur les séances d'où viennent R1 et
     le retrait de F3 (résultat flatteur par construction). Aucune version n'est modifiée après ce résultat ;
     le verdict du test 16 reste jugé en avant à partir du 30/11.
+47. **Règles R2 à R6 rejouées une à une avec R1 sur la semaine du 23 au 27/11 (dimanche 29/11/2026, « Je lève
+    la limite »)** : après le rappel de la règle 29, l'utilisateur a levé la limite pour ce seul calcul
+    d'information (« Rejoue chaque règle et compare les résultats […] R1 avec R2 compare avec le résultat R1 »).
+    Chaque règle proposée (R2 RSI ou stochastique extrême, R3 stop de plus de 20 points, R4 fixing 17h15-17h45,
+    R5 clôture à moins de 2 points au-delà du bord, R6 pas de retour sur une zone qui vient de perdre) est
+    ajoutée seule à la version minute + R1, par une copie de l'outil (`scripts/rejeu_fce1.py` n'est pas
+    modifié). Résultat flatteur par construction (mêmes séances que celles d'où viennent les règles). Aucune
+    version du test 16 n'est modifiée ; adopter une de ces règles serait un nouveau test, décidé un dimanche.

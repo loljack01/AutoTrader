@@ -212,3 +212,29 @@ R1 bloque 37 retournements contre la dernière heure sur la semaine : la plupart
 allers-retours du 26/11, put de 15h57 le 27/11) mais aussi des gagnants (puts de 8h37, 9h07 et 11h49 le
 27/11 sous 8150-8154,5). Ce résultat est mesuré sur les séances mêmes d'où R1 a été tirée : il montre
 l'ajustement, pas la valeur réelle. Seul le suivi en avant à partir du 30/11 jugera.
+
+## R2 à R6 ajoutées une à une à la version minute + R1 (29/11, règle 47, information, résultat flatteur)
+
+Contrôle : la copie de la version minute + R1 redonne exactement les 47 trades de l'outil figé.
+
+| Variante | 23/11 | 25/11 | 26/11 | 27/11 | Semaine (trades / net) | Écart / R1 | Gagnants perdus | Perdants évités | Nouveaux trades |
+|---|---|---|---|---|---|---|---|---|---|
+| R1 seule | 13 / +51,5 | 7 / +17,5 | 12 / +27 | 15 / +58,25 | **47 / +154,25** | — | — | — | — |
+| R1 + R2 (RSI ou stochastique extrême) | 13 / +52,5 | 7 / +17,5 | 12 / +27 | 15 / +58,25 | 47 / +155,25 | +1 | 0 | 1 (+14) | 1 (−13) |
+| R1 + R3 (stop > 20 points) | 12 / +35,5 | 7 / +17,5 | 12 / +27 | 15 / +58,25 | 46 / +138,25 | −16 | 2 (−29) | 0 | 1 (+13) |
+| R1 + R4 (fixing 17h15-17h45) | 13 / +51,5 | 5 / +45,5 | 12 / +27 | 15 / +58,25 | 45 / **+182,25** | **+28** | 0 | 3 (+38,5) | 1 (−10,5) |
+| R1 + R5 (clôture ≥ 2 points au-delà du bord) | 14 / +9,5 | 7 / +17,5 | 8 / +9 | 7 / +11 | 36 / +47 | −107,25 | 14 (−121,75) | 4 (+43) | 7 (−28,5) |
+| R1 + R6 (pas de retour sur une zone perdante) | 12 / +65,5 | 2 / −28,5 | 7 / +10 | 14 / +55,75 | 35 / +102,75 | −51,5 | 7 (−127) | 5 (+75,5) | 0 |
+
+Lecture :
+- R4 est la seule règle qui ajoute nettement (+28) : elle évite les trois perdants du fixing du 25/11, mais
+  le trade pris à la place perd 10,5 ; tout vient d'une seule séance.
+- R2 est neutre : un perdant évité (+14), remplacé par un autre (−13).
+- R3 coûte 16 : les gros stops de la semaine ont surtout gagné.
+- R5 (le filtre F1 de la version filtrée) coûte 107 en version minute : en décidant à la minute, l'entrée se
+  fait juste au franchissement, et exiger 2 points de plus retire 14 gagnants. F1 reste figé dans la version
+  filtrée 15 minutes du test 16 ; ce résultat n'en dit rien pour la version 15 minutes.
+- R6 coûte 51,5 : 5 perdants évités, mais 7 gagnants perdus (le 25/11 tombe à −28,5).
+
+Prudence : quatre séances, trades non indépendants, règles tirées de ces mêmes séances. Rien n'est adopté ; le
+test 16 continue tel quel à partir du 30/11.
