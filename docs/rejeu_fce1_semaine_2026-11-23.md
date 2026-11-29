@@ -127,3 +127,32 @@ Chaque trade classé « avec » ou « contre » cinq tendances mesurées au mome
 - Quatre séances, environ 50 trades par version, découpage choisi après coup : piste pour un test (« pas de
   trade contre le mouvement de la dernière heure »), à décider un dimanche et à figer avant calcul ; rien
   n'est modifié dans le test 16.
+
+## Points communs des perdants, analyse approfondie (29/11, 100 trades des deux versions, sans filtre simulé)
+
+40 perdants sur 100 trades (versions 15 min et minute ensemble ; environ 12 situations sont communes aux
+deux versions, donc les trades ne sont pas indépendants). Taux de perdants et net par critère :
+
+| Critère | Côté perdant | Côté gagnant |
+|---|---|---|
+| Sens des 60 dernières minutes | contre : 43 trades, 56 % perdants, −201,5 | avec : 39 trades, 33 %, +194 |
+| (30 min / 15 min) | 30 min contre : −54 ; 15 min : aucun écart | |
+| Type de signal | rejets : 38, 45 %, −76,5 | cassures : 27, 30 %, +122 |
+| Place dans le range du jour | milieu : 43, 51 %, −72 | près de l'extrême dans le sens du trade : 32, 25 %, +91,5 |
+| Stop | plus de 20 points : 12, 58 %, −152,5 (et 6 points ou moins : 59 % perdants) | 12 à 20 points : 35, 29 %, +161,5 |
+| Heure | fixing 17h15-17h45 : 8, 75 %, −71,5 ; 9h-12h : −74 | 8h-9h : 16, 12 %, +51 |
+| Zone déjà travaillée | zone où le cours a déjà passé du temps : 18, 56 %, −54,5 ; reprise d'une zone qui vient de faire perdre : 29, 48 %, −55 | zone peu touchée : 82, 37 %, +91,5 |
+| Entrée moins de 15 min après un stop | pas d'effet (+132,5) | |
+
+Combinaisons les plus perdantes (au moins 8 trades) : contre l'heure ET heure agitée (13 trades, 69 %,
+−155,5) ; contre l'heure ET 15h-17h15 (18, 67 %, −126,5) ; cassure contre l'heure (9, 67 %, −113,5).
+
+**Profil du perdant type** : un retournement (rejet ou rebond) contre le mouvement de la dernière heure, au
+milieu du range du jour, sur une zone déjà travaillée, entre 15h et 17h45 (ouverture de New York, fixing),
+avec un stop très large ou très serré. **Profil du gagnant type** : dans le sens de la dernière heure, une
+cassure ou une entrée près de l'extrême du jour dans le sens du mouvement, stop de 12 à 20 points.
+
+Prudence : quatre séances, trades en partie doublés entre les versions, une douzaine de critères et des
+dizaines de combinaisons regardés : plusieurs écarts peuvent être dus au hasard. Le critère le plus solide
+(le même dans les deux versions, le plus grand écart) est le sens des 60 dernières minutes. Pistes de tests
+à décider un dimanche, à figer avant calcul ; rien n'est changé dans le test 16.
