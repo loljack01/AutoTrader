@@ -104,7 +104,8 @@ depuis le 1m (écart attendu : 0).
   appliqué) et donner les six résultats : **minute + R1 + R4 (résultat présenté, sans entrée 17h15-17h45)**, puis
   pour comparaison base (15 minutes), filtrée (F1, F4), minute (décision à chaque minute), minute + R1 (sans
   retournement contre la dernière heure) et minute + R1 + R7c (sans cassure au premier passage près de
-  l'extrême du jour, règle 54). Ne jamais changer un filtre pendant le suivi.
+  l'extrême du jour, règle 54). Le rejeu enregistre aussi sept versions d'information sans verdict
+  (règle 55) : les citer seulement dans un classement, jamais comme résultat. Ne jamais changer un filtre pendant le suivi.
 - Lecteur interactif si l'utilisateur veut rejouer lui-même : `--json fichier.json`, puis la page de rejeu
   (modèle : l'artefact du 27/11).
 - Le journal est un constat : en tirer un filtre serait un nouveau test (règle 29).

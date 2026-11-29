@@ -444,3 +444,13 @@
     49. Contrôle de l'outil : les 7 séances rejouables redonnent 65 trades, +279,75 (résultat flatteur : R7c a
     été réglée sur ces séances, règle 53). Fiche : `docs/test_16_filtres_en_avant_fige_2026-11-29.md`
     (amendement 5). Aucun argent réel ; aucune stratégie figée modifiée.
+55. **Sept versions d'information ajoutées au suivi du test 16 (décision de l'utilisateur, dimanche 29/11/2026,
+    « Et si on enregistre les 10 pour comparaisons », puis « a »)** : à partir du 30/11, `scripts/rejeu_fce1.py
+    --suivi` enregistre aussi, SANS verdict, minute + R1 + R4 + R7c, + R4 + R7b, + R4 + R7a, minute + R1 + R7a,
+    + R7b, + R7 et + R4 + R7 (définitions de R7, R7a, R7b, R7c : règles 52 et 53). Elles apparaissent dans le
+    classement de chaque contrôle, pour comparaison. Le verdict reste réservé aux six versions jugées (base,
+    filtrée, minute, minute + R1, minute + R1 + R4, minute + R1 + R7c), avec le résultat présenté inchangé
+    (minute + R1 + R4, règle 49). Faire passer une version d'information en version jugée demande une décision
+    écrite un dimanche, puis sa propre période en avant comptée à partir de cette décision. Contrôle de
+    l'outil : les sept versions redonnent sur les 7 séances rejouables les chiffres des règles 52 et 53. Aucun
+    argent réel ; aucune stratégie figée modifiée.

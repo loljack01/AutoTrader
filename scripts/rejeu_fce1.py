@@ -54,8 +54,16 @@ clotures 1 minute de la seance avant cette minute) ET faite pres de l'extreme du
 2 points ou moins du plus haut du jour pour un call, du plus bas pour un put, ou au-dela) ; retournements non
 concernes ; pas de R4. Sa propre position. Comparaison seulement.
 
+Versions d'information (test 16, ajoutees le 29/11/2026 avant toute donnee en avant, decision « a », regle 55) :
+sept autres versions sont calculees et enregistrees, SANS verdict : minute + R1 + R4 + R7c, minute + R1 + R4 +
+R7b, minute + R1 + R4 + R7a, minute + R1 + R7a, minute + R1 + R7b, minute + R1 + R7 et minute + R1 + R4 + R7.
+R7 : cassure bloquee si la borne a ete franchie 2 fois ou moins avant OU si la minute clot a 2 points ou moins
+de l'extreme du jour ; R7a : seulement la condition de l'extreme du jour ; R7b : seulement si la borne n'a
+jamais ete franchie avant ; R7c : les deux conditions de R7 a la fois. Les faire passer en version jugee
+demande une decision ecrite un dimanche et leur propre periode en avant.
+
 Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi]
-  --suivi : ajoute les trades de la seance (les six versions) a data/suivi_test16_filtres.csv (une seule fois
+  --suivi : ajoute les trades de la seance (les six versions jugees et les sept d'information) a data/suivi_test16_filtres.csv (une seule fois
   par date ; refuse les seances anterieures au 30/11/2026, debut du suivi en avant).
 """
 
@@ -139,10 +147,10 @@ def swings(b15):
     return lows, highs
 
 
-def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7c=False):
+def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None):
     pos, trades, prev_close, bar, events, b15, win, closes = None, [], None, [], [], [], [], []
-    highs, lows = [], []
-    tag = "[minute+R1+R7c] " if r7c else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
+    day_highs, day_lows = [], []
+    tag = f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
     for ts, r in d.iterrows():
         exited = False
         if pos:
@@ -163,8 +171,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 exited = True
         bar.append(r)
         closes.append(r.Close)
-        highs.append(r.High)
-        lows.append(r.Low)
+        day_highs.append(r.High)
+        day_lows.append(r.Low)
         win = (win + [r])[-15:]
         if ts.minute % 15 == 14:
             b = pd.DataFrame(bar)
@@ -207,7 +215,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : R4 fixing 17h15-17h45")
             events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque par R4 (fixing 17h15-17h45)"))
             continue
-        if r7c and cands:
+        if r7 and cands:
             kept = []
             for cd in cands:
                 if cd[3] == "cas" and len(closes) > 1:
@@ -216,12 +224,14 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     edge = hi_ if s_ == 1 else lo_
                     sg = [int(x > edge) - int(x < edge) for x in closes[:-1]]
                     crosses = sum(1 for a, b in zip(sg, sg[1:]) if a != b)
-                    dext = (max(highs[:-1]) - c) if s_ == 1 else (c - min(lows[:-1]))
-                    if crosses <= 2 and dext <= 2:
+                    dext = (max(day_highs[:-1]) - c) if s_ == 1 else (c - min(day_lows[:-1]))
+                    first, near = crosses <= 2, dext <= 2
+                    block = {"R7": first or near, "R7a": near, "R7b": crosses == 0, "R7c": first and near}[r7]
+                    if block:
                         if verbose:
-                            print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : R7c premier passage pres de l'extreme du jour")
+                            print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : {r7} (premier passage / extreme du jour)")
                         events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c,
-                                           why=f"{cd[2]} ; bloque par R7c (premier passage pres de l'extreme du jour)"))
+                                           why=f"{cd[2]} ; bloque par {r7} (premier passage / extreme du jour)"))
                         continue
                 kept.append(cd)
             cands = kept
@@ -305,10 +315,18 @@ def main():
     print("VERSION MINUTE + R1 + R4 (test 16, resultat presente : minute + R1 sans entree pendant le fixing 17h15-17h45)")
     tr4, er4 = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True, r4=True)
     print("VERSION MINUTE + R1 + R7c (test 16 : minute + R1 sans cassure au premier passage pres de l'extreme du jour)")
-    tr7, er7 = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True, r7c=True)
+    tr7, er7 = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True, r7="R7c")
     for lab, t in (("Base", tb), ("Filtree", tf), ("Minute", tm), ("Minute+R1", tr1), ("Minute+R1+R4", tr4), ("Minute+R1+R7c", tr7)):
         tot = sum(x["brut"] for x in t)
         print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    info = []
+    for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
+        t, _ = simulate(d, zday, zmulti, pivots, False, annonces, False, minute=True, r1=True, r4=r4_, r7=r7_)
+        info.append((f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}", f"Minute+R1{'+R4' if r4_ else ''}+{r7_}", t))
+    print("VERSIONS D'INFORMATION (regle 55, sans verdict)")
+    for _, lab, t in info:
+        tot = sum(x["brut"] for x in t)
+        print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if "--json" in args:
         import json
         out = args[args.index("--json") + 1]
@@ -329,7 +347,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + tuple((k, t) for k, _, t in info):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),

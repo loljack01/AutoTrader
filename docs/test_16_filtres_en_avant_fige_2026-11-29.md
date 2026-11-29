@@ -114,4 +114,24 @@ sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base
 séance au suivi. Contrôle de l'outil : les 7 séances rejouables redonnent 65 trades, +279,75 nets (flatteur).
 Plus aucun changement jusqu'au verdict.
 
+## Amendement 6 avant le départ du suivi (dimanche 29/11/2026) : sept versions d'information (règle 55)
+
+Décision de l'utilisateur « Et si on enregistre les 10 pour comparaisons », puis « a » : les sept autres
+versions classées le 29/11 sont enregistrées chaque séance, **sans verdict**, pour comparaison :
+
+| Version d'information | Rejeu des 7 séances (flatteur) |
+|---|---|
+| minute + R1 + R4 + R7c | 66 trades, +275,75 (+27,9 R) |
+| minute + R1 + R4 + R7b | 67 trades, +267,25 (+26,9 R) |
+| minute + R1 + R7a | 63 trades, +289,75 (+26 R) |
+| minute + R1 + R7b | 68 trades, +258,25 (+26 R) |
+| minute + R1 + R4 + R7a | 64 trades, +285,75 (+25,2 R) |
+| minute + R1 + R7 | 61 trades, +252,25 (+19,7 R) |
+| minute + R1 + R4 + R7 | 61 trades, +267,25 (+19,6 R) |
+
+Le verdict reste réservé aux six versions jugées ; le résultat présenté reste minute + R1 + R4. Une version
+d'information ne devient jugée que par décision écrite un dimanche, avec sa propre période en avant comptée
+à partir de cette décision (on ne la juge pas sur les séances déjà vues). Plus aucun changement jusqu'au
+verdict.
+
 Aucun argent réel ; aucune stratégie figée modifiée.
