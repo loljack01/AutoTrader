@@ -2,7 +2,8 @@
 avec la version filtree du test 16 (suivi en avant, docs/test_16_filtres_en_avant_fige_2026-11-29.md).
 
 Applique mecaniquement la methode des tableaux apres coup (regle 37, frais regle 41) avec SEULEMENT les
-niveaux enregistres avant la seance dans data/niveaux_cles.csv. A chaque minute, le programme ne connait que
+niveaux enregistres avant la seance dans data/niveaux_cles.csv (colonne fixe_le avant 8h00 le jour meme ;
+un niveau ajoute pendant la seance est ignore). A chaque minute, le programme ne connait que
 les barres deja passees : les decisions sont prises a la cloture de chaque bougie 15m (8h15 a 21h30), le stop
 et la cible sont surveilles minute par minute ensuite.
 
@@ -63,9 +64,12 @@ def zones_for(day):
         z = (lv, lv)
         for a, b in re.findall(r"(\d{4}(?:\.\d+)?)-(\d{4}(?:\.\d+)?)", r["raison"]):
             a, b = float(a), float(b)
-            if a <= lv <= b:  # only a range that contains the level itself
+            if a <= lv <= b and b - a <= 30:  # a range containing the level, at most 30 points wide (wider = a range description)
                 z = (a, b)
                 break
+        fixe = r.get("fixe_le", "").replace("h", ":")
+        if fixe and fixe >= f"{day} 08:00":
+            continue  # level recorded after the session opened: never used (no look-ahead)
         if r["date_seance"] == day and r["horizon"] == "jour":
             day_z.append(z)
             if r["role"] == "pivot" or "ne pas trader au milieu" in r["raison"]:
