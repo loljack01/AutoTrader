@@ -123,3 +123,14 @@ brut, +34,25 net**, contre 7 trades et +51,25 net dans le tableau fait après co
 - Leçon : le tableau après coup surestimait la journée d'environ 17 points nets, surtout en oubliant des
   trades perdants (12h30, 13h30, 14h15, 16h00). En direct, la même méthode aurait pris le put de 16h00 contre
   la cassure. Une journée ne prouve rien ; c'est une lecture, pas un signal ni un test.
+
+## 8. Trades perdants du rejeu et leurs causes (enregistrés dans `data/journal_perdants_fce1.csv`)
+
+| Heure | Sens | Entrée → sortie | Net | Cause |
+|---|---|---|---|---|
+| 12h30 → 12h35 | call | 8138,5 → 8136 | −3,5 | clôture à 0,5 point du bord, contre la baisse qui suit le 3e rejet de 8152 |
+| 13h30 → 13h48 | call | 8129 → 8125 | −5 | clôture à 0,5 point du bord, entrée trop tôt (le creux 8123 vient ensuite) |
+| 14h15 → 15h01 | call | 8139,5 → 8128,5 | −12 | trade au milieu de la zone pivot 8129-8138 (déconseillé par la carte), annonce US de 14h30 pendant le trade |
+| 16h00 → 16h06 | put | 8144 → 8153,5 | −10,5 | vente contre un triangle ascendant (creux montants sous 8152), juste avant la cassure |
+
+Constat sur une journée, pas une règle : en tirer un filtre serait un nouveau test (règle 29).
