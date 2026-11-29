@@ -374,3 +374,10 @@
     la règle 29, l'utilisateur a répété « Rejoue le fce1 minutes par minutes sur la semaine écoulée » ; sa
     demande vaut levée de la limite pour ce seul calcul d'information. La version minute (règle 43, test 16)
     n'est pas modifiée après ce résultat ; son verdict reste jugé en avant à partir du 30/11.
+45. **Test 16 : ajout de R1 et retrait de F3 avant le départ du suivi (décision de l'utilisateur, dimanche
+    29/11/2026, « option 1 avec R1, retirer F3 »)** : une quatrième version est suivie en avant à partir du
+    30/11, la version minute + R1 (pas de retournement, rejet ou rebond, contre le mouvement des 60 dernières
+    minutes ; cassures non concernées) ; le filtre F3 (compression) est retiré de la version filtrée, qui
+    garde F1 et F4. Raison : relecture des 100 trades de la semaine (contre la dernière heure : 56 % de
+    perdants, −201,5 ; « compression contre le trade » : 17 % de perdants). Plus aucun changement jusqu'au
+    verdict. Aucun argent réel, aucune stratégie figée modifiée.

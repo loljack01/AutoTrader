@@ -15,7 +15,7 @@ Version filtrée = base + :
 |---|---|
 | F1 | un retournement exige une clôture à au moins 2 points au-delà du bord de la zone (les cassures, déjà à 3 points, ne changent pas) |
 | F2 | **supprimé avant le départ du suivi** (voir l'amendement ci-dessous) |
-| F3 | pas de put si les 3 derniers creux isolés 15m de la séance montent ; pas de call si les 3 derniers sommets isolés baissent |
+| F3 | **supprimé avant le départ du suivi** (amendement 3) |
 | F4 | pas d'entrée dans les 15 minutes avant une annonce de forte importance (heures du calendrier du plan de 8h38, passées par `--annonces`) ; si les heures manquent, F4 n'est pas appliqué et la ligne le note |
 
 La version filtrée a sa propre position, indépendante de la base. Les trades des deux versions sont
@@ -59,5 +59,21 @@ Critère, même modèle : contrôle à 30 trades clos de la version minute (reje
 inférieur à la base sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base, t ≥ 2).
 Les versions 15 minutes ne changent pas (base du 27/11 toujours 13 trades, +34,25 nets). Aucun résultat de
 la version minute n'est calculé ni montré sur les séances passées : elle est jugée uniquement en avant.
+
+## Amendement 3 avant le départ du suivi (dimanche 29/11/2026) : R1 ajoutée, F3 retiré (règle 45)
+
+Décision de l'utilisateur « option 1 avec R1, retirer F3 », après la relecture descriptive des 100 trades
+de la semaine (`docs/rejeu_fce1_semaine_2026-11-23.md`) :
+- **Version minute + R1** (quatrième version) : la version minute, sans aucun retournement (rejet ou
+  rebond) contre le mouvement des 60 dernières minutes (clôture de la minute comparée à celle d'il y a 60
+  minutes ; avant 9h00, à la première clôture de la séance) ; les cassures ne sont pas concernées.
+- **F3 retiré** de la version filtrée (les trades « contre une compression » étaient plutôt gagnants) ; la
+  version filtrée garde F1 et F4.
+
+Critère de la version minute + R1, même modèle : contrôle à 30 trades clos (rejetée si son total net est ≤ 0
+ou inférieur à la base sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base, t ≥ 2).
+Les quatre versions (base, filtrée F1-F4, minute, minute + R1) sont ajoutées chaque séance au suivi. Aucun
+résultat de la version minute + R1 n'est calculé sur les séances passées. Plus aucun changement jusqu'au
+verdict.
 
 Aucun argent réel ; aucune stratégie figée modifiée.

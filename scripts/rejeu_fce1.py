@@ -20,13 +20,13 @@ Methode de base (celle des tableaux) :
   bord oppose) ; pas de trade si la cible est a 3 points ou moins. Sortie au plus tard a 22h00.
 - Une position a la fois ; stop et cible dans la meme minute : stop d'abord ; frais 1 point.
 
-Version filtree (test 16, figee le 29/11/2026 avant toute donnee en avant) = base + 3 filtres (F1, F3, F4) :
+Version filtree (test 16, figee le 29/11/2026 avant toute donnee en avant) = base + 2 filtres (F1, F4) :
 - F1 : un retournement exige une cloture a au moins 2 points au-dela du bord (put : cloture <= bas - 2 ;
   call : cloture >= haut + 2). Les cassures (deja 3 points) ne changent pas.
 - F2 : SUPPRIME avant le depart du suivi (decision de l'utilisateur du 29/11/2026, « 1 ») : plus de filtre
   « zone pivot » (les zones pivots restent affichees pour information).
-- F3 : pas de put si les 3 derniers creux isoles 15m de la seance montent ; pas de call si les 3 derniers
-  sommets isoles 15m baissent (creux/sommet isole : 2 bougies de chaque cote, donc connu 2 bougies plus tard).
+- F3 : SUPPRIME avant le depart du suivi (decision du 29/11/2026, « retirer F3 ») : la relecture des trades
+  de la semaine montrait l'inverse de son idee.
 - F4 : pas d'entree sur une cloture situee dans les 15 minutes avant une annonce de forte importance
   (heures donnees par --annonces HH:MM,HH:MM ; sans cette option, F4 n'est pas applique et c'est affiche).
 La version filtree a sa propre position (une a la fois), independante de la base.
@@ -36,6 +36,11 @@ minutes. Corrige ») : memes regles que la base, mais la decision se prend a la 
 a 21h30) sur une bougie glissante faite des 15 dernieres minutes (plus haut, plus bas, cloture de la minute) ;
 un signal exige que la cloture de la minute franchisse le niveau (la minute precedente etait de l'autre cote) ;
 stops et cibles comme la base. Sa propre position, independante des deux autres.
+
+Version minute + R1 (test 16, ajoutee le 29/11/2026 avant toute donnee en avant, decision « option 1 avec R1,
+retirer F3 ») : la version minute, sans aucun retournement (rejet ou rebond) contre le mouvement des 60
+dernieres minutes (cloture de la minute comparee a celle d'il y a 60 minutes, ou a la premiere cloture de la
+seance avant 9h00) ; les cassures ne sont pas concernees. Sa propre position.
 
 Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi]
   --suivi : ajoute les trades de la seance (base et filtree) a data/suivi_test16_filtres.csv (une seule fois
@@ -122,9 +127,9 @@ def swings(b15):
     return lows, highs
 
 
-def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False):
-    pos, trades, prev_close, bar, events, b15, win = None, [], None, [], [], [], []
-    tag = "[minute] " if minute else "[filtre] " if filtered else ""
+def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False):
+    pos, trades, prev_close, bar, events, b15, win, closes = None, [], None, [], [], [], [], []
+    tag = "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
     for ts, r in d.iterrows():
         exited = False
         if pos:
@@ -144,6 +149,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False)
                 pos = None
                 exited = True
         bar.append(r)
+        closes.append(r.Close)
         win = (win + [r])[-15:]
         if ts.minute % 15 == 14:
             b = pd.DataFrame(bar)
@@ -170,6 +176,16 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False)
                 cands.append(("call", lo - MARGIN, f"cassure de {lo:g}-{hi:g}", "cas", (lo, hi)))
             if pc is not None and pc >= lo and c <= lo - BREAK:
                 cands.append(("put", hi + MARGIN, f"cassure de {lo:g}-{hi:g} vers le bas", "cas", (lo, hi)))
+        if r1 and cands:
+            ref = closes[max(0, len(closes) - 61)]  # close 60 minutes ago (or the first close of the session)
+            kept = [cd for cd in cands if not (cd[3] == "ret" and (1 if cd[0] == "call" else -1) * (c - ref) < 0)]
+            if not kept:
+                cd = cands[-1]
+                if verbose:
+                    print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : R1 retournement contre la derniere heure")
+                events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque par R1 (contre la derniere heure)"))
+                continue
+            cands = kept
         if not cands:
             continue
         sig, blocked = cands[-1], None
@@ -181,10 +197,6 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False)
                 reason = None
                 if kind == "ret" and ((side == "put" and c > lo - F1_DIST) or (side == "call" and c < hi + F1_DIST)):
                     reason = "F1 cloture a moins de 2 points du bord"
-                elif side == "put" and len(lows) >= 3 and lows[-3] < lows[-2] < lows[-1]:
-                    reason = "F3 creux montants (compression haussiere)"
-                elif side == "call" and len(highs) >= 3 and highs[-3] > highs[-2] > highs[-1]:
-                    reason = "F3 sommets descendants (compression baissiere)"
                 elif annonces:
                     cm = int(close_hm[:2]) * 60 + int(close_hm[3:])
                     for a in annonces:
@@ -249,14 +261,16 @@ def main():
     tf, ef = simulate(d, zday, zmulti, pivots, True, annonces, True)
     print("VERSION MINUTE (test 16 : regles de base evaluees a chaque minute sur une bougie glissante de 15 minutes)")
     tm, em = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True)
-    for lab, t in (("Base", tb), ("Filtree", tf), ("Minute", tm)):
+    print("VERSION MINUTE + R1 (test 16 : version minute sans retournement contre le mouvement de la derniere heure)")
+    tr1, er1 = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True)
+    for lab, t in (("Base", tb), ("Filtree", tf), ("Minute", tm), ("Minute+R1", tr1)):
         tot = sum(x["brut"] for x in t)
         print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if "--json" in args:
         import json
         out = args[args.index("--json") + 1]
         bars = [[f"{t:%H:%M}", r.Open, r.High, r.Low, r.Close, int(r.Volume)] for t, r in d.iterrows()]
-        json.dump(dict(day=day, zones=zday, multi=zmulti, bars=bars, events=eb, events_filtre=ef, events_minute=em), open(out, "w"))
+        json.dump(dict(day=day, zones=zday, multi=zmulti, bars=bars, events=eb, events_filtre=ef, events_minute=em, events_minute_r1=er1), open(out, "w"))
         print("JSON ecrit :", out)
     if "--suivi" in args:
         if day < FIRST_FORWARD:
@@ -272,7 +286,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm)):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1)):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),
