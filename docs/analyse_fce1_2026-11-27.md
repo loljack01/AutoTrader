@@ -88,3 +88,23 @@ Borne + bougie + volume : étoiles filantes sous 8152 le matin, cassure en grand
 marteau du retest dans le trou de cotation. Les indicateurs de tendance (EMA20, VWAP) étaient contre les
 deux bons calls de 13h00 et 14h00. Une journée ne prouve rien ; les lectures smart money ne sont pas un signal
 testé (« CHoCH frais » arrêté le 05/11).
+
+## 6. Recalcul avec 1 point de frais (règle 41, 29/11/2026)
+
+Mêmes trades, mêmes entrées et sorties ; seuls les frais passent de 3 points à 1 point (écart 0,01 € du
+turbo CAC, parité 100). Double contrôle relancé : CONCORDE. Aucune occasion de plus : la règle « pas de
+trade si la cible est à 3 points ou moins » est inchangée (le call ignoré de 13h00 le reste).
+
+| Heure | Ordre | CALL | PUT | Entrée → sortie FCE1 | Brut | Net à 1 pt | Net à 3 pts |
+|---|---|---|---|---|---|---|---|
+| 8h15 → 8h24 | ACHAT puis VENTE | **CALL** | | 8132 → 8138 (stop 8126,5) | +6 | **+5 (+0,91 R)** | +3 |
+| 8h45 → 8h59 | ACHAT puis VENTE | | **PUT** | 8144 → 8138 (stop 8153,5) | +6 | **+5 (+0,53 R)** | +3 |
+| 9h00 → 9h00 | ACHAT puis VENTE | | **PUT** | 8130 → 8124,75 (stop 8153,5) | +5,25 | **+4,25 (+0,18 R)** | +2,25 |
+| 9h15 → 9h30 | ACHAT puis VENTE | | **PUT** | 8142,5 → 8138 (stop 8157) | +4,5 | **+3,5 (+0,24 R)** | +1,5 |
+| 12h00 → 12h30 | ACHAT puis VENTE | | **PUT** | 8148 → 8138 (stop 8154,5) | +10 | **+9 (+1,38 R)** | +7 |
+| 14h00 → 14h04 | ACHAT puis VENTE | **CALL** | | 8131 → 8138 (stop 8121) | +7 | **+6 (+0,60 R)** | +4 |
+| 16h15 → 22h00 | ACHAT puis VENTE | **CALL** | | 8161 → 8180,5 (stop 8148) | +19,5 | **+18,5 (+1,42 R)** | +16,5 |
+| **Total** | 7 trades | | | | **+58,25** | **+51,25** | +37,25 |
+
+Avec les vrais frais, les petites cibles du matin (5 à 6 points) deviennent nettement rentables
+(+0,2 à +0,9 R au lieu de +0,1 à +0,55 R). Rappel : une seule journée, lue après coup ; pas un signal.
