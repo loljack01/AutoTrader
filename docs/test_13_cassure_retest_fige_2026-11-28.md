@@ -40,6 +40,34 @@ test 12 ; calcul le 29/11 au lieu du 6/12, sur les données jusqu'au 27/11 au li
 autorisée et la fin de période changent dans le script ; la règle (points 1 à 9 et 11) est inchangée. Le
 test de décembre reste à choisir le 6/12.
 
-## Résultat
+## Résultat (calculé le 29/11/2026 après le commit a33d46c qui fige la règle et l'amendement)
 
-(à remplir le 6/12/2026 après le calcul)
+| Mesure | Valeur |
+|---|---|
+| Période | 27/05/2026 au 27/11/2026, 86 jours avec trade |
+| Trades | 143 (65 gagnants, 45 %) |
+| Total à 3 points | **−24,87 R**, moyenne −0,17 R, **t −1,70**, pire écart −34,07 R |
+| Calls / puts | −12,30 R (68) / −12,56 R (75) |
+| Avant frais | +15,32 R (+0,11 R par trade) |
+| Sans les 3 meilleurs | −29,06 R |
+| Avant le 28/10 / depuis | −25,97 R (130 trades) / +1,11 R (13 trades) |
+| Sorties | stop 76, objectif 62, fin de séance 5 |
+
+**Verdict (critère fixé avant) : REJETÉE.** La cassure puis le retest d'une borne perd après frais sur le
+CAC en 15m.
+
+## Audit critique (29/11, relecture des 143 trades, sans nouveau calcul de règle)
+
+- Avant frais, le signal est légèrement positif (+0,11 R par trade), contrairement au test 12 (−0,03 R) ;
+  mais les 3 points de frais coûtent 0,28 R par trade (risque médian 11,5 points) et font tout le résultat
+  négatif. Ce petit avantage brut n'est pas significatif et ne suffit pas à payer les frais.
+- Le jour d'où vient l'idée confirme le biais d'après coup : le 27/11 donne 2 trades gagnants (+1,32 R à
+  16h15 sur 8129,7 et +1,29 R à 17h45 sur 8151, le retest lu à la main), alors que l'ensemble perd.
+- Les trades à petit risque (10 points ou moins) perdent le plus (−0,51 R en moyenne, effet des frais) ;
+  ceux à risque plus grand sont à l'équilibre (+0,005 R). Tranches horaires : seule 12h-15h est positive
+  (+1,95 R sur 14 trades). Choisir une tranche ou un filtre de risque après coup serait de l'ajustement :
+  ce serait un nouveau test (règle 29).
+- Fidélité à l'idée : bonne (les 11 points ont été validés par l'utilisateur avant calcul). Limite :
+  environ 6 mois de données seulement.
+- Conclusion : troisième échec de la famille « réaction aux niveaux » (05/11, test 12, test 13). La lecture
+  des bornes reste utile pour décrire une séance, pas comme stratégie mécanique avec 3 points de frais.
