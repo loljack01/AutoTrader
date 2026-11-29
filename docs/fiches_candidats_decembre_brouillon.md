@@ -34,7 +34,7 @@ l'utilisateur. B1, B2 et B3 restent en attente pour les mois suivants.
 | Marchés, données | les 10 indices cash, barres journalières (ouverture et clôture) |
 | Signal | chaque soir où la clôture est au-dessus de la SMA200 (?) |
 | Entrée / sortie | achat à la clôture, vente à l'ouverture suivante |
-| Frais | **écart achat-vente réel des turbos utilisés** (à donner par l'utilisateur) ; par défaut 0,05 % et 0,10 % |
+| Frais | écart achat-vente donné par l'utilisateur le 29/11 : **0,01 €** par turbo. Turbo CAC (prix d'exercice 5 250, parité 100) : 0,01 € = 1 point d'indice ≈ 0,012 % de l'indice par aller-retour ; plus le coût de financement du turbo la nuit (prix d'exercice relevé chaque jour, ordre de grandeur 0,5 point par nuit sur le CAC, ≈ 0,006 %, à vérifier) ; FTSE MIB plus cher (0,03 €, ≈ 0,06 %). Proposition : base 0,02 % par nuit, contrôle à 0,05 % (?) ; frais de courtage éventuels à confirmer (?) |
 | Questions | filtre SMA200 ou aucun ? tous les soirs ou seulement certains jours ? frais réels du turbo ? |
 | Point critique | le gain moyen par nuit est petit ; le verdict dépend surtout des frais |
 
