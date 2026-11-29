@@ -67,6 +67,58 @@ déjà la suite : biais d'anticipation impossible à corriger).
 Quel que soit le choix : aucun argent réel avant un verdict et une décision écrite ; seul le swing
 reste en réel.
 
+## C. Pistes nées des perdants du rejeu du FCE1 (ajout du 29/11, candidats de janvier)
+
+Source : rejeu de la version minute + R1 + R4 sur les 7 séances rejouables du 9 au 27/11 (règle 50,
+`docs/rejeu_fce1_trois_semaines_2026-11-29.md`) : 68 trades, 24 perdants (13 sur 23 dans les séances
+nouvelles du 17, 18 et 20/11 ; 11 sur 45 dans les séances d'origine). Constat descriptif : aucune piste
+n'est calculée ; en mesurer une est un nouveau test (règle 29). Le test de décembre est déjà le test 16 ;
+ces pistes seraient à suivre en avant à côté de lui, sans toucher à ses cinq versions.
+
+### Ce qui est solide aujourd'hui
+
+| Règle | Séances d'origine (flatteur) | Séances nouvelles | Verdict |
+|---|---|---|---|
+| R1 (pas de retournement contre la dernière heure) | +154,25 contre +41,25 sans R1 | +82,5 contre +6,5 sans R1 | seule règle qui se confirme hors des séances d'origine (22 trades : à confirmer en avant, test 16) |
+| R4 (pas d'entrée 17h15-17h45) | +28 (tout le 25/11) | −19 (20/11) | pas solide ; suivie dans le test 16 (règle 49) |
+| R2 (RSI ou stochastique extrême) | +1 | — | neutre, trop rare |
+| R3 (stop > 20 points) | −16 | — | à écarter |
+| R5 (clôture < 2 points au-delà du bord) | −107,25 | — | à écarter en version minute |
+| R6 (pas de retour sur une zone perdante) | −51,5 (−80 avec R4) | — | à écarter sous cette forme |
+
+### Raisons des perdants et pistes
+
+1. **Fausses cassures avec un stop trop court** (10 perdants, dont 7 qu'aucune règle ne couvre) : sur un
+   niveau simple, le stop 2 points derrière la borne fait 5 à 7 points, dans le bruit du FCE1 ; le retest
+   de la borne le touche (8214,5 le 18/11 à 8h16, 8h23 et 9h32). Une partie se fait contre la dernière
+   heure (20/11 8h42, 23/11 9h03, 25/11 15h48 et 16h31), cas que R1 ne couvre pas.
+   Pistes : **(a) R1 étendue aux cassures** (pas de cassure contre le mouvement des 60 dernières minutes) ;
+   (b) stop derrière la structure des 15 dernières minutes, taille ajustée. À éviter : entrer au retest
+   (test 13 rejeté).
+2. **Insister sur une zone qui vient de lâcher** (10 perdants : 8214,5 le 18/11 quatre fois, 8026-8037
+   le 25/11, 7910-7929,5 le 20/11). Pistes : **(a) deux tentatives au plus par zone et par jour** (R6, une
+   seule, coûtait trop) ; (b) après une cassure ratée, seulement le sens inverse.
+3. **Retournements au stop énorme pour une cible plus proche** (6 perdants, de −15 à −27,5) : stop derrière
+   l'extrême des 15 minutes, clôture à peine au-delà de la borne. Piste : **(a) taille à risque constant en
+   euros** (un stop de 25 points joué 2,5 fois plus petit qu'un stop de 10) ; les exclure (R3) coûte.
+4. **Contre la tendance de fond** (veille et moyenne 50 en 15 minutes ; 8 perdants ; 5 perdants sur 6
+   dans les séances nouvelles, mais bilan direct −15). Pistes : taille réduite plutôt qu'interdiction, ou
+   filtre jugé seulement en avant.
+5. **9h30-12h** (8 perdants sur 13 trades, contre 22 % de perdants de 12h à 15h30) : à observer seulement,
+   revoir à 30 trades du suivi.
+6. **Zones larges de plus de 10 points** (5 perdants sur 9) : traiter chaque bord comme un niveau séparé,
+   pas d'entrée au milieu.
+
+### Priorité proposée (avis, pas décision)
+
+1. R1 étendue aux cassures : prolonge la seule logique confirmée et vise les perdants qu'aucune règle ne
+   couvre.
+2. Deux tentatives au plus par zone et par jour.
+3. Taille à risque constant en euros : ne change pas les signaux ; décision de méthode à écrire, pas un test
+   statistique.
+
+Prudence : 24 perdants sur 7 séances, trades liés entre eux ; plusieurs écarts peuvent venir du hasard.
+
 ## Autres points de l'ordre du jour du 6/12
 
 - Propositions 1 à 7 de l'audit de la règle des tableaux après coup.
