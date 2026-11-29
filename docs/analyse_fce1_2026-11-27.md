@@ -108,3 +108,18 @@ trade si la cible est à 3 points ou moins » est inchangée (le call ignoré de
 
 Avec les vrais frais, les petites cibles du matin (5 à 6 points) deviennent nettement rentables
 (+0,2 à +0,9 R au lieu de +0,1 à +0,55 R). Rappel : une seule journée, lue après coup ; pas un signal.
+
+## 7. Rejeu « comme en direct » (29/11/2026, `scripts/rejeu_fce1.py`)
+
+Même méthode, appliquée par un programme qui, à chaque minute, ne voit que les barres passées (niveaux
+enregistrés la veille, décision à chaque clôture 15m, 1 point de frais). Résultat : **13 trades, +47,25
+brut, +34,25 net**, contre 7 trades et +51,25 net dans le tableau fait après coup.
+
+- Trades que le tableau après coup n'avait pas listés : 8h30 call sur cassure de 8129-8138 (+6,5), 10h15
+  call sur rebond (+9), 12h30 call (−3,5), 12h45 put (+2,75), 13h30 call (−5), 14h15 call (−12), **16h00 put
+  sur rejet de 8150-8154,5 (−10,5, stoppé juste avant la cassure)**.
+- Trade du tableau absent du rejeu : le put de 9h00 (entrée 8130 à l'intérieur de la zone 8129-8138, dont le
+  bord opposé n'est qu'à 1 point : la règle l'ignore ; le tableau avait pris le pivot 8124,75 comme cible).
+- Leçon : le tableau après coup surestimait la journée d'environ 17 points nets, surtout en oubliant des
+  trades perdants (12h30, 13h30, 14h15, 16h00). En direct, la même méthode aurait pris le put de 16h00 contre
+  la cassure. Une journée ne prouve rien ; c'est une lecture, pas un signal ni un test.
