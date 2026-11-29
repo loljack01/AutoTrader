@@ -139,6 +139,9 @@ séances nouvelles ne tient qu'à la matinée du 18/11, et les versions ont ét�
 les mêmes séances. **Candidat possible pour janvier (R7c), à suivre en avant, à décider le 6/12** : rien
 n'est adopté.
 
+**Mise à jour du 29/11 (règle 54)** : sur décision de l'utilisateur, R1 + R7c est ajoutée dès le 30/11 au
+suivi en avant du test 16 (sixième version, comparaison). Elle n'est donc plus un candidat de janvier.
+
 ## Autres points de l'ordre du jour du 6/12
 
 - Propositions 1 à 7 de l'audit de la règle des tableaux après coup.

@@ -98,12 +98,13 @@ depuis le 1m (écart attendu : 0).
   « cloture a peine au-dela du bord », « trade au milieu d'une zone pivot », « vente contre une figure de
   compression haussiere », « annonce pendant le trade ») et le détail vérifié dans les données. Ne pas
   ajouter deux fois la même séance (vérifier la date avant d'écrire).
-- Test 16 (suivi en avant ; filtres F1, F4 ; F2 et F3 supprimés le 29/11 ; versions minute, minute + R1 et minute + R1 + R4, `docs/test_16_filtres_en_avant_fige_2026-11-29.md`) : pour
+- Test 16 (suivi en avant ; filtres F1, F4 ; F2 et F3 supprimés le 29/11 ; versions minute, minute + R1, minute + R1 + R4 et minute + R1 + R7c, `docs/test_16_filtres_en_avant_fige_2026-11-29.md`) : pour
   chaque séance à partir du 30/11, lancer `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ --annonces
   HH:MM,... --suivi` (heures des annonces de forte importance du plan de 8h38 ; sans elles, F4 n'est pas
-  appliqué) et donner les cinq résultats : **minute + R1 + R4 (résultat présenté, sans entrée 17h15-17h45)**, puis
-  pour comparaison base (15 minutes), filtrée (F1, F4), minute (décision à chaque minute) et minute + R1 (sans
-  retournement contre la dernière heure). Ne jamais changer un filtre pendant le suivi.
+  appliqué) et donner les six résultats : **minute + R1 + R4 (résultat présenté, sans entrée 17h15-17h45)**, puis
+  pour comparaison base (15 minutes), filtrée (F1, F4), minute (décision à chaque minute), minute + R1 (sans
+  retournement contre la dernière heure) et minute + R1 + R7c (sans cassure au premier passage près de
+  l'extrême du jour, règle 54). Ne jamais changer un filtre pendant le suivi.
 - Lecteur interactif si l'utilisateur veut rejouer lui-même : `--json fichier.json`, puis la page de rejeu
   (modèle : l'artefact du 27/11).
 - Le journal est un constat : en tirer un filtre serait un nouveau test (règle 29).

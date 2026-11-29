@@ -434,3 +434,13 @@
     séances où R7 venait d'échouer (résultat flatteur, risque de hasard élevé). Copie de l'outil contrôlée ;
     `scripts/rejeu_fce1.py` et le test 16 ne sont pas modifiés ; une éventuelle adoption serait un nouveau
     test décidé un dimanche.
+54. **R1 + R7c ajoutée au suivi du test 16 (décision de l'utilisateur, dimanche 29/11/2026, « Ajoute R1 + R7c au
+    suivi du test 16 »)** : une sixième version est suivie en avant à partir du 30/11, la version minute + R1
+    + R7c (minute + R1 sans cassure qui soit à la fois un premier passage, borne franchie 2 fois ou moins
+    avant dans la séance, ET faite à 2 points ou moins de l'extrême du jour ; pas de R4). Même critère que les
+    autres versions (contrôle à 30 trades, verdict à 100, t ≥ 2) ; pour information, écart avec minute + R1 et
+    avec minute + R1 + R4. Le résultat présenté des analyses de séance reste minute + R1 + R4 (règle 49).
+    Cette décision remplace, pour ce seul ajout, le « plus aucun changement jusqu'au verdict » des règles 45 et
+    49. Contrôle de l'outil : les 7 séances rejouables redonnent 65 trades, +279,75 (résultat flatteur : R7c a
+    été réglée sur ces séances, règle 53). Fiche : `docs/test_16_filtres_en_avant_fige_2026-11-29.md`
+    (amendement 5). Aucun argent réel ; aucune stratégie figée modifiée.

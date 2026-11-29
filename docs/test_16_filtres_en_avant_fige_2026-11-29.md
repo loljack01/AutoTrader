@@ -95,4 +95,23 @@ sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base
 27/11 redonne 45 trades, +182,25 nets (résultat flatteur, séances d'origine). Plus aucun changement
 jusqu'au verdict.
 
+## Amendement 5 avant le départ du suivi (dimanche 29/11/2026) : version minute + R1 + R7c (règle 54)
+
+Décision de l'utilisateur « Ajoute R1 + R7c au suivi du test 16 », après les rejeux d'information des règles
+52 et 53 (R1 + R7c : meilleure version à risque constant sur les 7 séances rejouables, +29,2 R ; mais réglée
+sur ces séances, et son avance sur les séances nouvelles tient à la matinée du 18/11). Elle remplace, pour ce
+seul ajout, le « plus aucun changement » des amendements 3 et 4.
+- **Version minute + R1 + R7c** (sixième version) : la version minute + R1, sans cassure qui soit À LA FOIS
+  un premier passage (la borne cassée, haut de zone pour un call, bas pour un put, a été franchie 2 fois ou
+  moins par les clôtures 1 minute de la séance avant cette minute) ET faite près de l'extrême du jour
+  (clôture de la minute à 2 points ou moins du plus haut du jour pour un call, du plus bas pour un put, ou
+  au-delà) ; retournements non concernés ; sans R4.
+- Comparaison seulement : le résultat présenté reste minute + R1 + R4.
+
+Critère, même modèle : contrôle à 30 trades clos (rejetée si son total net est ≤ 0 ou inférieur à la base
+sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base, t ≥ 2). Pour information,
+écart avec minute + R1 et avec minute + R1 + R4 sur les mêmes séances. Les six versions sont ajoutées chaque
+séance au suivi. Contrôle de l'outil : les 7 séances rejouables redonnent 65 trades, +279,75 nets (flatteur).
+Plus aucun changement jusqu'au verdict.
+
 Aucun argent réel ; aucune stratégie figée modifiée.
