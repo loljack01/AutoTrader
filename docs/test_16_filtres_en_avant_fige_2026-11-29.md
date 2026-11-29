@@ -14,7 +14,7 @@ Version filtrée = base + :
 | Filtre | Règle |
 |---|---|
 | F1 | un retournement exige une clôture à au moins 2 points au-delà du bord de la zone (les cassures, déjà à 3 points, ne changent pas) |
-| F2 | pas de retournement sur une zone pivot (rôle « pivot » ou « ne pas trader au milieu »), ni d'entrée dont le prix est dans une zone pivot |
+| F2 | **supprimé avant le départ du suivi** (voir l'amendement ci-dessous) |
 | F3 | pas de put si les 3 derniers creux isolés 15m de la séance montent ; pas de call si les 3 derniers sommets isolés baissent |
 | F4 | pas d'entrée dans les 15 minutes avant une annonce de forte importance (heures du calendrier du plan de 8h38, passées par `--annonces`) ; si les heures manquent, F4 n'est pas appliqué et la ligne le note |
 
@@ -33,5 +33,13 @@ ajoutés chaque séance à `data/suivi_test16_filtres.csv` (`--suivi`, une fois 
 Contrôle de fonctionnement sur le 27/11 (séance d'origine des filtres, donc sans valeur de preuve) : base
 13 trades +34,25 nets ; filtrée 7 trades +36,00 nets. Même sur le jour dont ils viennent, les filtres
 n'améliorent presque rien (ils retirent aussi des gagnants) : la probabilité de succès est faible.
+
+## Amendement avant le départ du suivi (dimanche 29/11/2026, avant toute donnée en avant)
+
+Décision de l'utilisateur « Corrige le f2 » puis « 1 » : F2 (zone pivot) est supprimé ; la version filtrée
+garde F1, F3 et F4. Raison : sur le 27/11, F2 retirait 3 des 4 gagnants bloqués (8h15, 10h15, 14h00). Cet
+ajustement est fait sur la journée d'origine ; le verdict reste jugé uniquement sur les séances à partir du
+30/11. Contrôle de fonctionnement sur le 27/11 (sans valeur de preuve) : base 13 trades +34,25 nets ;
+version filtrée F1-F3-F4 : 9 trades +52,00 nets. Plus aucun changement de filtre jusqu'au verdict.
 
 Aucun argent réel ; aucune stratégie figée modifiée.

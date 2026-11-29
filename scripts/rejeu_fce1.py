@@ -19,11 +19,11 @@ Methode de base (celle des tableaux) :
   bord oppose) ; pas de trade si la cible est a 3 points ou moins. Sortie au plus tard a 22h00.
 - Une position a la fois ; stop et cible dans la meme minute : stop d'abord ; frais 1 point.
 
-Version filtree (test 16, figee le 29/11/2026 avant toute donnee en avant) = base + 4 filtres :
+Version filtree (test 16, figee le 29/11/2026 avant toute donnee en avant) = base + 3 filtres (F1, F3, F4) :
 - F1 : un retournement exige une cloture a au moins 2 points au-dela du bord (put : cloture <= bas - 2 ;
   call : cloture >= haut + 2). Les cassures (deja 3 points) ne changent pas.
-- F2 : pas de retournement sur une zone pivot (role « pivot » ou raison « ne pas trader au milieu »), et pas
-  d'entree dont le prix est a l'interieur d'une zone pivot.
+- F2 : SUPPRIME avant le depart du suivi (decision de l'utilisateur du 29/11/2026, « 1 ») : plus de filtre
+  « zone pivot » (les zones pivots restent affichees pour information).
 - F3 : pas de put si les 3 derniers creux isoles 15m de la seance montent ; pas de call si les 3 derniers
   sommets isoles 15m baissent (creux/sommet isole : 2 bougies de chaque cote, donc connu 2 bougies plus tard).
 - F4 : pas d'entree sur une cloture situee dans les 15 minutes avant une annonce de forte importance
@@ -163,8 +163,6 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose):
                 reason = None
                 if kind == "ret" and ((side == "put" and c > lo - F1_DIST) or (side == "call" and c < hi + F1_DIST)):
                     reason = "F1 cloture a moins de 2 points du bord"
-                elif (kind == "ret" and (lo, hi) in pivots) or any(p[0] <= c <= p[1] for p in pivots):
-                    reason = "F2 zone pivot"
                 elif side == "put" and len(lows) >= 3 and lows[-3] < lows[-2] < lows[-1]:
                     reason = "F3 creux montants (compression haussiere)"
                 elif side == "call" and len(highs) >= 3 and highs[-3] > highs[-2] > highs[-1]:
