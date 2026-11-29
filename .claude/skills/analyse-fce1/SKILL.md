@@ -80,7 +80,24 @@ depuis le 1m (écart attendu : 0).
 - Équivalent cash : écart FCE1 - cash mesuré le jour même (FCE1 à 17h35 contre la clôture du CAC
   cash) ; sinon l'écart du dernier jour connu, en le disant.
 
-## 5. Enregistrement
+## 5. Rejeu « comme en direct » et trades perdants (règle 42)
+
+- Une fois les niveaux de la veille enregistrés et la séance terminée (ou à l'heure demandée), lancer le
+  rejeu causal : `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ` (il lit le cache 1m du FCE1! ; si la
+  séance n'y est pas encore, utiliser le fichier 1m récupéré et l'ingérer d'abord dans le cache, sans appel
+  TradingView de plus). Le rejeu ne voit que les barres passées : c'est lui qui fait foi, le tableau fait
+  après coup sert d'explication. Montrer l'écart entre les deux (trades oubliés, surtout les perdants).
+- Ajouter CHAQUE trade perdant du rejeu à `data/journal_perdants_fce1.csv` (colonnes : date, source,
+  heure_entree, heure_sortie, sens, entree, stop, sortie, net_points_1pt, type_de_cause, detail ;
+  `csv.writer(..., lineterminator="\n")`), avec un type de cause court et réutilisable (par exemple
+  « cloture a peine au-dela du bord », « trade au milieu d'une zone pivot », « vente contre une figure de
+  compression haussiere », « annonce pendant le trade ») et le détail vérifié dans les données. Ne pas
+  ajouter deux fois la même séance (vérifier la date avant d'écrire).
+- Lecteur interactif si l'utilisateur veut rejouer lui-même : `--json fichier.json`, puis la page de rejeu
+  (modèle : l'artefact du 27/11).
+- Le journal est un constat : en tirer un filtre serait un nouveau test (règle 29).
+
+## 6. Enregistrement
 
 - **Seulement les 3 à 5 supports, résistances et pivots les plus importants** pour la séance suivante,
   dans `data/niveaux_cles.csv` (colonnes : date_seance, symbole, horizon, niveau, role, importance,
@@ -92,7 +109,7 @@ depuis le 1m (écart attendu : 0).
   tableau, erreurs corrigées, constat).
 - Commit et push sur `claude/trading-environment-4w4s95` avec le pied de commit habituel.
 
-## 6. Erreurs déjà commises (ne pas refaire)
+## 7. Erreurs déjà commises (ne pas refaire)
 
 - Annoncer une entrée « possible seulement à 9h00 » alors que la bougie précédente clôturait déjà
   au-delà de la borne.
@@ -100,3 +117,5 @@ depuis le 1m (écart attendu : 0).
 - Calculer un rapport de volume en incluant la bougie elle-même dans la moyenne.
 - Conclure avant que les données soient complètes ; donner des chiffres tirés d'une capture.
 - Présenter d'abord la règle au lieu de la journée réelle (« ton analyse ne reflète pas la journée »).
+- Présenter le tableau après coup comme le résultat : le 27/11 il surestimait la journée de 17 points en
+  oubliant 4 perdants ; le rejeu causal fait foi.

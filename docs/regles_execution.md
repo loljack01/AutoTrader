@@ -354,3 +354,10 @@
     l'écart et un financement des turbos estimé à 3 % par an sur le prix d'exercice (4,4 jours de détention
     en moyenne). Les 0,05 % retenus étaient donc réalistes une fois le financement compté. Le FTSE MIB est
     plus cher (0,03 €, parité 1 000 : +2,6 R au lieu de +5,2 R).
+42. **Rejeu causal et journal des trades perdants (décision de l'utilisateur, dimanche 29/11/2026, « Oui »
+    à « que la skill analyse-fce1 alimente ce journal automatiquement »)** : chaque analyse de séance du FCE1
+    (règle 37) est complétée par le rejeu minute par minute sans regarder la suite
+    (`scripts/rejeu_fce1.py`, niveaux de la veille, 1 point de frais), qui fait foi face au tableau fait
+    après coup ; chaque trade perdant du rejeu est ajouté avec sa cause à `data/journal_perdants_fce1.csv`.
+    C'est un constat, pas une règle de trading : tout filtre tiré de ce journal serait un nouveau test
+    (règle 29). Aucune stratégie figée n'est modifiée.
