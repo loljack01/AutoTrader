@@ -144,6 +144,10 @@ suivi en avant du test 16 (sixième version, comparaison). Elle n'est donc plus 
 
 ## Autres points de l'ordre du jour du 6/12
 
+- **Audit critique du 29/11** (`docs/audit_strategies_2026-11-29.md`) : swing jamais exécuté en réel (0 sur 5)
+  et risque concentré (5 R le 20/11, 45 % de la limite globale) ; verdict « confirmée » de l'écart continue à
+  inscrire ; affichage du simple balayage à corriger ; arrêt possible de P2 et de l'alternance E1-E3 (trop
+  lents) ; automatisation du rejeu du test 16.
 - Propositions 1 à 7 de l'audit de la règle des tableaux après coup.
 - Connecteur Interactive Brokers : à autoriser dans les réglages des connecteurs de claude.ai (seulement
   utile avec un compte IBKR, en lecture seule).
