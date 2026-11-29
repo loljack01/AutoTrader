@@ -370,3 +370,7 @@
     servent plus qu'à la comparaison du test 16 jusqu'à son verdict (suivi en avant inchangé). Les analyses
     et tableaux déjà publiés restent tels quels. Ce n'est pas une règle de trading : aucun signal, aucun
     argent réel ; aucune stratégie figée n'est modifiée.
+44. **Version minute rejouée sur la semaine du 23 au 27/11 (dimanche 29/11/2026)** : après deux rappels de
+    la règle 29, l'utilisateur a répété « Rejoue le fce1 minutes par minutes sur la semaine écoulée » ; sa
+    demande vaut levée de la limite pour ce seul calcul d'information. La version minute (règle 43, test 16)
+    n'est pas modifiée après ce résultat ; son verdict reste jugé en avant à partir du 30/11.

@@ -86,3 +86,22 @@ Constat, pas une règle : chaque filtre tiré de ces causes serait un nouveau te
 Les 3 perdants du 25/11 sont ajoutés au journal (19 perdants au total). Quatre séances seulement : rien de
 tout cela n'est une règle ; chaque filtre serait un nouveau test (règle 29), sauf F1, déjà figé dans le
 test 16 et jugé sur les séances à venir.
+
+## Version minute sur la semaine (29/11, règles 43 et 44, information)
+
+| Séance | Base 15 min : trades / net | Version minute : trades / net |
+|---|---|---|
+| 23/11 | 11 / −15,5 | 15 / +2,5 |
+| 24/11 | non rejouable | non rejouable |
+| 25/11 | 5 / +18 | 8 / +9,5 |
+| 26/11 | 16 / −41 | 18 / −20,5 |
+| 27/11 | 13 / +34,25 | 14 / +49,75 |
+| **Semaine** | **45 / −4,25** | **55 / +41,25** (brut +96,25) |
+
+- Les entrées se font plus près des bornes : le call de cassure du 25/11 passe de −46 (entrée 8069 à 16h00)
+  à −18,5 (entrée 8041,5 à 15h48) ; les puts du 27/11 sur 8150-8154,5 entrent vers 8149 au lieu de 8144.
+- Revers : plus de faux départs (25/11 : six trades perdants entre 15h48 et 18h02 autour de 8000-8037) et un
+  manque : le 27/11, la version minute était dans le put de 15h57 au moment de la cassure de 16h00 et ne
+  reprend pas la hausse jusqu'à 8189,5 (−18,5 de moins que la base sur ce trade).
+- Limites : quatre séances ; la version minute a été conçue aujourd'hui en regardant le 25/11 et le 27/11,
+  donc ce résultat n'est pas indépendant. Seul le suivi en avant du test 16, à partir du 30/11, jugera.
