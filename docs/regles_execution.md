@@ -426,3 +426,11 @@
     minute de cassure est à 2 points ou moins du plus haut du jour (call) ou du plus bas du jour (put), ou
     au-delà ; retournements non concernés. Critère tiré de ces mêmes séances (résultat flatteur). Copie de
     l'outil contrôlée identique à l'outil figé ; `scripts/rejeu_fce1.py` et le test 16 ne sont pas modifiés.
+53. **Trois versions assouplies de R7 rejouées sur les 7 séances (dimanche 29/11/2026, « les trois, je lève la
+    limite »)** : calcul d'information, figé avant le calcul. Une cassure est bloquée : R7a si la minute de
+    cassure clôture à 2 points ou moins de l'extrême du jour (ou au-delà) ; R7b si la borne n'a jamais été
+    franchie avant dans la séance ; R7c si les deux conditions de R7 sont réunies à la fois (2 franchissements
+    ou moins avant ET près de l'extrême du jour). Chacune avec R1 et avec R1 + R4. Versions réglées sur les
+    séances où R7 venait d'échouer (résultat flatteur, risque de hasard élevé). Copie de l'outil contrôlée ;
+    `scripts/rejeu_fce1.py` et le test 16 ne sont pas modifiés ; une éventuelle adoption serait un nouveau
+    test décidé un dimanche.

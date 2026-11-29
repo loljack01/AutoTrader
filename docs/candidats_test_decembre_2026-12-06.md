@@ -131,6 +131,14 @@ de la comparaison des 31 cassures, a été rejouée : R1 + R4 + R7 61 trades +26
 +53,5 seulement sur les 3 séances nouvelles (R1 +82,5, R1 + R4 +63,5) et +19,6 R contre +24,3 R à risque
 constant. **Non retenue.**
 
+**Mise à jour du 29/11 (règle 53)** : trois versions assouplies rejouées. **R7c** (cassure bloquée seulement
+si elle est un premier passage, 2 franchissements ou moins avant, ET près de l'extrême du jour) : R1 + R7c
+65 trades +279,75 (+29,2 R) sur les 7 séances, +104 (+12,8 R) sur les séances nouvelles contre +82,5
+(+9,9 R) pour R1. R7a (extrême seul) et R7b (vrai premier passage) font aussi mieux que R1. Mais le gain des
+séances nouvelles ne tient qu'à la matinée du 18/11, et les versions ont été réglées après l'échec de R7 sur
+les mêmes séances. **Candidat possible pour janvier (R7c), à suivre en avant, à décider le 6/12** : rien
+n'est adopté.
+
 ## Autres points de l'ordre du jour du 6/12
 
 - Propositions 1 à 7 de l'audit de la règle des tableaux après coup.

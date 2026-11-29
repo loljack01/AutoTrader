@@ -119,3 +119,37 @@ Lecture :
 
 Conclusion : R7 n'améliore pas les séances qui ne l'ont pas fait naître, et elle dégrade le résultat à risque
 constant. Non retenue. Le test 16 continue tel quel.
+
+## R7 assouplie : R7a, R7b, R7c (29/11, règle 53, information, résultat flatteur)
+
+Une cassure est bloquée : **R7a** si la minute de cassure clôture à 2 points ou moins de l'extrême du jour
+(ou au-delà) ; **R7b** si la borne n'a jamais été franchie avant dans la séance ; **R7c** si les deux
+conditions de R7 sont réunies à la fois (2 franchissements ou moins avant ET près de l'extrême du jour).
+
+| Version | 17/11 | 18/11 | 20/11 | 23/11 | 25/11 | 26/11 | 27/11 | 3 nouvelles | 4 d'origine | 7 séances | Facteur de profit |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R1 | 5 / +55 | 7 / −16,5 | 10 / +44 | 13 / +51,5 | 7 / +17,5 | 12 / +27 | 15 / +58,25 | 22 / +82,5 (+9,9 R) | 47 / +154,25 (+13,4 R) | 69 / +236,75 (+23,4 R) | 1,65 |
+| R1 + R4 | 5 / +55 | 7 / −16,5 | 11 / +25 | 13 / +51,5 | 5 / +45,5 | 12 / +27 | 15 / +58,25 | 23 / +63,5 (+8,7 R) | 45 / +182,25 (+15,6 R) | 68 / +245,75 (+24,3 R) | 1,70 |
+| R1 + R7 (règle 52) | 3 / +65 | 6 / +5 | 10 / −16,5 | 12 / +84,5 | 5 / +23 | 11 / +35,5 | 14 / +55,75 | 19 / +53,5 (+1,1 R) | 42 / +198,75 (+18,6 R) | 61 / +252,25 (+19,7 R) | 1,80 |
+| R1 + R7a | 3 / +65 | 6 / +5 | 10 / +44 | 13 / +51,5 | 5 / +30,5 | 11 / +35,5 | 15 / +58,25 | 19 / **+114** (+9,6 R) | 44 / +175,75 (+16,4 R) | 63 / **+289,75** (+26 R) | 1,92 |
+| R1 + R7b | 5 / +55 | 6 / +5 | 10 / +44 | 13 / +51,5 | 7 / +17,5 | 12 / +27 | 15 / +58,25 | 21 / +104 (**+12,8 R**) | 47 / +154,25 (+13,1 R) | 68 / +258,25 (+26 R) | 1,74 |
+| **R1 + R7c** | 5 / +55 | 6 / +5 | 10 / +44 | 13 / +51,5 | 5 / +30,5 | 11 / +35,5 | 15 / +58,25 | 21 / +104 (**+12,8 R**) | 44 / +175,75 (+16,4 R) | 65 / +279,75 (**+29,2 R**) | 1,86 |
+| R1 + R4 + R7a | 3 / +65 | 6 / +5 | 11 / +25 | 13 / +51,5 | 5 / +45,5 | 11 / +35,5 | 15 / +58,25 | 20 / +95 (+8,9 R) | 44 / +190,75 (+16,3 R) | 64 / +285,75 (+25,2 R) | 1,90 |
+| R1 + R4 + R7b | 5 / +55 | 6 / +5 | 11 / +25 | 13 / +51,5 | 5 / +45,5 | 12 / +27 | 15 / +58,25 | 22 / +85 (+11,6 R) | 45 / +182,25 (+15,3 R) | 67 / +267,25 (+26,9 R) | 1,79 |
+| R1 + R4 + R7c | 5 / +55 | 6 / +5 | 11 / +25 | 13 / +51,5 | 5 / +45,5 | 11 / +35,5 | 15 / +58,25 | 22 / +85 (+11,6 R) | 44 / +190,75 (+16,3 R) | 66 / +275,75 (+27,9 R) | 1,84 |
+
+Lecture :
+- Les trois versions assouplies font mieux que R1 et R1 + R4 sur les 7 séances et sur les séances nouvelles.
+  R1 + R7c est la meilleure à risque constant (+29,2 R) ; R7b et R7c font +12,8 R sur les séances nouvelles
+  contre +9,9 R pour R1.
+- Mais sur les séances nouvelles, R7b et R7c ne changent qu'un seul épisode : la matinée du 18/11 (cassure de
+  8214,5 au plus bas du jour à 8h16 : put −7, put −6 et call −25,5 remplacés par un rejet −25 et une cassure
+  +8, soit +21,5). R7a change aussi le 17/11 (+10). Sur les séances d'origine, le gain vient du 26/11 (9h54)
+  et du fixing du 25/11 (sans R4).
+- Quand R7 bloque une cassure, le rejet de la même borne à la même minute est pris à la place (stop plus
+  large) : les trades « cassure » deviennent des « rejet » avec le même résultat (23/11 8h17 et 15h00,
+  20/11 20h26) ou un résultat différent (17/11 10h23 +42,5, 18/11 8h16 −25, 26/11 9h54 −22,5).
+
+Prudence : versions choisies après l'échec de R7 sur les mêmes séances ; le gain sur les séances nouvelles
+repose sur un seul épisode. Rien n'est adopté ; R7c pourrait être un candidat de janvier, suivi en avant, sur
+décision écrite un dimanche.
