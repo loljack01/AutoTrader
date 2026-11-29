@@ -195,3 +195,20 @@ filtre F3 du test 16 (tiré du seul put de 16h00 le 27/11). F3 reste figé et se
 
 Prudence : 25 critères sur 100 trades non indépendants et quatre séances : plusieurs écarts sont dus au
 hasard, et certains critères sont rares (moins de 10 trades). Pistes pour des tests à décider un dimanche.
+
+## Les quatre versions du test 16 sur la semaine (29/11, règle 46, information, résultat flatteur)
+
+| Séance | Base 15 min | Filtrée (F1, F4*) | Minute | Minute + R1 |
+|---|---|---|---|---|
+| 23/11 | 11 / −15,5 | 10 / −20 | 15 / +2,5 | 13 / **+51,5** |
+| 25/11 | 5 / +18 | 6 / +39,5 | 8 / +9,5 | 7 / +17,5 |
+| 26/11 | 16 / −41 | 13 / −18,5 | 18 / −20,5 | 12 / **+27** |
+| 27/11 | 13 / +34,25 | 9 / +52 | 14 / +49,75 | 15 / +58,25 |
+| **Semaine (trades / net)** | **45 / −4,25** | **38 / +53** | **55 / +41,25** | **47 / +154,25** |
+
+\* F4 inactif : heures d'annonces non fournies pour ces séances.
+
+R1 bloque 37 retournements contre la dernière heure sur la semaine : la plupart des perdants (puts du 23/11,
+allers-retours du 26/11, put de 15h57 le 27/11) mais aussi des gagnants (puts de 8h37, 9h07 et 11h49 le
+27/11 sous 8150-8154,5). Ce résultat est mesuré sur les séances mêmes d'où R1 a été tirée : il montre
+l'ajustement, pas la valeur réelle. Seul le suivi en avant à partir du 30/11 jugera.

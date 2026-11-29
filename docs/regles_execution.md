@@ -381,3 +381,7 @@
     garde F1 et F4. Raison : relecture des 100 trades de la semaine (contre la dernière heure : 56 % de
     perdants, −201,5 ; « compression contre le trade » : 17 % de perdants). Plus aucun changement jusqu'au
     verdict. Aucun argent réel, aucune stratégie figée modifiée.
+46. **Quatre versions du test 16 rejouées sur la semaine du 23 au 27/11 (décision de l'utilisateur, dimanche
+    29/11/2026, « Je lève la limite »)** : calcul d'information seulement, sur les séances d'où viennent R1 et
+    le retrait de F3 (résultat flatteur par construction). Aucune version n'est modifiée après ce résultat ;
+    le verdict du test 16 reste jugé en avant à partir du 30/11.
