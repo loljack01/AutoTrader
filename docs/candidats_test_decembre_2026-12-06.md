@@ -119,6 +119,13 @@ ces pistes seraient à suivre en avant à côté de lui, sans toucher à ses cin
 
 Prudence : 24 perdants sur 7 séances, trades liés entre eux ; plusieurs écarts peuvent venir du hasard.
 
+**Mise à jour du 29/11 (règle 51, limite levée)** : les pistes 1 et 2 ont été rejouées sur les 7 séances
+d'où elles viennent. Résultat (minute + R1 + R4 : 68 trades, +245,75, dont +63,5 sur les séances nouvelles) :
+R1 aux cassures 59 / +228,75 (+8 sur les séances nouvelles) ; deux entrées au plus par zone 41 / +41 ; les deux
+36 / +107 (−54 sur les séances nouvelles). Les deux pistes sont **rejetées** : elles retirent plus de gagnants
+que de perdants, même sur les séances dont elles sont tirées. Le risque constant ne change pas l'ordre des
+versions (+24,3 R pour minute + R1 + R4). Il ne reste aucun candidat de cette partie C pour janvier.
+
 ## Autres points de l'ordre du jour du 6/12
 
 - Propositions 1 à 7 de l'audit de la règle des tableaux après coup.

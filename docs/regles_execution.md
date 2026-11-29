@@ -414,3 +414,9 @@
     27/11 ; les autres n'ont pas de niveaux fixés avant 8h00 et ne sont pas reconstruites après coup), avec
     l'outil figé. Détail : `docs/rejeu_fce1_trois_semaines_2026-11-29.md`. Aucune version n'est modifiée après
     ce résultat ; le verdict du test 16 reste jugé en avant à partir du 30/11.
+51. **Pistes de la partie C des candidats du 6/12 rejouées sur les 7 séances (dimanche 29/11/2026, « b, je
+    lève la limite »)** : calcul d'information, par une copie de l'outil (contrôlée identique à l'outil figé
+    pour minute + R1 et minute + R1 + R4), de R1 étendue aux cassures, de deux entrées au plus par zone et par
+    jour, des deux ensemble, et du résultat en R à risque constant. Les pistes viennent de ces mêmes séances
+    (résultat flatteur partout). `scripts/rejeu_fce1.py` et le test 16 ne sont pas modifiés. Détail :
+    `docs/rejeu_fce1_trois_semaines_2026-11-29.md`.

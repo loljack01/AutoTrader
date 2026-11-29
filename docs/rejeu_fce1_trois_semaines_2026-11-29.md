@@ -68,3 +68,30 @@ reste jugé en avant à partir du 30/11.
 | 20/11 | 18:23 | put | 7909 | rejet de 7910-7929,5 | 19:55 stop 7935,5 | −27,5 |
 | 20/11 | 20:01 | call | 7930 | rebond sur 7910-7929,5 | 20:12 stop 7915,5 | −15,5 |
 | 20/11 | 20:26 | put | 7904,5 | cassure de 7910-7929,5 | 22:00 à 7875 | +28,5 |
+
+## Pistes de la partie C rejouées (29/11, règle 51, information, résultat flatteur)
+
+Ajoutées à minute + R1 + R4. Les pistes viennent de l'analyse de ces mêmes 7 séances : même les séances
+« nouvelles » ne sont plus indépendantes pour elles. Contrôle : copie identique à l'outil figé.
+
+| Version | 17/11 | 18/11 | 20/11 | 23/11 | 25/11 | 26/11 | 27/11 | 3 nouvelles | 4 d'origine | 7 séances | En R (risque constant) | Facteur de profit |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| minute + R1 | 5 / +55 | 7 / −16,5 | 10 / +44 | 13 / +51,5 | 7 / +17,5 | 12 / +27 | 15 / +58,25 | 22 / +82,5 | 47 / +154,25 | 69 / +236,75 | +23,4 R | 1,65 |
+| **minute + R1 + R4** | 5 / +55 | 7 / −16,5 | 11 / +25 | 13 / +51,5 | 5 / +45,5 | 12 / +27 | 15 / +58,25 | 23 / +63,5 | 45 / +182,25 | **68 / +245,75** | **+24,3 R** | 1,70 |
+| + R1 aux cassures | 5 / +55 | 7 / −15,5 | 9 / −31,5 | 12 / +84,5 | 3 / +83,5 | 10 / 0 | 13 / +52,75 | 21 / +8 | 38 / +220,75 | 59 / +228,75 | +15,3 R | 1,76 |
+| + 2 entrées max par zone | 4 / +9 | 4 / −2,5 | 8 / −4 | 8 / +55,5 | 3 / −46 | 5 / −17 | 9 / +46 | 16 / +2,5 | 25 / +38,5 | 41 / +41 | +6,5 R | 1,16 |
+| + les deux | 4 / +9 | 4 / −2,5 | 6 / −60,5 | 8 / +55,5 | 3 / +83,5 | 4 / −17 | 7 / +39 | 14 / −54 | 22 / +161 | 36 / +107 | +3,3 R | 1,49 |
+
+Lecture :
+- R1 aux cassures retire bien les perdants visés (20/11 8h42, 23/11 9h03, 25/11 15h48 et 16h31), mais
+  aussi des cassures gagnantes (20/11 9h05 +15 et 10h58 +39, 25/11 17h00 +18) et le 20/11 tombe à −31,5 ;
+  sur les séances nouvelles, +8 contre +63,5. Rejetée.
+- Deux entrées au plus par zone : retire surtout des gagnants (17/11 13h47 +46, 25/11 18h09 +73,5, 20/11
+  16h25 et 20h26) ; −204,75 sur les 7 séances. Rejetée.
+- Les deux ensemble : −54 sur les séances nouvelles. Rejetée.
+- Risque constant : il ne change pas les trades ; en R, minute + R1 + R4 fait +24,3 R (0,36 R par trade) et
+  minute + R1 +23,4 R ; l'ordre des versions ne change pas, les gros stops ne pèsent pas sur le résultat.
+  Sur les séances nouvelles, minute + R1 reste devant (+9,9 R contre +8,7 R).
+
+Conclusion : aucune piste ne fait mieux que minute + R1 + R4, alors même qu'elles sont tirées de ces séances.
+Le test 16 continue tel quel.
