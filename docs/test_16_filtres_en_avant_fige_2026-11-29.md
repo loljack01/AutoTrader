@@ -76,4 +76,23 @@ Les quatre versions (base, filtrée F1-F4, minute, minute + R1) sont ajoutées c
 résultat de la version minute + R1 n'est calculé sur les séances passées. Plus aucun changement jusqu'au
 verdict.
 
+## Amendement 4 avant le départ du suivi (dimanche 29/11/2026) : version minute + R1 + R4 (règle 49)
+
+Décision de l'utilisateur « On retient donc R1 + R4 pour la suite », puis « 1a, 2a », après les rejeux
+d'information des règles 47 et 48 (semaine du 23 au 27/11 : R1 47 trades +154,25 ; R1 + R4 45 trades
++182,25 ; aucune autre règle n'ajoutait quelque chose). Elle remplace, pour ce seul ajout, le « plus aucun
+changement » de l'amendement 3.
+- **Version minute + R1 + R4** (cinquième version, en plus des quatre autres) : la version minute + R1, sans
+  aucune entrée (retournement ou cassure) à la clôture d'une minute comprise entre 17h15 et 17h45 inclus
+  (fixing) ; les sorties ne changent pas.
+- C'est le **résultat présenté** dans les analyses de séance ; les quatre autres versions servent de
+  comparaison.
+
+Critère, même modèle : contrôle à 30 trades clos (rejetée si son total net est ≤ 0 ou inférieur à la base
+sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base, t ≥ 2). Pour information,
+écart avec la version minute + R1 sur les mêmes séances (apport propre de R4, tiré d'une seule séance, le
+25/11). Les cinq versions sont ajoutées chaque séance au suivi. Contrôle de l'outil : la semaine du 23 au
+27/11 redonne 45 trades, +182,25 nets (résultat flatteur, séances d'origine). Plus aucun changement
+jusqu'au verdict.
+
 Aucun argent réel ; aucune stratégie figée modifiée.

@@ -62,7 +62,9 @@ depuis le 1m (écart attendu : 0).
   utiliser un niveau découvert pendant la séance pour une entrée.
 - Entrée (règle 43) : à la **clôture de la minute** qui franchit le niveau, après un retournement ou une
   cassure sur une borne, jugés sur une bougie glissante des 15 dernières minutes (plus de décision à la
-  clôture des bougies de 15 minutes).
+  clôture des bougies de 15 minutes). Règle 49 : **pas de retournement contre le mouvement des 60
+  dernières minutes (R1)** et **aucune entrée entre 17h15 et 17h45 (R4, fixing)** ; les occasions ainsi
+  écartées sont listées avec la raison.
   Entrées dès la clôture de 8h15, y compris 8h45, 9h00 et autour des annonces du matin, mais
   **signalées** (« 9h00 », « annonce ») ; signaler aussi 15h30-15h45, 17h30-17h35 et les annonces
   après 9h15 (règles 31 et 35).
@@ -87,8 +89,8 @@ depuis le 1m (écart attendu : 0).
 - Une fois les niveaux de la veille enregistrés et la séance terminée (ou à l'heure demandée), lancer le
   rejeu causal : `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ` (il lit le cache 1m du FCE1! ; si la
   séance n'y est pas encore, utiliser le fichier 1m récupéré et l'ingérer d'abord dans le cache, sans appel
-  TradingView de plus). Le rejeu ne voit que les barres passées : c'est sa VERSION MINUTE qui fait foi (règle
-  43 ; base et filtrée 15 minutes seulement pour la comparaison du test 16), le tableau fait
+  TradingView de plus). Le rejeu ne voit que les barres passées : c'est sa VERSION MINUTE + R1 + R4 qui fait
+  foi (règles 43 et 49 ; base, filtrée, minute et minute + R1 seulement pour la comparaison du test 16), le tableau fait
   après coup sert d'explication. Montrer l'écart entre les deux (trades oubliés, surtout les perdants).
 - Ajouter CHAQUE trade perdant du rejeu à `data/journal_perdants_fce1.csv` (colonnes : date, source,
   heure_entree, heure_sortie, sens, entree, stop, sortie, net_points_1pt, type_de_cause, detail ;
@@ -96,11 +98,12 @@ depuis le 1m (écart attendu : 0).
   « cloture a peine au-dela du bord », « trade au milieu d'une zone pivot », « vente contre une figure de
   compression haussiere », « annonce pendant le trade ») et le détail vérifié dans les données. Ne pas
   ajouter deux fois la même séance (vérifier la date avant d'écrire).
-- Test 16 (suivi en avant ; filtres F1, F4 ; F2 et F3 supprimés le 29/11 ; versions minute et minute + R1, `docs/test_16_filtres_en_avant_fige_2026-11-29.md`) : pour
+- Test 16 (suivi en avant ; filtres F1, F4 ; F2 et F3 supprimés le 29/11 ; versions minute, minute + R1 et minute + R1 + R4, `docs/test_16_filtres_en_avant_fige_2026-11-29.md`) : pour
   chaque séance à partir du 30/11, lancer `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ --annonces
   HH:MM,... --suivi` (heures des annonces de forte importance du plan de 8h38 ; sans elles, F4 n'est pas
-  appliqué) et donner les quatre résultats : base (15 minutes), filtrée (F1, F4), minute (décision à chaque minute) et
-  minute + R1 (sans retournement contre la dernière heure). Ne jamais changer un filtre pendant le suivi.
+  appliqué) et donner les cinq résultats : **minute + R1 + R4 (résultat présenté, sans entrée 17h15-17h45)**, puis
+  pour comparaison base (15 minutes), filtrée (F1, F4), minute (décision à chaque minute) et minute + R1 (sans
+  retournement contre la dernière heure). Ne jamais changer un filtre pendant le suivi.
 - Lecteur interactif si l'utilisateur veut rejouer lui-même : `--json fichier.json`, puis la page de rejeu
   (modèle : l'artefact du 27/11).
 - Le journal est un constat : en tirer un filtre serait un nouveau test (règle 29).

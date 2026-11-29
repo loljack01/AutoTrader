@@ -17,7 +17,8 @@ Analyse de séance du FCE1 avec tableau de puts et calls : utiliser la skill `an
 `docs/analyse_fce1_2026-11-27.md` (données 1 minute, double contrôle avec `scripts/lecture_fce1_jour.py`,
 entrées dès 8h15, revue de tous les creux et sommets sur une borne, lecture technique par trade, puis seulement
 les 3 à 5 supports, résistances et pivots les plus importants enregistrés ; puis le rejeu causal
-`scripts/rejeu_fce1.py` en version minute, qui fait foi (règle 43 : plus de décision à la clôture de 15 minutes), et les trades perdants ajoutés à `data/journal_perdants_fce1.csv`, règle 42).
+`scripts/rejeu_fce1.py` en version minute + R1 + R4, qui fait foi (règle 43 : plus de décision à la clôture de 15 minutes ;
+règle 49 : pas de retournement contre la dernière heure, aucune entrée 17h15-17h45), et les trades perdants ajoutés à `data/journal_perdants_fce1.csv`, règle 42).
 
 Seul le swing est joué en argent réel. Aucune règle de stratégie figée n'est modifiée sans décision écrite
 de l'utilisateur dans `docs/regles_execution.md`.

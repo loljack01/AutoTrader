@@ -398,3 +398,14 @@
     d'information (quatre variantes). Même copie de l'outil que la règle 47 ; `scripts/rejeu_fce1.py` n'est pas
     modifié. Résultat flatteur par construction. Aucune version du test 16 n'est modifiée ; adopter R4 ou une
     combinaison serait un nouveau test, décidé un dimanche.
+49. **R1 + R4 retenues pour la suite (décision de l'utilisateur, dimanche 29/11/2026, « On retient donc r1 + r4
+    pour la suite », puis « 1a, 2a »)** : (1a) une cinquième version est suivie en avant dans le test 16 à
+    partir du 30/11, la version minute + R1 + R4 (la version minute + R1 sans aucune entrée à la clôture d'une
+    minute comprise entre 17h15 et 17h45, fixing), en plus des quatre autres ; même critère (contrôle à 30
+    trades, verdict à 100, t ≥ 2) et, pour information, écart avec minute + R1. Cette décision remplace, pour ce
+    seul ajout, le « plus aucun changement jusqu'au verdict » de la règle 45. (2a) Dans les analyses de séance
+    du FCE1 (règles 37, 42 et 43), le résultat présenté est celui de la version minute + R1 + R4 de
+    `scripts/rejeu_fce1.py` ; les autres versions servent de comparaison, et le tableau après coup écarte
+    aussi les retournements contre la dernière heure et les entrées 17h15-17h45. Fiche :
+    `docs/test_16_filtres_en_avant_fige_2026-11-29.md` (amendement 4). Plus aucun changement jusqu'au verdict.
+    Ce n'est pas une règle de trading : aucun signal, aucun argent réel ; aucune stratégie figée modifiée.
