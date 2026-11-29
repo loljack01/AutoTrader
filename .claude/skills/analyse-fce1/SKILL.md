@@ -93,6 +93,10 @@ depuis le 1m (écart attendu : 0).
   « cloture a peine au-dela du bord », « trade au milieu d'une zone pivot », « vente contre une figure de
   compression haussiere », « annonce pendant le trade ») et le détail vérifié dans les données. Ne pas
   ajouter deux fois la même séance (vérifier la date avant d'écrire).
+- Test 16 (suivi en avant des filtres F1-F4, `docs/test_16_filtres_en_avant_fige_2026-11-29.md`) : pour
+  chaque séance à partir du 30/11, lancer `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ --annonces
+  HH:MM,... --suivi` (heures des annonces de forte importance du plan de 8h38 ; sans elles, F4 n'est pas
+  appliqué) et donner les deux résultats, base et filtrée. Ne jamais changer un filtre pendant le suivi.
 - Lecteur interactif si l'utilisateur veut rejouer lui-même : `--json fichier.json`, puis la page de rejeu
   (modèle : l'artefact du 27/11).
 - Le journal est un constat : en tirer un filtre serait un nouveau test (règle 29).

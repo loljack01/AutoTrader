@@ -1,14 +1,15 @@
-"""Rejeu « comme en direct » d'une seance du FCE1, minute par minute, sans regarder la suite (outillage).
+"""Rejeu « comme en direct » d'une seance du FCE1, minute par minute, sans regarder la suite (outillage),
+avec la version filtree du test 16 (suivi en avant, docs/test_16_filtres_en_avant_fige_2026-11-29.md).
 
 Applique mecaniquement la methode des tableaux apres coup (regle 37, frais regle 41) avec SEULEMENT les
 niveaux enregistres avant la seance dans data/niveaux_cles.csv. A chaque minute, le programme ne connait que
 les barres deja passees : les decisions sont prises a la cloture de chaque bougie 15m (8h15 a 21h30), le stop
-et la cible sont surveilles minute par minute ensuite. Ce n'est ni un signal ni un test (une seule seance).
+et la cible sont surveilles minute par minute ensuite.
 
-Regles codees (celles des tableaux) :
+Methode de base (celle des tableaux) :
 - Zones : lignes « jour » de la seance (plage « A-B » de la raison qui CONTIENT le niveau, sinon le niveau
-  seul ; un niveau contenu dans une autre zone est fusionne avec elle) ; les zones de
-  plusieurs mois servent seulement de cible quand aucune zone du jour n'existe dans le sens du trade.
+  seul ; un niveau contenu dans une autre zone est fusionne avec elle) ; les zones de plusieurs mois servent
+  seulement de cible quand aucune zone du jour n'existe dans le sens du trade.
 - Put sur retournement : la bougie 15m monte jusqu'a une zone (plus haut >= bas de zone) et cloture SOUS
   la zone. Call sur retournement : le plus bas descend jusqu'a une zone (plus bas <= haut de zone) et cloture
   AU-DESSUS. Stop 2 points au-dela de l'extreme de la bougie.
@@ -18,7 +19,20 @@ Regles codees (celles des tableaux) :
   bord oppose) ; pas de trade si la cible est a 3 points ou moins. Sortie au plus tard a 22h00.
 - Une position a la fois ; stop et cible dans la meme minute : stop d'abord ; frais 1 point.
 
-Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--json fichier.json]
+Version filtree (test 16, figee le 29/11/2026 avant toute donnee en avant) = base + 4 filtres :
+- F1 : un retournement exige une cloture a au moins 2 points au-dela du bord (put : cloture <= bas - 2 ;
+  call : cloture >= haut + 2). Les cassures (deja 3 points) ne changent pas.
+- F2 : pas de retournement sur une zone pivot (role « pivot » ou raison « ne pas trader au milieu »), et pas
+  d'entree dont le prix est a l'interieur d'une zone pivot.
+- F3 : pas de put si les 3 derniers creux isoles 15m de la seance montent ; pas de call si les 3 derniers
+  sommets isoles 15m baissent (creux/sommet isole : 2 bougies de chaque cote, donc connu 2 bougies plus tard).
+- F4 : pas d'entree sur une cloture situee dans les 15 minutes avant une annonce de forte importance
+  (heures donnees par --annonces HH:MM,HH:MM ; sans cette option, F4 n'est pas applique et c'est affiche).
+La version filtree a sa propre position (une a la fois), independante de la base.
+
+Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi]
+  --suivi : ajoute les trades de la seance (base et filtree) a data/suivi_test16_filtres.csv (une seule fois
+  par date ; refuse les seances anterieures au 30/11/2026, debut du suivi en avant).
 """
 
 import csv
@@ -34,11 +48,14 @@ from data import cache
 
 TZ = "Europe/Paris"
 COST, MARGIN, BREAK, MIN_TGT = 1.0, 2.0, 3.0, 3.0
+F1_DIST, F4_MIN = 2.0, 15
+FIRST_FORWARD = "2026-11-30"
 ROOT = Path(__file__).resolve().parent.parent
+SUIVI = ROOT / "data" / "suivi_test16_filtres.csv"
 
 
 def zones_for(day):
-    day_z, multi = [], []
+    day_z, multi, piv = [], [], []
     for r in csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")):
         if r["symbole"] != "FCE1!":
             continue
@@ -51,12 +68,18 @@ def zones_for(day):
                 break
         if r["date_seance"] == day and r["horizon"] == "jour":
             day_z.append(z)
+            if r["role"] == "pivot" or "ne pas trader au milieu" in r["raison"]:
+                piv.append(z)
         elif r["horizon"] == "plusieurs mois" and r["date_seance"] < day:
             multi.append(z)
+
     def clean(zs):
         zs = sorted(set(zs))
         return [z for z in zs if not any(o != z and o[0] <= z[0] and z[1] <= o[1] for o in zs)]  # drop contained
-    return clean(day_z), clean(multi)
+
+    zday = clean(day_z)
+    pivots = [z for z in zday if any(p[0] >= z[0] and p[1] <= z[1] for p in piv)]
+    return zday, clean(multi), pivots
 
 
 def target(side, entry, zones):
@@ -77,18 +100,22 @@ def target(side, entry, zones):
     return max(cands) if cands else None
 
 
-def main():
-    day = sys.argv[1] if len(sys.argv) > 1 else "2026-11-27"
-    zday, zmulti = zones_for(day)
-    m = cache.load("FCE1!", "1m")
-    m.index = m.index.tz_convert(TZ)
-    d = m[(m.index.date == pd.Timestamp(day).date()) & (m.index.hour >= 8) & (m.index.hour < 22)]
-    print(f"Rejeu FCE1! {day}, {len(d)} minutes. Zones connues avant la seance : "
-          + ", ".join(f"{lo:g}" if lo == hi else f"{lo:g}-{hi:g}" for lo, hi in zday)
-          + " | cibles de secours (plusieurs mois) : " + ", ".join(f"{lo:g}-{hi:g}" for lo, hi in zmulti))
-    pos, trades, prev_close, bar, events = None, [], None, [], []
+def swings(b15):
+    """Isolated 15m lows / highs of the bars already finished (2 bars on each side)."""
+    lows, highs = [], []
+    for j in range(2, len(b15) - 2):
+        l, h = b15[j][2], b15[j][1]
+        if l < min(b15[j - 1][2], b15[j - 2][2]) and l < min(b15[j + 1][2], b15[j + 2][2]):
+            lows.append(l)
+        if h > max(b15[j - 1][1], b15[j - 2][1]) and h > max(b15[j + 1][1], b15[j + 2][1]):
+            highs.append(h)
+    return lows, highs
+
+
+def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose):
+    pos, trades, prev_close, bar, events, b15 = None, [], None, [], [], []
+    tag = "[filtre] " if filtered else ""
     for ts, r in d.iterrows():
-        # 1) open position: watch stop / target on this minute (the minute is now known)
         if pos:
             side, entry, stop, tgt, t_in = pos
             hit_s = r.Low <= stop if side == "call" else r.High >= stop
@@ -96,63 +123,143 @@ def main():
             if hit_s or hit_t:
                 px = stop if hit_s else tgt
                 pts = (px - entry) if side == "call" else (entry - px)
-                trades.append((t_in, f"{ts:%H:%M}", side, entry, stop, tgt, px, "stop" if hit_s else "cible", pts))
-                print(f"  {ts:%H:%M}  VENTE {side.upper()} a {px:g} ({'stop' if hit_s else 'cible'}) : "
-                      f"{pts:+.2f} brut, {pts - COST:+.2f} net")
+                trades.append(dict(entree=t_in, sortie=f"{ts:%H:%M}", sens=side, prix_entree=entry, stop=stop,
+                                   cible=tgt, prix_sortie=px, raison="stop" if hit_s else "cible", brut=pts))
+                if verbose:
+                    print(f"  {tag}{ts:%H:%M}  VENTE {side.upper()} a {px:g} ({'stop' if hit_s else 'cible'}) : "
+                          f"{pts:+.2f} brut, {pts - COST:+.2f} net")
                 events.append(dict(t=f"{ts:%H:%M}", kind="sortie", side=side, px=px, why="stop" if hit_s else "cible",
                                    net=round(pts - COST, 2)))
                 pos = None
         bar.append(r)
-        # 2) at each 15m close (minute 14, 29, 44, 59), decide with the finished bar only
         if ts.minute % 15 != 14:
             continue
         b = pd.DataFrame(bar)
         o, h, l, c = b.Open.iloc[0], b.High.max(), b.Low.min(), b.Close.iloc[-1]
         bar = []
+        b15.append((o, h, l, c))
         close_hm = (ts + pd.Timedelta(minutes=1)).strftime("%H:%M")
         pc, prev_close = prev_close, c
         if pos or not ("08:15" <= close_hm <= "21:30"):
             continue
-        sig = None
+        cands = []
         for lo, hi in zday:
             if h >= lo and c < lo:
-                sig = ("put", h + MARGIN, f"rejet de {lo:g}-{hi:g} (plus haut {h:g})")
+                cands.append(("put", h + MARGIN, f"rejet de {lo:g}-{hi:g} (plus haut {h:g})", "ret", (lo, hi)))
             if l <= hi and c > hi:
-                sig = ("call", l - MARGIN, f"rebond sur {lo:g}-{hi:g} (plus bas {l:g})")
+                cands.append(("call", l - MARGIN, f"rebond sur {lo:g}-{hi:g} (plus bas {l:g})", "ret", (lo, hi)))
             if pc is not None and pc <= hi and c >= hi + BREAK:
-                sig = ("call", lo - MARGIN, f"cassure de {lo:g}-{hi:g}")
+                cands.append(("call", lo - MARGIN, f"cassure de {lo:g}-{hi:g}", "cas", (lo, hi)))
             if pc is not None and pc >= lo and c <= lo - BREAK:
-                sig = ("put", hi + MARGIN, f"cassure de {lo:g}-{hi:g} vers le bas")
-        if not sig:
+                cands.append(("put", hi + MARGIN, f"cassure de {lo:g}-{hi:g} vers le bas", "cas", (lo, hi)))
+        if not cands:
             continue
-        side, stop, why = sig
+        sig, blocked = cands[-1], None
+        if filtered:
+            lows, highs = swings(b15)
+            ok = []
+            for cd in cands:
+                side, stop, why, kind, (lo, hi) = cd
+                reason = None
+                if kind == "ret" and ((side == "put" and c > lo - F1_DIST) or (side == "call" and c < hi + F1_DIST)):
+                    reason = "F1 cloture a moins de 2 points du bord"
+                elif (kind == "ret" and (lo, hi) in pivots) or any(p[0] <= c <= p[1] for p in pivots):
+                    reason = "F2 zone pivot"
+                elif side == "put" and len(lows) >= 3 and lows[-3] < lows[-2] < lows[-1]:
+                    reason = "F3 creux montants (compression haussiere)"
+                elif side == "call" and len(highs) >= 3 and highs[-3] > highs[-2] > highs[-1]:
+                    reason = "F3 sommets descendants (compression baissiere)"
+                elif annonces:
+                    cm = int(close_hm[:2]) * 60 + int(close_hm[3:])
+                    for a in annonces:
+                        am = int(a[:2]) * 60 + int(a[3:])
+                        if am - F4_MIN <= cm < am:
+                            reason = f"F4 annonce a {a}"
+                if reason:
+                    blocked = (cd, reason)
+                else:
+                    ok.append(cd)
+            if not ok:
+                cd, reason = blocked
+                if verbose:
+                    print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : {reason}")
+                events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque par {reason}"))
+                continue
+            sig = ok[-1]
+        side, stop, why, kind, _ = sig
         tgt = target(side, c, zday)
         src = "jour"
         if tgt is None:
             tgt, src = target(side, c, zmulti), "plusieurs mois"
         if tgt is not None and abs(tgt - c) <= MIN_TGT:
-            print(f"  {close_hm}  ({why}) {side} IGNORE : cible {tgt:g} a {abs(tgt - c):.1f} point(s)")
+            if verbose:
+                print(f"  {tag}{close_hm}  ({why}) {side} IGNORE : cible {tgt:g} a {abs(tgt - c):.1f} point(s)")
             events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; cible {tgt:g} a {abs(tgt - c):.1f} pt"))
             continue
         pos = (side, c, stop, tgt, close_hm)
-        print(f"  {close_hm}  ACHAT {side.upper()} a {c:g}, stop {stop:g}, cible "
-              f"{'aucune (sortie 22h)' if tgt is None else f'{tgt:g} ({src})'} -- {why}")
+        if verbose:
+            print(f"  {tag}{close_hm}  ACHAT {side.upper()} a {c:g}, stop {stop:g}, cible "
+                  f"{'aucune (sortie 22h)' if tgt is None else f'{tgt:g} ({src})'} -- {why}")
         events.append(dict(t=close_hm, kind="entree", side=side, px=c, stop=stop, tgt=tgt, why=why))
     if pos:
         side, entry, stop, tgt, t_in = pos
         px = d.Close.iloc[-1]
         pts = (px - entry) if side == "call" else (entry - px)
-        trades.append((t_in, "22:00", side, entry, stop, tgt, px, "fin 22h", pts))
-        print(f"  22:00  VENTE {side.upper()} a {px:g} (fin de seance) : {pts:+.2f} brut, {pts - COST:+.2f} net")
+        trades.append(dict(entree=t_in, sortie="22:00", sens=side, prix_entree=entry, stop=stop, cible=tgt,
+                           prix_sortie=px, raison="fin 22h", brut=pts))
+        if verbose:
+            print(f"  {tag}22:00  VENTE {side.upper()} a {px:g} (fin de seance) : {pts:+.2f} brut, {pts - COST:+.2f} net")
         events.append(dict(t=f"{d.index[-1]:%H:%M}", kind="sortie", side=side, px=px, why="fin 22h", net=round(pts - COST, 2)))
-    tot = sum(t[-1] for t in trades)
-    print(f"Bilan : {len(trades)} trades, {tot:+.2f} points bruts, {tot - COST * len(trades):+.2f} nets (1 point par trade)")
-    if "--json" in sys.argv:
+    return trades, events
+
+
+def main():
+    args = sys.argv[1:]
+    day = args[0] if args and not args[0].startswith("--") else "2026-11-27"
+    annonces = args[args.index("--annonces") + 1].split(",") if "--annonces" in args else []
+    zday, zmulti, pivots = zones_for(day)
+    m = cache.load("FCE1!", "1m")
+    m.index = m.index.tz_convert(TZ)
+    d = m[(m.index.date == pd.Timestamp(day).date()) & (m.index.hour >= 8) & (m.index.hour < 22)]
+    if d.empty or not zday:
+        sys.exit(f"Rien a rejouer le {day} : barres 1m ({len(d)}) ou niveaux du jour ({len(zday)}) absents.")
+    print(f"Rejeu FCE1! {day}, {len(d)} minutes. Zones connues avant la seance : "
+          + ", ".join(f"{lo:g}" if lo == hi else f"{lo:g}-{hi:g}" for lo, hi in zday)
+          + " | pivots : " + (", ".join(f"{lo:g}-{hi:g}" for lo, hi in pivots) or "aucun")
+          + " | cibles de secours (plusieurs mois) : " + ", ".join(f"{lo:g}-{hi:g}" for lo, hi in zmulti))
+    print("METHODE DE BASE")
+    tb, eb = simulate(d, zday, zmulti, pivots, False, annonces, True)
+    print(f"VERSION FILTREE (test 16 ; F4 {'avec annonces ' + ','.join(annonces) if annonces else 'NON APPLIQUE : annonces non fournies'})")
+    tf, ef = simulate(d, zday, zmulti, pivots, True, annonces, True)
+    for lab, t in (("Base", tb), ("Filtree", tf)):
+        tot = sum(x["brut"] for x in t)
+        print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if "--json" in args:
         import json
-        out = sys.argv[sys.argv.index("--json") + 1]
+        out = args[args.index("--json") + 1]
         bars = [[f"{t:%H:%M}", r.Open, r.High, r.Low, r.Close, int(r.Volume)] for t, r in d.iterrows()]
-        json.dump(dict(day=day, zones=zday, multi=zmulti, bars=bars, events=events), open(out, "w"))
+        json.dump(dict(day=day, zones=zday, multi=zmulti, bars=bars, events=eb, events_filtre=ef), open(out, "w"))
         print("JSON ecrit :", out)
+    if "--suivi" in args:
+        if day < FIRST_FORWARD:
+            sys.exit(f"--suivi refuse : le suivi en avant commence le {FIRST_FORWARD}.")
+        done = set()
+        if SUIVI.exists():
+            done = {row["date"] for row in csv.DictReader(open(SUIVI))}
+        if day in done:
+            sys.exit(f"--suivi : la seance du {day} est deja dans {SUIVI.name}.")
+        new = not SUIVI.exists()
+        with open(SUIVI, "a", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            if new:
+                w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
+                            "raison", "brut", "net_1pt", "f4_applique"])
+            for lab, t in (("base", tb), ("filtree", tf)):
+                for x in t:
+                    w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
+                                x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),
+                                "oui" if annonces else "non"])
+        print(f"Suivi : seance du {day} ajoutee a {SUIVI.name}.")
 
 
 if __name__ == "__main__":
