@@ -156,3 +156,42 @@ Prudence : quatre séances, trades en partie doublés entre les versions, une do
 dizaines de combinaisons regardés : plusieurs écarts peuvent être dus au hasard. Le critère le plus solide
 (le même dans les deux versions, le plus grand écart) est le sens des 60 dernières minutes. Pistes de tests
 à décider un dimanche, à figer avant calcul ; rien n'est changé dans le test 16.
+
+## Indicateurs, bougies, figures, Fibonacci, niveaux et SMC : chez les gagnants ou chez les perdants ? (29/11)
+
+25 critères mesurés à l'entrée des 100 trades (deux versions ; 40 % de perdants en moyenne). Taux de perdants
+quand le critère est présent / absent, et net quand il est présent :
+
+**Plus fréquents chez les perdants**
+| Critère | Trades | Perdants présent / absent | Net |
+|---|---|---|---|
+| RSI 15m en survente (call) ou surachat (put) | 9 | 67 % / 37 % | −51,5 |
+| Contre le mouvement des 60 dernières minutes | 43 | 56 % / 28 % | −201,5 |
+| Stochastique 15m extrême dans le sens du retournement | 23 | 57 % / 35 % | −102 |
+| Balayage de liquidité (extrême du jour dépassé puis repris) | 15 | 53 % / 38 % | −118,5 |
+| Jour avec écart d'ouverture de plus de 30 points | 34 | 47 % / 36 % | −61,5 |
+
+**Plus fréquents chez les gagnants**
+| Critère | Trades | Perdants présent / absent | Net |
+|---|---|---|---|
+| Niveau de la veille (règlement, plus haut, plus bas) à moins de 3 points | 8 | 12 % / 42 % | +140 |
+| « Compression contre le trade » (creux montants pour un put, sommets descendants pour un call) | 23 | 17 % / 47 % | +240 |
+| Trou de cotation 15m dans le sens du trade | 19 | 26 % / 43 % | +112,5 |
+| Bande de Bollinger touchée dans le sens (achat bande haute, vente bande basse) | 25 | 28 % / 44 % | +76 |
+| Cassure ; grande bougie pleine dans le sens | 27 ; 20 | 30 % / 44 % ; 30 % / 42 % | +122 ; +124 |
+| Cours du bon côté des moyennes 20 et 50 (15m), pente dans le sens | 45 à 48 | 33-34 % / 45-46 % | +62 à +83 |
+
+**Communs aux deux (écart de 5 points ou moins)** : Fibonacci 38,2/50/61,8 % (33 trades, 36 % / 42 %),
+marteau ou étoile filante, avalement, doji, chiffre rond, MACD 15m, Bollinger touchée à contre-sens, RSI en
+surachat pour un call.
+
+Lecture : ce qui accompagne les gagnants relève du suivi de tendance et de l'élan (cassure, grande bougie,
+moyennes dans le sens, Bollinger touchée dans le sens, trou de cotation) ; ce qui accompagne les perdants
+relève du retour à la moyenne (RSI et stochastique extrêmes, balayage de liquidité, contre la dernière heure).
+Cohérent avec le rejet des tests 12 et 13.
+
+Point de vigilance : la « compression contre le trade » est associée aux GAGNANTS, à l'inverse de l'idée du
+filtre F3 du test 16 (tiré du seul put de 16h00 le 27/11). F3 reste figé et sera jugé en avant.
+
+Prudence : 25 critères sur 100 trades non indépendants et quatre séances : plusieurs écarts sont dus au
+hasard, et certains critères sont rares (moins de 10 trades). Pistes pour des tests à décider un dimanche.
