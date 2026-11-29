@@ -126,6 +126,11 @@ R1 aux cassures 59 / +228,75 (+8 sur les séances nouvelles) ; deux entrées au 
 que de perdants, même sur les séances dont elles sont tirées. Le risque constant ne change pas l'ordre des
 versions (+24,3 R pour minute + R1 + R4). Il ne reste aucun candidat de cette partie C pour janvier.
 
+**Mise à jour du 29/11 (règle 52)** : R7, critère des cassures « premier passage ou extrême du jour », tirée
+de la comparaison des 31 cassures, a été rejouée : R1 + R4 + R7 61 trades +267,25 sur les 7 séances, mais
++53,5 seulement sur les 3 séances nouvelles (R1 +82,5, R1 + R4 +63,5) et +19,6 R contre +24,3 R à risque
+constant. **Non retenue.**
+
 ## Autres points de l'ordre du jour du 6/12
 
 - Propositions 1 à 7 de l'audit de la règle des tableaux après coup.

@@ -420,3 +420,9 @@
     jour, des deux ensemble, et du résultat en R à risque constant. Les pistes viennent de ces mêmes séances
     (résultat flatteur partout). `scripts/rejeu_fce1.py` et le test 16 ne sont pas modifiés. Détail :
     `docs/rejeu_fce1_trois_semaines_2026-11-29.md`.
+52. **R7 rejouée avec R1 et avec R1 + R4 sur les 7 séances (dimanche 29/11/2026, « Je lève la limite »)** :
+    calcul d'information. R7, figée avant le calcul : pas de cassure si la borne cassée a été franchie 2 fois
+    ou moins dans la séance avant la minute de cassure (clôtures 1 minute depuis 8h00), ni si la clôture de la
+    minute de cassure est à 2 points ou moins du plus haut du jour (call) ou du plus bas du jour (put), ou
+    au-delà ; retournements non concernés. Critère tiré de ces mêmes séances (résultat flatteur). Copie de
+    l'outil contrôlée identique à l'outil figé ; `scripts/rejeu_fce1.py` et le test 16 ne sont pas modifiés.

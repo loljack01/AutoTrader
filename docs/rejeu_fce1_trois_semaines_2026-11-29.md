@@ -95,3 +95,27 @@ Lecture :
 
 Conclusion : aucune piste ne fait mieux que minute + R1 + R4, alors même qu'elles sont tirées de ces séances.
 Le test 16 continue tel quel.
+
+## R7 avec R1 et avec R1 + R4 (29/11, règle 52, information, résultat flatteur)
+
+R7 : pas de cassure si la borne cassée a été franchie 2 fois ou moins avant dans la séance, ni si la minute de
+cassure clôture à 2 points ou moins de l'extrême du jour (ou au-delà).
+
+| Version | 17/11 | 18/11 | 20/11 | 23/11 | 25/11 | 26/11 | 27/11 | 3 nouvelles | 4 d'origine | 7 séances | Facteur de profit |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R1 | 5 / +55 | 7 / −16,5 | 10 / +44 | 13 / +51,5 | 7 / +17,5 | 12 / +27 | 15 / +58,25 | **22 / +82,5 (+9,9 R)** | 47 / +154,25 (+13,4 R) | 69 / +236,75 (+23,4 R) | 1,65 |
+| R1 + R4 | 5 / +55 | 7 / −16,5 | 11 / +25 | 13 / +51,5 | 5 / +45,5 | 12 / +27 | 15 / +58,25 | 23 / +63,5 (+8,7 R) | 45 / +182,25 (+15,6 R) | 68 / +245,75 (**+24,3 R**) | 1,70 |
+| R1 + R7 | 3 / +65 | 6 / +5 | 10 / −16,5 | 12 / +84,5 | 5 / +23 | 11 / +35,5 | 14 / +55,75 | 19 / +53,5 (+1,1 R) | 42 / +198,75 (+18,6 R) | 61 / +252,25 (+19,7 R) | 1,80 |
+| R1 + R4 + R7 | 3 / +65 | 6 / +5 | 10 / −16,5 | 12 / +84,5 | 5 / +38 | 11 / +35,5 | 14 / +55,75 | 19 / +53,5 (+1,1 R) | 42 / **+213,75** (+18,5 R) | 61 / **+267,25** (+19,6 R) | 1,89 |
+
+Lecture :
+- En points, R1 + R4 + R7 est la meilleure sur les 7 séances (+267,25), mais tout le gain vient des séances
+  d'origine. Sur les 3 séances nouvelles, les deux versions avec R7 font +53,5, moins que R1 (+82,5) et que
+  R1 + R4 (+63,5) ; en R, +1,1 R contre +9,9 R et +8,7 R.
+- Quand R7 bloque une cassure, le rejet de la même borne à la même minute est souvent pris à la place, avec
+  un stop derrière l'extrême des 15 minutes, bien plus large : 17/11 10h23 (+42,5 au lieu de −7,5), mais
+  25/11 17h18 (−25,5 au lieu de −10). Le résultat en R baisse partout (19,6 à 19,7 R contre 23,4 à 24,3 R).
+- 20/11 : R7 bloque le call de 10h58 (premier passage de 7957, +39) ; la séance tombe à −16,5.
+
+Conclusion : R7 n'améliore pas les séances qui ne l'ont pas fait naître, et elle dégrade le résultat à risque
+constant. Non retenue. Le test 16 continue tel quel.
