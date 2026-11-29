@@ -361,3 +361,12 @@
     après coup ; chaque trade perdant du rejeu est ajouté avec sa cause à `data/journal_perdants_fce1.csv`.
     C'est un constat, pas une règle de trading : tout filtre tiré de ce journal serait un nouveau test
     (règle 29). Aucune stratégie figée n'est modifiée.
+43. **Décisions à la minute, plus à la clôture de 15 minutes (décision de l'utilisateur, dimanche 29/11/2026,
+    « Ne plus prendre les décisions sur le 15 minutes »)** : dans les analyses de séance du FCE1, les tableaux
+    de puts et calls et les rejeux (règles 37 et 42), une entrée se décide à la clôture de CHAQUE minute, sur
+    une bougie glissante faite des 15 dernières minutes, quand la clôture de la minute franchit le niveau ;
+    stops, cibles, frais (1 point) et le reste de la méthode ne changent pas. Le résultat présenté d'une séance
+    est celui de la version minute de `scripts/rejeu_fce1.py`. Les versions 15 minutes (base et filtrée) ne
+    servent plus qu'à la comparaison du test 16 jusqu'à son verdict (suivi en avant inchangé). Les analyses
+    et tableaux déjà publiés restent tels quels. Ce n'est pas une règle de trading : aucun signal, aucun
+    argent réel ; aucune stratégie figée n'est modifiée.

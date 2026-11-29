@@ -60,7 +60,9 @@ depuis le 1m (écart attendu : 0).
 
 - Niveaux : ceux connus la veille dans `data/niveaux_cles.csv` (date_seance du jour) ; ne jamais
   utiliser un niveau découvert pendant la séance pour une entrée.
-- Entrée : à la **clôture d'une bougie 15m** après un retournement ou une cassure sur une borne.
+- Entrée (règle 43) : à la **clôture de la minute** qui franchit le niveau, après un retournement ou une
+  cassure sur une borne, jugés sur une bougie glissante des 15 dernières minutes (plus de décision à la
+  clôture des bougies de 15 minutes).
   Entrées dès la clôture de 8h15, y compris 8h45, 9h00 et autour des annonces du matin, mais
   **signalées** (« 9h00 », « annonce ») ; signaler aussi 15h30-15h45, 17h30-17h35 et les annonces
   après 9h15 (règles 31 et 35).
@@ -85,7 +87,8 @@ depuis le 1m (écart attendu : 0).
 - Une fois les niveaux de la veille enregistrés et la séance terminée (ou à l'heure demandée), lancer le
   rejeu causal : `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ` (il lit le cache 1m du FCE1! ; si la
   séance n'y est pas encore, utiliser le fichier 1m récupéré et l'ingérer d'abord dans le cache, sans appel
-  TradingView de plus). Le rejeu ne voit que les barres passées : c'est lui qui fait foi, le tableau fait
+  TradingView de plus). Le rejeu ne voit que les barres passées : c'est sa VERSION MINUTE qui fait foi (règle
+  43 ; base et filtrée 15 minutes seulement pour la comparaison du test 16), le tableau fait
   après coup sert d'explication. Montrer l'écart entre les deux (trades oubliés, surtout les perdants).
 - Ajouter CHAQUE trade perdant du rejeu à `data/journal_perdants_fce1.csv` (colonnes : date, source,
   heure_entree, heure_sortie, sens, entree, stop, sortie, net_points_1pt, type_de_cause, detail ;
