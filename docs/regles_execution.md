@@ -338,3 +338,9 @@
     proposés. Calcul le 29/11 sur les données journalières jusqu'au 27/11 inclus. La limite de décembre reste
     entière (un test, décidé le dimanche 6/12). Aucun argent réel, aucune stratégie figée modifiée (le swing
     RSI(2) en réel est inchangé).
+40. **Test 15 hors limite de novembre (décision de l'utilisateur, dimanche 29/11/2026, « Cas 2, OK, pas de
+    courtage »)** : l'utilisateur lève la limite de la règle 29 pour un test supplémentaire en novembre, le
+    test 15 « tenue de nuit » (B2, `docs/test_15_tenue_de_nuit_fige_2026-11-29.md`), et valide la fiche :
+    écart achat-vente des turbos 0,01 € (donné par l'utilisateur), frais retenus 0,02 % par nuit, pas de
+    courtage. Calcul le 29/11 sur les données journalières jusqu'au 27/11. La limite de décembre reste
+    entière (un test, décidé le dimanche 6/12). Aucun argent réel, aucune stratégie figée modifiée.
