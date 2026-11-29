@@ -142,3 +142,11 @@ Trades identiques à ceux de la principale : variantes C 100 %, B 94 %, A 82 %, 
   contrôles en place.
 - Les décisions sont toutes écrites (règles 1 à 55) et le registre est à jour pour les tests.
 - Le risque réel est nul aujourd'hui (0 EUR engagé) et les garde-fous sont en place.
+
+## 6. Suite donnée le 29/11
+
+- Recommandation 3 appliquée (outillage, « Ok pour ta recommandation ») : `scripts/frozen_15m_single_sweep.py`
+  lit désormais le verdict une seule fois, sur les 100 premiers trades clos. Il redonne bien la décision
+  enregistrée : **ABANDONNÉE au 100e trade, clos le 16/11 à 17h45** (100 trades : +0,85 R à 1 point, −6,20 R à
+  3 points, −4,60 R plafonné, contre +6,50 R pour la principale). Le recalcul sur tous les trades est affiché
+  pour information seulement. Aucune règle modifiée.

@@ -26,6 +26,11 @@ with every gain capped at +5R (1pt), AND it beats the main strategy
 (sma20) over the same live period at 1pt. Calls and puts are reported
 separately. Otherwise it is dropped. Until then it is not traded.
 
+Verdict display (tooling fix of 29/11/2026, audit recommendation accepted by the user, no rule change): the
+verdict is read ONCE, on the first 100 live trades closed (by exit time, the 100th closing fixes the date);
+the 1pt, 3pt and main-strategy sums are all taken on trades closed up to that moment. Later trades are shown
+as information only and never change the verdict (decision recorded as ABANDONNEE on 16/11/2026).
+
 Usage: python scripts/frozen_15m_single_sweep.py [tool_result.json ...]
 """
 
@@ -74,6 +79,7 @@ def main():
     now = pd.Timestamp.now(tz="UTC")
     paris = lambda ts: ts.tz_convert("Europe/Paris").strftime("%d/%m %H:%M")
     rows, r1s, r3s, sides, mains = [], [], [], {"call": [], "put": []}, []
+    ex1, ex3, exm = [], [], []  # (exit_time, net_r) of closed live trades, for the verdict frozen at the 100th
     for symbol, (name, _) in MARKETS.items():
         d = bt.cache.closed_bars(bt.cache.load(symbol, "15m"), "15m", now)
         ref = run(symbol, d[d.index < REFERENCE_END], 1.0)
@@ -86,12 +92,17 @@ def main():
         closed = live[live.result != "open"]
         r = closed.net_r.to_numpy()
         r1s.append(r)
+        ex1 += list(zip(closed.exit_time, closed.net_r))
         for x in closed.itertuples():
             sides["call" if x.take > x.entry else "put"].append(x.net_r)
         t3 = run(symbol, d, 3.0)
-        r3s.append(t3[(t3.entry_time >= FREEZE_START) & (t3.result != "open")].net_r.to_numpy())
+        c3 = t3[(t3.entry_time >= FREEZE_START) & (t3.result != "open")]
+        r3s.append(c3.net_r.to_numpy())
+        ex3 += list(zip(c3.exit_time, c3.net_r))
         m = main_run(symbol, d, 20, 1.0)
-        mains.append(m[(m.entry_time >= FREEZE_START) & (m.result != "open")].net_r.to_numpy())
+        cm = m[(m.entry_time >= FREEZE_START) & (m.result != "open")]
+        mains.append(cm.net_r.to_numpy())
+        exm += list(zip(cm.exit_time, cm.net_r))
         print(f"{name:14s} controle reference {got[0]} trades {got[1]:+.1f}R (information) -> {status} | depuis le "
               f"{FREEZE_START}: {len(r)} trades clos, {(r > 0).sum()} gagnants, net {r.sum():+.2f}R")
         for x in live.itertuples():
@@ -109,8 +120,18 @@ def main():
           f"{sum(sides['call']):+.2f}R ({len(sides['call'])}), puts {sum(sides['put']):+.2f}R ({len(sides['put'])}) | "
           f"principale sur la meme periode {mr.sum():+.2f}R ({len(mr)} trades)")
     if len(r1) >= GO_LIVE_TRADES:
-        ok = r3.sum() > 0 and cap > 0 and r1.sum() > mr.sum()
-        print(f"Verdict ({len(r1)} trades): {'CANDIDATE AU REEL' if ok else 'ABANDONNEE'}")
+        ex1.sort(key=lambda x: x[0])
+        cut = ex1[GO_LIVE_TRADES - 1][0]
+        a1 = np.array([v for t_, v in ex1 if t_ <= cut])
+        a3 = np.array([v for t_, v in ex3 if t_ <= cut])
+        am = np.array([v for t_, v in exm if t_ <= cut])
+        ok = a3.sum() > 0 and np.minimum(a1, 5.0).sum() > 0 and a1.sum() > am.sum()
+        print(f"Verdict FIGE au {GO_LIVE_TRADES}e trade clos (le {paris(cut)}) : {'CANDIDATE AU REEL' if ok else 'ABANDONNEE'} "
+              f"({len(a1)} trades : net {a1.sum():+.2f}R, 3pt {a3.sum():+.2f}R, plafond 5R {np.minimum(a1, 5.0).sum():+.2f}R, "
+              f"principale {am.sum():+.2f}R)")
+        ok_now = r3.sum() > 0 and cap > 0 and r1.sum() > mr.sum()
+        print(f"  (information, ne change pas le verdict) critere recalcule sur les {len(r1)} trades : "
+              f"{'rempli' if ok_now else 'non rempli'}")
     else:
         print(f"Verdict a {GO_LIVE_TRADES} trades clos (encore {GO_LIVE_TRADES - len(r1)})")
     pd.DataFrame(rows, columns=["marche", "sens", "entree_paris", "entree", "stop", "cible", "sortie_paris",
