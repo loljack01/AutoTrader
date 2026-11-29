@@ -332,3 +332,9 @@
     (`docs/test_13_cassure_retest_fige_2026-11-28.md`), calculé le 29/11 sur les données en cache jusqu'au
     vendredi 27/11 inclus. La limite de décembre reste entière (un test, décidé le dimanche 6/12). Aucun
     argent réel, aucune stratégie figée modifiée.
+39. **Test 14 hors limite de novembre (décision de l'utilisateur, dimanche 29/11/2026, « Cas 2 et OK »)** :
+    l'utilisateur lève la limite de la règle 29 pour un test supplémentaire en novembre, le test 14 « swing
+    force de la bougie (IBS) » (B1, `docs/test_14_ibs_swing_fige_2026-11-29.md`), et valide les 9 points
+    proposés. Calcul le 29/11 sur les données journalières jusqu'au 27/11 inclus. La limite de décembre reste
+    entière (un test, décidé le dimanche 6/12). Aucun argent réel, aucune stratégie figée modifiée (le swing
+    RSI(2) en réel est inchangé).
