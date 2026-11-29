@@ -18,7 +18,7 @@ Regles codees (celles des tableaux) :
   bord oppose) ; pas de trade si la cible est a 3 points ou moins. Sortie au plus tard a 22h00.
 - Une position a la fois ; stop et cible dans la meme minute : stop d'abord ; frais 1 point.
 
-Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27
+Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--json fichier.json]
 """
 
 import csv
@@ -86,7 +86,7 @@ def main():
     print(f"Rejeu FCE1! {day}, {len(d)} minutes. Zones connues avant la seance : "
           + ", ".join(f"{lo:g}" if lo == hi else f"{lo:g}-{hi:g}" for lo, hi in zday)
           + " | cibles de secours (plusieurs mois) : " + ", ".join(f"{lo:g}-{hi:g}" for lo, hi in zmulti))
-    pos, trades, prev_close, bar = None, [], None, []
+    pos, trades, prev_close, bar, events = None, [], None, [], []
     for ts, r in d.iterrows():
         # 1) open position: watch stop / target on this minute (the minute is now known)
         if pos:
@@ -99,6 +99,8 @@ def main():
                 trades.append((t_in, f"{ts:%H:%M}", side, entry, stop, tgt, px, "stop" if hit_s else "cible", pts))
                 print(f"  {ts:%H:%M}  VENTE {side.upper()} a {px:g} ({'stop' if hit_s else 'cible'}) : "
                       f"{pts:+.2f} brut, {pts - COST:+.2f} net")
+                events.append(dict(t=f"{ts:%H:%M}", kind="sortie", side=side, px=px, why="stop" if hit_s else "cible",
+                                   net=round(pts - COST, 2)))
                 pos = None
         bar.append(r)
         # 2) at each 15m close (minute 14, 29, 44, 59), decide with the finished bar only
@@ -130,18 +132,27 @@ def main():
             tgt, src = target(side, c, zmulti), "plusieurs mois"
         if tgt is not None and abs(tgt - c) <= MIN_TGT:
             print(f"  {close_hm}  ({why}) {side} IGNORE : cible {tgt:g} a {abs(tgt - c):.1f} point(s)")
+            events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; cible {tgt:g} a {abs(tgt - c):.1f} pt"))
             continue
         pos = (side, c, stop, tgt, close_hm)
         print(f"  {close_hm}  ACHAT {side.upper()} a {c:g}, stop {stop:g}, cible "
               f"{'aucune (sortie 22h)' if tgt is None else f'{tgt:g} ({src})'} -- {why}")
+        events.append(dict(t=close_hm, kind="entree", side=side, px=c, stop=stop, tgt=tgt, why=why))
     if pos:
         side, entry, stop, tgt, t_in = pos
         px = d.Close.iloc[-1]
         pts = (px - entry) if side == "call" else (entry - px)
         trades.append((t_in, "22:00", side, entry, stop, tgt, px, "fin 22h", pts))
         print(f"  22:00  VENTE {side.upper()} a {px:g} (fin de seance) : {pts:+.2f} brut, {pts - COST:+.2f} net")
+        events.append(dict(t=f"{d.index[-1]:%H:%M}", kind="sortie", side=side, px=px, why="fin 22h", net=round(pts - COST, 2)))
     tot = sum(t[-1] for t in trades)
     print(f"Bilan : {len(trades)} trades, {tot:+.2f} points bruts, {tot - COST * len(trades):+.2f} nets (1 point par trade)")
+    if "--json" in sys.argv:
+        import json
+        out = sys.argv[sys.argv.index("--json") + 1]
+        bars = [[f"{t:%H:%M}", r.Open, r.High, r.Low, r.Close, int(r.Volume)] for t, r in d.iterrows()]
+        json.dump(dict(day=day, zones=zday, multi=zmulti, bars=bars, events=events), open(out, "w"))
+        print("JSON ecrit :", out)
 
 
 if __name__ == "__main__":
