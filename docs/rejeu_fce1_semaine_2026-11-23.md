@@ -55,3 +55,34 @@ un call gardé le soir sans volume jusqu'au stop de 21h59 (−19).
 - séances anormales : ouverture hachée 8h-9h, jour férié américain, soirée sans volume.
 
 Constat, pas une règle : chaque filtre tiré de ces causes serait un nouveau test (règle 29).
+
+## Analyse approfondie des trades perdants (29/11, relecture des 45 trades du rejeu, sans filtre calculé)
+
+19 perdants (−259,5) contre 26 gagnants (+255,25). Mesures à l'entrée, perdants contre gagnants :
+
+| Mesure | Perdants | Gagnants |
+|---|---|---|
+| Distance de la clôture au bord de la zone (médiane) | 2,5 points | 5,25 points |
+| Stop (médiane) | 9 points (mais 5 stops de 18 à 45 points) | 14,75 points |
+| Cible / risque (médiane) | 1,6 | 0,63 |
+| Durée (médiane) | 27 minutes | 8 minutes |
+| Part des cassures | 11 % | 38 % |
+| Meilleur mouvement en leur faveur (médiane) | 3 points | — |
+
+- **Mauvaises entrées plutôt que mauvaises sorties** : 12 perdants sur 19 n'ont jamais été à plus de 3 points
+  de gain ; un seul a touché 70 % de sa cible avant le stop.
+- **Clôture à 1,5 point ou moins du bord** : 11 trades, 9 perdants, −51,75 ; les autres : 34 trades, +47,5.
+  C'est aussi vrai hors du 27/11 (23/11 16h15, 25/11 17h30, 26/11 9h30, 10h15, 13h15, 14h15). C'est
+  exactement le filtre F1 du test 16 (2 points), qui sera jugé en avant.
+- **Type de signal** : cassures 12 trades, +79 ; rebonds 15 trades, −49,5 ; rejets 18 trades, −33,75.
+- **Zones touchées 10 fois ou plus dans la journée** : 10 trades, −21,25.
+- **Heures** : 9h-12h la pire tranche (−29,75), 15h-18h la meilleure (+26) ; deux perdants pris au fixing de
+  17h15-17h30 (25/11).
+- **Plus gros perdant de la semaine** : 25/11 16h00, call de cassure pris 32 points au-dessus de la zone
+  cassée, stop à 45 points (−46).
+- Tendance : contre le prix moyen pondéré du jour, −20,5 sur 23 trades ; avec, +16,25 sur 22. Le sens de la
+  séance depuis l'ouverture ne départage pas (résultat inverse, petit échantillon).
+
+Les 3 perdants du 25/11 sont ajoutés au journal (19 perdants au total). Quatre séances seulement : rien de
+tout cela n'est une règle ; chaque filtre serait un nouveau test (règle 29), sauf F1, déjà figé dans le
+test 16 et jugé sur les séances à venir.
