@@ -151,13 +151,14 @@ def main():
     tday = daily.mean() / (daily.std(ddof=1) / np.sqrt(len(daily))) if len(daily) > 1 else float("nan")
     print(f"  {len(cl)} trades clos, {(cl.net_r_3pt > 0).sum()} gagnants, net {cl.net_r_3pt.sum():+.2f}R a 3 pts "
           f"({cl.net_r_1pt.sum():+.2f}R a 1 pt), t par jour {tday:+.2f}")
+    print("  P2 ARRETE le 29/11/2026 (regle 57, decision de l'utilisateur : suivi trop lent) ; aucun verdict, "
+          "resultats affiches pour information")
     if len(cum) and cum.min() <= BRAKE:
         print(f"  ABANDON : cumul {cum.min():+.1f}R <= {BRAKE:+.0f}R, la famille des reactions aux niveaux est fermee")
     elif len(cl) >= VERDICT_N:
         ok = cl.net_r_3pt.sum() > 0 and tday >= T_MIN
         print(f"  Verdict a {VERDICT_N} trades : {'CANDIDAT' if ok else 'REJETE, famille fermee'}")
-    else:
-        print(f"  Verdict a {VERDICT_N} trades clos (encore {VERDICT_N - len(cl)}), abandon a {BRAKE:+.0f}R")
+    # regle 57 : plus de compte a rebours vers le verdict (suivi arrete le 29/11/2026)
 
 
 if __name__ == "__main__":

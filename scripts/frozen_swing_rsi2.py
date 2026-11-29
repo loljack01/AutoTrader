@@ -79,6 +79,13 @@ from test_swing_rsi2 import COSTS, INDICES, MAX_DAYS, exit_trade, load, net, run
 FREEZE = pd.Timestamp("2026-11-05", tz="UTC")
 REF_END, REF = "2026-10-01", (1317, 96.49)
 CAP, CAPITAL, PHASE1_PCT, PHASE1_TRADES, BRAKE, MAX_SLIP = 5, 10000.0, 0.0045, 30, -10.0, -0.03
+# Regle 56 (decision de l'utilisateur du dimanche 29/11/2026, « 1a avec 3 positions ») : a partir des signaux de la
+# cloture du lundi 30/11/2026, 3 positions ouvertes au plus (avant : 5). Les trades anterieurs ne changent pas.
+CAP3_FROM = pd.Timestamp("2026-11-30", tz="UTC")
+
+
+def cap_for(day):
+    return 3 if day >= CAP3_FROM else CAP
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "backtests" / "frozen_swing_rsi2_trades.csv"
 JOURNAL = ROOT / "data" / "journal_swing.csv"
@@ -117,7 +124,7 @@ def main():
     book, rows = [], []
     for x in sorted(cands, key=lambda x: (x["entree"], x["rsi2"])):
         book = [p for p in book if p["sortie"] is None or p["sortie"] > x["entree"]]
-        taken = len(book) < CAP
+        taken = len(book) < cap_for(x["entree"])
         if taken:
             book.append(x)
         move = None if x["sortie"] is None else (x["prix_sortie"] - x["prix_entree"]) / x["risque_pts"]
@@ -130,13 +137,13 @@ def main():
                      "net_r_005": None if move is None else round(move - COSTS[0] * frac, 3),
                      "net_r_010": None if move is None else round(move - COSTS[1] * frac, 3)})
         if x["entree"] == x["dernier"].normalize():
-            print(f"\n  SIGNAL a la cloture du jour : {x['marche']} {'A PRENDRE' if taken else 'IGNORE (5 positions ouvertes)'}"
+            print(f"\n  SIGNAL a la cloture du jour : {x['marche']} {'A PRENDRE' if taken else 'IGNORE (' + str(cap_for(x['entree'])) + ' positions ouvertes)'}"
                   f", entree {x['prix_entree']:.2f}")
     t = pd.DataFrame(rows)
     t.to_csv(OUT, index=False)
     risk_eur = CAPITAL * PHASE1_PCT
     opened = [x for x in book if x["sortie"] is None]
-    print(f"\nPositions ouvertes (limite {CAP}) : {len(opened) if opened else 'aucune'}")
+    print(f"\nPositions ouvertes (limite {cap_for(pd.Timestamp.now(tz='UTC'))}) : {len(opened) if opened else 'aucune'}")
     for x in opened:
         expo = risk_eur * x["prix_entree"] / x["risque_pts"]
         print(f"  {x['marche']:14s} entree {x['entree']:%d/%m} a {x['prix_entree']:.2f}, stop {x['prix_entree'] - x['risque_pts']:.2f}, "

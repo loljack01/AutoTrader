@@ -80,6 +80,7 @@ VERSIONS = {"principale": (None, False, "calls", False), "E1 avec filtre": ("str
             "E2 turbo": ("strict", True, "none", True), "E3 double filtre": ("strict", True, "both", False),
             "E3 turbo": ("strict", True, "both", True)}
 FULL = {"E1": "E1 avec filtre", "E2": "E2 sans filtre", "E3": "E3 double filtre"}
+STOPPED = {"E1", "E3"}  # regle 57 (decision de l'utilisateur du 29/11/2026) : suivis arretes, trop lents ; E2 continue
 OUT = ROOT / "data" / "backtests" / "frozen_15m_alternance_trades.csv"
 
 
@@ -153,6 +154,9 @@ def main():
     passed = {}
     for v, name in FULL.items():
         c = closed(fw[name, 1.0])
+        if v in STOPPED:
+            print(f"{name} : ARRETEE le 29/11/2026 (regle 57, trop lente : {len(c)} trades clos) ; pas de verdict")
+            continue
         if len(c) < VERDICT_TRADES:
             print(f"{name} : verdict a {VERDICT_TRADES} trades clos (encore {VERDICT_TRADES - len(c)})")
             continue

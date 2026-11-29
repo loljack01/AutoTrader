@@ -29,6 +29,10 @@ only if its pooled net R is > 0 at 1pt AND 3pt and its t-stat at 1pt is
 
 Reference (bars before 2026-10-27, 1pt-eq), checked each run.
 
+29/11/2026 (rule 58, user decision « 2 »): the verdict is read ONCE on the first 100 live trades closed (by exit
+time), like the single sweep: CONFIRMEE. No real money. Extended follow-up on a NEW period: trades entered from
+2026-11-30, same criteria (net > 0 at 1pt AND 3pt, t at 1pt >= 1.65), read once at their 100th closed trade.
+
 Usage: python scripts/frozen_gap_continuation.py
 """
 
@@ -49,6 +53,7 @@ from other_markets_test import tstat
 FREEZE_START = "2026-10-28"
 REFERENCE_END = "2026-10-27"
 MIN_LIVE_TRADES = 100
+PERIOD2_START = "2026-11-30"
 REFERENCE = {"FCE1!": (45, -0.8), "FDAX1!": (41, 7.1), "FESX1!": (39, 5.8), "ES1!": (35, 3.7), "NQ1!": (31, 2.8),
              "ICEEUR:Z1!": (33, -1.5), "FSMI1!": (37, -4.5), "YM1!": (26, -1.5), "RTY1!": (34, 6.4), "FIB1!": (57, 9.5)}
 OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "frozen_gap_continuation_trades.csv"
@@ -99,6 +104,7 @@ def main():
     now = pd.Timestamp.now(tz="UTC")
     paris = lambda ts: ts.tz_convert("Europe/Paris").strftime("%d/%m %H:%M")
     rows, live1, live3 = [], [], []
+    ex1, ex3, n1, n3 = [], [], [], []  # (exit_time, net_r) live, and the new period from PERIOD2_START
     for symbol, (name, k) in MARKETS.items():
         d = bt.cache.closed_bars(bt.cache.load(symbol, "15m"), "15m", now)
         ref = trades(symbol, d[d.index < REFERENCE_END], 1.0 * k)
@@ -108,10 +114,16 @@ def main():
         status = "OK" if want == got else ("a fixer" if want is None else "DIFFERENT")
         t = trades(symbol, d, 1.0 * k)
         live = t[t.entry_time >= FREEZE_START]
-        r = live[live.result != "open"].net_r.to_numpy()
+        cl = live[live.result != "open"]
+        r = cl.net_r.to_numpy()
         live1.append(r)
+        ex1 += list(zip(cl.exit_time, cl.net_r))
+        n1 += list(zip(cl[cl.entry_time >= PERIOD2_START].exit_time, cl[cl.entry_time >= PERIOD2_START].net_r))
         t3 = trades(symbol, d, 3.0 * k)
-        live3.append(t3[(t3.entry_time >= FREEZE_START) & (t3.result != "open")].net_r.to_numpy())
+        c3 = t3[(t3.entry_time >= FREEZE_START) & (t3.result != "open")]
+        live3.append(c3.net_r.to_numpy())
+        ex3 += list(zip(c3.exit_time, c3.net_r))
+        n3 += list(zip(c3[c3.entry_time >= PERIOD2_START].exit_time, c3[c3.entry_time >= PERIOD2_START].net_r))
         print(f"{name:14s} controle reference {got[0]} trades {got[1]:+.1f}R -> {status} | depuis le {FREEZE_START}: "
               f"{len(r)} trades clos, {(r > 0).sum()} gagnants, net {r.sum():+.2f}R")
         for x in live.itertuples():
@@ -125,11 +137,24 @@ def main():
     r1, r3 = np.concatenate(live1), np.concatenate(live3)
     print(f"\n10 marches ensemble depuis le {FREEZE_START}: {len(r1)} trades clos, {(r1 > 0).sum()} gagnants, "
           f"net {r1.sum():+.2f}R (3pt-eq {r3.sum():+.2f}R)")
-    if len(r1) >= MIN_LIVE_TRADES:
-        ok = r1.sum() > 0 and r3.sum() > 0 and tstat(r1) >= 1.65
-        print(f"Verdict ({len(r1)} trades, t={tstat(r1):+.2f}): {'CONFIRMEE' if ok else 'ABANDONNEE'}")
-    else:
-        print(f"Verdict a {MIN_LIVE_TRADES} trades clos (encore {MIN_LIVE_TRADES - len(r1)})")
+    def frozen(e1, e3, label):
+        e1, e3 = sorted(e1, key=lambda x: x[0]), sorted(e3, key=lambda x: x[0])
+        if len(e1) < MIN_LIVE_TRADES:
+            a = np.array([v for _, v in e1])
+            print(f"{label} : {len(a)} trades clos, net {a.sum():+.2f}R ; verdict a {MIN_LIVE_TRADES} trades clos "
+                  f"(encore {MIN_LIVE_TRADES - len(a)})")
+            return
+        cut = e1[MIN_LIVE_TRADES - 1][0]
+        a1 = np.array([v for t_, v in e1 if t_ <= cut])
+        a3 = np.array([v for t_, v in e3 if t_ <= cut])
+        ok = a1.sum() > 0 and a3.sum() > 0 and tstat(a1) >= 1.65
+        print(f"{label} : verdict FIGE au {MIN_LIVE_TRADES}e trade clos (le {paris(cut)}) : "
+              f"{'CONFIRMEE' if ok else 'ABANDONNEE'} ({len(a1)} trades, net {a1.sum():+.2f}R, 3pt {a3.sum():+.2f}R, "
+              f"t={tstat(a1):+.2f})")
+
+    frozen(ex1, ex3, "Verdict (periode 1, depuis le " + FREEZE_START + ")")
+    print(f"  (information) toute la periode : {len(r1)} trades, t={tstat(r1):+.2f} ; aucun argent reel (regle 58)")
+    frozen(n1, n3, "Suivi prolonge (periode 2, depuis le " + PERIOD2_START + ")")
     pd.DataFrame(rows, columns=["marche", "sens", "entree_paris", "entree", "stop", "cible", "sortie_paris",
                                 "resultat", "net_r"]).to_csv(OUT, index=False)
 

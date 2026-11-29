@@ -454,3 +454,36 @@
     écrite un dimanche, puis sa propre période en avant comptée à partir de cette décision. Contrôle de
     l'outil : les sept versions redonnent sur les 7 séances rejouables les chiffres des règles 52 et 53. Aucun
     argent réel ; aucune stratégie figée modifiée.
+56. **Swing : exécution réelle et 3 positions au plus (décision de l'utilisateur, dimanche 29/11/2026, « 1a avec 3
+    positions »)** : à la suite de l'audit du 29/11 (`docs/audit_strategies_2026-11-29.md` : 0 signal exécuté sur
+    5, et 5 R perdus en une journée par le modèle le 20/11, 45 % de la limite globale), les prochains signaux du
+    swing sont exécutés réellement le soir du signal et notés au journal `data/journal_swing.csv` (règles 32 et
+    33 inchangées). À partir des signaux de la clôture du lundi 30/11/2026, le modèle tient **3 positions
+    ouvertes au plus** au lieu de 5 (même ordre de priorité : signaux d'une même clôture par RSI(2) le plus bas ;
+    un signal qui trouve 3 positions ouvertes est ignoré). Les trades antérieurs du modèle ne changent pas.
+    `frozen_swing_rsi2.py` et `swing_preclose.py` appliquent la limite ; le contrôle de référence n'est pas
+    touché. Les autres règles du swing (500 EUR par ordre, turbo au plus petit levier, frein à −10 R, limite
+    globale de −500 EUR) ne changent pas.
+57. **Arrêt de P2 et de l'alternance E1 et E3 (décision de l'utilisateur, dimanche 29/11/2026, « 5 »)** : suivis
+    trop lents pour conclure (P2 : 8 trades en 3 semaines pour un verdict à 150 ; E1 : 5 trades et E3 : 6 pour un
+    verdict à 100). Ils sont arrêtés sans verdict : ne plus les lancer ni les commenter (les scripts affichent
+    « ARRÊTÉ » et leurs chiffres pour information seulement). L'alternance E2 continue. Le moratoire lié au
+    verdict du test 4 (P2) n'a plus d'objet : la limite de la règle 29 s'applique aux nouvelles idées.
+58. **Écart continue : verdict CONFIRMÉE, sans argent, suivi prolongé (décision de l'utilisateur, dimanche
+    29/11/2026, « 2 »)** : la règle fixée avant le suivi (au moins 100 trades clos, net > 0 à 1 et à 3 points, t à
+    1 point ≥ 1,65) est remplie au 100e trade clos, le 26/11 à 12h00 (102 trades clos à cette heure : +10,01 R,
+    +6,67 R à 3 points, t 1,82). Le verdict est lu une seule fois, à ce moment (script corrigé comme celui du
+    simple balayage). Aucun argent réel : le seuil de t est bas face au nombre de décisions du registre. Suivi
+    prolongé sur une période nouvelle : trades entrés à partir du 30/11/2026, mêmes critères, lus une fois au
+    100e trade clos. Seule une nouvelle décision écrite, après ce second verdict, pourrait ouvrir la question
+    de l'argent réel.
+59. **Rejeu automatique du FCE1 chaque soir pour le test 16 (décision de l'utilisateur, dimanche 29/11/2026, « 6 »,
+    et « Les heures du fce1 se font de 8h00 à 22h »)** : une tâche programmée du lundi au vendredi à 22h20 (après
+    la fin de séance du FCE1 à 22h00 et le bilan de 22h15) : (1) récupère les barres 1 minute du FCE1 de la
+    séance (1 appel TradingView) et les ingère dans le cache ; (2) récupère les heures des annonces de forte
+    importance du jour (1 appel) ; (3) lance `scripts/rejeu_fce1.py AAAA-MM-JJ --annonces ... --suivi` sur la
+    séance de 8h00 à 22h00 (entrées de 8h15 à 21h30, sortie au plus tard à 22h00) ; (4) enregistre dans
+    `data/niveaux_cles.csv` les 3 à 5 niveaux les plus importants pour la séance suivante, avec leur zone de
+    stops (skill `analyse-fce1`, section 6) ; (5) commit et push ; (6) donne en quelques lignes les six versions
+    jugées et le classement des sept versions d'information. Budget : 2 appels de plus par jour (environ 44 sur
+    50). Les trades perdants ne vont pas au journal tant que l'utilisateur ne l'a pas décidé.

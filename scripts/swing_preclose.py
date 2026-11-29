@@ -3,7 +3,7 @@ enters and exits AT THE CLOSE, so the decision must be known a few minutes
 before it. Computed with the current price as a stand-in for the close
 (cache = daily bars up to yesterday, refreshed by the evening report):
   ENTRY   price > SMA200 and RSI(2) < 10 with today's price -> call to buy
-          just before the close (5 positions max, lowest RSI(2) first)
+          just before the close (3 positions max since 30/11/2026, rule 56; lowest RSI(2) first)
   EXIT    an open position (data/backtests/frozen_swing_rsi2_trades.csv)
           whose price is > SMA5 with today's price -> sell before the close;
           also the 10th day after entry
@@ -61,7 +61,7 @@ import pandas as pd
 
 from test_swing_rsi2 import INDICES, MAX_DAYS, STOP_ATR, load
 
-RISK_EUR, CAP, NEAR = 25.0, 5, 0.003
+RISK_EUR, CAP, NEAR = 25.0, 3, 0.003  # CAP 3 depuis le 30/11/2026 (regle 56 ; avant : 5)
 MIN_ORDER, LEV_TURBO = 500.0, 2.8  # user's choice of 07/11: 500 EUR per order, lowest-leverage turbo (~2.8 at Boursomarkets)
 # lowest REAL leverage (index / (index - strike), checked on the turbo price) found by the user per index
 # (Boursomarkets tab, captures of 08/11/2026; on US indices Goldman Sachs displays index in USD / turbo
@@ -170,7 +170,7 @@ def main():
         take = k < free
         lev = LEV_BY_INDEX.get(name, LEV_TURBO)
         loss = MIN_ORDER * lev * risk / p
-        lines.append(f"  {name}: ENTREE {'a prendre' if take else 'ignoree (5 positions)'} {when}, RSI(2) {r:.1f}, "
+        lines.append(f"  {name}: ENTREE {'a prendre' if take else f'ignoree ({CAP} positions)'} {when}, RSI(2) {r:.1f}, "
                      f"cours {p:.2f}, stop {p - risk:.2f} ({risk / p:.1%}) -> ordre {MIN_ORDER:.0f} EUR en turbo call au levier "
                      f"le plus bas disponible (~{lev:.1f}, barriere ~{1 / lev:.0%} sous le cours) : exposition "
                      f"~{MIN_ORDER * lev:.0f} EUR, perte au stop ~{loss:.0f} EUR (= 1R ; moins si un turbo de levier plus "

@@ -150,3 +150,7 @@ Trades identiques à ceux de la principale : variantes C 100 %, B 94 %, A 82 %, 
   enregistrée : **ABANDONNÉE au 100e trade, clos le 16/11 à 17h45** (100 trades : +0,85 R à 1 point, −6,20 R à
   3 points, −4,60 R plafonné, contre +6,50 R pour la principale). Le recalcul sur tous les trades est affiché
   pour information seulement. Aucune règle modifiée.
+- Décisions de l'utilisateur du 29/11 (« 1a avec 3 positions, 2, 5, 6 ») : swing exécuté réellement avec
+  3 positions au plus dès le 30/11 (règle 56) ; P2 et alternance E1, E3 arrêtés (règle 57) ; écart continue
+  CONFIRMÉE au 100e trade, sans argent, suivi prolongé (règle 58, script corrigé) ; rejeu automatique du
+  FCE1 chaque soir à 22h20 (règle 59). Recommandation 4 (principale) : rien à faire, la règle 30 joue.
