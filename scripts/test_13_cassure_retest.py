@@ -1,7 +1,7 @@
 """Test 13 (B4, fiche validee par l'utilisateur le 28/11/2026 : « B4 » puis « OK ») : cassure puis retest
 d'une borne du CAC 40 (FCE1!, 15m, seance 8h00-22h00). Fiche : docs/test_13_cassure_retest_fige_2026-11-28.md.
 
-FIGE AVANT TOUT CALCUL. Regle 29 : calcul le dimanche 6/12/2026 au plus tot (le script refuse avant).
+FIGE AVANT TOUT CALCUL. Amendement avant calcul (regle 38, 29/11) : calcul le 29/11, donnees jusqu'au 27/11.
 
 Regle :
 - Bornes connues a 8h00 pour la seance J (rien du jour J) : plus haut et plus bas de J-1 ; SMA20
@@ -20,7 +20,7 @@ Regle :
 - Heures : entrees sur les clotures de 8h15 a 21h30 ; sortie au plus tard a la cloture de 22h00. Une seule
   position a la fois. Stop et cible dans la meme bougie : stop compte en premier. Frais 3 points.
   Resultat en R = (sortie - entree - 3) / R pour un call (symetrique pour un put).
-Periode jugee : tout le cache 15m du FCE1! jusqu'au vendredi 4/12/2026 inclus.
+Periode jugee : tout le cache 15m du FCE1! jusqu'au vendredi 27/11/2026 inclus (amendement du 29/11).
 Verdict : < 30 trades non concluant ; total > 0 et t >= 3,25 (Bonferroni a 86 decisions, unilateral 5 %)
 retenue pour un suivi en avant sans argent ; total > 0 et 2 <= t < 3,25 prometteuse (decision de
 l'utilisateur un dimanche) ; sinon rejetee. Aucun argent reel.
@@ -49,8 +49,8 @@ COST = 3.0
 ZONE_TOL = 3.0
 ZONE_MIN = 3
 MERGE = 2.0
-FIRST_RUN = dt.date(2026, 12, 6)
-LAST_DAY = dt.date(2026, 12, 4)
+FIRST_RUN = dt.date(2026, 11, 29)
+LAST_DAY = dt.date(2026, 11, 27)
 THRESH = 3.25
 OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "test_13_cassure_retest_trades.csv"
 

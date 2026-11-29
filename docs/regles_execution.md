@@ -326,3 +326,9 @@
     observée : juste au-delà des plus hauts et plus bas, sommets ou creux égaux, chiffres ronds et bornes
     cassées ; décision du 27/11 « Oui ajoute la zone de stops probable »). C'est une lecture après coup :
     pas un signal, pas un test (règle 29), aucun ordre sur capture ; aucune stratégie figée n'est modifiée.
+38. **Test 13 hors limite de novembre (décision de l'utilisateur, dimanche 29/11/2026, « Cas 2 » : « Je lève
+    la limite pour B4 en plus, comme le test 12 »)** : l'utilisateur lève la limite de la règle 29 pour un
+    seul test supplémentaire en novembre, le test 13 « cassure puis retest d'une borne »
+    (`docs/test_13_cassure_retest_fige_2026-11-28.md`), calculé le 29/11 sur les données en cache jusqu'au
+    vendredi 27/11 inclus. La limite de décembre reste entière (un test, décidé le dimanche 6/12). Aucun
+    argent réel, aucune stratégie figée modifiée.
