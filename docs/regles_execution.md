@@ -409,3 +409,8 @@
     aussi les retournements contre la dernière heure et les entrées 17h15-17h45. Fiche :
     `docs/test_16_filtres_en_avant_fige_2026-11-29.md` (amendement 4). Plus aucun changement jusqu'au verdict.
     Ce n'est pas une règle de trading : aucun signal, aucun argent réel ; aucune stratégie figée modifiée.
+50. **Cinq versions du test 16 rejouées sur les trois dernières semaines (dimanche 29/11/2026, « Je lève la
+    limite »)** : calcul d'information sur les séances rejouables du 9 au 27/11 (17, 18, 20, 23, 25, 26 et
+    27/11 ; les autres n'ont pas de niveaux fixés avant 8h00 et ne sont pas reconstruites après coup), avec
+    l'outil figé. Détail : `docs/rejeu_fce1_trois_semaines_2026-11-29.md`. Aucune version n'est modifiée après
+    ce résultat ; le verdict du test 16 reste jugé en avant à partir du 30/11.
