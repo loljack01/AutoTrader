@@ -238,3 +238,21 @@ Lecture :
 
 Prudence : quatre séances, trades non indépendants, règles tirées de ces mêmes séances. Rien n'est adopté ; le
 test 16 continue tel quel à partir du 30/11.
+
+## R2, R3, R5 et R6 ajoutées une à une à R1 + R4 (29/11, règle 48, information, résultat flatteur)
+
+| Variante | 23/11 | 25/11 | 26/11 | 27/11 | Semaine (trades / gagnants / net) | Écart / R1 + R4 |
+|---|---|---|---|---|---|---|
+| R1 + R4 | 13 / +51,5 | 5 / +45,5 | 12 / +27 | 15 / +58,25 | **45 / 34 / +182,25** | — |
+| + R2 | 13 / +52,5 | 5 / +45,5 | 12 / +27 | 15 / +58,25 | 45 / 34 / +183,25 | +1 |
+| + R3 | 12 / +35,5 | 5 / +45,5 | 12 / +27 | 15 / +58,25 | 44 / 33 / +166,25 | −16 |
+| + R5 | 14 / +9,5 | 5 / +45,5 | 8 / +9 | 7 / +11 | 34 / 23 / +75 | −107,25 |
+| + R6 | 12 / +65,5 | 2 / −29 | 7 / +10 | 14 / +55,75 | 35 / 27 / +102,25 | −80 |
+
+- R2 : remplace le put perdant de 9h18 le 23/11 (−14) par un put de 9h20 qui perd aussi (−13).
+- R3 : retire deux calls gagnants du 23/11 (9h53 +11, 16h19 +18), en ajoute un (16h51 +13).
+- R5 : 14 gagnants perdus (−121,75), 4 perdants évités (+43), 7 nouveaux trades (−28,5).
+- R6 : coûte plus qu'avec R1 seule (−80 contre −51,5), car elle retire au 25/11 le put de 17h00 (+18) et le
+  call de 18h09 (+73,5) après les perdants sur 8026-8037 ; 3 perdants évités, 7 gagnants perdus.
+
+Aucune règle n'ajoute quelque chose de net à R1 + R4. Rien n'est adopté ; le test 16 continue tel quel.

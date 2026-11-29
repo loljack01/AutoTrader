@@ -393,3 +393,8 @@
     ajoutée seule à la version minute + R1, par une copie de l'outil (`scripts/rejeu_fce1.py` n'est pas
     modifié). Résultat flatteur par construction (mêmes séances que celles d'où viennent les règles). Aucune
     version du test 16 n'est modifiée ; adopter une de ces règles serait un nouveau test, décidé un dimanche.
+48. **R2, R3, R5 et R6 ajoutées une à une à R1 + R4 sur la semaine du 23 au 27/11 (dimanche 29/11/2026, « a, je
+    lève la limite »)** : après le rappel de la règle 29, l'utilisateur a levé la limite pour ce seul calcul
+    d'information (quatre variantes). Même copie de l'outil que la règle 47 ; `scripts/rejeu_fce1.py` n'est pas
+    modifié. Résultat flatteur par construction. Aucune version du test 16 n'est modifiée ; adopter R4 ou une
+    combinaison serait un nouveau test, décidé un dimanche.
