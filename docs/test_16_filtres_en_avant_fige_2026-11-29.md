@@ -42,4 +42,22 @@ ajustement est fait sur la journée d'origine ; le verdict reste jugé uniquemen
 30/11. Contrôle de fonctionnement sur le 27/11 (sans valeur de preuve) : base 13 trades +34,25 nets ;
 version filtrée F1-F3-F4 : 9 trades +52,00 nets. Plus aucun changement de filtre jusqu'au verdict.
 
+## Amendement 2 avant le départ du suivi (dimanche 29/11/2026) : version « minute »
+
+Décision de l'utilisateur « On est en minutes par minutes. Corrige » : le rejeu suit le marché minute par
+minute mais ne décidait qu'à la clôture des bougies de 15 minutes (règle 37), d'où par exemple l'entrée du
+25/11 à 16h00, 32 points au-dessus de la zone cassée. Une troisième version est ajoutée au suivi en avant :
+
+| Version minute | Règle |
+|---|---|
+| Décision | à la clôture de CHAQUE minute, de 8h15 à 21h30 |
+| Bougie de référence | glissante : les 15 dernières minutes (plus haut, plus bas) et la clôture de la minute |
+| Signal | mêmes règles que la base (rejet, rebond, cassure de 3 points), mais la clôture de la minute doit franchir le niveau (la minute précédente était de l'autre côté) |
+| Stop, cible, frais | comme la base ; pas de nouvelle entrée dans la minute d'une sortie |
+
+Critère, même modèle : contrôle à 30 trades clos de la version minute (rejetée si son total net est ≤ 0 ou
+inférieur à la base sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base, t ≥ 2).
+Les versions 15 minutes ne changent pas (base du 27/11 toujours 13 trades, +34,25 nets). Aucun résultat de
+la version minute n'est calculé ni montré sur les séances passées : elle est jugée uniquement en avant.
+
 Aucun argent réel ; aucune stratégie figée modifiée.

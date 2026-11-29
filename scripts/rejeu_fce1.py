@@ -31,6 +31,12 @@ Version filtree (test 16, figee le 29/11/2026 avant toute donnee en avant) = bas
   (heures donnees par --annonces HH:MM,HH:MM ; sans cette option, F4 n'est pas applique et c'est affiche).
 La version filtree a sa propre position (une a la fois), independante de la base.
 
+Version minute (test 16, ajoutee le 29/11/2026 avant toute donnee en avant, decision « On est en minutes par
+minutes. Corrige ») : memes regles que la base, mais la decision se prend a la cloture de CHAQUE minute (8h15
+a 21h30) sur une bougie glissante faite des 15 dernieres minutes (plus haut, plus bas, cloture de la minute) ;
+un signal exige que la cloture de la minute franchisse le niveau (la minute precedente etait de l'autre cote) ;
+stops et cibles comme la base. Sa propre position, independante des deux autres.
+
 Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi]
   --suivi : ajoute les trades de la seance (base et filtree) a data/suivi_test16_filtres.csv (une seule fois
   par date ; refuse les seances anterieures au 30/11/2026, debut du suivi en avant).
@@ -116,10 +122,11 @@ def swings(b15):
     return lows, highs
 
 
-def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose):
-    pos, trades, prev_close, bar, events, b15 = None, [], None, [], [], []
-    tag = "[filtre] " if filtered else ""
+def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False):
+    pos, trades, prev_close, bar, events, b15, win = None, [], None, [], [], [], []
+    tag = "[minute] " if minute else "[filtre] " if filtered else ""
     for ts, r in d.iterrows():
+        exited = False
         if pos:
             side, entry, stop, tgt, t_in = pos
             hit_s = r.Low <= stop if side == "call" else r.High >= stop
@@ -135,22 +142,29 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose):
                 events.append(dict(t=f"{ts:%H:%M}", kind="sortie", side=side, px=px, why="stop" if hit_s else "cible",
                                    net=round(pts - COST, 2)))
                 pos = None
+                exited = True
         bar.append(r)
-        if ts.minute % 15 != 14:
+        win = (win + [r])[-15:]
+        if ts.minute % 15 == 14:
+            b = pd.DataFrame(bar)
+            b15.append((b.Open.iloc[0], b.High.max(), b.Low.min(), b.Close.iloc[-1]))
+            bar = []
+        elif not minute:
             continue
-        b = pd.DataFrame(bar)
-        o, h, l, c = b.Open.iloc[0], b.High.max(), b.Low.min(), b.Close.iloc[-1]
-        bar = []
-        b15.append((o, h, l, c))
+        if minute:
+            # decision at every 1-minute close, on a sliding 15-minute window; signals need a crossing on this minute
+            h, l, c = max(x.High for x in win), min(x.Low for x in win), r.Close
+        else:
+            o, h, l, c = b15[-1]
         close_hm = (ts + pd.Timedelta(minutes=1)).strftime("%H:%M")
         pc, prev_close = prev_close, c
-        if pos or not ("08:15" <= close_hm <= "21:30"):
+        if pos or (minute and exited) or not ("08:15" <= close_hm <= "21:30"):
             continue
         cands = []
         for lo, hi in zday:
-            if h >= lo and c < lo:
+            if h >= lo and c < lo and (not minute or (pc is not None and pc >= lo)):
                 cands.append(("put", h + MARGIN, f"rejet de {lo:g}-{hi:g} (plus haut {h:g})", "ret", (lo, hi)))
-            if l <= hi and c > hi:
+            if l <= hi and c > hi and (not minute or (pc is not None and pc <= hi)):
                 cands.append(("call", l - MARGIN, f"rebond sur {lo:g}-{hi:g} (plus bas {l:g})", "ret", (lo, hi)))
             if pc is not None and pc <= hi and c >= hi + BREAK:
                 cands.append(("call", lo - MARGIN, f"cassure de {lo:g}-{hi:g}", "cas", (lo, hi)))
@@ -233,14 +247,16 @@ def main():
     tb, eb = simulate(d, zday, zmulti, pivots, False, annonces, True)
     print(f"VERSION FILTREE (test 16 ; F4 {'avec annonces ' + ','.join(annonces) if annonces else 'NON APPLIQUE : annonces non fournies'})")
     tf, ef = simulate(d, zday, zmulti, pivots, True, annonces, True)
-    for lab, t in (("Base", tb), ("Filtree", tf)):
+    print("VERSION MINUTE (test 16 : regles de base evaluees a chaque minute sur une bougie glissante de 15 minutes)")
+    tm, em = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True)
+    for lab, t in (("Base", tb), ("Filtree", tf), ("Minute", tm)):
         tot = sum(x["brut"] for x in t)
         print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if "--json" in args:
         import json
         out = args[args.index("--json") + 1]
         bars = [[f"{t:%H:%M}", r.Open, r.High, r.Low, r.Close, int(r.Volume)] for t, r in d.iterrows()]
-        json.dump(dict(day=day, zones=zday, multi=zmulti, bars=bars, events=eb, events_filtre=ef), open(out, "w"))
+        json.dump(dict(day=day, zones=zday, multi=zmulti, bars=bars, events=eb, events_filtre=ef, events_minute=em), open(out, "w"))
         print("JSON ecrit :", out)
     if "--suivi" in args:
         if day < FIRST_FORWARD:
@@ -256,7 +272,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf)):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm)):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),
