@@ -66,7 +66,7 @@ depuis le 1m (écart attendu : 0).
   après 9h15 (règles 31 et 35).
 - Stop : 2 points derrière l'extrême du retournement (ou sous la borne cassée).
 - Sortie : à la **première zone touchée** ; depuis l'intérieur d'une zone, à son bord opposé ; au plus
-  tard à 22h00. Pas de trade si la cible est à 3 points ou moins. 3 points de frais. Une position à
+  tard à 22h00. Pas de trade si la cible est à 3 points ou moins. **1 point de frais** (écart 0,01 € du turbo CAC, parité 100 ; règle 41). Une position à
   la fois (un « renfort » est signalé, pas compté).
 - **Passer en revue TOUS les creux et sommets qui touchent une borne** (creux ou sommets égaux, creux
   montants, faux passages) avant de rendre le tableau. Lire la clôture de CHAQUE bougie 15m.

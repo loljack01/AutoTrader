@@ -344,3 +344,13 @@
     écart achat-vente des turbos 0,01 € (donné par l'utilisateur), frais retenus 0,02 % par nuit, pas de
     courtage. Calcul le 29/11 sur les données journalières jusqu'au 27/11. La limite de décembre reste
     entière (un test, décidé le dimanche 6/12). Aucun argent réel, aucune stratégie figée modifiée.
+41. **Frais réels des turbos (décision de l'utilisateur, dimanche 29/11/2026, « Modifie les frais ils sont de
+    0.01 », puis « a et b »)** : écart achat-vente de 0,01 € par turbo, sans courtage. (a) Les tableaux de
+    puts et calls après coup du FCE1 (règle 37, skill `analyse-fce1`) comptent désormais **1 point** de frais
+    par trade (turbo CAC, parité 100 : 0,01 € = 1 point), au lieu de 3 ; les tableaux déjà publiés et les
+    verdicts des tests 12 et 13 restent à 3 points (calculés avant). (b) Swing RSI(2) recalculé pour
+    information (règle et verdicts inchangés, journal et suivi toujours à 0,05 % et 0,10 %), historique
+    2012-2026, 1332 trades : +92,5 R à 0,05 % ; +102,1 R avec l'écart réel de 0,01 € par indice ; +90,6 R avec
+    l'écart et un financement des turbos estimé à 3 % par an sur le prix d'exercice (4,4 jours de détention
+    en moyenne). Les 0,05 % retenus étaient donc réalistes une fois le financement compté. Le FTSE MIB est
+    plus cher (0,03 €, parité 1 000 : +2,6 R au lieu de +5,2 R).
