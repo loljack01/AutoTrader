@@ -75,3 +75,19 @@ Range de 8 167 à 8 177,5 depuis 11h15, volume faible ; dernier 8 174,5. Le rebo
 11h01 (zone 8 150-8 156 non touchée de 2 points ; R1 l'aurait bloqué, dernière heure en baisse ; rebond de
 +19 jusqu'à 8 177). La zone verte 8 158-8 159,5 de l'indicateur de l'utilisateur part de la mèche de 11h01 :
 tracée au contact, pas connue avant. Aucune nouvelle entrée ; version présentée toujours à −24,5.
+
+## Mise à jour à 18h21
+
+Après-midi en range de 8 171 à 8 190,5 (13h30) jusqu'à 15h30 ; baisse à partir de l'ouverture américaine
+(8 159,5 à 16h15) puis, pendant le fixing, plongée dans le support : 8 156 à 17h29 (cible des puts), **plus bas
+du jour 8 148,5 à 17h35** (1 615 lots à 17h34) sous le bas de la zone 8 150-8 156, et retour immédiat au-dessus
+(8 160,5 à 17h35) : balayage des stops sous le support, puis rebond jusqu'à 8 178,5 (18h00) ; dernier 8 175.
+Écart FCE1 − cash mesuré à 17h35 : 8 160,5 contre 8 150,11, soit environ +10 (minute très agitée, mesure
+fragile).
+
+- Version présentée (minute + R1 + R4) : le call de reprise de la zone (17h31 à 8 160, puis 17h36) est
+  **bloqué par R4** (fixing 17h15-17h45) ; toujours 2 trades, −24,5. Sans R4 (minute + R1, + R1 + R7c) : call
+  de 17h31 pris, +14 latent, journée à −10,5.
+- Versions de comparaison : base et filtrée +48,5 (put de 8h15 à la cible 8 156 à 17h29, +35,5, puis call de
+  17h45 ouvert) ; minute sans R1 +48 (put de 9h10 à la cible, +40, puis call de 17h31 ouvert).
+- Aujourd'hui, R1 et R4 ont toutes deux coûté à la version présentée. Constat d'une séance, pas une conclusion.
