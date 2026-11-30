@@ -58,3 +58,12 @@ Règlement de vendredi 8 161,5 ; dernier cours de vendredi soir 8 180,5. Ouvertu
 - Séance en cours : rien n'est conclu. Les perdants ne sont pas ajoutés au journal (question de
   l'utilisateur encore ouverte pour les versions minute) ; le rejeu de 22h20 (`--suivi`) fait foi pour le
   test 16 et enregistre les niveaux du 01/12.
+
+## Mise à jour à 11h24
+
+Plus bas du jour **8 158 à 11h01**, à 2 points du haut du support 8 150-8 156 sans le toucher, puis rebond à
+8 177 (11h17) ; dernier 8 175 ; VWAP 8 189,2. L'objectif après coup du triangle descendant (≈ 8 160) est
+atteint. Aucune nouvelle entrée dans la version présentée : aucun niveau franchi entre 10h10 et 11h24 (le
+support n'a pas été touché, donc ni rebond ni cassure). Bilan inchangé : 2 perdants, −24,5. Les puts encore
+ouverts des versions de comparaison (base, filtrée, minute sans R1) visaient 8 156 et ont manqué leur cible
+de 2 points : +16,5 et +21 latents à 11h24.
