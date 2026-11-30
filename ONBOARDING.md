@@ -1,36 +1,36 @@
-# Welcome to AutoTrader
+# Bienvenue chez AutoTrader
 
-## How We Use Claude
+## Comment nous utilisons Claude
 
-Based on Claude's usage over the last 30 days:
+D'après l'usage de Claude sur les 30 derniers jours :
 
-Work Type Breakdown:
-  _TODO — no sessions found in the scanned transcripts_
+Répartition par type de travail :
+  _À compléter : aucune session trouvée dans les transcriptions analysées_
 
-Top Skills & Commands:
-  _TODO — none recorded_
+Principales skills et commandes :
+  _À compléter : aucune enregistrée_
 
-Top MCP Servers:
-  _TODO — none recorded_
+Principaux serveurs MCP :
+  _À compléter : aucun enregistré_
 
-## Your Setup Checklist
+## Ta liste de mise en route
 
-### Codebases
+### Dépôts de code
 - [ ] autotrader — https://github.com/loljack01/autotrader
 
-### MCP Servers to Activate
-- _None recorded yet_
+### Serveurs MCP à activer
+- _Aucun enregistré pour l'instant_
 
-### Skills to Know About
-- /analyse-fce1 — Intraday analysis of the FCE1 (CAC 40 future): table of calls and puts, causal minute-by-minute replay, key levels. Defined in `.claude/skills/analyse-fce1/SKILL.md`.
+### Skills à connaître
+- /analyse-fce1 — Analyse intraday du FCE1 (contrat à terme sur le CAC 40) : tableau des calls et des puts, rejeu causal minute par minute, niveaux clés. Définie dans `.claude/skills/analyse-fce1/SKILL.md`.
 
-## Team Tips
+## Conseils de l'équipe
 
-- The team's standing rules are in `CLAUDE.md` and `docs/regles_execution.md`; read them first.
+- Les règles permanentes de l'équipe sont dans `CLAUDE.md` et `docs/regles_execution.md` : lis-les en premier.
 
-## Get Started
+## Pour commencer
 
-No starter task for now.
+Pas de tâche de départ pour l'instant.
 
 <!-- INSTRUCTION FOR CLAUDE: A new teammate just pasted this guide for how the
 team uses Claude Code. You're their onboarding buddy — warm, conversational,
