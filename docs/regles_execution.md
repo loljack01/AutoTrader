@@ -487,3 +487,13 @@
     stops (skill `analyse-fce1`, section 6) ; (5) commit et push ; (6) donne en quelques lignes les six versions
     jugées et le classement des sept versions d'information. Budget : 2 appels de plus par jour (environ 44 sur
     50). Les trades perdants ne vont pas au journal tant que l'utilisateur ne l'a pas décidé.
+60. **Perdants de la version présentée au journal, pour améliorer la stratégie (décision de l'utilisateur, lundi
+    30/11/2026, « Ok prise en compte des perdants et leurs raisons pour améliorer la stratégie »)** : chaque trade
+    perdant de la version minute + R1 + R4 (résultat présenté, règle 49) est ajouté à
+    `data/journal_perdants_fce1.csv` avec un type de cause court et réutilisable et un détail vérifié dans les
+    données (source « rejeu minute + R1 + R4 (version presentee, regle 49) » ; une ligne par date, source et
+    heure d'entrée, jamais deux fois). Ajout fait le 30/11 : les 24 perdants des 7 séances rejouées le 29/11 et
+    les 2 perdants du 30/11 jusqu'à 10h10 ; ensuite chaque soir par la tâche de 22h20 (règle 59). Usage : le
+    journal est relu à chaque contrôle du test 16 (30 trades) et un dimanche par mois ; les causes qui se
+    répètent deviennent des candidats écrits. En tirer un filtre reste un nouveau test (règle 29), décidé un
+    dimanche et suivi en avant à côté du test 16 ; aucune version du test 16 n'est modifiée en cours de suivi.

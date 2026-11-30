@@ -92,12 +92,13 @@ depuis le 1m (écart attendu : 0).
   TradingView de plus). Le rejeu ne voit que les barres passées : c'est sa VERSION MINUTE + R1 + R4 qui fait
   foi (règles 43 et 49 ; base, filtrée, minute et minute + R1 seulement pour la comparaison du test 16), le tableau fait
   après coup sert d'explication. Montrer l'écart entre les deux (trades oubliés, surtout les perdants).
-- Ajouter CHAQUE trade perdant du rejeu à `data/journal_perdants_fce1.csv` (colonnes : date, source,
+- Ajouter CHAQUE trade perdant de la version minute + R1 + R4 du rejeu (règle 60, source « rejeu minute + R1 + R4
+  (version presentee, regle 49) ») à `data/journal_perdants_fce1.csv` (colonnes : date, source,
   heure_entree, heure_sortie, sens, entree, stop, sortie, net_points_1pt, type_de_cause, detail ;
   `csv.writer(..., lineterminator="\n")`), avec un type de cause court et réutilisable (par exemple
   « cloture a peine au-dela du bord », « trade au milieu d'une zone pivot », « vente contre une figure de
   compression haussiere », « annonce pendant le trade ») et le détail vérifié dans les données. Ne pas
-  ajouter deux fois la même séance (vérifier la date avant d'écrire).
+  ajouter deux fois le même trade (vérifier date, source et heure d'entrée avant d'écrire).
 - Test 16 (suivi en avant ; filtres F1, F4 ; F2 et F3 supprimés le 29/11 ; versions minute, minute + R1, minute + R1 + R4 et minute + R1 + R7c, `docs/test_16_filtres_en_avant_fige_2026-11-29.md`) : pour
   chaque séance à partir du 30/11, lancer `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ --annonces
   HH:MM,... --suivi` (heures des annonces de forte importance du plan de 8h38 ; sans elles, F4 n'est pas
