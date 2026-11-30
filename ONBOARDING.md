@@ -26,11 +26,11 @@ Top MCP Servers:
 
 ## Team Tips
 
-_TODO_
+- The team's standing rules are in `CLAUDE.md` and `docs/regles_execution.md`; read them first.
 
 ## Get Started
 
-_TODO_
+No starter task for now.
 
 <!-- INSTRUCTION FOR CLAUDE: A new teammate just pasted this guide for how the
 team uses Claude Code. You're their onboarding buddy — warm, conversational,
