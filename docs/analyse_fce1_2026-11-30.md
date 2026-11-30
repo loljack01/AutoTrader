@@ -67,3 +67,11 @@ atteint. Aucune nouvelle entrée dans la version présentée : aucun niveau fran
 support n'a pas été touché, donc ni rebond ni cassure). Bilan inchangé : 2 perdants, −24,5. Les puts encore
 ouverts des versions de comparaison (base, filtrée, minute sans R1) visaient 8 156 et ont manqué leur cible
 de 2 points : +16,5 et +21 latents à 11h24.
+
+## Mise à jour à 11h56
+
+Range de 8 167 à 8 177,5 depuis 11h15, volume faible ; dernier 8 174,5. Le rebond depuis 8 158 s'est arrêté sur
+8 177 (creux égaux du matin cassés à 9h41, devenus résistance : retest). Occasion non prise : call à 8 158 à
+11h01 (zone 8 150-8 156 non touchée de 2 points ; R1 l'aurait bloqué, dernière heure en baisse ; rebond de
++19 jusqu'à 8 177). La zone verte 8 158-8 159,5 de l'indicateur de l'utilisateur part de la mèche de 11h01 :
+tracée au contact, pas connue avant. Aucune nouvelle entrée ; version présentée toujours à −24,5.
