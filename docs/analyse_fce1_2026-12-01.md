@@ -220,3 +220,11 @@ Heure = clôture de la minute de décision. « Ensuite » = plus haut et plus ba
 | 16h25 | écarté R1 | *8 179,5* | | rebond sur le pivot 8 175-8 178 | contre la dernière heure (baisse de l'annonce) | 8 210 / 8 179 |
 | 16h37-16h40 | non détecté | *≈ 8 202* | | 8 199 repassé par paliers | pas de minute de ≤ 8 199 à ≥ 8 202 | jusqu'à 8 243,5 à 18h04 |
 | 16h40-19h18 | aucun signal | | | aucun niveau connu la veille au-dessus de 8 199 | | |
+
+## Corrections D3 et D4 (règle 64, décision de 19h50)
+
+Le rejeu applique désormais les exclusions de la règle 35 (15h30-15h45, 17h30-17h35, 15 minutes autour des annonces de
+11h00 et 16h00 ; 9h00 permise). Le put de 11h12 (12 minutes après l'annonce de 11h00) disparaît ; le rejet de 15h46 est
+bloqué par la règle 35 au lieu de R1. Version présentée jusqu'à 19h18 : **6 trades, 2 gagnants, −4,5 net** (minute + R1
+et minute + R1 + R7c identiques ; minute +2,5 ; base −37,5 ; filtrée −33,5). À chaque entrée, le rejeu affiche
+maintenant ce qui était lisible (stop, cible, rapport, franchissements de la borne, distance au VWAP, côté d'arrivée).
