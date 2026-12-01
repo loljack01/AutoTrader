@@ -187,3 +187,36 @@ Version présentée (minute + R1 + R4) : **7 trades, 2 gagnants (+17, +15,5), 5 
 dernier trade clos à 13h39. Minute +3,5 brut / −5,5 net ; base −46,5 ; filtrée −47,5. Écarts entre le tableau et le
 rejeu : 5 occasions écartées par R1 (9 minutes de signal), 3 ignorées (cible à 0,5 point), 2 cassures lentes non détectées (15h48-15h55,
 16h37-16h40).
+
+## Journal des décisions minute par minute, 8h00-19h18 (version présentée minute + R1 + R4, détection corrigée)
+
+Heure = clôture de la minute de décision. « Ensuite » = plus haut et plus bas des 30 minutes suivantes (constat).
+
+| Heure | Ordre | CALL | PUT | Niveau | Décision | Ensuite (30 min) |
+|---|---|---|---|---|---|---|
+| 8h38 | ACHAT | 8 203 | | cassure de 8 199 | stop 8 197, cible 8 230 | |
+| 8h57 | VENTE | 8 197 | | stop | −7 net | |
+| 9h00 | ACHAT | 8 210,5 | | cassure de 8 199 | stop 8 197, cible 8 230 | |
+| 9h21 | VENTE | 8 197 | | stop | −14,5 net | |
+| 9h23 | ignoré | *8 199,5* | | rebond sur 8 199 | cible 8 200 à 0,5 point | 8 200 / 8 171,5 |
+| 9h24 | ACHAT | | 8 196 | cassure de 8 199 vers le bas | stop 8 201, cible 8 178 | |
+| 9h31 | VENTE | | 8 178 | cible | +17 net | |
+| 9h41 | ACHAT | 8 182,5 | | cassure du pivot 8 175-8 178 | stop 8 173, cible 8 199 | |
+| 10h09 | VENTE | 8 199 | | cible | +15,5 net | |
+| 10h11 | ACHAT | 8 203,5 | | cassure de 8 199 | stop 8 197, cible 8 230 | |
+| 10h20 | VENTE | 8 197 | | stop | −7,5 net | |
+| 10h28 | ignoré | *8 199,5* | | rebond sur 8 199 | cible 8 200 à 0,5 point | 8 203 / 8 185 |
+| 10h32 | écarté R1 | | *8 198,5* | rejet de 8 199 | contre la dernière heure | 8 200 / 8 181,5 |
+| 10h39 | écarté R1 | | *8 197,5* | rejet de 8 199 | contre la dernière heure | 8 198 / 8 181,5 |
+| 11h12 | ACHAT | | 8 197 | rejet de 8 199 | stop 8 202, cible 8 178 | |
+| 12h01 | VENTE | | 8 202 | stop | −6 net | |
+| 13h10-13h14 | écarté R1 | *8 199,5-8 201* | | rebond sur 8 199 | contre la dernière heure (3 minutes de signal) | 8 203,5 / 8 192 |
+| 13h22 | ACHAT | | 8 196,5 | rejet de 8 199 | stop 8 203,5, cible 8 178 | |
+| 13h39 | VENTE | | 8 203,5 | stop | −8 net | |
+| 14h00 | ignoré | *8 199,5* | | rebond sur 8 199 | cible 8 200 à 0,5 point | 8 200 / 8 184 |
+| 14h01-14h03 | écarté R1 | | *8 197,5-8 198,5* | rejet de 8 199 | contre la dernière heure | 8 199 / 8 184 |
+| 15h46 | écarté R1 | | *8 197,5* | rejet de 8 199 | contre la dernière heure | 8 208,5 (15h55) puis 8 182 |
+| 15h48-15h55 | non détecté | *≈ 8 202* | | 8 199 repassé par paliers | pas de minute de ≤ 8 199 à ≥ 8 202 ; autour de l'annonce de 16h00 | 8 208,5 puis 8 175 |
+| 16h25 | écarté R1 | *8 179,5* | | rebond sur le pivot 8 175-8 178 | contre la dernière heure (baisse de l'annonce) | 8 210 / 8 179 |
+| 16h37-16h40 | non détecté | *≈ 8 202* | | 8 199 repassé par paliers | pas de minute de ≤ 8 199 à ≥ 8 202 | jusqu'à 8 243,5 à 18h04 |
+| 16h40-19h18 | aucun signal | | | aucun niveau connu la veille au-dessus de 8 199 | | |
