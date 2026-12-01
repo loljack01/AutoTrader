@@ -56,3 +56,32 @@ haut (8 210,5) ; bougie de 9h00 en cours : étoile filante (mèche haute 9, volu
 Rejeu causal à 9h12 : **minute + R1 + R4 (présentée) : 1 perdant (−7 net) et le call de 9h00 ouvert (−5,5 latent)** ;
 identique en minute, minute + R1, minute + R1 + R7c. Base et filtrée : −16 net. Le perdant de 8h38 est ajouté au
 journal (règle 60) : même schéma que le put de 8h31 du 30/11 (stop court pris juste avant l'ouverture du cash).
+
+## Mise à jour à 11h51
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 9h01-9h32 | 8 218,5 → **8 171,5** | −47 | rejet de la zone de stops 8 211-8 225 (étoile filante 15m de 9h00, volume 20 fois) ; 8 199 perdu à 9h20 ; trous de cotation baissiers 5m à 9h20, 9h25 et 9h30 ; plus bas du jour sous le pivot 8 175-8 178 |
+| 9h32-10h12 | 8 171,5 → 8 208,5 | +37 | marteau 15m de 9h45 (mèche basse 9) puis reprise de 8 199 à 10h10 |
+| 10h12-11h00 | 8 208,5 → 8 181,5 | −27 | retour sous 8 199 à 10h19 ; grande bougie rouge 15m de 10h45 ; plus bas 8 181,5 à 11h00 (inflation zone euro, 192 lots ; chiffre publié non vérifié) |
+| 11h00-11h51 | 8 181,5 → 8 200 → 8 197,5 | +16 | avalement haussier 15m de 11h00 ; 8 200 à 11h10 ; range 8 188-8 200,5 ; dernier 8 197,5 (VWAP 8 196,5) |
+
+Structure : 8 199 franchi dans les deux sens au moins 8 fois depuis 8h00 (8h02, 8h37, 8h57, 8h59, 9h20, 10h10,
+10h19, 11h10) : la borne sert d'aimant, pas de frontière. Sommets descendants 8 218,5 → 8 208,5 → 8 200,5 ;
+creux montants 8 171,5 → 8 181,5 → 8 188 : **triangle symétrique autour de 8 199** (constat après coup).
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 9h21 | **VENTE** | **8 197** | | stop du call de 9h00 | 9h15 grande rouge, volume 5,2 fois | RSI 73 → 52 | 8 199 reperdu | achat au pic de l'ouverture du cash dans la zone de stops | ❌ −13,5 brut, **−14,5 net** |
+| 9h23 | *ignoré* | *8 199* | | rebond sur 8 199 | | | | | cible 8 200 à 0,5 point |
+| 9h24 | **ACHAT** | | **8 196** | cassure de 8 199 vers le bas | 9h15 | | trou baissier 5m 9h20 | | |
+| 9h31 | **VENTE** | | **8 178** | cible (haut du pivot) | 9h30 | | | | ✅ +18 brut, **+17 net** |
+| 9h33 | **ACHAT** | | **8 172,5** | rejet du pivot 8 175-8 178 (plus haut de la fenêtre 8 204,5) | 9h30, mèche basse 11,5 | RSI 55 | plus bas du jour 8 171,5 | vente au plus bas après −47 ; stop 34, cible 16,5 | |
+| 10h11 | **VENTE** | | **8 206,5** | stop | 9h45 marteau, 10h00 haussière | RSI 62 | reprise de 8 199 | | ❌ −34 brut, **−35 net** |
+| 10h18 | *écarté (R1)* | *8 202,5* | | rebond sur 8 199 | | | | contre la baisse de la dernière heure | non pris |
+| 10h20 | **ACHAT** | | **8 198** | rejet de 8 199 (plus haut 8 208,5) | 10h15 doji | RSI 62 | sommet plus bas | | ouvert, stop 8 210,5, cible 8 178 ; **+0,5 brut à 11h51** (plus bas 8 181,5 à 11h00, cible manquée de 3,5) |
+
+Rejeu causal à 11h51 : **minute + R1 + R4 (présentée) : 4 trades clos, 1 gagnant, −39,5 net ; put de 10h20 ouvert
+(+0,5 brut)**. Identique en minute, minute + R1 et minute + R1 + R7c. Base et filtrée : −21,5 net (6 trades,
+dont 2 gagnants). Versions d'information : R7a et R7 à −62,5 (elles ont écarté le put gagnant de 9h24). Perdants
+de 9h00 et 9h33 ajoutés au journal (règle 60).
