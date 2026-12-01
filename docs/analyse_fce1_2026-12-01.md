@@ -176,3 +176,14 @@ Structure : sortie du range 8 171,5-8 218,5 par le haut ; la zone de stops 8 211
 
 Rejeu causal à 18h40 : **minute + R1 + R4 (présentée) : 7 trades, 2 gagnants, −10,5 net, aucune position** (pas de
 trade depuis 13h39). Identique en minute + R1 et minute + R1 + R7c ; minute −5,5 ; base −46,5 ; filtrée −47,5.
+
+## Synthèse de la journée, 8h00-19h18 (détection corrigée, règle 61)
+
+Règlement du 30/11 8 153,5 ; ouverture 8 208,5 ; plus haut **8 243,5 à 18h04** ; plus bas **8 171,5 à 9h32** ; dernier
+8 227 à 19h18 (+73,5). Écart FCE1 − cash ≈ +10 (cash 8 217,69 à la clôture). Depuis 18h04 : repli lent à 8 227 sur
+volume très faible (0,1 à 0,4 fois), avalement baissier 15m de 18h45.
+
+Version présentée (minute + R1 + R4) : **7 trades, 2 gagnants (+17, +15,5), 5 perdants, −10,5 net, aucune position** ;
+dernier trade clos à 13h39. Minute +3,5 brut / −5,5 net ; base −46,5 ; filtrée −47,5. Écarts entre le tableau et le
+rejeu : 8 occasions écartées par R1, 3 ignorées (cible à 0,5 point), 2 cassures lentes non détectées (15h48-15h55,
+16h37-16h40).
