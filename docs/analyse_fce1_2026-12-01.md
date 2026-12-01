@@ -39,3 +39,20 @@ Rejeu causal (`rejeu_fce1.py 2026-12-01 --annonces 11:00,16:00`, sans `--suivi`)
 **minute + R1 + R4 (présentée)**, minute + R1 + R7c et les 7 versions d'information : le même call de 8h38, +0,5
 latent ; base et filtrée : put de 8h15, −6,5 latent. R1 ne bloque pas (cassure dans le sens de l'heure). Annonces à
 venir : 11h00 (inflation zone euro), 16h00 (ISM, JOLTS) ; pas d'entrée dans les 15 minutes autour.
+
+## Mise à jour à 9h12
+
+Après 8 207 (8h51) : **descente à 8 193,5 à 8h57** (131 lots, sous 8 199) puis, avec l'ouverture du cash,
+**8 210,5 à 8h59 et plus haut du jour 8 218,5 à 9h01** (753 lots à 9h00) : entrée dans la zone de stops 8 211-8 225
+au-dessus de 8 199. Retour à 8 203 à 9h11 ; dernier 8 205. Bougie 15m de 8h45 : 3,7 fois le volume, clôture au plus
+haut (8 210,5) ; bougie de 9h00 en cours : étoile filante (mèche haute 9, volume 17,5 fois) ; VWAP 8 207,3.
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 8h57 | **VENTE** | **8 197** | | stop | 8h45 | RSI 77 | retour sous 8 199 | les stops courts sous la borne sont pris juste avant le cash | ❌ −6 brut, **−7 net** |
+| 9h00 *(9h00)* | **ACHAT** | **8 210,5** | | nouvelle cassure de 8 199 vers le haut | 8h45 clôture au plus haut, 3,7 fois | RSI 77 | 8 199 | ouverture du cash ; prise des stops 8 211-8 225 jusqu'à 8 218,5 | ouvert, stop 8 197, cible 8 230 ; **−5,5 brut à 9h12** |
+| 9h00 | VENTE | | 8 212 *(base et filtrée)* | stop du put de 8h15 | | | | | ❌ −15 brut, −16 net |
+
+Rejeu causal à 9h12 : **minute + R1 + R4 (présentée) : 1 perdant (−7 net) et le call de 9h00 ouvert (−5,5 latent)** ;
+identique en minute, minute + R1, minute + R1 + R7c. Base et filtrée : −16 net. Le perdant de 8h38 est ajouté au
+journal (règle 60) : même schéma que le put de 8h31 du 30/11 (stop court pris juste avant l'ouverture du cash).
