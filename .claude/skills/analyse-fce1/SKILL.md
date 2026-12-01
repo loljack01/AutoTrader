@@ -90,12 +90,13 @@ depuis le 1m (écart attendu : 0).
 - Une fois les niveaux de la veille enregistrés et la séance terminée (ou à l'heure demandée), lancer le
   rejeu causal : `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ` (il lit le cache 1m du FCE1! ; si la
   séance n'y est pas encore, utiliser le fichier 1m récupéré et l'ingérer d'abord dans le cache, sans appel
-  TradingView de plus). Le rejeu ne voit que les barres passées : c'est sa VERSION MINUTE + R1 + R4 qui fait
+  TradingView de plus). Le rejeu applique les exclusions de la règle 35 (15h30-15h45, 17h30-17h35, 15 minutes autour des annonces ; 9h00 permise, règle 64) et affiche à chaque entrée ce qui est lisible. Le rejeu ne voit que les barres passées : c'est sa VERSION MINUTE + R1 + R4 qui fait
   foi (règles 43 et 49 ; base, filtrée, minute et minute + R1 seulement pour la comparaison du test 16), le tableau fait
   après coup sert d'explication. Montrer l'écart entre les deux (trades oubliés, surtout les perdants).
 - Ajouter CHAQUE trade perdant de la version minute + R1 + R4 du rejeu (règle 60, source « rejeu minute + R1 + R4
   (version presentee, regle 49) ») à `data/journal_perdants_fce1.csv` (colonnes : date, source,
-  heure_entree, heure_sortie, sens, entree, stop, sortie, net_points_1pt, type_de_cause, detail ;
+  heure_entree, heure_sortie, sens, entree, stop, sortie, net_points_1pt, type_de_cause, detail,
+  lisible_avant_entree (la ligne « lisible a l'entree » du rejeu), connu_apres (ce qu'on n'a su qu'après ; règle 64) ;
   `csv.writer(..., lineterminator="\n")`), avec un type de cause court et réutilisable (par exemple
   « cloture a peine au-dela du bord », « trade au milieu d'une zone pivot », « vente contre une figure de
   compression haussiere », « annonce pendant le trade ») et le détail vérifié dans les données. Ne pas

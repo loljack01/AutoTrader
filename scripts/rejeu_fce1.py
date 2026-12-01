@@ -66,7 +66,7 @@ de l'extreme du jour ; R7a : seulement la condition de l'extreme du jour ; R7b :
 jamais ete franchie avant ; R7c : les deux conditions de R7 a la fois. Les faire passer en version jugee
 demande une decision ecrite un dimanche et leur propre periode en avant.
 
-Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi] [--avant-d1]
+Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi] [--avant-d1] [--avant-d3]
   --suivi : ajoute les trades de la seance (les six versions jugees et les sept d'information, plus les trois
   versions d'information de la regle 63 a partir du 02/12/2026 : aimant, lente, r1annonce) a data/suivi_test16_filtres.csv (une seule fois
   par date ; refuse les seances anterieures au 01/12/2026, nouveau depart du suivi apres la correction D1,
@@ -93,6 +93,12 @@ FIRST_FORWARD = "2026-12-01"  # regle 61 : le suivi du test 16 repart le 01/12/2
 # au moins au bas de la zone pour un call). --avant-d1 rejoue l'ancienne detection, pour reproduire les resultats
 # anterieurs au 01/12/2026.
 D1 = "--avant-d1" not in sys.argv
+# Correction D3 (regle 64, decision de l'utilisateur du 01/12/2026) : le rejeu applique les exclusions d'entree de la
+# regle 35 a toutes les versions : 15h30-15h45, 17h30-17h35 et 15 minutes avant et apres chaque annonce de forte
+# importance (--annonces) ; la minute de 9h00 reste permise et signalee (regle 37). --avant-d3 rejoue sans ces
+# exclusions, pour reproduire les resultats anterieurs.
+D3 = "--avant-d3" not in sys.argv
+D3_MIN = 15
 # Regle 63 (decision de l'utilisateur du 01/12/2026, limite levee) : trois versions d'information de plus, sans
 # verdict, ajoutees a minute + R1 + R4 et calculees seulement pour les seances a partir du 02/12/2026 :
 # aimant (D1), lente (D2) et r1annonce (D3). Parametres fixes le 01/12 avant toute donnee en avant.
@@ -164,6 +170,7 @@ def swings(b15):
 
 def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None, cand=None):
     pos, trades, prev_close, bar, events, b15, win, closes = None, [], None, [], [], [], [], []
+    pv, vv = 0.0, 0.0  # VWAP since 8h00 (affichage D4 seulement, aucune decision)
     day_highs, day_lows = [], []
     tag = f"[minute+R1+R4+{cand}] " if cand else f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
     for ts, r in d.iterrows():
@@ -186,6 +193,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 exited = True
         bar.append(r)
         closes.append(r.Close)
+        pv += (r.High + r.Low + r.Close) / 3 * r.Volume
+        vv += r.Volume
         day_highs.append(r.High)
         day_lows.append(r.Low)
         win = (win + [r])[-15:]
@@ -207,6 +216,17 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         if pos or (minute and exited) or not ("08:15" <= close_hm <= "21:30"):
             continue
         cands = []
+        excl = None
+        if D3:
+            cm3 = int(close_hm[:2]) * 60 + int(close_hm[3:])
+            if "15:30" <= close_hm <= "15:45":
+                excl = "regle 35 (ouverture americaine 15h30-15h45)"
+            elif "17:30" <= close_hm <= "17:35":
+                excl = "regle 35 (fixing 17h30-17h35)"
+            else:
+                for a in annonces:
+                    if abs(cm3 - (int(a[:2]) * 60 + int(a[3:]))) <= D3_MIN:
+                        excl = f"regle 35 (annonce a {a}, 15 minutes avant et apres)"
         for lo, hi in zday:
             if h >= lo and c < lo and (not minute or (pc is not None and pc >= lo)) and (not D1 or o_ <= hi):
                 cands.append(("put", h + MARGIN, f"rejet de {lo:g}-{hi:g} (plus haut {h:g})", "ret", (lo, hi)))
@@ -228,6 +248,12 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     idx = [k for k, x in enumerate(prev) if x >= lo]
                     if idx and all(x > lo - BREAK for x in prev[idx[-1] + 1:]):
                         cands.append(("put", hi + MARGIN, f"cassure lente de {lo:g}-{hi:g} vers le bas", "cas", (lo, hi)))
+        if excl and cands:
+            cd = cands[-1]
+            if verbose:
+                print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : {excl}")
+            events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque par {excl}"))
+            continue
         cm_ = int(close_hm[:2]) * 60 + int(close_hm[3:])
         ann_recent = cand == "r1annonce" and any(
             0 <= cm_ - (int(a[:2]) * 60 + int(a[3:])) <= ANNONCE_MIN for a in annonces)  # regle 63, D3
@@ -322,10 +348,22 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; cible {tgt:g} a {abs(tgt - c):.1f} pt"))
             continue
         pos = (side, c, stop, tgt, close_hm)
+        # D4 (regle 64) : affichage de ce qui est lisible a l'entree ; aucune decision n'en depend
+        lo_, hi_ = sig[4]
+        sides_ = [1 if x > hi_ else -1 for x in closes[:-1] if x > hi_ or x < lo_]
+        nfr = sum(1 for a, b in zip(sides_, sides_[1:]) if a != b)
+        vwap = pv / vv if vv else c
+        o_in = win[0].Open if minute else o
+        cote = "du bas" if o_in < lo_ else "du haut" if o_in > hi_ else "de l'interieur"
+        dstop, dtgt = abs(c - stop), (abs(tgt - c) if tgt is not None else None)
+        lisible = (f"stop {dstop:g} pts, cible {'-' if dtgt is None else f'{dtgt:g} pts'}"
+                   f"{'' if not dtgt else f', rapport {dtgt / dstop:.2f}'} ; borne franchie {nfr} fois avant ; "
+                   f"VWAP {vwap:.1f} (borne a {min(abs(vwap - lo_), abs(vwap - hi_)):.1f} pts) ; prix venu {cote} de la zone")
         if verbose:
             print(f"  {tag}{close_hm}  ACHAT {side.upper()} a {c:g}, stop {stop:g}, cible "
                   f"{'aucune (sortie 22h)' if tgt is None else f'{tgt:g} ({src})'} -- {why}")
-        events.append(dict(t=close_hm, kind="entree", side=side, px=c, stop=stop, tgt=tgt, why=why))
+            print(f"  {' ' * len(tag)}       lisible a l'entree : {lisible}")
+        events.append(dict(t=close_hm, kind="entree", side=side, px=c, stop=stop, tgt=tgt, why=why, lisible=lisible))
     if pos:
         side, entry, stop, tgt, t_in = pos
         px = d.Close.iloc[-1]
@@ -352,6 +390,8 @@ def main():
           + ", ".join(f"{lo:g}" if lo == hi else f"{lo:g}-{hi:g}" for lo, hi in zday)
           + " | pivots : " + (", ".join(f"{lo:g}-{hi:g}" for lo, hi in pivots) or "aucun")
           + " | cibles de secours (plusieurs mois) : " + ", ".join(f"{lo:g}-{hi:g}" for lo, hi in zmulti))
+    print("Exclusions de la regle 35 : " + ("appliquees (D3, regle 64 : 15h30-15h45, 17h30-17h35, 15 min autour des annonces "
+          + (",".join(annonces) if annonces else "NON FOURNIES") + " ; 9h00 permise et signalee)" if D3 else "NON appliquees (--avant-d3)"))
     print("Detection des retournements : " + ("corrigee D1 (regle 61, le prix doit arriver du bon cote de la zone)" if D1 else "ANCIENNE (--avant-d1, avant la regle 61)"))
     print("METHODE DE BASE")
     tb, eb = simulate(d, zday, zmulti, pivots, False, annonces, True)
@@ -387,6 +427,8 @@ def main():
         json.dump(dict(day=day, zones=zday, multi=zmulti, bars=bars, events=eb, events_filtre=ef, events_minute=em, events_minute_r1=er1, events_minute_r1_r4=er4, events_minute_r1_r7c=er7), open(out, "w"))
         print("JSON ecrit :", out)
     if "--suivi" in args:
+        if not D3:
+            sys.exit("--suivi refuse avec --avant-d3 : le suivi applique la regle 35 (regle 64).")
         if not D1:
             sys.exit("--suivi refuse avec --avant-d1 : le suivi utilise la detection corrigee (regle 61).")
         if day < FIRST_FORWARD:

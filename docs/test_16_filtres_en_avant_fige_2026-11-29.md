@@ -152,3 +152,11 @@ Sur décision de l'utilisateur (limite levée), trois versions d'information san
 R4 à partir de la séance du 02/12/2026 : `minute_r1_r4_aimant` (plus d'entrée après 4 franchissements d'une borne),
 `minute_r1_r4_lente` (cassure en au plus 5 minutes) et `minute_r1_r4_r1annonce` (R1 levé dans les 60 minutes après une
 annonce de forte importance). Les six versions jugées et leurs critères ne changent pas.
+
+## Amendement 9 (01/12/2026, règle 64) : exclusions de la règle 35 appliquées par le rejeu
+
+Sur décision de l'utilisateur, toutes les versions excluent les entrées à 15h30-15h45, 17h30-17h35 et 15 minutes avant
+et après chaque annonce de forte importance (`--annonces`), la minute de 9h00 restant permise. Appliqué dès le départ
+du suivi (01/12/2026), avant l'enregistrement de toute séance : le suivi n'est pas relancé. `--avant-d3` reproduit
+l'ancien outil ; `--suivi` le refuse. Pour la version filtrée, F4 (15 minutes avant une annonce) est désormais inclus
+dans cette exclusion plus large.

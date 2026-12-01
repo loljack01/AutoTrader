@@ -537,3 +537,19 @@
     `minute_r1_r4_lente`, `minute_r1_r4_r1annonce`). Limite de la règle 29 levée explicitement pour ces trois
     versions (registre, ligne 79) ; le test de décembre du 6/12 reste à décider. Les faire passer en version jugée
     demandera une décision écrite un dimanche et leur propre période en avant.
+64. **Corrections D3 et D4 de l'outil de rejeu du FCE1 (décision de l'utilisateur, mardi 01/12/2026, « D3 et d1
+    maintenant », précisé : « Tout sauf 9h00 » et « D4 : journal et affichage »)**, recommandation 1 de
+    `docs/solutions_pertes_fce1_2026-12-01.md` :
+    - **D3** : `scripts/rejeu_fce1.py` applique à TOUTES les versions les exclusions d'entrée de la règle 35 :
+      15h30-15h45 (ouverture américaine), 17h30-17h35 (fixing) et 15 minutes avant et après chaque annonce de
+      forte importance (liste `--annonces` du plan de 8h38). La minute de 9h00 reste permise et signalée (règle
+      37). Correction d'outillage (le rejeu ne suivait pas une règle écrite), hors limite de la règle 29. Elle
+      s'applique dès le départ du suivi du test 16 (01/12/2026, règle 61), aucune séance n'étant encore
+      enregistrée : le suivi n'est pas relancé. `--avant-d3` rejoue sans ces exclusions (reproduction des
+      résultats passés) ; `--suivi` le refuse. Le put de 11h12 du 01/12 (12 minutes après l'annonce de 11h00)
+      disparaît : sa ligne du journal porte la source « avant correction D3 (regle 64) ».
+    - **D4** : à chaque entrée, le rejeu affiche ce qui est lisible à l'entrée (distance du stop et de la cible,
+      rapport cible/stop, nombre de franchissements de la borne avant l'entrée, VWAP depuis 8h00 et distance de la
+      borne au VWAP, côté d'où vient le prix) ; aucune décision n'en dépend. Le journal des perdants a deux colonnes
+      de plus : `lisible_avant_entree` (cette ligne du rejeu) et `connu_apres` (ce qu'on n'a su qu'après l'entrée) ;
+      les lignes antérieures au 01/12 les laissent vides.
