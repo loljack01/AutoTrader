@@ -142,6 +142,29 @@ n'est adopté.
 **Mise à jour du 29/11 (règle 54)** : sur décision de l'utilisateur, R1 + R7c est ajoutée dès le 30/11 au
 suivi en avant du test 16 (sixième version, comparaison). Elle n'est donc plus un candidat de janvier.
 
+## D. Candidats nés de la séance du 01/12 (comparaison lecture du graphique / rejeu, ajout du 01/12)
+
+Source : `docs/analyse_fce1_2026-12-01.md` (comparaison de 18h40) et `docs/revue_perdants_fce1_2026-12-01.md`.
+Une seule séance, lue après coup : ce sont des idées, rien n'est calculé (règle 29). Chacune serait un nouveau
+test du rejeu minute + R1 + R4, suivi en avant à côté du test 16, si elle est retenue un dimanche.
+
+- **D1. Borne « aimant » (compter les franchissements)** : après N franchissements d'une même borne dans la
+  séance (le 01/12 : 8 199 franchi 8 fois avant 11h), plus d'entrée sur cette borne. Proche de la piste « deux
+  tentatives au plus par zone » rejetée par la règle 51 : à présenter comme une variante distincte (compte des
+  franchissements du prix, pas des trades) ou à écarter. Le 01/12 : aurait évité les perdants de 10h11, 11h12 et
+  13h22 ; aurait aussi bloqué des trades non comptés ici.
+- **D2. Cassure sur plusieurs minutes** : accepter une cassure quand la clôture passe de ≤ bord à ≥ bord + 3
+  points en au plus K minutes (au lieu d'une seule minute). Le 01/12 : deux montées manquées (15h48-15h55 et
+  16h37-16h40, puis +44 points jusqu'à 8 243,5). Risque : plus de fausses cassures.
+- **D3. Exception à R1 sur un niveau fixé la veille** : un retournement sur un niveau de `data/niveaux_cles.csv`
+  (pas une borne découverte pendant la séance) n'est pas bloqué par R1 quand le mouvement de la dernière heure
+  vient d'une annonce. Le 01/12 : call de 16h25 sur le pivot 8 175-8 178 écarté par R1, +24 points en 12 minutes.
+  À l'inverse, R1 a eu raison à 15h46 : la condition « annonce » est le seul critère proposé.
+
+Défauts encore ouverts de l'outil de rejeu (revue du 01/12, correctifs d'outillage, ne comptent pas dans la
+limite) : D2 (libellé d'une clôture exactement sur un niveau à un seul prix), D3 (exclusions de la règle 35 non
+appliquées par le rejeu), D4 (journal : colonnes « lisible avant l'entrée » et « connu après »).
+
 ## Autres points de l'ordre du jour du 6/12
 
 - **Audit critique du 29/11** (`docs/audit_strategies_2026-11-29.md`) : swing jamais exécuté en réel (0 sur 5)
