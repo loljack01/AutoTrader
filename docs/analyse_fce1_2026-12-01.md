@@ -185,5 +185,5 @@ volume très faible (0,1 à 0,4 fois), avalement baissier 15m de 18h45.
 
 Version présentée (minute + R1 + R4) : **7 trades, 2 gagnants (+17, +15,5), 5 perdants, −10,5 net, aucune position** ;
 dernier trade clos à 13h39. Minute +3,5 brut / −5,5 net ; base −46,5 ; filtrée −47,5. Écarts entre le tableau et le
-rejeu : 8 occasions écartées par R1, 3 ignorées (cible à 0,5 point), 2 cassures lentes non détectées (15h48-15h55,
+rejeu : 5 occasions écartées par R1 (9 minutes de signal), 3 ignorées (cible à 0,5 point), 2 cassures lentes non détectées (15h48-15h55,
 16h37-16h40).
