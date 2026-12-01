@@ -83,5 +83,5 @@ creux montants 8 171,5 → 8 181,5 → 8 188 : **triangle symétrique autour de 
 
 Rejeu causal à 11h51 : **minute + R1 + R4 (présentée) : 4 trades clos, 1 gagnant, −39,5 net ; put de 10h20 ouvert
 (+0,5 brut)**. Identique en minute, minute + R1 et minute + R1 + R7c. Base et filtrée : −21,5 net (6 trades,
-dont 2 gagnants). Versions d'information : R7a et R7 à −62,5 (elles ont écarté le put gagnant de 9h24). Perdants
+dont 2 gagnants). Versions d'information : R7a et R7 à −62,5. Perdants
 de 9h00 et 9h33 ajoutés au journal (règle 60).
