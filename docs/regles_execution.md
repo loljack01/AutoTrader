@@ -516,3 +516,9 @@
     portent la source « rejeu minute + R1 + R4 avant correction D1 (regle 61) ». Les défauts D2 à D4 et les
     évolutions de la revue ne sont pas appliqués : D2 et D4 restent à décider ; toute évolution qui change une règle
     reste un nouveau test (règle 29).
+62. **Indicateur LuxAlgo écarté des analyses (décision de l'utilisateur, mardi 01/12/2026, « Ne prends plus en compte
+    Luxalgo »)** : les zones et pourcentages de l'indicateur « Institutional Order Flow Strength Classifier »
+    (LuxAlgo, version d'origine ou corrigée) ne sont plus lus, recalculés ni commentés dans les analyses du FCE1,
+    les tableaux, les revues de perdants et les comparaisons, même s'ils apparaissent sur une capture. Les fichiers
+    de l'audit et de la version corrigée (`tradingview/luxalgo_iofsc_*.pine`, `scripts/luxalgo_iofsc.py`) restent
+    dans le dépôt, sans usage.

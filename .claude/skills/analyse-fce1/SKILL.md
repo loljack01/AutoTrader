@@ -18,6 +18,7 @@ Tout se fait en français, avec des niveaux FCE1 ET leur équivalent CAC 40 cash
   supprimer d'alerte TradingView.
 - Demande ambiguë (période, entrées autorisées, ce qu'il faut enregistrer) : poser la question avant
   de calculer.
+- **LuxAlgo écarté (règle 62)** : ne pas lire, recalculer ni commenter les zones LuxAlgo, même visibles sur une capture.
 - Séance du FCE1 : **8h00-22h00** (règle 35) ; 8h00-9h00 et 17h35-22h00 sont « peu échangé ».
 
 ## 1. Données exactes (jamais la capture seule)
