@@ -150,3 +150,29 @@ Zones IOFSC (calcul, réglages 4 / 8 / 8, mode d'origine comme l'écran) : rouge
 Rejeu causal à 15h55 : **minute + R1 + R4 (présentée) : 7 trades, 2 gagnants, −10,5 net, aucune position**. Identique
 en minute + R1 et minute + R1 + R7c ; minute −24 ; base −48,5 ; filtrée −49,5 (put de 14h15 stoppé à 15h43). Perdant de
 13h22 ajouté au journal.
+
+## Mise à jour à 18h40 (détection corrigée, règle 61)
+
+Écart FCE1 − cash mesuré aujourd'hui : CAC cash 8 217,69 à la clôture, FCE1 8 227,5 à 17h35, soit **≈ +10**
+(cash ≈ FCE1 − 10).
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 15h55-16h22 | 8 208,5 → **8 175** | −33,5 | ISM et JOLTS à 16h00 : avalement baissier 15m de 16h00 (corps 23,5, volume 2,1 fois) ; chiffres publiés non vérifiés ; creux sur le haut du pivot 8 175-8 178 |
+| 16h22-16h45 | 8 175 → 8 202 | +27 | rebond depuis le pivot, 8 199 repassé par paliers (16h37-16h40) |
+| 16h45-17h29 | 8 202 → 8 228 | +26 | grandes bougies vertes, trous haussiers 15m 8 204-8 211,5 et 8 215-8 217 ; sommet de lundi (8 225) dépassé à 17h28 |
+| 17h29-17h35 | 8 228 → 8 215,5 → 8 232 | | fixing : balayage à 8 215,5 (17h33) puis 2 055 lots à 17h34 (plus gros volume de la journée) |
+| 17h35-18h40 | 8 232 → **8 243,5** (18h04) → 8 237,5 | +11,5 | plus haut du jour, volume faible après le cash |
+
+Structure : sortie du range 8 171,5-8 218,5 par le haut ; la zone de stops 8 211-8 225 au-dessus de 8 199 est prise ;
+**plus haut du jour 8 243,5 à 18h04** ; RSI 15m 70.
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 15h45-16h15 | aucune entrée | | | | 16h00 avalement baissier | | | annonce de 16h00 (règle 35) | — |
+| 16h25 | *écarté (R1)* | *≈ 8 180* | | rebond sur le pivot 8 175-8 178 (plus bas 8 175) | 16h15 | RSI 48 | creux sur le haut du pivot | contre la baisse de la dernière heure | non pris ; le marché est monté à 8 199 en 12 minutes (les versions 15m prennent ce call : +8,5) |
+| 16h37-16h40 | *non détecté* | *≈ 8 202* | | 8 199 repassé par paliers | 16h30 | RSI 54 | | | aucune minute ne passe de ≤ 8 199 à ≥ 8 202 (8 197 → 8 199 → 8 200,5 → 8 202) : pas de cassure selon la règle ; le marché est monté à 8 243,5 |
+| 16h40-21h30 | aucune entrée | | | | | | aucun niveau connu la veille au-dessus de 8 199 | | la seule cible restante est la zone de plusieurs mois 8 200-8 230 |
+
+Rejeu causal à 18h40 : **minute + R1 + R4 (présentée) : 7 trades, 2 gagnants, −10,5 net, aucune position** (pas de
+trade depuis 13h39). Identique en minute + R1 et minute + R1 + R7c ; minute −5,5 ; base −46,5 ; filtrée −47,5.
