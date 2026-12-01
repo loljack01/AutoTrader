@@ -20,3 +20,22 @@ Même schéma que lundi : ouverture au-dessus de 8 199, retour dessous dès 8h02
 
 Version présentée (minute + R1 + R4) : aucun trade. Prochain niveau sous le cours : le pivot 8 175-8 178
 (ne pas trader au milieu).
+
+## Mise à jour à 8h52
+
+Plus bas **8 187 à 8h24** (creux montant après 8 189 à 8h22 ; marteau 15m de 8h15, volume 0,4 fois), puis
+remontée : 8 194 à 8h29, 8 197,5 à 8h34, **cassure de 8 199 à 8h37** (8 199 → 8 204, clôture 8 203, 42 lots, plus
+gros volume depuis 8h01) ; retest de la borne de 8h38 à 8h45 (plus bas 8 198,5, quatre clôtures à 8 199-8 199,5
+sans clôture dessous), puis 8 207 à 8h51. Dernier 8 203,5. Bougie 15m de 8h30 : avalement haussier, trou de
+cotation haussier 8 196,5-8 198,5 ; RSI 74 ; prix au-dessus du VWAP (8 198,7).
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 8h15 | ACHAT | | 8 197 *(base et filtrée)* | rejet de 8 199 | 8h00 rouge | RSI 73 | sommet 8 210 | | ouvert, −6,5 brut à 8h52 (stop 8 212) |
+| 8h38 | **ACHAT** | **8 203** | | cassure de 8 199 vers le haut | 8h30 avalement haussier | RSI 72, au-dessus du VWAP | creux montants 8 187 → 8 189 → 8 191 sous la résistance | compression sous 8 199 puis sortie avec volume ; les stops au-dessus de 8 210,5 restent à prendre | ouvert, stop 8 197, cible 8 230 (bord de la zone de plusieurs mois) ; **+0,5 brut à 8h52** (plus haut 8 207, plus bas 8 198,5) |
+| 8h38-8h45 | renfort signalé | *8 199-8 199,5* | | retest de la borne cassée | 8h45 | | 8 199 devenu support | | non compté (une position à la fois) |
+
+Rejeu causal (`rejeu_fce1.py 2026-12-01 --annonces 11:00,16:00`, sans `--suivi`) : versions minute, minute + R1,
+**minute + R1 + R4 (présentée)**, minute + R1 + R7c et les 7 versions d'information : le même call de 8h38, +0,5
+latent ; base et filtrée : put de 8h15, −6,5 latent. R1 ne bloque pas (cassure dans le sens de l'heure). Annonces à
+venir : 11h00 (inflation zone euro), 16h00 (ISM, JOLTS) ; pas d'entrée dans les 15 minutes autour.
