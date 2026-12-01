@@ -122,3 +122,31 @@ et le put de 10h20 n'existent plus ; le rejeu corrigé, jusqu'à 12h40, donne po
 minute + R1 + R7c ; minute −4 ; base −21,5, filtrée −22,5. Le suivi du test 16 repart aujourd'hui (règle 61) ; la
 séance sera enregistrée par la tâche de 22h20. Journal : les puts de 9h33 et 10h20 passent en source « avant
 correction D1 » ; les perdants de 10h11 et 11h12 sont ajoutés.
+
+## Mise à jour à 15h55 (détection corrigée, règle 61)
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 12h30-12h55 | 8 211 → 8 198 | −13 | étoile filante 15m de 12h30, grande bougie rouge de 12h45, trou baissier 8 201,5-8 204,5 |
+| 13h00-13h59 | 8 192 → 8 203,5 → 8 194,5 | | range autour de 8 199 (double creux 8 192 à 13h00 et 13h25), volume 0,3 à 0,7 fois |
+| 14h00-14h21 | 8 200 → **8 184** | −16 | grande bougie rouge 15m de 14h00 (trou baissier 8 192-8 194,5) |
+| 14h21-15h44 | 8 184 → 8 202,5 | +18,5 | creux 8 184 (14h21), 8 184,5 (14h45), 8 188 (15h00 et 15h30) ; ouverture américaine 15h30 (271 lots), marteaux 15m de 15h00, 15h15 et 15h30, volume 2 à 2,7 fois |
+| 15h44-15h55 | 8 194,5 → 8 208,5 → 8 207 | +14 | montée avant l'ISM de 16h00 (trou haussier 5m 8 202-8 207) ; cause non vérifiée |
+
+Zones IOFSC (calcul, réglages 4 / 8 / 8, mode d'origine comme l'écran) : rouge 8 206-8 208,5 (25,6 %, connue à
+12h48) toujours active, le prix est dedans à 15h55 ; vertes 8 197,5-8 199,5 (40 %, connue à 15h53), 8 188-8 189,5
+(77 %), 8 184,5-8 185,5 (65 %).
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 13h10-13h14 | *écartés (R1)* | *8 199-8 200* | | rebond sur 8 199 | 13h00 marteau | | | contre la baisse de la dernière heure | non pris |
+| 13h22 | **ACHAT** | | **8 196,5** | rejet de 8 199 venu du bas (plus haut 8 201,5) | 13h15 | RSI 53 | double creux 8 192 sous la borne | | |
+| 13h39 | **VENTE** | | **8 203,5** | stop | 13h30 doji | RSI 54 | | montée lente, volume 6 à 19 lots | ❌ −7 brut, **−8 net** |
+| 14h00 | *ignoré* | *8 199,5* | | rebond sur 8 199 | | | | | cible 8 200 à 0,5 point |
+| 14h01-14h03 | *écartés (R1)* | | *8 198* | rejet de 8 199 | 14h00 | | | contre la hausse de la dernière heure | non pris ; le marché est descendu à 8 184 |
+| 15h46 | *écarté (R1)* | | *8 197* | rejet de 8 199 | 15h45 | | | contre la hausse de la dernière heure | non pris ; le marché est monté à 8 208,5 |
+| 15h48-15h55 | *non détecté* | *≈ 8 202* | | passage de 8 199 par paliers d'une minute | 15h45 | RSI 60 | | | aucune minute ne passe de ≤ 8 199 à ≥ 8 202 : pas de cassure selon la règle ; de plus, 15h45-16h15 est autour de l'annonce de 16h00 (règle 35, non appliquée par le rejeu, défaut D3) |
+
+Rejeu causal à 15h55 : **minute + R1 + R4 (présentée) : 7 trades, 2 gagnants, −10,5 net, aucune position**. Identique
+en minute + R1 et minute + R1 + R7c ; minute −24 ; base −48,5 ; filtrée −49,5 (put de 14h15 stoppé à 15h43). Perdant de
+13h22 ajouté au journal.
