@@ -23,7 +23,7 @@ Version présentée (minute + R1 + R4) : aucun trade. Prochain niveau sous le co
 
 ## Mise à jour à 8h52
 
-Plus bas **8 187 à 8h24** (creux montant après 8 189 à 8h22 ; marteau 15m de 8h15, volume 0,4 fois), puis
+Plus bas **8 187 à 8h24** (2 points sous le creux de 8h22 ; marteau 15m de 8h15, volume 0,4 fois), puis
 remontée : 8 194 à 8h29, 8 197,5 à 8h34, **cassure de 8 199 à 8h37** (8 199 → 8 204, clôture 8 203, 42 lots, plus
 gros volume depuis 8h01) ; retest de la borne de 8h38 à 8h45 (plus bas 8 198,5, quatre clôtures à 8 199-8 199,5
 sans clôture dessous), puis 8 207 à 8h51. Dernier 8 203,5. Bougie 15m de 8h30 : avalement haussier, trou de
