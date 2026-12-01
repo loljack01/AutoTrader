@@ -14,6 +14,10 @@ Methode de base (celle des tableaux) :
 - Put sur retournement : la bougie 15m monte jusqu'a une zone (plus haut >= bas de zone) et cloture SOUS
   la zone. Call sur retournement : le plus bas descend jusqu'a une zone (plus bas <= haut de zone) et cloture
   AU-DESSUS. Stop 2 points au-dela de l'extreme de la bougie.
+  Regle 61 (correction D1, 01/12/2026) : le prix doit ARRIVER du bon cote : la bougie (15m, ou glissante de
+  15 minutes en version minute) a ouvert au plus au haut de la zone pour un put, au moins au bas de la zone pour
+  un call. Une traversee venue de l'autre cote n'est plus un retournement (elle reste une cassure si elle
+  franchit le bord de 3 points). Option --avant-d1 : ancienne detection, pour reproduire les resultats passes.
 - Call sur cassure : cloture precedente <= haut de zone et cloture >= haut de zone + 3 ; stop 2 points sous le
   bas de la zone (put : symetrique).
 - Cible : la premiere zone dans le sens du trade (son bord le plus proche ; depuis l'interieur d'une zone, son
@@ -62,9 +66,10 @@ de l'extreme du jour ; R7a : seulement la condition de l'extreme du jour ; R7b :
 jamais ete franchie avant ; R7c : les deux conditions de R7 a la fois. Les faire passer en version jugee
 demande une decision ecrite un dimanche et leur propre periode en avant.
 
-Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi]
+Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi] [--avant-d1]
   --suivi : ajoute les trades de la seance (les six versions jugees et les sept d'information) a data/suivi_test16_filtres.csv (une seule fois
-  par date ; refuse les seances anterieures au 30/11/2026, debut du suivi en avant).
+  par date ; refuse les seances anterieures au 01/12/2026, nouveau depart du suivi apres la correction D1,
+  regle 61 ; les trades du 30/11 avec l'ancienne detection sont archives dans data/suivi_test16_filtres_avant_d1.csv).
 """
 
 import csv
@@ -81,7 +86,12 @@ from data import cache
 TZ = "Europe/Paris"
 COST, MARGIN, BREAK, MIN_TGT = 1.0, 2.0, 3.0, 3.0
 F1_DIST, F4_MIN = 2.0, 15
-FIRST_FORWARD = "2026-11-30"
+FIRST_FORWARD = "2026-12-01"  # regle 61 : le suivi du test 16 repart le 01/12/2026 avec la correction D1
+# Correction D1 (regle 61, decision de l'utilisateur du 01/12/2026) : un retournement exige que le prix arrive du bon
+# cote de la zone (bougie glissante de 15 minutes, ou bougie 15m, OUVERTE au plus au haut de la zone pour un put,
+# au moins au bas de la zone pour un call). --avant-d1 rejoue l'ancienne detection, pour reproduire les resultats
+# anterieurs au 01/12/2026.
+D1 = "--avant-d1" not in sys.argv
 ROOT = Path(__file__).resolve().parent.parent
 SUIVI = ROOT / "data" / "suivi_test16_filtres.csv"
 
@@ -183,17 +193,19 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         if minute:
             # decision at every 1-minute close, on a sliding 15-minute window; signals need a crossing on this minute
             h, l, c = max(x.High for x in win), min(x.Low for x in win), r.Close
+            o_ = win[0].Open
         else:
             o, h, l, c = b15[-1]
+            o_ = o
         close_hm = (ts + pd.Timedelta(minutes=1)).strftime("%H:%M")
         pc, prev_close = prev_close, c
         if pos or (minute and exited) or not ("08:15" <= close_hm <= "21:30"):
             continue
         cands = []
         for lo, hi in zday:
-            if h >= lo and c < lo and (not minute or (pc is not None and pc >= lo)):
+            if h >= lo and c < lo and (not minute or (pc is not None and pc >= lo)) and (not D1 or o_ <= hi):
                 cands.append(("put", h + MARGIN, f"rejet de {lo:g}-{hi:g} (plus haut {h:g})", "ret", (lo, hi)))
-            if l <= hi and c > hi and (not minute or (pc is not None and pc <= hi)):
+            if l <= hi and c > hi and (not minute or (pc is not None and pc <= hi)) and (not D1 or o_ >= lo):
                 cands.append(("call", l - MARGIN, f"rebond sur {lo:g}-{hi:g} (plus bas {l:g})", "ret", (lo, hi)))
             if pc is not None and pc <= hi and c >= hi + BREAK:
                 cands.append(("call", lo - MARGIN, f"cassure de {lo:g}-{hi:g}", "cas", (lo, hi)))
@@ -304,6 +316,7 @@ def main():
           + ", ".join(f"{lo:g}" if lo == hi else f"{lo:g}-{hi:g}" for lo, hi in zday)
           + " | pivots : " + (", ".join(f"{lo:g}-{hi:g}" for lo, hi in pivots) or "aucun")
           + " | cibles de secours (plusieurs mois) : " + ", ".join(f"{lo:g}-{hi:g}" for lo, hi in zmulti))
+    print("Detection des retournements : " + ("corrigee D1 (regle 61, le prix doit arriver du bon cote de la zone)" if D1 else "ANCIENNE (--avant-d1, avant la regle 61)"))
     print("METHODE DE BASE")
     tb, eb = simulate(d, zday, zmulti, pivots, False, annonces, True)
     print(f"VERSION FILTREE (test 16 ; F4 {'avec annonces ' + ','.join(annonces) if annonces else 'NON APPLIQUE : annonces non fournies'})")
@@ -334,6 +347,8 @@ def main():
         json.dump(dict(day=day, zones=zday, multi=zmulti, bars=bars, events=eb, events_filtre=ef, events_minute=em, events_minute_r1=er1, events_minute_r1_r4=er4, events_minute_r1_r7c=er7), open(out, "w"))
         print("JSON ecrit :", out)
     if "--suivi" in args:
+        if not D1:
+            sys.exit("--suivi refuse avec --avant-d1 : le suivi utilise la detection corrigee (regle 61).")
         if day < FIRST_FORWARD:
             sys.exit(f"--suivi refuse : le suivi en avant commence le {FIRST_FORWARD}.")
         done = set()

@@ -102,3 +102,23 @@ trou de cotation haussier 8 199-8 206) : 8 209 à 12h11 (sommet de 10h12 à 8 20
 Rejeu causal à 12h37 : **minute + R1 + R4 (présentée) : 5 trades, 1 gagnant, −53 net, aucune position**. Identique
 en minute, minute + R1 et minute + R1 + R7c. Base −24, filtrée −25 (call de 12h15 ouvert). Perdant de 10h20 ajouté au
 journal (règle 60).
+
+## Correction D1 (règle 61, décision de 12h50) : rejeu de la séance avec la détection corrigée
+
+Un retournement doit désormais arriver du bon côté de la zone. Le put de 9h33 (traversée du pivot venue du haut)
+et le put de 10h20 n'existent plus ; le rejeu corrigé, jusqu'à 12h40, donne pour la **version présentée (minute + R1
++ R4)** :
+
+| Entrée | Sens | Prix | Stop | Sortie | Net |
+|---|---|---|---|---|---|
+| 8h38 | call, cassure de 8 199 | 8 203 | 8 197 | 8h57 stop | −7 |
+| 9h00 *(9h00)* | call, cassure de 8 199 | 8 210,5 | 8 197 | 9h21 stop | −14,5 |
+| 9h24 | put, cassure de 8 199 vers le bas | 8 196 | 8 201 | 9h31 cible 8 178 | +17 |
+| 9h41 | call, cassure du pivot 8 175-8 178 | 8 182,5 | 8 173 | 10h09 cible 8 199 | +15,5 |
+| 10h11 | call, cassure de 8 199 | 8 203,5 | 8 197 | 10h20 stop | −7,5 |
+| 11h12 | put, rejet de 8 199 venu du bas | 8 197 | 8 202 | 12h01 stop | −6 |
+
+**6 trades, 2 gagnants, −2,5 net** (contre −53 avec l'ancienne détection, `--avant-d1`). Identique en minute + R1 et
+minute + R1 + R7c ; minute −4 ; base −21,5, filtrée −22,5. Le suivi du test 16 repart aujourd'hui (règle 61) ; la
+séance sera enregistrée par la tâche de 22h20. Journal : les puts de 9h33 et 10h20 passent en source « avant
+correction D1 » ; les perdants de 10h11 et 11h12 sont ajoutés.

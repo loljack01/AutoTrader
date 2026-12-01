@@ -108,7 +108,7 @@ depuis le 1m (écart attendu : 0).
   l'extrême du jour, règle 54). Le rejeu enregistre aussi sept versions d'information sans verdict
   (règle 55) : les citer seulement dans un classement, jamais comme résultat. Ne jamais changer un filtre pendant le suivi.
 - Depuis le 30/11, une tâche programmée fait ce rejeu chaque soir à 22h20 avec `--suivi` et enregistre les niveaux
-  de la séance suivante (règle 59) : vérifier la date dans `data/suivi_test16_filtres.csv` avant de relancer
+  de la séance suivante (règle 59) : vérifier la date dans `data/suivi_test16_filtres.csv` (suivi reparti le 01/12/2026 après la correction D1, règle 61 : un retournement doit arriver du bon côté de la zone ; `--avant-d1` reproduit l'ancienne détection) avant de relancer
   `--suivi` à la main (il refuse une date déjà présente).
 - Lecteur interactif si l'utilisateur veut rejouer lui-même : `--json fichier.json`, puis la page de rejeu
   (modèle : l'artefact du 27/11).

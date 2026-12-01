@@ -135,3 +135,13 @@ d'information ne devient jugée que par décision écrite un dimanche, avec sa p
 verdict.
 
 Aucun argent réel ; aucune stratégie figée modifiée.
+
+## Amendement 7 (01/12/2026, règle 61) : correction D1 et nouveau départ du suivi
+
+Décision de l'utilisateur du 01/12/2026 (« Correction à ») : l'outil de rejeu exige désormais qu'un retournement
+arrive du bon côté de la zone (bougie de décision ouverte au plus au haut de la zone pour un put, au moins au bas
+pour un call), comme le dit le texte de la règle. La correction s'applique à toutes les versions. **Le suivi en avant
+repart le 01/12/2026** : `data/suivi_test16_filtres.csv` ne contient que des séances à partir du 01/12 ; la séance du
+30/11 (ancienne détection) est archivée dans `data/suivi_test16_filtres_avant_d1.csv` et ne compte pas. Contrôle à
+30 trades et verdict à 100 trades comptés depuis le 01/12, critères inchangés. `--avant-d1` reproduit l'ancienne
+détection ; `--suivi` la refuse.

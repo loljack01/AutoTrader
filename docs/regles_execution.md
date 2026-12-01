@@ -497,3 +497,22 @@
     journal est relu à chaque contrôle du test 16 (30 trades) et un dimanche par mois ; les causes qui se
     répètent deviennent des candidats écrits. En tirer un filtre reste un nouveau test (règle 29), décidé un
     dimanche et suivi en avant à côté du test 16 ; aucune version du test 16 n'est modifiée en cours de suivi.
+61. **Correction D1 de l'outil de rejeu du FCE1, suivi du test 16 relancé (décision de l'utilisateur, mardi 01/12/2026,
+    « Correction à », réponse « a » à la question posée après la revue des perdants
+    `docs/revue_perdants_fce1_2026-12-01.md`)** : dans `scripts/rejeu_fce1.py`, un retournement n'est accepté que si
+    le prix **arrive du bon côté de la zone**, comme le dit le texte de la règle (« la bougie monte jusqu'à une
+    zone ») : la bougie de décision (bougie 15m, ou bougie glissante des 15 dernières minutes en version minute) a
+    **ouvert au plus au haut de la zone pour un put** et **au moins au bas de la zone pour un call**. Une traversée
+    venue de l'autre côté n'est plus un retournement (stop placé à l'autre bout de la fenêtre) ; elle reste une
+    cassure si elle franchit le bord de 3 points (règle inchangée). Correction d'outillage (le code ne faisait pas ce
+    que la règle écrite dit) : elle ne compte pas dans la limite de la règle 29, mais elle change les versions jugées
+    du test 16 en cours de suivi ; donc : (1) elle s'applique à TOUTES les versions (base, filtrée, minute, minute +
+    R1, minute + R1 + R4 présentée, minute + R1 + R7c, et les sept versions d'information) ; (2) **le suivi en avant
+    du test 16 repart le 01/12/2026** (contrôle à 30 trades, verdict à 100, mêmes critères) ; les trades du 30/11
+    calculés avec l'ancienne détection sont archivés dans `data/suivi_test16_filtres_avant_d1.csv` et ne comptent
+    pas ; (3) l'option `--avant-d1` rejoue l'ancienne détection pour reproduire les résultats passés (rejeux du
+    29/11, règles 47 à 55) ; `--suivi` la refuse ; (4) le journal des perdants garde les lignes antérieures telles
+    quelles (constat de l'ancien outil) ; pour le 01/12, les perdants qui n'existent qu'avec l'ancienne détection
+    portent la source « rejeu minute + R1 + R4 avant correction D1 (regle 61) ». Les défauts D2 à D4 et les
+    évolutions de la revue ne sont pas appliqués : D2 et D4 restent à décider ; toute évolution qui change une règle
+    reste un nouveau test (règle 29).
