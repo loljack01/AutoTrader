@@ -85,3 +85,20 @@ Rejeu causal à 11h51 : **minute + R1 + R4 (présentée) : 4 trades clos, 1 gagn
 (+0,5 brut)**. Identique en minute, minute + R1 et minute + R1 + R7c. Base et filtrée : −21,5 net (6 trades,
 dont 2 gagnants). Versions d'information : R7a et R7 à −62,5. Perdants
 de 9h00 et 9h33 ajoutés au journal (règle 60).
+
+## Mise à jour à 12h37
+
+Range 8 188-8 200,5 jusqu'à 11h59, puis **sortie du triangle par le haut à 12h00** (avalement haussier 15m,
+trou de cotation haussier 8 199-8 206) : 8 209 à 12h11 (sommet de 10h12 à 8 208,5 dépassé ; zone rouge LuxAlgo
+8 203,5-8 208,5 effacée), **8 211 à 12h30**, volume faible (0,2 à 0,9 fois ; pic de 266 lots à 12h26). Dernier
+8 208 ; bougie 15m de 12h30 en cours : étoile filante ; RSI 62 ; prix au-dessus du VWAP (8 197,3).
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 12h30 | **VENTE** | | **8 210,5** | stop du put de 10h20 (2 points au-dessus du sommet de 10h12) | 12h30 étoile filante (en cours) | RSI 62, au-dessus du VWAP | triangle cassé par le haut à 12h00 | stops au-dessus de 8 208,5 pris, volume faible | ❌ −12,5 brut, **−13,5 net** |
+| 12h00-12h37 | aucune entrée (présentée) | | | 8 199 | | | | | position put encore ouverte au moment de la cassure (une position à la fois) ; ensuite aucun nouveau franchissement |
+| 12h15 | ACHAT *(base et filtrée)* | 8 206 | | cassure de 8 199 (clôture 15m) | 12h00 | | | | ouvert, cible 8 230 |
+
+Rejeu causal à 12h37 : **minute + R1 + R4 (présentée) : 5 trades, 1 gagnant, −53 net, aucune position**. Identique
+en minute, minute + R1 et minute + R1 + R7c. Base −24, filtrée −25 (call de 12h15 ouvert). Perdant de 10h20 ajouté au
+journal (règle 60).
