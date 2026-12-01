@@ -145,3 +145,10 @@ repart le 01/12/2026** : `data/suivi_test16_filtres.csv` ne contient que des sé
 30/11 (ancienne détection) est archivée dans `data/suivi_test16_filtres_avant_d1.csv` et ne compte pas. Contrôle à
 30 trades et verdict à 100 trades comptés depuis le 01/12, critères inchangés. `--avant-d1` reproduit l'ancienne
 détection ; `--suivi` la refuse.
+
+## Amendement 8 (01/12/2026, règle 63) : trois versions d'information de plus dès le 02/12
+
+Sur décision de l'utilisateur (limite levée), trois versions d'information sans verdict sont ajoutées à minute + R1 +
+R4 à partir de la séance du 02/12/2026 : `minute_r1_r4_aimant` (plus d'entrée après 4 franchissements d'une borne),
+`minute_r1_r4_lente` (cassure en au plus 5 minutes) et `minute_r1_r4_r1annonce` (R1 levé dans les 60 minutes après une
+annonce de forte importance). Les six versions jugées et leurs critères ne changent pas.

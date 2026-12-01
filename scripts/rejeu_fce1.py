@@ -67,7 +67,8 @@ jamais ete franchie avant ; R7c : les deux conditions de R7 a la fois. Les faire
 demande une decision ecrite un dimanche et leur propre periode en avant.
 
 Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi] [--avant-d1]
-  --suivi : ajoute les trades de la seance (les six versions jugees et les sept d'information) a data/suivi_test16_filtres.csv (une seule fois
+  --suivi : ajoute les trades de la seance (les six versions jugees et les sept d'information, plus les trois
+  versions d'information de la regle 63 a partir du 02/12/2026 : aimant, lente, r1annonce) a data/suivi_test16_filtres.csv (une seule fois
   par date ; refuse les seances anterieures au 01/12/2026, nouveau depart du suivi apres la correction D1,
   regle 61 ; les trades du 30/11 avec l'ancienne detection sont archives dans data/suivi_test16_filtres_avant_d1.csv).
 """
@@ -92,6 +93,10 @@ FIRST_FORWARD = "2026-12-01"  # regle 61 : le suivi du test 16 repart le 01/12/2
 # au moins au bas de la zone pour un call). --avant-d1 rejoue l'ancienne detection, pour reproduire les resultats
 # anterieurs au 01/12/2026.
 D1 = "--avant-d1" not in sys.argv
+# Regle 63 (decision de l'utilisateur du 01/12/2026, limite levee) : trois versions d'information de plus, sans
+# verdict, ajoutees a minute + R1 + R4 et calculees seulement pour les seances a partir du 02/12/2026 :
+# aimant (D1), lente (D2) et r1annonce (D3). Parametres fixes le 01/12 avant toute donnee en avant.
+CAND_START, AIMANT_N, LENTE_MIN, ANNONCE_MIN = "2026-12-02", 4, 5, 60
 ROOT = Path(__file__).resolve().parent.parent
 SUIVI = ROOT / "data" / "suivi_test16_filtres.csv"
 
@@ -157,10 +162,10 @@ def swings(b15):
     return lows, highs
 
 
-def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None):
+def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None, cand=None):
     pos, trades, prev_close, bar, events, b15, win, closes = None, [], None, [], [], [], [], []
     day_highs, day_lows = [], []
-    tag = f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
+    tag = f"[minute+R1+R4+{cand}] " if cand else f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
     for ts, r in d.iterrows():
         exited = False
         if pos:
@@ -211,7 +216,22 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 cands.append(("call", lo - MARGIN, f"cassure de {lo:g}-{hi:g}", "cas", (lo, hi)))
             if pc is not None and pc >= lo and c <= lo - BREAK:
                 cands.append(("put", hi + MARGIN, f"cassure de {lo:g}-{hi:g} vers le bas", "cas", (lo, hi)))
-        if r1 and cands:
+            if cand == "lente" and minute and len(closes) > 1:
+                # regle 63, D2 : la cloture passe de <= bord a >= bord + 3 en au plus LENTE_MIN minutes, premier
+                # passage a bord + 3 depuis la derniere cloture <= bord
+                prev = closes[-1 - LENTE_MIN:-1]
+                if c >= hi + BREAK and not (pc is not None and pc <= hi):
+                    idx = [k for k, x in enumerate(prev) if x <= hi]
+                    if idx and all(x < hi + BREAK for x in prev[idx[-1] + 1:]):
+                        cands.append(("call", lo - MARGIN, f"cassure lente de {lo:g}-{hi:g}", "cas", (lo, hi)))
+                if c <= lo - BREAK and not (pc is not None and pc >= lo):
+                    idx = [k for k, x in enumerate(prev) if x >= lo]
+                    if idx and all(x > lo - BREAK for x in prev[idx[-1] + 1:]):
+                        cands.append(("put", hi + MARGIN, f"cassure lente de {lo:g}-{hi:g} vers le bas", "cas", (lo, hi)))
+        cm_ = int(close_hm[:2]) * 60 + int(close_hm[3:])
+        ann_recent = cand == "r1annonce" and any(
+            0 <= cm_ - (int(a[:2]) * 60 + int(a[3:])) <= ANNONCE_MIN for a in annonces)  # regle 63, D3
+        if r1 and cands and not ann_recent:
             ref = closes[max(0, len(closes) - 61)]  # close 60 minutes ago (or the first close of the session)
             kept = [cd for cd in cands if not (cd[3] == "ret" and (1 if cd[0] == "call" else -1) * (c - ref) < 0)]
             if not kept:
@@ -227,6 +247,22 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : R4 fixing 17h15-17h45")
             events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque par R4 (fixing 17h15-17h45)"))
             continue
+        if cand == "aimant" and cands:
+            # regle 63, D1 : plus d'entree sur une borne deja franchie AIMANT_N fois dans la seance (clotures
+            # passees d'un cote a l'autre de la zone, les clotures dans la zone ne comptent pas)
+            kept = []
+            for cd in cands:
+                lo_, hi_ = cd[4]
+                sides = [1 if x > hi_ else -1 for x in closes[:-1] if x > hi_ or x < lo_]
+                n_ = sum(1 for a, b in zip(sides, sides[1:]) if a != b)
+                if n_ >= AIMANT_N:
+                    if verbose:
+                        print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : borne aimant ({n_} franchissements)")
+                    events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c,
+                                       why=f"{cd[2]} ; bloque : borne aimant ({n_} franchissements)"))
+                    continue
+                kept.append(cd)
+            cands = kept
         if r7 and cands:
             kept = []
             for cd in cands:
@@ -336,7 +372,11 @@ def main():
     for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
         t, _ = simulate(d, zday, zmulti, pivots, False, annonces, False, minute=True, r1=True, r4=r4_, r7=r7_)
         info.append((f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}", f"Minute+R1{'+R4' if r4_ else ''}+{r7_}", t))
-    print("VERSIONS D'INFORMATION (regle 55, sans verdict)")
+    if day >= CAND_START:
+        for cd_, lab_ in (("aimant", "borne aimant, D1"), ("lente", "cassure lente, D2"), ("r1annonce", "R1 leve apres annonce, D3")):
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, False, minute=True, r1=True, r4=True, cand=cd_)
+            info.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_}, regle 63)", t))
+    print("VERSIONS D'INFORMATION (regles 55 et 63, sans verdict)")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")

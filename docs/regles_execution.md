@@ -522,3 +522,18 @@
     les tableaux, les revues de perdants et les comparaisons, même s'ils apparaissent sur une capture. Les fichiers
     de l'audit et de la version corrigée (`tradingview/luxalgo_iofsc_*.pine`, `scripts/luxalgo_iofsc.py`) restent
     dans le dépôt, sans usage.
+63. **Trois versions d'information de plus pour le rejeu du FCE1, dès le 02/12/2026 (décision de l'utilisateur,
+    mardi 01/12/2026, « je lève la limite pour D1, D2 et D3 en suivi dès demain », paramètres choisis le même jour :
+    4, 5 minutes, annonce de moins de 60 minutes)** : candidats D1 à D3 de `docs/candidats_test_decembre_2026-12-06.md`
+    (partie D), ajoutés à la version présentée minute + R1 + R4, sans verdict et sans changer le test 16 :
+    - **aimant (D1)** : plus d'entrée sur une borne déjà franchie 4 fois dans la séance (une clôture passée d'un
+      côté à l'autre de la zone compte pour un franchissement ; les clôtures dans la zone ne comptent pas) ;
+    - **lente (D2)** : cassure aussi quand la clôture passe de ≤ bord à ≥ bord + 3 points en au plus 5 minutes
+      (premier passage à bord + 3 depuis la dernière clôture ≤ bord ; stop inchangé) ;
+    - **r1annonce (D3)** : R1 ne bloque pas un retournement si une annonce de forte importance (liste `--annonces`
+      du plan de 8h38) a eu lieu dans les 60 minutes avant l'entrée.
+    Calculées seulement pour les séances à partir du 02/12/2026 (aucun calcul sur les séances antérieures) et
+    enregistrées par `--suivi` avec les autres versions d'information (labels `minute_r1_r4_aimant`,
+    `minute_r1_r4_lente`, `minute_r1_r4_r1annonce`). Limite de la règle 29 levée explicitement pour ces trois
+    versions (registre, ligne 79) ; le test de décembre du 6/12 reste à décider. Les faire passer en version jugée
+    demandera une décision écrite un dimanche et leur propre période en avant.
