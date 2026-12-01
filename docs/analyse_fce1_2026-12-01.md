@@ -228,3 +228,23 @@ Le rejeu applique désormais les exclusions de la règle 35 (15h30-15h45, 17h30-
 bloqué par la règle 35 au lieu de R1. Version présentée jusqu'à 19h18 : **6 trades, 2 gagnants, −4,5 net** (minute + R1
 et minute + R1 + R7c identiques ; minute +2,5 ; base −37,5 ; filtrée −33,5). À chaque entrée, le rejeu affiche
 maintenant ce qui était lisible (stop, cible, rapport, franchissements de la borne, distance au VWAP, côté d'arrivée).
+
+## Erreurs de la journée, lues sur les graphiques de l'utilisateur (11h58, 12h35, 15h55, 18h40)
+
+Constats après coup, sans calcul de règle nouvelle (règle 29) ; LuxAlgo non lu (règle 62).
+
+Le range réel de la journée, visible sur les captures (lignes rouges et bleues), était **8 181,5-8 211** de 10h à 16h :
+sommets 8 208,5 (10h12), 8 211 (12h30), 8 203,5 (13h38), 8 208,5 (15h55 : sommets égaux avec 10h12) ; creux 8 181,5
+(11h00), 8 184 (14h21 et 14h40 : creux égaux), 8 188 (15h10). **8 199 était le milieu de ce range** : les 6 trades de
+la version présentée ont été pris au milieu, avec des stops de 5 à 7 points dans le bruit.
+
+| Erreur | Où | Ce que montrait le graphique | Ce qu'a fait le marché ensuite |
+|---|---|---|---|
+| 1. Trader le milieu du range (8 199) | 8h38, 10h11, 13h22 (perdants) | 8 199 entre les sommets 8 208,5-8 211 et les creux 8 181,5-8 184 | aller-retour de bord à bord |
+| 2. Ignorer les bornes du jour (règle : seuls les niveaux de la veille) | 10h12, 12h30, 13h38, 15h55 (sommets) ; 11h00, 14h21-14h40 (creux) | rejets des sommets ; creux tenus | après les sommets : 8 181,5 / 8 192 / 8 184 / 8 175 ; après les creux : 8 200,5 / 8 197 |
+| 3. Acheter le pic de l'ouverture du cash | 9h00 (perdant −14,5) | entrée dans la zone de stops 8 211-8 225 notée la veille | 8 171,5 à 9h32 |
+| 4. Manquer le balayage des creux égaux 8 184 | 16h00-16h22 | creux égaux 8 184 (14h21, 14h40), puis l'annonce de 16h00 les balaie jusqu'à 8 175 | +68,5 jusqu'à 8 243,5 ; call de 16h25 sur le pivot écarté par R1 |
+| 5. Manquer la sortie du range par le haut | 16h37-16h50 | sommets égaux 8 208,5 et 8 211 dépassés après le balayage du bas | 8 243,5 à 18h04 ; pas de cassure détectée (passage par paliers, aucun niveau de la veille au-dessus de 8 199) |
+
+Ce que la règle ne pouvait pas faire, par construction : utiliser les sommets et creux formés pendant la séance (règle 37 :
+jamais un niveau découvert pendant la séance). Les captures montrent que c'étaient les vraies bornes du 01/12.
