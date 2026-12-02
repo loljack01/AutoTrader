@@ -329,3 +329,205 @@ Rejeu relancé à 18h08 : **aucun changement depuis 17h34**, 3 trades, +75,5 net
 Classement des versions d'information (règles 55, 63, 65, sans verdict) : zonestops +88, lente +83,
 présentée +75,5 (aimant, r1annonce, bornes, milieu identiques), versions R7 +4,5. Un seul jour : aucune
 conclusion (règle 29).
+
+## 9. Pourquoi des perdants et des trades non pris
+
+Relecture des trades existants (règle 29) : aucune règle ni variante nouvelle calculée.
+
+- **Rejeu** : `python3 -W ignore scripts/rejeu_fce1.py 2026-12-02` relancé sur les données jusqu'à 18h08
+  (608 minutes), sans `--suivi`.
+- **Détail des versions d'information** : le script les calcule sans afficher leurs trades. Je les ai lus en
+  important le module tel quel depuis le scratchpad (`rejeu_detail.py`, appel de `simulate(..., verbose=True)`),
+  sans rien modifier dans `scripts/`.
+- **Numéros de ligne** : ceux de `scripts/rejeu_fce1.py`.
+- **Niveaux du jour** (fixés le 01/12 à 22h22) : 8 171-8 178, 8 197-8 203, 8 213-8 221 (pivot), 8 240-8 244 et
+  8 331-8 343. Zones de stops lues par la version B : 8 244-8 250, 8 184-8 192, 8 170-8 171,5 et 8 343-8 350.
+  Zones de plusieurs mois (cibles seulement) : dont 8 400-8 420.
+
+### 9.1 Le perdant : call de 15h01 à 8 345, stop 8 333,5 (−12,5 net)
+
+**Ce qui s'est passé.** À la clôture de la minute 15h00 (affichée 15h01), le cours finit à 8 345. La bougie
+glissante de 15 minutes (14h46-15h00) a un plus bas de 8 335,5 et s'ouvre à 8 336. La minute précédente avait
+clôturé à 8 343.
+
+**La condition qui a donné l'entrée (lignes 285-286, « rebond »).** Elle a quatre parties :
+
+- plus bas de la fenêtre ≤ haut de zone : 8 335,5 ≤ 8 343 ;
+- clôture > haut de zone : 8 345 > 8 343 ;
+- clôture précédente ≤ haut de zone : 8 343 ≤ 8 343 (égalité) ;
+- ouverture de la fenêtre ≥ bas de zone (règle 61) : 8 336 ≥ 8 331.
+
+R1 laisse passer ce call (lignes 312-314) : le cours est au-dessus de sa clôture d'il y a 60 minutes
+(8 345 contre 8 331), donc dans le sens de la dernière heure.
+
+**Pourquoi « rebond » et pas « cassure ».** La cassure (ligne 287) demande une clôture ≥ haut + 3, soit 8 346.
+Le cours a clôturé à 8 345 : **il manquait 0,5 point**. Le code ne regarde pas le rôle de la zone. Une
+résistance de la veille sert donc de support de « rebond », alors que le prix sort par le haut d'une zone où il
+était resté une heure.
+
+**Pourquoi ce stop.** Un rebond met son stop 2 points sous le plus bas de la fenêtre (ligne 286, MARGIN = 2) :
+8 335,5 − 2 = **8 333,5**, à l'intérieur de la zone. Une cassure l'aurait mis 2 points sous le bas de la zone
+(ligne 288) : 8 331 − 2 = 8 329. Quand plusieurs signaux existent, le code garde le dernier de la liste
+(ligne 384, `cands[-1]`), et la cassure est ajoutée après le rebond. Avec une clôture à 8 346, le stop aurait
+donc été 8 329.
+
+**La cible.** Aucune zone du jour au-dessus de 8 343. La cible est la première zone de plusieurs mois,
+8 400 (lignes 411-414), à 55 points.
+
+**La sortie.** Le plus bas de 15h27 vaut 8 333,5. Le stop est touché à l'égalité (ligne 229 : `Low <= stop`).
+
+**Lisible à l'entrée** :
+
+- entrée dans la zone de stops des vendeurs écrite la veille (8 343-8 350) ;
+- entrée au plus haut du jour ;
+- stop à l'intérieur de la zone, 2 points sous le creux le plus visible ;
+- RSI 15m à 87.
+
+**Su seulement après** : le repli s'arrête au point exact du stop, juste avant l'ouverture américaine.
+
+**Ensuite** : 8 389 à 17h07 (+44 au-dessus de l'entrée, +55,5 au-dessus du stop), puis 8 360,5 à 18h08
+(+15,5 au-dessus de l'entrée).
+
+**Confirmation par une version déjà suivie.** La version « lente » (règle 63) prend à 15h02 un call de
+« cassure lente » à 8 346 avec le stop de type cassure, 8 329. Il n'est pas touché (plus bas suivant 8 333,5).
+Ce sont des résultats d'une version existante, pas d'un calcul nouveau.
+
+### 9.2 Puts de 14h04 et 14h28 écartés par R1 : bonne exclusion ce jour-là
+
+| Heure | Signal (lignes 283-284) | Clôture | Clôture 60 min avant | R1 (lignes 312-320) | Sans R1 (version minute) |
+|---|---|---|---|---|---|
+| 14h04 | rejet de 8 331-8 343, plus haut 8 332,5 | 8 330 | 8 316 (13h03) : +14 | bloqué, contre la dernière heure | put 8 330, stop 8 334,5, pris à 14h08 : **−5,5** |
+| 14h28 | rejet de 8 331-8 343, plus haut 8 334,5 | 8 330,5 | 8 321,5 (13h27) : +9 | bloqué | put 8 330,5, stop 8 336,5, pris à 14h33 : **−7** |
+
+- **Lisible à l'entrée** : oui. Le cours monte depuis 8h19 et les deux puts parient contre la tendance.
+- **Ensuite** : 8 346,5 à 15h01, soit +16 au-dessus des entrées.
+- **Bilan** : R1 évite 12,5 points de pertes. Même rôle pour le filtre F1 de la version filtrée (put de 14h30,
+  clôture 8 330,5 à moins de 2 points du bord, ligne 391). La base, sans R1 ni F1, le prend et perd 7.
+- **Limite** : R1 ne touche que les retournements (ligne 314, `cd[3] == "ret"`). La version « lente » prend à
+  14h05 un **put de cassure lente** à 8 327,5 (stop 8 345), qui échappe à R1 et perd **18,5** à 15h00.
+
+### 9.3 Call de 15h38 écarté (règle 35, correction D3)
+
+- **Signal à la clôture de 15h37 (affichée 15h38)** : rebond sur 8 331-8 343. Plus bas de la fenêtre 8 333,5
+  (creux de 15h27), clôture 8 345, clôture précédente 8 342,5, ouverture de la fenêtre 8 338,5. Stop prévu
+  8 331,5, cible 8 400.
+- **Blocage** : lignes 271-272 et 303-308, exclusion 15h30-15h45 (règle 35, appliquée au rejeu par la règle 64).
+- **Lisible à l'entrée** : oui, c'est une règle horaire connue d'avance. L'ouverture américaine a été ordonnée
+  ce jour-là : bougies 1 minute de 5 points au plus, mais volume double.
+- **Ensuite** : stop jamais menacé (plus bas suivant 8 342 à 15h40). 8 389 à 17h07, soit +44. 8 360,5 à 18h08,
+  soit +15,5. Cible 8 400 non atteinte.
+- **Pourquoi aucune entrée plus tard** : un signal exige que la clôture de la minute **franchisse** le bord
+  (lignes 285-289 : clôture précédente ≤ 8 343). Après 15h45, aucune clôture ne revient sous 8 343. Le signal
+  bloqué ne réapparaît donc jamais.
+- **Même cause en version base** : la cassure de la bougie 15m clôturée à 15h45 est bloquée par la même
+  exclusion. La borne 15h45 est incluse (`<= "15:45"`, ligne 271).
+
+### 9.4 Accélération de 15h43 (passage de 8 350) : rien
+
+Cinq raisons se cumulent :
+
+1. **Aucune zone entre 8 343 et 8 400.** Les zones sont les lignes « jour » de `data/niveaux_cles.csv` fixées
+   avant 8h00 (lignes 127-131). La plus haute est 8 331-8 343.
+2. **La zone de stops 8 343-8 350 ne sert jamais de signal.** Elle n'est lue que pour bloquer une entrée
+   (version B, ligne 333).
+3. **La zone 8 400-8 420 ne sert que de cible** (lignes 134 et 413-414), jamais de borne d'entrée.
+4. **Pas de nouvelle cassure de 8 331-8 343.** Après 15h37, aucune clôture n'est ≤ 8 343 avant la minute de
+   signal. La version « lente » n'y trouve rien non plus : il lui faut une clôture ≤ bord dans les 5 minutes
+   précédentes.
+5. **Pas de niveau découvert en séance** (règle 37). La version « bornes » (règle 65 A) ne voit aucun sommet ni
+   creux égal à 2 points près : les sommets 15m sont 8 300,5, 8 381 et 8 389, les creux 8 282, 8 333,5 et
+   8 365,5.
+
+- **Lisible en direct** : nouveau plus haut du jour à 15h40, passage de la zone de stops écrite la veille à
+  15h43.
+- **Ensuite** : 8 352,5 (15h43) → 8 389 (17h07), soit +36,5.
+
+### 9.5 Passage sous 8 365 à 17h48 et baisse à 8 358,5 : rien
+
+- **Faits** : première clôture sous 8 365,5 à 17h48 (8 364,5, 17 lots). Plus bas 8 358,5 à 18h04
+  (−6 depuis 8 364,5), sur 7 à 67 lots par minute (« peu échangé », règle 35).
+- **Pourquoi rien** : 8 365,5 est le creux de 16h35, un niveau né pendant la séance. La version présentée n'en
+  utilise jamais (règle 37 ; ligne 128 pour les niveaux enregistrés après 8h00).
+- La version « bornes » ne le voit pas : 8 365,5 est un creux isolé, sans creux égal à 2 points près
+  (`day_bornes` vide à 17h48).
+- R4 (17h15-17h45) ne joue pas : 17h48 est en dehors.
+- Un put de cassure aurait eu une cible : le haut de 8 331-8 343, soit 8 343.
+- **Lisible** : oui, c'est la cassure du bas du range. Mais le volume était très faible.
+- **Ensuite** : −6 seulement à 18h08. Mouvement mince.
+
+### 9.6 Les écarts entre versions (trades identifiés)
+
+| Version | Trades (entrée → sortie, net) | Total net | Ce qui la distingue |
+|---|---|---|---|
+| **Présentée** (minute + R1 + R4) | call 8h33 8 222 → 8 240 (+17) ; call 9h01 8 259 → 8 331 (+71) ; call 15h01 8 345 → 8 333,5 (−12,5) | **+75,5** | référence |
+| Minute seule | les 3 ci-dessus + put 14h04 (−5,5) + put 14h28 (−7) | +63 | sans R1 : les deux puts contre la tendance |
+| Minute + R1 | identique à la présentée | +75,5 | R4 sans effet ce jour-là (aucun signal 17h15-17h45) |
+| Base (15m) | call 8h45 8 226 → 8 240 (+13) ; call 9h15 8 278 → 8 331 (+52, stop 40) ; put 14h30 8 330,5 → 8 336,5 (−7) | +58 | décision toutes les 15 min : entrées plus tardives, donc plus chères |
+| Filtrée (15m + F1) | calls 8h45 (+13) et 9h15 (+52) ; put 14h30 bloqué par F1 | +65 | F1 évite le put |
+| **R7, R7a, R7b, R7c** (avec ou sans R4) | call 8h33 (+17) ; call 15h01 (−12,5) | **+4,5** | la cassure de 9h01 est bloquée (lignes 362-379) |
+| **lente** (règle 63) | 8h33 (+17) ; 9h01 (+71) ; **put 14h05** 8 327,5 → 8 345 (−18,5) ; **call 15h02** 8 346, stop 8 329, ouvert (+13,5 à 18h08) | **+83, provisoire** | un put et un call de plus (cassures lentes) ; le call de 15h01 n'existe pas, la position étant prise par le put |
+| **zonestops** (règle 65 B) | 8h33 (+17) ; 9h01 (+71) | **+88** | calls de 15h01 et 15h07 bloqués (prix dans 8 343-8 350, ligne 333) ; 15h38 bloqué par la règle 35 |
+| aimant, r1annonce, bornes, milieu | identiques à la présentée | +75,5 | aucune borne franchie 4 fois ; aucune annonce fournie ; aucun sommet ou creux égal ; aucune borne au milieu du range |
+
+**Pourquoi R7 est si bas.** À 9h01, la cassure de 8 240-8 244 clôture à 8 259 :
+
+- au-delà du plus haut du jour précédent la minute (« extrême du jour » : R7, R7a, R7c) ;
+- sur une borne jamais franchie avant (« premier passage » : R7, R7b, R7c).
+
+Toutes les variantes la bloquent. Aucune autre entrée n'est possible ensuite : le cours ne revient jamais sous
+8 244 (plus bas suivant 8 261), donc la condition de franchissement (ligne 287) ne se représente pas. R7 retire
+le meilleur trade du jour (+71). Ce jour-là, la règle visait exactement le type de cassure qui a fonctionné.
+
+**Lente : de +97 à 17h34 à +83 à 18h08.** Son call de 15h02 est toujours ouvert. Le script le valorise au
+dernier cours connu (lignes 437-442) : 8 374,5 à 17h34, 8 360,5 à 18h08. Le chiffre restera provisoire
+jusqu'à 22h00. Il remplace le « +97, non relu » de la partie 6.
+
+### 9.7 Autres occasions visibles et raison de l'absence de trade
+
+| Moment | Ce qu'on voit | Raison dans le code |
+|---|---|---|
+| 9h06 creux 8 261 ; 10h18 sommet 8 300,5 ; 10h53 creux 8 282 ; 12h11 sommet 8 313 | pauses de la tendance | une position à la fois (ligne 265, `if pos`) : le call de 9h01 est ouvert jusqu'à 14h00 ; de plus, aucune zone du jour entre 8 244 et 8 331 (8 300 n'est pas enregistré) |
+| 15h07 | nouveau rebond sur 8 331-8 343 | présentée : call de 15h01 encore ouvert ; zonestops : bloqué (prix dans 8 343-8 350) |
+| 15h27 creux 8 333,5 dans la zone | le vrai creux du repli | le signal de rebond n'arrive qu'à 15h38 (première clôture au-dessus de 8 343 après le creux) : bloqué par la règle 35 |
+| 16h04 sommet 8 381 ; 16h35 creux 8 365,5 | range 8 365,5-8 381 | aucune zone ; niveaux de séance exclus (règle 37) |
+| 17h07 sommet plat 8 389 (5 touches) | possible rejet sous 8 400 | 8 400-8 420 sert seulement de cible ; aucune zone du jour ; R4 aurait bloqué de 17h15 à 17h45 |
+
+### 9.8 Synthèse : causes classées, 02/12 seulement
+
+Les « points manqués » mesurent le mouvement du marché, pas le résultat d'un trade : aucune variante n'est
+calculée. Version présentée : +75,5 net.
+
+| Rang | Cause | Cas | Effet ce jour-là |
+|---|---|---|---|
+| 1 | **Niveaux absents** au-dessus de 8 343 (niveaux de la veille seulement, règle 37 ; zone de plusieurs mois réduite au rôle de cible) | 15h43-17h07 ; 17h07 ; 17h48 | mouvement non joué : +36,5 (8 352,5 → 8 389) ; −6 à 17h48 |
+| 2 | **Exclusion horaire** 15h30-15h45 (règle 35, D3), avec un signal qui exige un franchissement dans la minute même | call 15h38 | mouvement non joué : +44 au plus haut, +15,5 à 18h08 (cible 8 400 non atteinte) |
+| 3 | **Stop placé dans la zone** : signal classé « rebond » au lieu de « cassure » pour 0,5 point (lignes 284-288 et 384) | call 15h01 | **−12,5 net réalisé** ; la cassure lente du même moment, stop 8 329, tient |
+| 4 | **Entrée dans la zone de stops écrite la veille** (même trade) | call 15h01 | même −12,5 ; la version zonestops (déjà suivie) l'évite : +88 |
+| 5 | **R1** (bonne exclusion) | puts 14h04 et 14h28 | **+12,5 évités** |
+| 6 | **R7** (versions de comparaison) | cassure 9h01 bloquée | −71 par rapport à la présentée |
+| 7 | **Cassure lente non filtrée par R1** (version d'information) | put 14h05 | −18,5 dans cette version |
+
+Un seul jour, avec des trades liés entre eux (même zone 8 331-8 343) : **aucune conclusion statistique**
+(règle 29).
+
+### 9.9 Pistes
+
+Rappel : chacune serait un nouveau test (règle 29). Le test de décembre reste à choisir le dimanche 6/12 ; une levée explicite
+serait nécessaire.
+
+1. **Sortie d'une zone par le côté opposé, venue de l'intérieur** : traiter le signal comme une cassure (stop
+   sous le bas de la zone), et non comme un rebond, quand le prix est resté dans la zone toute la fenêtre.
+   Aujourd'hui, 0,5 point a choisi le stop. *Candidat pour le dimanche, non testé.*
+2. **Signal en attente après une exclusion horaire** : si la condition (clôture au-delà du bord) est toujours
+   vraie à la première minute permise (15h46), entrer ou non selon une règle écrite d'avance. Aujourd'hui, le
+   franchissement exigé dans la minute même efface le signal pour toute la séance. *Candidat pour le
+   dimanche, non testé.*
+3. **Zone de stops écrite la veille utilisée comme borne de cassure** (passage de 8 350 à 15h43), et pas
+   seulement comme filtre. *Candidat pour le dimanche, non testé.*
+4. **Zone de plusieurs mois utilisable comme borne** (rejet ou cassure) quand aucune zone du jour n'existe dans
+   le sens du prix. *Candidat pour le dimanche, non testé.*
+5. **R1 étendue aux cassures lentes** de la version « lente » (put de 14h05). La règle 51 a déjà rejeté R1 pour
+   les cassures ordinaires : à ne reproposer qu'avec cette réserve. *Candidat pour le dimanche, non testé.*
+
+La piste 1 rejoint l'idée du stop « hors zone » de la partie 6 (piste 1). La version zonestops (règle 65 B)
+couvre déjà le cas 4 de la synthèse et reste en suivi, sans verdict.
