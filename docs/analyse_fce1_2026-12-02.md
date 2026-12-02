@@ -75,3 +75,9 @@ prolongé) ; VWAP 8 278,8 ; volume 0,8 à 1,1 fois. Chômage de la zone euro à 
 Version présentée : +17 net clos ; call de 9h01 à 8 259 ouvert, **+48,5 brut** (stop 8 238, cible 8 331 à 23,5 points).
 Base et filtrée : +13 net clos et call de 9h15 ouvert (+29,5 brut). Aucune nouvelle entrée : aucun niveau de la veille
 entre 8 244 et 8 331.
+
+## Mise à jour à 12h29
+
+Plateau serré de 8 306,5 à 8 313 depuis 12h00 (plus haut du jour 8 313 à 12h11, deux fois touché), volume faible (0,5 à
+0,8 fois) ; dernier 8 310,5. RSI 15m 80-81 ; VWAP 8 280,1, à 30 points sous le prix. Aucune nouvelle entrée ; call de 9h01
+ouvert à **+51,5 brut** (cible 8 331 à 20,5 points, stop 8 238).
