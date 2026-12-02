@@ -171,8 +171,8 @@ des candidats du 6/12. Le 6/12 reste à décider : le test de décembre, et la q
 des règles 63 et 65 en tiennent lieu.
 
 **Mise à jour du 02/12 au soir (règle 66)** : limite levée par l'utilisateur pour les sept pistes de l'analyste du 02/12
-(versions d'information suivies dès le 03/12). À trancher le 6/12 : les levées des règles 63, 65 et 66 comptent-elles
-comme le test de décembre ?
+(versions d'information suivies dès le 03/12). Le test de décembre reste le test 16 (confirmation formelle le 6/12) ;
+les levées des règles 63, 65 et 66 s'y ajoutent hors limite (128 décisions au registre) : à noter dans le bilan du 6/12.
 
 ## Autres points de l'ordre du jour du 6/12
 
