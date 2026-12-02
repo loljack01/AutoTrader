@@ -130,3 +130,14 @@ Données jusqu'à 19h22, double contrôle CONCORDE (VWAP 8 325,3). Dernier cours
 sommet plat 8 388,5-8 391. Rejeu minute + R1 + R4 : inchangé, 3 trades, +75,5 net, aucune position (aucun niveau de
 la veille entre 8 343 et 8 400). Pistes de la règle 66 dans l'échantillon (non comptées) : stopzone +108,5,
 interieur +92,5, volsec +88, attente +86.
+
+## Niveaux de plusieurs mois ajoutés le 02/12 à 20h09 (demande de l'utilisateur, « Plusieurs mois », 8 à 12)
+
+Relevés sur les bougies journalières du 03/08 au 02/12 (cache, aucun appel TradingView) : sommets et creux pivots,
+sommets ou creux égaux. Six zones nouvelles, en horizon « plusieurs mois » (cibles de secours de la version présentée,
+niveaux d'entrée seulement dans la version d'information plusieursmois, règle 66), en vigueur dès le 03/12 :
+8 505-8 521,5 (double sommet fin août), 8 445-8 461 (base du range de fin août), **8 387-8 393,5 (triple sommet 01/09,
+13/11, 02/12)**, 8 343-8 349 (creux égaux 12-13/11), 8 319,5-8 333 (creux égaux fin août, plus bas du 16/11),
+8 249,5-8 263,5 (creux égaux début septembre). Déjà enregistrées : 8 768,5 (plus haut du 07/08), 8 570-8 590,
+8 400-8 420, 8 200-8 230, 8 000-8 035, 7 813-7 866 et 7 678-7 765. Rejeu du 02/12 inchangé (les niveaux ne
+s'appliquent qu'aux séances suivantes).
