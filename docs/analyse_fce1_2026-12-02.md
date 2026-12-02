@@ -47,3 +47,20 @@ call de 8h45, +7 brut. Prochaine étape : l'ouverture du cash à 9h00.
 | 9h01 *(9h00)* | **ACHAT** | **8 259** | | cassure de 8 240-8 244 (≈ 8 249 cash) | stop 21, cible 72 (8 331), rapport 3,4 ; prix venu du bas ; VWAP à 3,4 points de la borne | ouvert, stop 8 238 ; **+5 brut à 9h05** (plus haut 8 283) |
 
 Version présentée : 1 gagnant (+17 net) et 1 call ouvert (+5 brut). Base et filtrée : call de 8h45 à la cible 8 240, +13 net.
+
+## Mise à jour à 10h38
+
+Après le plus haut de 9h02 (8 283) : repli à **8 261 à 9h06** (sans refermer le trou de cotation 15m 8 245,5-8 272,5),
+puis montée en escalier : 8 285 (9h18), creux 8 272,5 (9h19), 8 294 (9h45-10h00), **plus haut 8 300,5 à 10h18**
+(chiffre rond 8 300, double sommet du 17/11), repli à 8 284 puis 8 293,5. Bougies 15m : 9h00 grande verte (volume 18
+fois), 9h15 verte, 9h30 doji, 9h45 étoile filante, 10h00 grande verte, 10h15 mèche haute de 7 à 8 300,5, 10h30
+avalement haussier. RSI 74-79 depuis 9h15 (surachat) ; VWAP 8 273,2 ; volume en baisse (2 fois → 0,7 fois).
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Lecture | Résultat |
+|---|---|---|---|---|---|---|
+| 9h01 *(9h00)* | ACHAT | 8 259 | | cassure de 8 240-8 244 | | ouvert, stop 8 238, cible 8 331 ; **+34,5 brut à 10h38** (creux 8 261 à 9h06) |
+| 9h15 | ACHAT *(base et filtrée)* | 8 278 | | cassure de 8 240-8 244 (clôture 15m) | | ouvert, +15,5 brut |
+| 9h06-10h38 | aucune entrée | | | aucun niveau de la veille entre 8 244 et 8 331 | | une position à la fois |
+
+Version présentée : 1 gagnant (+17 net) et le call de 9h01 ouvert (+34,5 brut). Base et filtrée : +13 net et un call
+ouvert (+15,5). Annonce à 11h00 : chômage de la zone euro (importance moyenne).
