@@ -273,3 +273,59 @@ explicite de la limite par l'utilisateur.
   1 minute n'a pas de saut de cotation.
 - L'« étoile filante de 17h30 » est une bougie 15m inachevée à 17h34. Elle n'est pas encore lisible.
 - Le fixing du cash n'est peut-être pas fini dans les données (comparaison avec la minute de 17h34 du 01/12).
+
+## 8. Mise à jour à 18h08 (capture de la journée entière) et comparaison avec /analyse-fce1
+
+Données 1 minute jusqu'à 18h08 (1 appel TradingView), double contrôle CONCORDE : plus haut 8 389 à 17h07,
+plus bas 8 215,5 à 8h19, dernier 8 360,5, VWAP de la séance 8 324,3.
+
+Capture contre données : 8 360,5 et +133 (référence 8 227,5) concordent. « Bas 8 213,5 » est le plus bas
+de la fenêtre affichée, qui commence le 01/12 au soir (8 213,5 à 21h28 le 01/12), pas celui du jour. Les
+lignes bleue 8 333,5 (creux 15h27), rouge 8 300,5 (sommet 10h18) et bleue vers 8 282 (creux 10h53)
+correspondent aux données. Les pourcentages (75 %, 53 %, 29,5 %, 61,2 %…) et 8 387,8 (pas un prix coté)
+viennent de LuxAlgo : ignorés (règle 62).
+
+### Ce qui a changé depuis 17h34
+
+| Heure | Fait (données) |
+|---|---|
+| 17h34-17h35 | fixing : 1 235 puis 981 lots, les deux plus gros volumes de la journée ; prix 8 368-8 378 |
+| 17h30 (15m) | 4 220 lots (4,8 fois), clôture 8 369,5 sous l'ouverture ; trou baissier 8 370,5-8 372 |
+| 17h48 | premier passage sous 8 365 (creux de 16h35 : 8 365,5) : le support 8 365,5-8 372 cède |
+| 17h45 (15m) | grande bougie rouge, clôture 8 364 au plus bas, mais 0,4 fois le volume |
+| 18h04 | plus bas 8 358,5, sur 21 lots par minute (séance « peu échangée » après 17h35, règle 35) |
+
+- **Premier creux plus bas de l'après-midi** (8 358,5 sous 8 365,5) après le sommet plat 8 389 touché cinq
+  fois : la structure courte (1 minute à 15 minutes) a changé de sens. La tendance du jour tient encore :
+  prix au-dessus de la moyenne exponentielle 20 en 15 minutes (8 351,9), du creux de 15h27 (8 333,5) et loin
+  au-dessus du VWAP (8 324,3). RSI 15m redescendu de 85 à 63 : la surchauffe se résorbe.
+- La baisse remplit le déséquilibre haussier de 15h45 (8 355,5-8 370,5) : le prix est dedans, à 3 points
+  de son bas. Sous 8 355,5 vient celui de 15h30 (8 340,5-8 354), puis la zone 8 343-8 354.
+- Volume très faible pendant la baisse : pas de vendeurs pressés, plutôt des acheteurs absents. Une
+  baisse sur volume faible confirme mal un retournement (constat, pas un signal).
+
+Niveaux mis à jour pour la soirée et le 03/12 (observé / déduit) :
+
+| Niveau FCE1 (≈ cash) | Rôle | Zone de stops probable (déduite) |
+|---|---|---|
+| 8 388,5-8 391 (≈ 8 378-8 380) | résistance, sommet plat touché 5 fois | au-dessus de 8 391 |
+| 8 365-8 372 (≈ 8 355-8 362) | ancien support cassé à 17h48, devient résistance | au-dessus de 8 372 |
+| 8 340,5-8 355,5 (≈ 8 330-8 345) | support : bas du déséquilibre 15h45 et déséquilibre 15h30 | sous 8 340 |
+| 8 327-8 333,5 (≈ 8 317-8 323) | support : creux de 15h27, base de l'après-midi | sous 8 327 |
+
+### Comparaison avec /analyse-fce1 (rejeu causal, version minute + R1 + R4)
+
+Rejeu relancé à 18h08 : **aucun changement depuis 17h34**, 3 trades, +75,5 net, aucune position.
+
+| Point | Lecture graphique | /analyse-fce1 (règle) | Écart |
+|---|---|---|---|
+| Matin (8h33, 9h01) | rebond sur le pivot, puis cassure 8 240-8 244 à l'ouverture | 2 calls, +17 et +71 | concordent |
+| 14h00-15h27 | absorption dans 8 331-8 343 | puts 14h04 et 14h28 écartés (R1), call 15h01 | concordent sur le sens ; la règle achète à 8 345 dans la zone de stops des vendeurs |
+| Call 15h01 | stop dans la zone, pris au plus bas exact | −12,5 | la lecture voyait le stop sous 8 327 ; la version « zone de stops » (info) l'évite : +88 |
+| 15h43, passage de 8 350 | accélération lisible (+47,5 en 37 min) | rien : aucun niveau fixé au-dessus de 8 343 | manque principal du jour |
+| 17h07-17h35 | sommet plat, fixing | rien (R4 jusqu'à 17h45) | concordent |
+| 17h48, cassure de 8 365 | premier creux plus bas | rien : 8 365 est un niveau du jour, la règle n'utilise que ceux de la veille | la version « bornes du jour » (info) ne la prend pas non plus |
+
+Classement des versions d'information (règles 55, 63, 65, sans verdict) : zonestops +88, lente +83,
+présentée +75,5 (aimant, r1annonce, bornes, milieu identiques), versions R7 +4,5. Un seul jour : aucune
+conclusion (règle 29).
