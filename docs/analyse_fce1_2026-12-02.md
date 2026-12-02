@@ -26,3 +26,10 @@ depuis 8h35 sur très faible volume (5 à 16 lots par minute) ; dernier 8 228 ; 
 Version présentée : call de 8h33 toujours ouvert, **+6 brut** (stop 8 213,5, cible 8 240). Les versions base et filtrée
 prennent un call à la clôture 15m de 8h45 à 8 226 (cassure du pivot, stop 8 211), +2 brut. Aucune annonce de forte importance aujourd'hui
 (plan de 8h38) : pas d'exclusion de la règle 35.
+
+## Mise à jour à 8h58
+
+Le règlement de la veille (≈ 8 229) est dépassé à 8h47 (8 229 → 8 231) ; **plus haut 8 234,5 à 8h54** ; dernier 8 233.
+Bougie 15m de 8h45 : grande bougie verte (corps 7,5, volume 0,8 fois) ; RSI 61 ; prix au-dessus du VWAP (8 223,2).
+Version présentée : call de 8h33 ouvert, **+11 brut** (stop 8 213,5, cible 8 240, à 5,5 points) ; base et filtrée :
+call de 8h45, +7 brut. Prochaine étape : l'ouverture du cash à 9h00.
