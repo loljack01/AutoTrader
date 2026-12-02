@@ -1,0 +1,20 @@
+# Analyse du FCE1, mercredi 02/12/2026 (séance en cours)
+
+Lecture après coup, sans argent (règle 37). Données 1 minute en temps réel, double contrôle CONCORDE. Niveaux fixés le
+01/12 à 22h22 : 8 240-8 244 résistance (stops au-dessus de 8 244 et 8 250), 8 213-8 221 pivot (pas de zone de stops),
+8 197-8 203 support (stops sous 8 192 et 8 184), 8 171-8 178 support (stops sous 8 171,5 et 8 170), 8 331-8 343
+résistance. Équivalent cash : écart FCE1 − cash d'environ +10 mesuré le 01/12 (cash ≈ FCE1 − 10).
+
+## Jusqu'à 8h36
+
+Dernier cours du 01/12 à 22h00 : 8 227. Ouverture 8 226,5 ; plus haut 8 227 à 8h00 ; plus bas 8 215,5 à 8h19 ; dernier
+8 225,5. Séance calme dans le pivot 8 213-8 221 (volume 0,1 à 1 fois), marteau 15m de 8h15 (mèche basse 5), sortie
+par le haut à 8h32 (trou haussier 5m 8 221,5-8 224,5) ; prix au-dessus du VWAP (8 221,1).
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 8h33 | **ACHAT** | **8 222** | | rebond sur le pivot 8 213-8 221 (plus bas 8 215,5), ≈ 8 212 cash | 8h15 marteau | RSI 53, VWAP 8 221 | creux à 8 215,5 dans le pivot | peu échangé (8h-9h) ; stop 8,5, cible 18, rapport 2,1 ; prix venu de l'intérieur de la zone | ouvert, stop 8 213,5, cible 8 240 ; **+3,5 brut à 8h36** |
+
+Rejeu causal : le même call dans les versions minute, minute + R1, **minute + R1 + R4 (présentée)**, minute + R1 + R7c et
+les 13 versions d'information (dont les six des règles 63 et 65) ; aucun trade dans les versions base et filtrée.
+Annonces du jour non encore lues (plan de 8h38) : la règle 35 et F4 seront appliquées par le rejeu du soir.
