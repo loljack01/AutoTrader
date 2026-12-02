@@ -121,3 +121,12 @@ Séance « peu échangée » (règle 35).
 Rejeu (version minute + R1 + R4) : **aucun changement**, 3 trades, +75,5 net, aucune position ; aucun niveau fixé la
 veille entre 8 343 et 8 400, donc aucun signal possible dans ce range. Pistes de la règle 66 dans l'échantillon (non
 comptées) : stopzone +105, interieur +89, volsec +88, attente +82,5, cassestops et r1lente +75,5, plusieursmois +73,5.
+
+## Mise à jour à 19h22
+
+Données jusqu'à 19h22, double contrôle CONCORDE (VWAP 8 325,3). Dernier cours 8 366,5. Depuis 18h59 : range étroit
+8 360-8 368 (8 points), 332 lots en 30 minutes (0,1 fois la normale) ; bougie 15m de 19h00 en avalement haussier
+(8 361 → 8 365,5), doji à 19h15. Le prix repasse dans l'ancien support cassé 8 365-8 372 (devenu résistance), sous le
+sommet plat 8 388,5-8 391. Rejeu minute + R1 + R4 : inchangé, 3 trades, +75,5 net, aucune position (aucun niveau de
+la veille entre 8 343 et 8 400). Pistes de la règle 66 dans l'échantillon (non comptées) : stopzone +108,5,
+interieur +92,5, volsec +88, attente +86.
