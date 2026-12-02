@@ -24,5 +24,5 @@ Annonces du jour non encore lues (plan de 8h38) : la règle 35 et F4 seront appl
 Plus haut 8 229,5 à 8h41 (le règlement de la veille, 8 229, touché sans être dépassé franchement) ; range 8 224,5-8 229,5
 depuis 8h35 sur très faible volume (5 à 16 lots par minute) ; dernier 8 228 ; prix au-dessus du VWAP (8 221,8) ; RSI 15m 58.
 Version présentée : call de 8h33 toujours ouvert, **+6 brut** (stop 8 213,5, cible 8 240). Les versions base et filtrée
-prennent un call à la clôture 15m de 8h45 (rebond sur le pivot), +2 brut. Aucune annonce de forte importance aujourd'hui
+prennent un call à la clôture 15m de 8h45 à 8 226 (cassure du pivot, stop 8 211), +2 brut. Aucune annonce de forte importance aujourd'hui
 (plan de 8h38) : pas d'exclusion de la règle 35.
