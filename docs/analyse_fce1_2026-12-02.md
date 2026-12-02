@@ -81,3 +81,25 @@ entre 8 244 et 8 331.
 Plateau serré de 8 306,5 à 8 313 depuis 12h00 (plus haut du jour 8 313 à 12h11, deux fois touché), volume faible (0,5 à
 0,8 fois) ; dernier 8 310,5. RSI 15m 80-81 ; VWAP 8 280,1, à 30 points sous le prix. Aucune nouvelle entrée ; call de 9h01
 ouvert à **+51,5 brut** (cible 8 331 à 20,5 points, stop 8 238).
+
+## Mise à jour à 17h34
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 12h00-14h00 | 8 306,5 → 8 331 | +24,5 | montée lente, volume 0,5 à 1,2 fois, RSI 80-85 ; cible 8 331 atteinte à 14h00 |
+| 14h00-15h01 | 8 331 → 8 346,5 | +15,5 | entrée dans la résistance 8 331-8 343 ; ADP à 14h15 sans réaction marquée |
+| 15h01-15h27 | 8 346,5 → **8 333,5** | −13 | avalement baissier 15m de 15h00, étoile filante de 15h15 ; repli sur le haut de 8 331-8 343 |
+| 15h27-17h07 | 8 333,5 → **8 389** | +55,5 | ouverture américaine : grandes bougies vertes 15h30 et 15h45 (volume 1,7 et 2 fois), trous haussiers 8 340,5-8 354 et 8 355,5-8 370,5 |
+| 17h07-17h34 | 8 389 → 8 372 → 8 374,5 | | fixing : avalement baissier 15m de 17h15 (volume 3 fois), étoile filante de 17h30 ; 501 lots à 17h34 |
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Lecture à l'entrée | Résultat |
+|---|---|---|---|---|---|---|
+| 14h00 | **VENTE** | **8 331** | | cible (bas de 8 331-8 343) | | ✅ +72 brut, **+71 net** |
+| 14h04, 14h28 | *écartés (R1)* | | *8 330,5* | rejet de 8 331-8 343 | contre la hausse de la dernière heure | non pris ; le marché est monté à 8 346,5 |
+| 15h01 | **ACHAT** | **8 345** | | rebond sur 8 331-8 343 (plus bas 8 335,5) | stop 11,5, cible 55 (8 400), rapport 4,8 | |
+| 15h27 | **VENTE** | **8 333,5** | | stop (au ras du creux du repli) | | ❌ −11,5 brut, **−12,5 net** |
+| 15h38 | *écarté (règle 35)* | *≈ 8 340* | | rebond sur 8 331-8 343 | ouverture américaine 15h30-15h45 | non pris ; +49 jusqu'à 8 389 |
+| 15h45-17h34 | aucune entrée | | | aucun niveau de la veille au-dessus de 8 343 (seule la zone de plusieurs mois 8 400-8 420) | | R4 17h15-17h45 |
+
+Rejeu causal à 17h34 : **minute + R1 + R4 (présentée) : 3 trades, 2 gagnants, +75,5 net**, aucune position. Base +58 ;
+filtrée +65. Perdant de 15h01 ajouté au journal (règle 60).
