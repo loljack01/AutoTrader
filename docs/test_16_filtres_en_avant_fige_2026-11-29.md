@@ -160,3 +160,9 @@ et après chaque annonce de forte importance (`--annonces`), la minute de 9h00 r
 du suivi (01/12/2026), avant l'enregistrement de toute séance : le suivi n'est pas relancé. `--avant-d3` reproduit
 l'ancien outil ; `--suivi` le refuse. Pour la version filtrée, F4 (15 minutes avant une annonce) est désormais inclus
 dans cette exclusion plus large.
+
+## Amendement 10 (02/12/2026, règle 65) : trois versions d'information de plus dès le 02/12
+
+Sur décision de l'utilisateur (limite levée), `minute_r1_r4_bornes` (bornes du jour), `minute_r1_r4_zonestops` (pas
+d'entrée en zone de stops écrite la veille) et `minute_r1_r4_milieu` (pas d'entrée au milieu du range du jour) sont
+ajoutées aux versions d'information à partir du 02/12/2026. Les six versions jugées et leurs critères ne changent pas.

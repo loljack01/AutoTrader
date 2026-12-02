@@ -553,3 +553,16 @@
       borne au VWAP, côté d'où vient le prix) ; aucune décision n'en dépend. Le journal des perdants a deux colonnes
       de plus : `lisible_avant_entree` (cette ligne du rejeu) et `connu_apres` (ce qu'on n'a su qu'après l'entrée) ;
       les lignes antérieures au 01/12 les laissent vides.
+65. **Trois versions d'information de plus nées des erreurs du 01/12 (décision de l'utilisateur, mercredi 02/12/2026 à
+    6h, « Lève », en réponse à la proposition A, B, C et à ses réglages par défaut ; limite de la règle 29 levée)** :
+    ajoutées à la version présentée minute + R1 + R4, sans verdict, sans changer le test 16, calculées seulement à
+    partir de la séance du 02/12/2026 :
+    - **bornes (A)** : en plus des niveaux de la veille, les sommets et creux égaux à 2 points près formés depuis 8h00
+      (pivots 15 minutes confirmés par deux bougies finies de chaque côté, égalité avec les voisines permise) servent
+      de zones, avec la même mécanique d'entrée (rejet, rebond, cassure), de stop et de cible ;
+    - **zonestops (B)** : aucune entrée dont le prix est dans une zone de stops écrite la veille dans
+      `data/niveaux_cles.csv` (bornes = plus petit et plus grand prix cités après « ZONE DE STOPS PROBABLE ») ;
+    - **milieu (C)** : aucune entrée sur une borne dont le centre est dans la bande centrale de 30 % du range formé
+      depuis 8h00 (|centre de la borne − milieu du range| ≤ 15 % de la largeur), quand ce range fait au moins 20 points.
+    Labels du suivi : `minute_r1_r4_bornes`, `minute_r1_r4_zonestops`, `minute_r1_r4_milieu` (registre, ligne 80).
+    La règle 37 (jamais un niveau découvert pendant la séance) reste celle de la version présentée et des tableaux.

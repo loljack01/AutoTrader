@@ -165,6 +165,11 @@ Défauts encore ouverts de l'outil de rejeu (revue du 01/12, correctifs d'outill
 limite) : D2 (libellé d'une clôture exactement sur un niveau à un seul prix), D3 (exclusions de la règle 35 non
 appliquées par le rejeu), D4 (journal : colonnes « lisible avant l'entrée » et « connu après »).
 
+**Mise à jour du 02/12 (règle 65)** : les erreurs du 01/12 lues sur les graphiques (bornes du jour, achat en zone de
+stops, entrée au milieu du range) sont en suivi d'information depuis le 02/12, avec la limite levée ; elles ne sont plus
+des candidats du 6/12. Le 6/12 reste à décider : le test de décembre, et la question de savoir si les levées de limite
+des règles 63 et 65 en tiennent lieu.
+
 ## Autres points de l'ordre du jour du 6/12
 
 - **Audit critique du 29/11** (`docs/audit_strategies_2026-11-29.md`) : swing jamais exécuté en réel (0 sur 5)

@@ -103,6 +103,11 @@ D3_MIN = 15
 # verdict, ajoutees a minute + R1 + R4 et calculees seulement pour les seances a partir du 02/12/2026 :
 # aimant (D1), lente (D2) et r1annonce (D3). Parametres fixes le 01/12 avant toute donnee en avant.
 CAND_START, AIMANT_N, LENTE_MIN, ANNONCE_MIN = "2026-12-02", 4, 5, 60
+# Regle 65 (decision de l'utilisateur du 02/12/2026, « Leve », limite levee) : trois versions d'information de plus,
+# ajoutees a minute + R1 + R4, des la seance du 02/12/2026 : bornes (A : sommets et creux egaux a EGAL_PTS pres formes
+# depuis 8h00, pivots 15m confirmes), zonestops (B : pas d'entree dans une zone de stops ecrite la veille) et milieu
+# (C : pas d'entree sur une borne situee dans la bande centrale de MILIEU_FRAC du range du jour, range >= MILIEU_MIN).
+EGAL_PTS, MILIEU_FRAC, MILIEU_MIN = 2.0, 0.30, 20.0
 ROOT = Path(__file__).resolve().parent.parent
 SUIVI = ROOT / "data" / "suivi_test16_filtres.csv"
 
@@ -138,6 +143,49 @@ def zones_for(day):
     return zday, clean(multi), pivots
 
 
+def stop_zones_for(day):
+    """Regle 65 (B) : zones de stops probables ecrites la veille pour la seance (texte apres « ZONE DE STOPS »)."""
+    out = []
+    for r in csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")):
+        if r["symbole"] != "FCE1!" or r["date_seance"] != day or r["horizon"] != "jour":
+            continue
+        fixe = r.get("fixe_le", "").replace("h", ":")
+        if fixe and fixe >= f"{day} 08:00":
+            continue
+        txt = r["raison"]
+        k = txt.find("ZONE DE STOPS")
+        if k < 0:
+            continue
+        part = txt[k:].split("stops des")[0]
+        nums = [float(x.replace(",", ".")) for x in re.findall(r"(\d{4}(?:[.,]\d+)?)", part)]
+        if not nums:
+            continue
+        lo_, hi_ = min(nums), max(nums)
+        if lo_ == hi_:
+            lo_, hi_ = (lo_ - 3, lo_) if "sous" in part else (lo_, lo_ + 3)
+        out.append((lo_, hi_))
+    return out
+
+
+def day_bornes(b15):
+    """Regle 65 (A) : sommets et creux egaux (a EGAL_PTS pres) des pivots 15m confirmes de la seance (2 bougies
+    finies de chaque cote, egalite permise avec les voisines) ; zones (min, max) de chaque paire."""
+    lows, highs = [], []
+    for j in range(2, len(b15) - 2):
+        l, h = b15[j][2], b15[j][1]
+        if l <= min(b15[j - 1][2], b15[j - 2][2]) and l <= min(b15[j + 1][2], b15[j + 2][2]):
+            lows.append(l)
+        if h >= max(b15[j - 1][1], b15[j - 2][1]) and h >= max(b15[j + 1][1], b15[j + 2][1]):
+            highs.append(h)
+    zs = set()
+    for pts in (lows, highs):
+        for a in range(len(pts)):
+            for b in range(a + 1, len(pts)):
+                if abs(pts[a] - pts[b]) <= EGAL_PTS:
+                    zs.add((min(pts[a], pts[b]), max(pts[a], pts[b])))
+    return sorted(zs)
+
+
 def target(side, entry, zones):
     if side == "call":
         cands = []
@@ -168,7 +216,8 @@ def swings(b15):
     return lows, highs
 
 
-def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None, cand=None):
+def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None, cand=None,
+             szones=()):
     pos, trades, prev_close, bar, events, b15, win, closes = None, [], None, [], [], [], [], []
     pv, vv = 0.0, 0.0  # VWAP since 8h00 (affichage D4 seulement, aucune decision)
     day_highs, day_lows = [], []
@@ -227,7 +276,10 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 for a in annonces:
                     if abs(cm3 - (int(a[:2]) * 60 + int(a[3:]))) <= D3_MIN:
                         excl = f"regle 35 (annonce a {a}, 15 minutes avant et apres)"
-        for lo, hi in zday:
+        zuse = zday
+        if cand == "bornes":
+            zuse = sorted(set(zday) | set(day_bornes(b15)))
+        for lo, hi in zuse:
             if h >= lo and c < lo and (not minute or (pc is not None and pc >= lo)) and (not D1 or o_ <= hi):
                 cands.append(("put", h + MARGIN, f"rejet de {lo:g}-{hi:g} (plus haut {h:g})", "ret", (lo, hi)))
             if l <= hi and c > hi and (not minute or (pc is not None and pc <= hi)) and (not D1 or o_ >= lo):
@@ -273,6 +325,24 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : R4 fixing 17h15-17h45")
             events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque par R4 (fixing 17h15-17h45)"))
             continue
+        if cand in ("zonestops", "milieu") and cands:
+            kept = []
+            for cd in cands:
+                lo_, hi_ = cd[4]
+                why_ = None
+                if cand == "zonestops" and any(a <= c <= b for a, b in szones):
+                    why_ = "entree dans une zone de stops ecrite la veille"
+                if cand == "milieu" and len(day_highs) > 1:
+                    H, L = max(day_highs[:-1]), min(day_lows[:-1])
+                    if H - L >= MILIEU_MIN and abs((lo_ + hi_) / 2 - (H + L) / 2) <= MILIEU_FRAC / 2 * (H - L):
+                        why_ = f"borne au milieu du range du jour ({L:g}-{H:g})"
+                if why_:
+                    if verbose:
+                        print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : {why_}")
+                    events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque : {why_}"))
+                    continue
+                kept.append(cd)
+            cands = kept
         if cand == "aimant" and cands:
             # regle 63, D1 : plus d'entree sur une borne deja franchie AIMANT_N fois dans la seance (clotures
             # passees d'un cote a l'autre de la zone, les clotures dans la zone ne comptent pas)
@@ -338,7 +408,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 continue
             sig = ok[-1]
         side, stop, why, kind, _ = sig
-        tgt = target(side, c, zday)
+        tgt = target(side, c, zuse)
         src = "jour"
         if tgt is None:
             tgt, src = target(side, c, zmulti), "plusieurs mois"
@@ -413,10 +483,13 @@ def main():
         t, _ = simulate(d, zday, zmulti, pivots, False, annonces, False, minute=True, r1=True, r4=r4_, r7=r7_)
         info.append((f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}", f"Minute+R1{'+R4' if r4_ else ''}+{r7_}", t))
     if day >= CAND_START:
-        for cd_, lab_ in (("aimant", "borne aimant, D1"), ("lente", "cassure lente, D2"), ("r1annonce", "R1 leve apres annonce, D3")):
-            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, False, minute=True, r1=True, r4=True, cand=cd_)
-            info.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_}, regle 63)", t))
-    print("VERSIONS D'INFORMATION (regles 55 et 63, sans verdict)")
+        szones = stop_zones_for(day)
+        for cd_, lab_ in (("aimant", "borne aimant, D1, regle 63"), ("lente", "cassure lente, D2, regle 63"),
+                          ("r1annonce", "R1 leve apres annonce, D3, regle 63"), ("bornes", "bornes du jour, A, regle 65"),
+                          ("zonestops", "pas d'entree en zone de stops, B, regle 65"), ("milieu", "pas d'entree au milieu du range, C, regle 65")):
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, False, minute=True, r1=True, r4=True, cand=cd_, szones=szones)
+            info.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
+    print("VERSIONS D'INFORMATION (regles 55, 63 et 65, sans verdict)")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
