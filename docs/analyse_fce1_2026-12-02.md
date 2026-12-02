@@ -33,3 +33,17 @@ Le règlement de la veille (≈ 8 229) est dépassé à 8h47 (8 229 → 8 231) ;
 Bougie 15m de 8h45 : grande bougie verte (corps 7,5, volume 0,8 fois) ; RSI 61 ; prix au-dessus du VWAP (8 223,2).
 Version présentée : call de 8h33 ouvert, **+11 brut** (stop 8 213,5, cible 8 240, à 5,5 points) ; base et filtrée :
 call de 8h45, +7 brut. Prochaine étape : l'ouverture du cash à 9h00.
+
+## Mise à jour à 9h05
+
+**Impulsion haussière à l'ouverture du cash** : 8 233 à 8h58 → 8 242,5 (8h59, 215 lots) → 8 259 (9h00, 800 lots) →
+**plus haut 8 283 à 9h02**, puis repli à 8 263 ; dernier 8 264. Trous de cotation haussiers 5m 8 234,5-8 242 (8h55) et
+8 245,5-8 263,5 (9h00) ; la résistance 8 240-8 244 et sa zone de stops 8 244-8 250 sont traversées sans pause. Bougie
+15m de 9h00 en cours : volume 10 fois, mèche haute de 19 points ; RSI 74 ; VWAP 8 250,9. Cause non vérifiée.
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Lecture à l'entrée | Résultat |
+|---|---|---|---|---|---|---|
+| 8h59 | **VENTE** | **8 240** | | cible (bas de la résistance 8 240-8 244) | | ✅ +18 brut, **+17 net** |
+| 9h01 *(9h00)* | **ACHAT** | **8 259** | | cassure de 8 240-8 244 (≈ 8 249 cash) | stop 21, cible 72 (8 331), rapport 3,4 ; prix venu du bas ; VWAP à 3,4 points de la borne | ouvert, stop 8 238 ; **+5 brut à 9h05** (plus haut 8 283) |
+
+Version présentée : 1 gagnant (+17 net) et 1 call ouvert (+5 brut). Base et filtrée : call de 8h45 à la cible 8 240, +13 net.
