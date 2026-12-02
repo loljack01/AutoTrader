@@ -103,3 +103,21 @@ ouvert à **+51,5 brut** (cible 8 331 à 20,5 points, stop 8 238).
 
 Rejeu causal à 17h34 : **minute + R1 + R4 (présentée) : 3 trades, 2 gagnants, +75,5 net**, aucune position. Base +58 ;
 filtrée +65. Perdant de 15h01 ajouté au journal (règle 60).
+
+## Mise à jour à 18h59
+
+Données 1 minute jusqu'à 18h59, double contrôle CONCORDE (plus haut 8 389 à 17h07, plus bas 8 215,5 à 8h19, VWAP
+8 325,0). Dernier cours 8 363.
+
+| Heure | De → à | Ce qui s'est passé |
+|---|---|---|
+| 17h48-18h13 | 8 365 → 8 353,5 | cassure de 8 365 (creux de 16h35), deux bougies 15m rouges sur 0,4 fois le volume |
+| 18h13-18h59 | 8 353,5 → 8 365 → 8 363 | reprise lente, bougies vertes 18h15 et 18h30, marteau 18h45 ; 864 lots en 50 minutes (0,2 fois) |
+
+Le creux de 18h13 (8 353,5) reste au-dessus de la zone 8 343-8 350 et dans le déséquilibre haussier de 15h30
+(8 340,5-8 354) : la tendance du jour tient (prix au-dessus de la moyenne exponentielle 20 en 15 minutes, 8 354,1).
+Séance « peu échangée » (règle 35).
+
+Rejeu (version minute + R1 + R4) : **aucun changement**, 3 trades, +75,5 net, aucune position ; aucun niveau fixé la
+veille entre 8 343 et 8 400, donc aucun signal possible dans ce range. Pistes de la règle 66 dans l'échantillon (non
+comptées) : stopzone +105, interieur +89, volsec +88, attente +82,5, cassestops et r1lente +75,5, plusieursmois +73,5.
