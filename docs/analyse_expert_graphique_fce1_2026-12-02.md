@@ -531,3 +531,20 @@ serait nécessaire.
 
 La piste 1 rejoint l'idée du stop « hors zone » de la partie 6 (piste 1). La version zonestops (règle 65 B)
 couvre déjà le cas 4 de la synthèse et reste en suivi, sans verdict.
+
+## 10. Pistes mises en place (règle 66, décision de l'utilisateur du 02/12 au soir)
+
+Limite levée : les sept pistes calculables sont des versions d'information du rejeu, suivies en avant dès le 03/12
+(`minute_r1_r4_stopzone`, `cassestops`, `volsec`, `interieur`, `attente`, `plusieursmois`, `r1lente`) ; la prudence au
+fixing reste une lecture (skill). Résultat du 02/12, **dans l'échantillon** (les pistes viennent de cette séance :
+flatteur, non compté, non enregistré), données jusqu'à 18h08, positions ouvertes évaluées à 8 360,5 :
+
+| Version | Trades | Net | Différence avec la présentée (+75,5) |
+|---|---|---|---|
+| stopzone | 3 | +102,5 | call 15h01 gardé (stop 8 329 au lieu de 8 333,5), ouvert, +14,5 |
+| volsec | 2 | +88 | calls 15h01 et 15h07 bloqués (volume 47 et 50 contre 36 et 42 lots par minute) |
+| interieur | 4 | +86,5 | put 14h28 pris (−15,5) car il n'est plus soumis à R1 ; call 15h07 gardé, ouvert, +14 |
+| attente | 4 | +80 | même perte de 15h01, puis call 15h46 à 8 355 (signal de 15h38), ouvert, +4,5 |
+| cassestops | 3 | +75,5 | même résultat : 8 350 est passé en deux minutes (clôtures 8 349,5 à 15h43, 8 352,5 à 15h44, 8 355 à 15h45), jamais de ≤ 8 350 à ≥ 8 353 en une minute, et dans la plage exclue 15h30-15h45 |
+| r1lente | 3 | +75,5 | la cassure lente de 15h41 est bloquée par la règle 35 |
+| plusieursmois | 4 | +73,5 | le call de 8h33 sort à 8 230 (zone 8 200-8 230) puis un second call jusqu'à 8 240 |

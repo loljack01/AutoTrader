@@ -166,3 +166,11 @@ dans cette exclusion plus large.
 Sur décision de l'utilisateur (limite levée), `minute_r1_r4_bornes` (bornes du jour), `minute_r1_r4_zonestops` (pas
 d'entrée en zone de stops écrite la veille) et `minute_r1_r4_milieu` (pas d'entrée au milieu du range du jour) sont
 ajoutées aux versions d'information à partir du 02/12/2026. Les six versions jugées et leurs critères ne changent pas.
+
+## Amendement 11 (02/12/2026, règle 66) : sept versions d'information de plus dès le 03/12
+
+Sur décision de l'utilisateur (limite levée), `minute_r1_r4_stopzone`, `minute_r1_r4_cassestops`,
+`minute_r1_r4_volsec`, `minute_r1_r4_interieur`, `minute_r1_r4_attente`, `minute_r1_r4_plusieursmois` et
+`minute_r1_r4_r1lente` (pistes de l'analyste du 02/12) sont ajoutées aux versions d'information à partir du 03/12/2026.
+La séance du 02/12, d'où viennent les pistes, n'est pas comptée (`--pistes` l'affiche à part). Les six versions jugées et
+leurs critères ne changent pas.

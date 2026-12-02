@@ -170,6 +170,10 @@ stops, entrée au milieu du range) sont en suivi d'information depuis le 02/12, 
 des candidats du 6/12. Le 6/12 reste à décider : le test de décembre, et la question de savoir si les levées de limite
 des règles 63 et 65 en tiennent lieu.
 
+**Mise à jour du 02/12 au soir (règle 66)** : limite levée par l'utilisateur pour les sept pistes de l'analyste du 02/12
+(versions d'information suivies dès le 03/12). À trancher le 6/12 : les levées des règles 63, 65 et 66 comptent-elles
+comme le test de décembre ?
+
 ## Autres points de l'ordre du jour du 6/12
 
 - **Audit critique du 29/11** (`docs/audit_strategies_2026-11-29.md`) : swing jamais exécuté en réel (0 sur 5)

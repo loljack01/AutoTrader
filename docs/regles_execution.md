@@ -566,3 +566,27 @@
       depuis 8h00 (|centre de la borne − milieu du range| ≤ 15 % de la largeur), quand ce range fait au moins 20 points.
     Labels du suivi : `minute_r1_r4_bornes`, `minute_r1_r4_zonestops`, `minute_r1_r4_milieu` (registre, ligne 80).
     La règle 37 (jamais un niveau découvert pendant la séance) reste celle de la version présentée et des tableaux.
+66. **Sept versions d'information de plus, nées de l'analyse graphique du 02/12 (décision de l'utilisateur, mercredi
+    02/12/2026 vers 18h40, « Lève la règle et mets à jour toutes les pistes », puis « Info en suivi » et « Dès le 03/12 » ;
+    limite de la règle 29 levée)** : ajoutées à la version présentée minute + R1 + R4, sans verdict, sans changer le
+    test 16, comptées seulement à partir de la séance du 03/12/2026. Les pistes viennent de la séance du 02/12 : leur
+    résultat ce jour-là est montré à part, « dans l'échantillon », et n'est pas enregistré. Réglages fixés le 02/12 au
+    soir avant toute donnée en avant :
+    - **stopzone** : le stop d'un rebond ou d'un rejet est placé 2 points au-delà de toute la zone (ou au-delà de
+      l'extrême de la fenêtre s'il est plus loin), au lieu de 2 points au-delà de l'extrême seul ;
+    - **cassestops** : une zone de stops écrite la veille devient aussi un niveau de cassure, dans le sens des stops
+      (stops des vendeurs : cassure vers le haut ; des acheteurs : vers le bas), avec la mécanique d'une cassure
+      (clôture à 3 points au-delà, stop 2 points de l'autre côté de la zone de stops) ;
+    - **volsec** : un rebond ou un rejet n'est pris que si le volume sèche : moyenne des 5 minutes avant la minute du
+      signal inférieure à 0,8 fois celle des 30 minutes précédentes (au moins 10) ; cassures non concernées ;
+    - **interieur** : un rebond ou un rejet dont la fenêtre de 15 minutes a ouvert dans la zone est traité comme une
+      cassure (stop 2 points de l'autre côté de la zone ; R1 ne s'applique plus, comme pour toute cassure) ;
+    - **attente** : un signal bloqué par une exclusion de la règle 35 est pris à la première minute permise, au plus
+      15 minutes après le dernier blocage, si le prix est encore du bon côté de la zone et du stop ;
+    - **plusieursmois** : les zones de plusieurs mois servent aussi de niveaux d'entrée, pas seulement de cibles ;
+    - **r1lente** : la cassure lente de la règle 63 est soumise à R1 (pas contre le mouvement des 60 dernières minutes).
+    La piste « prudence au fixing après un sommet plat » reste une lecture (R4 bloque déjà les entrées de 17h15 à
+    17h45) : elle est ajoutée à la revue de séance de la skill, sans version. Labels du suivi : `minute_r1_r4_stopzone`,
+    `minute_r1_r4_cassestops`, `minute_r1_r4_volsec`, `minute_r1_r4_interieur`, `minute_r1_r4_attente`,
+    `minute_r1_r4_plusieursmois`, `minute_r1_r4_r1lente` (registre, ligne 81). Le résultat présenté et les tableaux ne
+    changent pas.

@@ -51,7 +51,7 @@ depuis le 1m (écart attendu : 0).
    cause (annonce, actualité) que si elle est vérifiée ; sinon écrire « cause non vérifiée ».
 2. **Figures et structure** : bornes testées (combien de fois, quand), double sommet ou creux, triangle
    et son objectif (constat après coup), balayages de liquidité, cassures et changements de
-   structure, trous de cotation, dernière bougie opposée avant l'impulsion, volumes.
+   structure, trous de cotation, dernière bougie opposée avant l'impulsion, volumes. Après 17h, signaler un **sommet (ou creux) plat touché plusieurs fois avant le fixing** suivi d'une bougie 15m opposée à fort volume (règle 66, lecture seulement : R4 bloque déjà les entrées 17h15-17h45).
 3. **Le tableau** (format ci-dessous).
 4. **Bilan** : trades clos brut et net, trades ouverts, ce qui a marché, ce qui a échoué, limites.
 5. **Stratégies réelles** en une ligne : swing (seul argent réel), principale sans argent (le bilan de
@@ -108,7 +108,7 @@ depuis le 1m (écart attendu : 0).
   pour comparaison base (15 minutes), filtrée (F1, F4), minute (décision à chaque minute), minute + R1 (sans
   retournement contre la dernière heure) et minute + R1 + R7c (sans cassure au premier passage près de
   l'extrême du jour, règle 54). Le rejeu enregistre aussi sept versions d'information sans verdict
-  (règle 55), plus six à partir du 02/12 (règle 63 : aimant, lente, r1annonce ; règle 65 : bornes, zonestops, milieu) : les citer seulement dans un classement, jamais comme résultat. Ne jamais changer un filtre pendant le suivi.
+  (règle 55), plus six à partir du 02/12 (règle 63 : aimant, lente, r1annonce ; règle 65 : bornes, zonestops, milieu) et sept à partir du 03/12 (règle 66 : stopzone, cassestops, volsec, interieur, attente, plusieursmois, r1lente ; `--detail` affiche leurs trades) : les citer seulement dans un classement, jamais comme résultat. Ne jamais changer un filtre pendant le suivi.
 - Depuis le 30/11, une tâche programmée fait ce rejeu chaque soir à 22h20 avec `--suivi` et enregistre les niveaux
   de la séance suivante (règle 59) : vérifier la date dans `data/suivi_test16_filtres.csv` (suivi reparti le 01/12/2026 après la correction D1, règle 61 : un retournement doit arriver du bon côté de la zone ; `--avant-d1` reproduit l'ancienne détection) avant de relancer
   `--suivi` à la main (il refuse une date déjà présente).
