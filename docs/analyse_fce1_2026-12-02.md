@@ -64,3 +64,14 @@ avalement haussier. RSI 74-79 depuis 9h15 (surachat) ; VWAP 8 273,2 ; volume en 
 
 Version présentée : 1 gagnant (+17 net) et le call de 9h01 ouvert (+34,5 brut). Base et filtrée : +13 net et un call
 ouvert (+15,5). Annonce à 11h00 : chômage de la zone euro (importance moyenne).
+
+## Mise à jour à 12h06
+
+Après 8 300,5 (10h18) : creux **8 282 à 10h53** (marteau 15m de 10h45, au-dessus du VWAP), puis nouvelle montée en
+escalier : 8 297,5 (11h15), 8 304 (11h30), **plus haut 8 311,5 à 12h02**. Dernier 8 307,5. 8 300 franchi à 11h40 sans
+recul. Bougie 15m de 12h00 en cours : doji, étoile filante, volume 0,4 fois. RSI 15m 74 à 80 depuis 9h15 (surachat
+prolongé) ; VWAP 8 278,8 ; volume 0,8 à 1,1 fois. Chômage de la zone euro à 11h00 : pas de réaction visible.
+
+Version présentée : +17 net clos ; call de 9h01 à 8 259 ouvert, **+48,5 brut** (stop 8 238, cible 8 331 à 23,5 points).
+Base et filtrée : +13 net clos et call de 9h15 ouvert (+29,5 brut). Aucune nouvelle entrée : aucun niveau de la veille
+entre 8 244 et 8 331.
