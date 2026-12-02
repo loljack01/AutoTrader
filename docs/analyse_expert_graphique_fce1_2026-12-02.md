@@ -235,7 +235,7 @@ Version présentée (minute + R1 + R4) : **3 trades, 2 gagnants, +75,5 net.**
 
 ### Pistes (candidats pour le dimanche, non testés)
 
-Rappel règle 29 : le test de décembre est le test 16. Tout calcul d'une de ces pistes demande une levée
+Rappel règle 29 : le test de décembre reste à choisir le dimanche 6/12 (le test 16 a été décidé en novembre). Tout calcul d'une de ces pistes demande une levée
 explicite de la limite par l'utilisateur.
 
 1. **Stop au-delà de toute la zone et du dernier creux visible**, et non 2 points sous l'extrême de la bougie
