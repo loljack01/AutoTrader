@@ -91,3 +91,23 @@ Rejeu officiel : le **put de 10h20 à 8 383 est stoppé à 10h32 à 8 395,5, −
 Avec la carte de un an comme niveaux d'entrée (lecture hors suivi) : le put de 10h20 n'est pas pris (cible 8 380 à
 3 points) et un call à 10h33 à 8 394 (rebond sur 8 387-8 393,5), stop 8 380,5, cible 8 400, est ouvert ; 4 trades,
 +13 net.
+
+## Mise à jour à 11h54
+
+Données jusqu'à 11h54, double contrôle CONCORDE (VWAP 8 379,1). Plus haut du jour **8 399 à 11h30**, dernier 8 377,5.
+
+| Heure | De → à | Ce qui s'est passé |
+|---|---|---|
+| 10h36-11h01 | 8 397 → 8 368 | grande bougie rouge 15m de 10h45 : le passage au-dessus du triple sommet échoue |
+| 11h01-11h30 | 8 368 → 8 399 | nouvelle montée, plus haut du jour, 1 point sous 8 400 |
+| 11h30-11h54 | 8 399 → 8 375 | avalement baissier 15m de 11h30, trou de cotation baissier 8 383-8 385,5 |
+
+Figure : deux sommets 8 397 (10h36) et 8 399 (11h30) juste sous 8 400 (zone de plusieurs mois 8 400-8 420) ; le triple
+sommet 8 387-8 393,5 devient un range de 30 points (8 368-8 399) avec des faux passages des deux côtés.
+
+Rejeu officiel : call 9h07 +14 ; put 10h20 −13,5 ; **put 11h16 à 8 386 stoppé à 8 391 à 11h19, −6** (ajouté au journal :
+« clôture à peine au-delà du bord, stop court ») ; **put 11h38 à 8 386,5, stop 8 401, cible 8 371, ouvert à +8**. Total
++2,5 net (dont l'ouvert). Base et filtrée +31, minute +17.
+
+Avec la carte de un an comme niveaux d'entrée (hors suivi) : 6 trades, 0 net (le call de 10h33 est stoppé −14,5 ; le put
+de 11h38 sort à la cible 8 380, +5,5).
