@@ -46,3 +46,12 @@ de la version présentée, niveaux d'entrée seulement dans la version d'informa
 rejeu dès le 04/12 (fixées après l'ouverture du 03/12 : pas de lecture du futur aujourd'hui, rejeu du 03/12 inchangé) :
 8 505-8 530, 8 464,5-8 490, 8 419,5-8 441, **8 360-8 380 (congestion de juin-juillet)**, 8 311-8 333, 8 297-8 308,5,
 8 265,5-8 285,5, 8 240-8 248, 8 128,5-8 139. Confirmées par juin-juillet : 8 343-8 349, 8 387-8 393,5, 8 400-8 420.
+
+## Niveaux sur un an ajoutés (demande de l'utilisateur, « les niveaux sur 1 an »)
+
+Bougies journalières du 01/12/2025 au 02/12/2026 (cache). Neuf zones de plus en horizon « plusieurs mois », en vigueur
+dès le 04/12 : 8 700,5-8 722, 8 655-8 671,5 (double sommet de février et sommets d'août), 8 166,5-8 190,5, 8 068-8 090,5,
+8 004,5-8 033 (remplace le point 8 017,5), 7 862,5-7 866,5, 7 744-7 765,5, 7 678,5 et 7 641. Carte : 30 zones de 7 509,5 à
+8 768,5. Aucun cours au-dessus de 8 768,5 sur un an ni sur toute l'historique du cache (FCE1! depuis 2007, CAC cash
+depuis 2011 : plus haut 8 755,03 le 07/08/2026) : le niveau au-dessus de 8 800 signalé par l'utilisateur n'est pas
+dans ces données.

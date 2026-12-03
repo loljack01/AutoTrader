@@ -171,3 +171,12 @@ date_seance,symbole,horizon,niveau,role,importance,raison,fixe_le
 2026-12-03,FCE1!,plusieurs mois,8275.0,support,forte,"zone 8265.5-8285.5 (6 mois) : creux de juillet 8265.5 (09/07), 8269 (13/07), 8276.5 (14/07), 8277 (16/07), 8280 (24/07), 8285.5 (10/07) et creux 8282 (02/12)",2026-12-03 09h16
 2026-12-03,FCE1!,plusieurs mois,8244.0,support,moyenne,"zone 8240-8248 (6 mois) : creux 8240 (08/07), sommets 8248 (02/06) et 8244.5 (10/06), plus haut 8243.5 du 01/12 casse le 02/12",2026-12-03 09h16
 2026-12-03,FCE1!,plusieurs mois,8134.0,support,forte,"zone 8128.5-8139 (6 mois) : creux 8128.5 (11/06), 8133 (04/06), 8135.5 (03/06), 8139 (09/06), 8132 (09/09) et 8138.5 (18/11)",2026-12-03 09h16
+2026-12-03,FCE1!,plusieurs mois,8711.0,resistance,moyenne,"zone 8700.5-8722 (1 an) : sommets 8717 (04/08) et 8722 (05/08), creux 8700.5 (10/08) et 8706 (11/08), sous le plus haut annuel 8768.5 (07/08)",2026-12-03 09h20
+2026-12-03,FCE1!,plusieurs mois,8663.0,resistance,forte,"zone 8655-8671.5 (1 an) : double sommet 8656 (26/02) et 8663 (27/02), sommets 8655 (03/08), 8671.5 (14/08) et 8663 (17/08)",2026-12-03 09h20
+2026-12-03,FCE1!,plusieurs mois,8178.0,pivot,forte,"zone 8166.5-8190.5 (1 an) : sommets 8170.5 (05/12/2025), 8189 (19/12/2025), 8190.5 (23/09), creux 8166.5 (13/04) et 8171.5 (01/12)",2026-12-03 09h20
+2026-12-03,FCE1!,plusieurs mois,8079.0,support,moyenne,"zone 8068-8090.5 (1 an) : sommets 8068 (18/03) et 8082.5 (14/05), creux 8090.5 (24/12/2025) et 8089 (08/06)",2026-12-03 09h20
+2026-12-03,FCE1!,plusieurs mois,8019.0,support,tres forte,"zone 8004.5-8033 (1 an) : creux 8004.5 (11/12/2025), 8011 (20/01), creux egaux 8033 (28/01 et 02/02), 8035 (15/09) et 8035 (19/11) ; chiffre rond 8000",2026-12-03 09h20
+2026-12-03,FCE1!,plusieurs mois,7864.0,support,moyenne,zone 7862.5-7866.5 (1 an) : creux egaux 7862.5 (04/05) et 7866.5 (20/11),2026-12-03 09h20
+2026-12-03,FCE1!,plusieurs mois,7755.0,support,moyenne,"zone 7744-7765.5 (1 an) : creux 7764 (09/03), 7744 (23/10) et 7765.5 (09/10)",2026-12-03 09h20
+2026-12-03,FCE1!,plusieurs mois,7678.5,support,forte,plus bas des 6 derniers mois (08/10/2026),2026-12-03 09h20
+2026-12-03,FCE1!,plusieurs mois,7641.0,support,moyenne,"creux du 27/03/2026, rebond apres le plus bas annuel 7509.5 (23/03)",2026-12-03 09h20
