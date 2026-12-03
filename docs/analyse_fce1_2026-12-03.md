@@ -13,3 +13,21 @@ sous 8 353 touchée de 0,5 point), puis retour dans le support. Volume faible (s
 
 Rejeu (minute + R1 + R4) : aucune entrée. À 8h15, un rebond sur 8 353,5-8 356,5 aurait eu sa cible (bas du pivot
 8 359) à 1,5 point : ignoré (règle des 3 points). Prochaine décision possible à partir de 8h16, sur clôture de minute.
+
+## Mise à jour à 9h04
+
+Données jusqu'à 9h04, double contrôle CONCORDE (VWAP 8 364,7). Plus haut 8 373,5 à 8h59, plus bas 8 352,5 (8h06 et
+9h00), dernier 8 367,5.
+
+| Heure | De → à | Ce qui s'est passé |
+|---|---|---|
+| 8h06-8h59 | 8 352,5 → 8 373,5 | remontée lente dans le pivot 8 359-8 371 sur volume faible, mèche au-dessus de 8 371 à 8h59 |
+| 9h00 | 8 373,5 → 8 352,5 → 8 369 | ouverture du cash : 925 lots en une minute, mèche jusqu'à 8 352,5 (creux égal à celui de 8h06) puis clôture 8 369 |
+
+Creux égaux 8 352,5 (8h06 et 9h00) juste sous le support 8 353,5-8 356,5 : deux balayages de la zone de stops déduite
+sous 8 353, aussitôt rachetés. Le prix reste dans le pivot 8 359-8 371 (milieu de range, la règle n'y entre pas).
+
+Rejeu minute + R1 + R4 : aucune entrée. Rebonds de 8h19 et 8h21 sur 8 353,5-8 356,5 écartés par R1 (contre la baisse de
+la dernière heure, 8 371,5 → 8 352,5) ; rejet de 8h25 sous 8 359 ignoré (cible 8 356,5 à 2 points). À 9h00, la mèche
+ne donne pas de signal : la minute précédente clôturait à 8 360, déjà au-dessus de la zone (pas de franchissement).
+Base et filtrée : un call à 8h30 à 8 362 (rebond sur la clôture 15m), sorti à la cible 8 371 à 8h59, +8 net.
