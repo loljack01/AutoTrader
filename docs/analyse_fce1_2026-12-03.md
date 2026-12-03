@@ -161,3 +161,22 @@ Remédiations (règle 67), **dans l'échantillon** (elles viennent de cette séa
 Constat : sur cette séance, la remédiation la plus utile est le stop au-delà du plafond fusionné (le prix a fait des
 allers-retours dans 8 387-8 400 sans le dépasser de plus de 2 points) ; empiler toutes les remédiations supprime toutes
 les entrées. Un seul jour : aucune conclusion (règle 29), suivi en avant dès le 04/12.
+
+### Achats et ventes par version à 12h40 (règle 67 dans l'échantillon, base et filtrée)
+
+- Présentée : C 9h07 8 372 → 9h21 8 387 (+14) ; P 10h20 8 383 → 10h32 8 395,5 (−13,5) ; P 11h16 8 386 → 11h19 8 391 (−6) ;
+  P 11h38 8 386,5 → 12h00 8 371 (+14,5) ; C 12h02 8 375,5 ouvert (+2,5).
+- Base = filtrée : C 8h30 8 362 → 8 371 (+8) ; C 9h15 8 379,5 → 8 387 (+6,5) ; P 9h30 8 379,5 → 8 371 (+7,5) ; C 10h00
+  8 374,5 → 8 387 (+11,5) ; C 11h15 8 388 → 8 393,5 (+4,5) ; C 11h30 8 396,5 → 8 385 (−12,5) ; P 11h45 8 384 → 8 371 (+12) ;
+  C 12h15 8 382 ouvert (−4).
+- plafond : C 9h07 → 9h21 (+14) ; P 10h20 8 383, stop 8 402 → 10h58 8 371 (+11) ; P 11h16 8 386, stop 8 402 → 12h00 8 371
+  (+14) ; C 12h02 ouvert (+2,5).
+- r1premier : présentée + P 9h23 8 386,5 → 9h50 8 371 (+14,5).
+- pause : présentée sans le P 11h16 (bloqué après le stop de 10h32).
+- origine : C 9h07 (+14) ; C 10h33 8 394 → 10h54 8 380,5 (−14,5) ; P 11h16 (−6) ; P 11h38 (+14,5) ; C 12h02 8 375,5 (rebond,
+  stop 8 368) ouvert (+2,5) ; le P 10h20 est bloqué.
+- rapport1 : P 11h16 (−6) ; P 11h38 (+14,5) ; tout le reste écarté (rapport < 1).
+- f1minute : P 10h20 (−13,5) ; C 12h02 ouvert (+2,5).
+- rebondmeche : C 9h07 (+14) ; C 9h51 8 374 → 10h02 8 387 (+12) ; P 10h20 (−13,5) ; C 10h34 8 394,5 → 10h45 8 387 (−8,5) ;
+  P 11h16 (−6) ; C 11h30 8 396,5 → 11h34 8 389 (−8,5) ; P 11h38 (+14,5) ; C 12h02 ouvert (+2,5).
+- remed : aucune entrée.
