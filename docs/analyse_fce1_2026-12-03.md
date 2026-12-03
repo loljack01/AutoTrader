@@ -111,3 +111,17 @@ Rejeu officiel : call 9h07 +14 ; put 10h20 −13,5 ; **put 11h16 à 8 386 stopp�
 
 Avec la carte de un an comme niveaux d'entrée (hors suivi) : 6 trades, 0 net (le call de 10h33 est stoppé −14,5 ; le put
 de 11h38 sort à la cible 8 380, +5,5).
+
+### Base et filtrée à 11h54 (identiques aujourd'hui, décision à la clôture des bougies 15m)
+
+| Entrée → sortie | Sens | Prix | Raison | Net |
+|---|---|---|---|---|
+| 8h30 → 8h59 | call | 8 362 → 8 371 | rebond sur 8 353,5-8 356,5 | +8 |
+| 9h15 → 9h21 | call | 8 379,5 → 8 387 | cassure du pivot 8 359-8 371 | +6,5 |
+| 9h30 → 9h50 | put | 8 379,5 → 8 371 | rejet du triple sommet | +7,5 |
+| 10h00 → 10h02 | call | 8 374,5 → 8 387 | rebond sur le pivot | +11,5 |
+| 11h15 → 11h27 | call | 8 388 → 8 393,5 | rebond sur le pivot (creux 8 368) | +4,5 |
+| 11h30 → 11h39 | call | 8 396,5 → 8 385 | cassure du triple sommet, stop | −12,5 |
+| 11h45 → ouvert | put | 8 384 → 8 377,5 | cassure vers le bas du triple sommet | +5,5 (ouvert) |
+
+Total +31 net (dont +5,5 ouvert) ; F1 et F4 n'ont rien écarté de plus que la base.
