@@ -37,3 +37,12 @@ Base et filtrée : un call à 8h30 à 8 362 (rebond sur la clôture 15m), sorti 
 Dernier 8 373,5, plus haut 8 382,5 à 9h06. Le prix sort du pivot 8 359-8 371 par le haut. Rejeu minute + R1 + R4 :
 **call à 9h07 à 8 372** (clôture au-dessus du pivot après la mèche de 9h00, lu comme rebond sur 8 359-8 371), stop 8 350,5
 (21,5 points), cible 8 387 (bas du triple sommet), rapport 0,70 ; ouvert, +0,5 net à 9h11.
+
+## Niveaux de six mois ajoutés à 9h16 (demande de l'utilisateur, « les niveaux sur 6 mois »)
+
+Bougies journalières du 01/06 au 02/12 (cache, aucun appel TradingView). Juin et juillet se sont passés entre 8 240 et
+8 530 : ils remplissent le trou de la carte autour du cours. Neuf zones en horizon « plusieurs mois » (cibles de secours
+de la version présentée, niveaux d'entrée seulement dans la version d'information plusieursmois), en vigueur dans le
+rejeu dès le 04/12 (fixées après l'ouverture du 03/12 : pas de lecture du futur aujourd'hui, rejeu du 03/12 inchangé) :
+8 505-8 530, 8 464,5-8 490, 8 419,5-8 441, **8 360-8 380 (congestion de juin-juillet)**, 8 311-8 333, 8 297-8 308,5,
+8 265,5-8 285,5, 8 240-8 248, 8 128,5-8 139. Confirmées par juin-juillet : 8 343-8 349, 8 387-8 393,5, 8 400-8 420.
