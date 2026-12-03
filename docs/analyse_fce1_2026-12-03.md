@@ -78,3 +78,16 @@ Lecture avec la carte de un an (hors suivi, les niveaux ont été fixés après 
 niveaux du jour suffisent) ; comme niveaux d'entrée (logique plusieursmois), 3 calls (9h07 → 8 380, 9h17 et 9h31 →
 8 387), **+15 net**, et pas de put à 10h20 (cible 8 380 à 3 points). Rapports stop/cible faibles (0,22 à 0,71) : la carte
 est dense (une zone tous les 7 à 20 points ici), les cibles sont proches.
+
+## Mise à jour à 10h37
+
+Données jusqu'à 10h37, double contrôle CONCORDE (VWAP 8 376,7). **Le triple sommet cède** : plus haut 8 397 à 10h36,
+dernier 8 393 ; bougie 15m de 10h15 close à son plus haut (8 392,5), doji à 10h30.
+
+Rejeu officiel : le **put de 10h20 à 8 383 est stoppé à 10h32 à 8 395,5, −13,5 net** (ajouté au journal des perdants :
+« fausse cassure contre la tendance du jour », creux montants 8 352,5 → 8 370 → 8 382,5). Total du jour **+0,5 net**
+(2 trades : +14 et −13,5). Base et filtrée +33,5, minute +15.
+
+Avec la carte de un an comme niveaux d'entrée (lecture hors suivi) : le put de 10h20 n'est pas pris (cible 8 380 à
+3 points) et un call à 10h33 à 8 394 (rebond sur 8 387-8 393,5), stop 8 380,5, cible 8 400, est ouvert ; 4 trades,
++13 net.
