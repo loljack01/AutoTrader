@@ -31,3 +31,9 @@ Rejeu minute + R1 + R4 : aucune entrée. Rebonds de 8h19 et 8h21 sur 8 353,5-8 3
 la dernière heure, 8 371,5 → 8 352,5) ; rejet de 8h25 sous 8 359 ignoré (cible 8 356,5 à 2 points). À 9h00, la mèche
 ne donne pas de signal : la minute précédente clôturait à 8 360, déjà au-dessus de la zone (pas de franchissement).
 Base et filtrée : un call à 8h30 à 8 362 (rebond sur la clôture 15m), sorti à la cible 8 371 à 8h59, +8 net.
+
+## Mise à jour à 9h11
+
+Dernier 8 373,5, plus haut 8 382,5 à 9h06. Le prix sort du pivot 8 359-8 371 par le haut. Rejeu minute + R1 + R4 :
+**call à 9h07 à 8 372** (clôture au-dessus du pivot après la mèche de 9h00, lu comme rebond sur 8 359-8 371), stop 8 350,5
+(21,5 points), cible 8 387 (bas du triple sommet), rapport 0,70 ; ouvert, +0,5 net à 9h11.

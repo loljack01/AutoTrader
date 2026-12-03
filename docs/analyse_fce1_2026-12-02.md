@@ -141,3 +141,22 @@ niveaux d'entrée seulement dans la version d'information plusieursmois, règle 
 8 249,5-8 263,5 (creux égaux début septembre). Déjà enregistrées : 8 768,5 (plus haut du 07/08), 8 570-8 590,
 8 400-8 420, 8 200-8 230, 8 000-8 035, 7 813-7 866 et 7 678-7 765. Rejeu du 02/12 inchangé (les niveaux ne
 s'appliquent qu'aux séances suivantes).
+
+## Après 15h45 : les puts et calls visibles sur le graphique (remarque de l'utilisateur, 03/12 à 9h10)
+
+Lecture après coup (sommets et creux à 6 points, données 1 minute). Tous ces niveaux sont NÉS PENDANT LA SÉANCE : la
+version présentée ne les utilise pas (règle 37 : seulement les niveaux fixés la veille ; aucun entre 8 343 et 8 400).
+
+| Heure | Sens visible | Niveau du jour | Mouvement ensuite | Pourquoi la règle n'a rien pris |
+|---|---|---|---|---|
+| 15h45 | call (suite de la cassure de 8 343-8 350) | creux 8 354 | +27 jusqu'à 8 381 (16h04) | signal de 15h38 bloqué (règle 35, 15h30-15h45), plus de niveau au-dessus de 8 343 ensuite |
+| 16h04 | put sous le sommet 8 381 | sommet 8 381 | −15,5 jusqu'à 8 365,5 (16h35) | aucun niveau ; contre la hausse de la dernière heure (R1) |
+| 16h14-16h35 | call sur le support 8 365,5-8 370,5 (5 creux) | creux 8 370,5, 8 368, 8 369,5, 8 368, 8 365,5 | +19 à +23,5 jusqu'à 8 389 (17h08) | niveau né à 16h14 |
+| 17h08 | put sous le sommet plat 8 389 (5 touches) | sommet 8 389 | −35,5 jusqu'à 8 353,5 (18h13) | aucun niveau ; R4 bloque 17h15-17h45 |
+| 17h48 | put sur la cassure de 8 365 | creux 8 365,5 de 16h35 | −10 jusqu'à 8 353,5 | niveau né à 16h35 |
+| 18h13 | call sur le creux 8 353,5 | creux 8 353,5 | +17 jusqu'à 8 370,5 (19h35) | niveau né à 18h13 |
+| 19h35-21h46 | puts sous 8 370 (sommets égaux 19h35, 20h13, 21h23, 21h46) et calls sur 8 359-8 364 (creux 19h48, 20h45, 21h34) | range 8 359-8 370,5 | allers-retours de 6 à 11 points, volume 0,1 à 0,3 fois | aucun niveau ; la version « bornes » (règle 65) n'a reconnu 8 370-8 370,5 et 8 364-8 365,5 qu'après 21h30 |
+
+Constat : les mouvements existaient (une montée, un retournement au sommet plat, un rebond, puis un range), mais la
+méthode n'avait aucun niveau dans cette zone. Les jouer demanderait d'utiliser des niveaux nés dans la séance : c'est
+une règle nouvelle (règle 29), déjà suivie en partie par la version « bornes » (règle 65), trop lente ce jour-là.
