@@ -125,3 +125,13 @@ de 11h38 sort à la cible 8 380, +5,5).
 | 11h45 → ouvert | put | 8 384 → 8 377,5 | cassure vers le bas du triple sommet | +5,5 (ouvert) |
 
 Total +31 net (dont +5,5 ouvert) ; F1 et F4 n'ont rien écarté de plus que la base.
+
+## Mise à jour à 12h03
+
+Données jusqu'à 12h03, double contrôle CONCORDE (VWAP 8 379). Repli jusqu'à 8 370 à 12h01 (deux bougies 15m rouges
+11h30 et 11h45 depuis le sommet 8 399), dernier 8 374.
+
+Présentée : le **put de 11h38 sort à la cible 8 371 à 12h00, +14,5** ; nouveau **call à 12h02 à 8 375,5** (cassure par le
+haut du pivot 8 359-8 371 après le creux 8 370), stop 8 357, cible 8 387, ouvert à −2,5. Clos : +9 net (2 gagnants,
+2 perdants) ; total avec l'ouvert +6,5. Base et filtrée : put de 11h45 sorti à la cible 8 371 à 12h00, +12 ; total
+**+37,5** (7 trades, 6 gagnants). Minute +21.
