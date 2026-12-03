@@ -590,3 +590,22 @@
     `minute_r1_r4_cassestops`, `minute_r1_r4_volsec`, `minute_r1_r4_interieur`, `minute_r1_r4_attente`,
     `minute_r1_r4_plusieursmois`, `minute_r1_r4_r1lente` (registre, ligne 81). Le résultat présenté et les tableaux ne
     changent pas.
+67. **Huit versions d'information de plus, nées de la revue des pertes du 03/12 (décision de l'utilisateur, jeudi
+    03/12/2026 vers 12h30, « exécute /fce1 avec tes remarques », puis « Lève : jour + suivi » et remédiations 1 à 5 ;
+    limite de la règle 29 levée)** : ajoutées à la version présentée minute + R1 + R4, sans verdict, sans changer le
+    test 16, comptées à partir de la séance du 04/12/2026 ; le 03/12, d'où viennent les pistes, est montré à part
+    (« dans l'échantillon », `--pistes`). Réglages fixés le 03/12 à midi :
+    - **rapport1** : pas d'entrée si la cible est plus proche que le stop (rapport cible/stop < 1) ;
+    - **origine** : une cassure exige que la fenêtre de 15 minutes ait ouvert du bon côté (au plus au haut de la zone pour
+      un call, au moins au bas pour un put) : ferme le contournement de R1 par une cassure venue de l'autre côté ;
+    - **plafond** : chaque zone du jour est fusionnée avec les zones de stops de la veille qui la touchent (écart ≤ 2
+      points), et le stop d'un retournement est placé 2 points au-delà de la zone fusionnée ;
+    - **f1minute** : un retournement exige une clôture de minute à au moins 2 points au-delà du bord (F1 en version minute) ;
+    - **pause** : pas de nouvelle entrée sur une zone moins de 60 minutes après un stop sur cette zone ;
+    - **r1premier** : R1 ne s'applique pas au premier contact d'une zone d'importance forte (aucune barre ne l'a touchée
+      avant la fenêtre de 15 minutes) ;
+    - **rebondmeche** : rebond ou rejet accepté quand une mèche des 3 dernières minutes a touché la zone sans clôture
+      dedans (clôture au-delà du bord et en progression) ;
+    - **remed** : rapport1 + origine + plafond + f1minute + pause ensemble.
+    Labels du suivi : `minute_r1_r4_<nom>` (registre, ligne 82). La carte des niveaux de plusieurs mois enregistrée le
+    03/12 (6 mois, 1 an) s'applique comme cibles dès le 04/12 dans toutes les versions. Le résultat présenté ne change pas.

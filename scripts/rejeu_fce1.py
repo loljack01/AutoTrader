@@ -75,6 +75,9 @@ interieur (rebond ou rejet venu de l'interieur de la zone traite comme une cassu
 de plusieurs mois aussi niveaux d'entree), r1lente (cassure lente de la regle 63 soumise a R1). --pistes les affiche
 pour une seance anterieure (dans l'echantillon, non enregistrees) ; --detail affiche leurs trades.
 
+Versions d'information de la regle 67 (decision du 03/12/2026, limite levee ; comptees des le 04/12/2026) : rapport1,
+origine, plafond, f1minute, pause, r1premier, rebondmeche et remed (voir PISTES67 et docs/regles_execution.md, regle 67).
+
 Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi] [--avant-d1] [--avant-d3] [--pistes] [--detail]
   --suivi : ajoute les trades de la seance (les six versions jugees et les sept d'information, plus les trois
   versions d'information de la regle 63 a partir du 02/12/2026 : aimant, lente, r1annonce) a data/suivi_test16_filtres.csv (une seule fois
@@ -130,6 +133,19 @@ PISTES = (("stopzone", "stop au-dela de toute la zone, regle 66"),
           ("attente", "signal bloque par la regle 35 mis en attente, regle 66"),
           ("plusieursmois", "zones de plusieurs mois comme niveaux d'entree, regle 66"),
           ("r1lente", "cassure lente avec R1, regle 66"))
+# Regle 67 (decision de l'utilisateur du 03/12/2026, limite levee, « Leve : jour + suivi », remediations 1 a 5 de la revue
+# des pertes du 03/12) : huit versions d'information de plus, ajoutees a minute + R1 + R4, sans verdict, comptees a partir de
+# la seance du 04/12/2026 (--pistes les montre pour une seance anterieure, dans l'echantillon). Parametres fixes le 03/12
+# a midi avant toute donnee en avant.
+CAND3_START, F1M_DIST, PAUSE_MIN, FUSE_GAP, REB_MIN = "2026-12-04", 2.0, 60, 2.0, 3
+PISTES67 = (("rapport1", "cible au moins egale au stop, regle 67"),
+            ("origine", "cassure seulement si le prix vient du bon cote, regle 67"),
+            ("plafond", "zone fusionnee avec sa zone de stops, stop au-dela, regle 67"),
+            ("f1minute", "retournement a 2 points au-dela du bord, regle 67"),
+            ("pause", "pas de nouvelle entree 60 min apres un stop sur la zone, regle 67"),
+            ("r1premier", "R1 leve au premier contact d'une zone forte, regle 67"),
+            ("rebondmeche", "rebond ou rejet sur meche sans cloture dans la zone, regle 67"),
+            ("remed", "rapport1 + origine + plafond + f1minute + pause, regle 67"))
 ROOT = Path(__file__).resolve().parent.parent
 SUIVI = ROOT / "data" / "suivi_test16_filtres.csv"
 
@@ -197,6 +213,43 @@ def stop_zones_for(day, with_dir=False):
     return out
 
 
+def strong_zones_for(day):
+    """Regle 67 (r1premier) : zones du jour d'importance forte ou tres forte, fixees avant la seance."""
+    out = []
+    for r in csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")):
+        if r["symbole"] != "FCE1!" or r["date_seance"] != day or r["horizon"] != "jour":
+            continue
+        fixe = r.get("fixe_le", "").replace("h", ":")
+        if fixe and fixe >= f"{day} 08:00":
+            continue
+        if r["importance"] not in ("forte", "tres forte"):
+            continue
+        lv = float(r["niveau"])
+        z = (lv, lv)
+        for a, b in re.findall(r"(\d{4}(?:\.\d+)?)-(\d{4}(?:\.\d+)?)", r["raison"]):
+            a, b = float(a), float(b)
+            if a <= lv <= b and b - a <= 30:
+                z = (a, b)
+                break
+        out.append(z)
+    return out
+
+
+def fuse_zones(zday, szones):
+    """Regle 67 (plafond) : chaque zone du jour est elargie aux zones de stops de la veille qui la touchent (ecart <=
+    FUSE_GAP points), jusqu'a stabilite."""
+    out = []
+    for lo, hi in zday:
+        changed = True
+        while changed:
+            changed = False
+            for a, b in szones:
+                if a <= hi + FUSE_GAP and b >= lo - FUSE_GAP and (a < lo or b > hi):
+                    lo, hi, changed = min(lo, a), max(hi, b), True
+        out.append((lo, hi))
+    return sorted(set(out))
+
+
 def day_bornes(b15):
     """Regle 65 (A) : sommets et creux egaux (a EGAL_PTS pres) des pivots 15m confirmes de la seance (2 bougies
     finies de chaque cote, egalite permise avec les voisines) ; zones (min, max) de chaque paire."""
@@ -247,9 +300,12 @@ def swings(b15):
 
 
 def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None, cand=None,
-             szones=(), sdir=()):
+             szones=(), sdir=(), fortes=()):
     pos, trades, prev_close, bar, events, b15, win, closes = None, [], None, [], [], [], [], []
     vols, pend = [], None  # regle 66 : volumes 1 minute (volsec) ; signal en attente (attente)
+    c67 = {"remed": {"rapport1", "origine", "plafond", "f1minute", "pause"}}.get(cand, {cand})  # regle 67
+    pos_zone, stopped = None, {}  # regle 67 (pause) : zone de la position, minute du dernier stop par zone
+    fused = fuse_zones(zday, szones) if "plafond" in c67 else None
     pv, vv = 0.0, 0.0  # VWAP since 8h00 (affichage D4 seulement, aucune decision)
     day_highs, day_lows = [], []
     tag = f"[minute+R1+R4+{cand}] " if cand else f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
@@ -269,6 +325,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                           f"{pts:+.2f} brut, {pts - COST:+.2f} net")
                 events.append(dict(t=f"{ts:%H:%M}", kind="sortie", side=side, px=px, why="stop" if hit_s else "cible",
                                    net=round(pts - COST, 2)))
+                if hit_s and pos_zone is not None:
+                    stopped[pos_zone] = ts.hour * 60 + ts.minute
                 pos = None
                 exited = True
         bar.append(r)
@@ -309,6 +367,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     if abs(cm3 - (int(a[:2]) * 60 + int(a[3:]))) <= D3_MIN:
                         excl = f"regle 35 (annonce a {a}, 15 minutes avant et apres)"
         zuse = zday
+        if fused is not None:
+            zuse = fused  # regle 67 (plafond)
         if cand == "bornes":
             zuse = sorted(set(zday) | set(day_bornes(b15)))
         if cand == "plusieursmois":
@@ -322,6 +382,13 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 cands.append(("call", lo - MARGIN, f"cassure de {lo:g}-{hi:g}", "cas", (lo, hi)))
             if pc is not None and pc >= lo and c <= lo - BREAK:
                 cands.append(("put", hi + MARGIN, f"cassure de {lo:g}-{hi:g} vers le bas", "cas", (lo, hi)))
+            if "rebondmeche" in c67 and minute and pc is not None and len(win) >= REB_MIN:
+                # regle 67 : la meche des REB_MIN dernieres minutes a touche la zone, la cloture est restee de l'autre cote
+                rl, rh = min(x.Low for x in win[-REB_MIN:]), max(x.High for x in win[-REB_MIN:])
+                if rl <= hi and c > hi and pc > hi and c > pc and (not D1 or o_ >= lo):
+                    cands.append(("call", rl - MARGIN, f"rebond sur meche {lo:g}-{hi:g} (plus bas {rl:g})", "ret", (lo, hi)))
+                if rh >= lo and c < lo and pc < lo and c < pc and (not D1 or o_ <= hi):
+                    cands.append(("put", rh + MARGIN, f"rejet sur meche {lo:g}-{hi:g} (plus haut {rh:g})", "ret", (lo, hi)))
             if cand in ("lente", "r1lente") and minute and len(closes) > 1:
                 # regle 63, D2 : la cloture passe de <= bord a >= bord + 3 en au plus LENTE_MIN minutes, premier
                 # passage a bord + 3 depuis la derniere cloture <= bord
@@ -376,9 +443,37 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         cm_ = int(close_hm[:2]) * 60 + int(close_hm[3:])
         ann_recent = cand == "r1annonce" and any(
             0 <= cm_ - (int(a[:2]) * 60 + int(a[3:])) <= ANNONCE_MIN for a in annonces)  # regle 63, D3
+        if cands and c67 & {"origine", "f1minute", "pause"}:
+            # regle 67 : origine (une cassure exige que la fenetre ait ouvert du bon cote : au plus au haut de la zone pour
+            # un call, au moins au bas pour un put) ; f1minute (retournement a F1M_DIST points au-dela du bord) ; pause (pas
+            # d'entree sur une zone moins de PAUSE_MIN minutes apres un stop sur cette zone)
+            kept = []
+            for cd in cands:
+                lo_, hi_ = cd[4]
+                why_ = None
+                if "origine" in c67 and cd[3] == "cas" and ((cd[0] == "call" and o_ > hi_) or (cd[0] == "put" and o_ < lo_)):
+                    why_ = "origine (cassure venue de l'autre cote)"
+                if "f1minute" in c67 and cd[3] == "ret" and ((cd[0] == "put" and c > lo_ - F1M_DIST) or (cd[0] == "call" and c < hi_ + F1M_DIST)):
+                    why_ = "F1 minute (cloture a moins de 2 points du bord)"
+                if "pause" in c67 and cd[4] in stopped and cm_ - stopped[cd[4]] < PAUSE_MIN:
+                    why_ = f"pause apres le stop de {stopped[cd[4]] // 60:02d}h{stopped[cd[4]] % 60:02d}"
+                if why_:
+                    if verbose:
+                        print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : {why_}")
+                    events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque : {why_}"))
+                    continue
+                kept.append(cd)
+            cands = kept
         if r1 and cands and not ann_recent:
             ref = closes[max(0, len(closes) - 61)]  # close 60 minutes ago (or the first close of the session)
-            kept = [cd for cd in cands if not ((cd[3] == "ret" or (cand == "r1lente" and cd[2].startswith("cassure lente")))
+
+            def premier_(cd):  # regle 67 (r1premier) : zone forte jamais touchee avant la fenetre de 15 minutes
+                if "r1premier" not in c67 or cd[4] not in fortes:
+                    return False
+                lo_, hi_ = cd[4]
+                n0 = len(day_highs) - len(win)
+                return not any(day_highs[k] >= lo_ and day_lows[k] <= hi_ for k in range(max(0, n0)))
+            kept = [cd for cd in cands if premier_(cd) or not ((cd[3] == "ret" or (cand == "r1lente" and cd[2].startswith("cassure lente")))
                                                and (1 if cd[0] == "call" else -1) * (c - ref) < 0)]
             if not kept:
                 cd = cands[-1]
@@ -492,6 +587,10 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 continue
             sig = ok[-1]
         side, stop, why, kind, _ = sig
+        if "plafond" in c67 and kind == "ret":
+            # regle 67 : stop 2 points au-dela de la zone fusionnee (zone de stops comprise)
+            lo_, hi_ = sig[4]
+            stop = min(stop, lo_ - MARGIN) if side == "call" else max(stop, hi_ + MARGIN)
         if cand == "stopzone" and kind == "ret":
             # regle 66 : stop 2 points au-dela de toute la zone (et de l'extreme de la fenetre s'il est plus loin)
             lo_, hi_ = sig[4]
@@ -500,12 +599,18 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         src = "jour"
         if tgt is None:
             tgt, src = target(side, c, zmulti), "plusieurs mois"
+        if "rapport1" in c67 and tgt is not None and abs(tgt - c) < abs(c - stop):
+            if verbose:
+                print(f"  {tag}{close_hm}  ({why}) {side} IGNORE : rapport {abs(tgt - c) / abs(c - stop):.2f} (cible plus proche que le stop)")
+            events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; rapport cible/stop < 1"))
+            continue
         if tgt is not None and abs(tgt - c) <= MIN_TGT:
             if verbose:
                 print(f"  {tag}{close_hm}  ({why}) {side} IGNORE : cible {tgt:g} a {abs(tgt - c):.1f} point(s)")
             events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; cible {tgt:g} a {abs(tgt - c):.1f} pt"))
             continue
         pos = (side, c, stop, tgt, close_hm)
+        pos_zone = sig[4]
         # D4 (regle 64) : affichage de ce qui est lisible a l'entree ; aucune decision n'en depend
         lo_, hi_ = sig[4]
         sides_ = [1 if x > hi_ else -1 for x in closes[:-1] if x > hi_ or x < lo_]
@@ -587,10 +692,26 @@ def main():
             pistes.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
         if day >= CAND2_START:
             info += pistes
-    print("VERSIONS D'INFORMATION (regles 55, 63, 65 et 66, sans verdict)")
+    pistes67 = []
+    if day >= CAND3_START or "--pistes" in args:
+        sdir = stop_zones_for(day, with_dir=True)
+        szones = stop_zones_for(day)
+        fortes = strong_zones_for(day)
+        for cd_, lab_ in PISTES67:
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                            cand=cd_, szones=szones, sdir=sdir, fortes=fortes)
+            pistes67.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
+        if day >= CAND3_START:
+            info += pistes67
+    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66 et 67, sans verdict)")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if pistes67 and day < CAND3_START:
+        print(f"PISTES DE LA REGLE 67 DANS L'ECHANTILLON (seance anterieure au {CAND3_START} : non comptees, non enregistrees)")
+        for _, lab, t in pistes67:
+            tot = sum(x["brut"] for x in t)
+            print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes and day < CAND2_START:
         print(f"PISTES DE LA REGLE 66 DANS L'ECHANTILLON (seance anterieure au {CAND2_START} : non comptees, non enregistrees)")
         for _, lab, t in pistes:

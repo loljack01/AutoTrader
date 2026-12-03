@@ -135,3 +135,29 @@ Présentée : le **put de 11h38 sort à la cible 8 371 à 12h00, +14,5** ; nouve
 haut du pivot 8 359-8 371 après le creux 8 370), stop 8 357, cible 8 387, ouvert à −2,5. Clos : +9 net (2 gagnants,
 2 perdants) ; total avec l'ouvert +6,5. Base et filtrée : put de 11h45 sorti à la cible 8 371 à 12h00, +12 ; total
 **+37,5** (7 trades, 6 gagnants). Minute +21.
+
+## Mise à jour à 12h40, avec les remédiations de l'expert (règle 67) et la carte de un an
+
+Données jusqu'à 12h40, double contrôle CONCORDE (VWAP 8 379). Rebond sur le haut du pivot (8 370 à 12h01) jusqu'à
+8 384,5, dernier 8 379 ; bougie 15m de 12h30 en avalement baissier sur volume faible.
+
+Rejeu officiel (minute + R1 + R4) : 5 trades, call 9h07 +14, put 10h20 −13,5, put 11h16 −6, put 11h38 +14,5, **call
+12h02 à 8 375,5 ouvert (+2,5)** ; total **+11,5 net**. Base et filtrée +33,5 (8 trades), minute +26.
+
+Remédiations (règle 67), **dans l'échantillon** (elles viennent de cette séance, résultat flatteur, non compté) :
+
+| Version | Trades | Net | Ce qui change |
+|---|---|---|---|
+| plafond | 4 | **+41,5** | zone 8 387-8 400 (avec sa zone de stops), stop 8 402 : puts 10h20 et 11h16 tenus jusqu'à la cible 8 371 (+11, +14) |
+| r1premier | 6 | +26 | put 9h23 pris (+14,5), mêmes pertes ensuite |
+| pause | 4 | +17,5 | put 11h16 bloqué (pause après le stop de 10h32) |
+| présentée | 5 | +11,5 | |
+| origine | 5 | +10,5 | put 10h20 bloqué, mais le call 12h02 aussi |
+| rapport1 | 2 | +8,5 | bloque le gagnant de 9h07 (0,70) avec les perdants |
+| rebondmeche | 8 | +6,5 | plus d'entrées, plus de pertes |
+| f1minute | 2 | −11 | bloque presque tous les retournements, garde la cassure perdante de 10h20 |
+| remed (1 à 4 ensemble) | 0 | 0 | F1 minute et origine bloquent tout |
+
+Constat : sur cette séance, la remédiation la plus utile est le stop au-delà du plafond fusionné (le prix a fait des
+allers-retours dans 8 387-8 400 sans le dépasser de plus de 2 points) ; empiler toutes les remédiations supprime toutes
+les entrées. Un seul jour : aucune conclusion (règle 29), suivi en avant dès le 04/12.

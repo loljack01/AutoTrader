@@ -174,3 +174,9 @@ Sur décision de l'utilisateur (limite levée), `minute_r1_r4_stopzone`, `minute
 `minute_r1_r4_r1lente` (pistes de l'analyste du 02/12) sont ajoutées aux versions d'information à partir du 03/12/2026.
 La séance du 02/12, d'où viennent les pistes, n'est pas comptée (`--pistes` l'affiche à part). Les six versions jugées et
 leurs critères ne changent pas.
+
+## Amendement 12 (03/12/2026, règle 67) : huit versions d'information de plus dès le 04/12
+
+Sur décision de l'utilisateur (limite levée), `minute_r1_r4_rapport1`, `origine`, `plafond`, `f1minute`, `pause`,
+`r1premier`, `rebondmeche` et `remed` (remédiations de la revue des pertes du 03/12) sont ajoutées aux versions
+d'information à partir du 04/12/2026. Le 03/12 n'est pas compté. Les six versions jugées et leurs critères ne changent pas.
