@@ -55,3 +55,26 @@ dès le 04/12 : 8 700,5-8 722, 8 655-8 671,5 (double sommet de février et somme
 8 768,5. Aucun cours au-dessus de 8 768,5 sur un an ni sur toute l'historique du cache (FCE1! depuis 2007, CAC cash
 depuis 2011 : plus haut 8 755,03 le 07/08/2026) : le niveau au-dessus de 8 800 signalé par l'utilisateur n'est pas
 dans ces données.
+
+## Mise à jour à 10h26 (avec la carte de un an, demande de l'utilisateur)
+
+Données jusqu'à 10h26, double contrôle CONCORDE (VWAP 8 375,6). Plus haut 8 391,5 à 10h11, dernier 8 386,5.
+
+| Heure | De → à | Ce qui s'est passé |
+|---|---|---|
+| 9h00-9h25 | 8 352,5 → 8 390 | sortie du pivot 8 359-8 371 par le haut, bougie 15m de 9h00 à 18,5 fois le volume |
+| 9h25-9h50 | 8 390 → 8 370 | premier contact du triple sommet 8 387-8 393,5 : rejet, retour sur le haut du pivot |
+| 9h50-10h11 | 8 370 → 8 391,5 | avalement haussier 15m de 10h00, deuxième contact du triple sommet |
+| 10h11-10h26 | 8 391,5 → 8 382,5 → 8 386,5 | sous la résistance, marteau 15m de 10h15 |
+
+Le triple sommet de la carte (8 387-8 393,5) arrête le prix deux fois (8 390 à 9h25, 8 391,5 à 10h11). Le creux de
+9h50 (8 370) tient sur le haut du pivot et dans la zone de six mois 8 360-8 380.
+
+Rejeu officiel (minute + R1 + R4, niveaux de la veille) : call 9h07 à 8 372 sorti à la cible 8 387 à 9h21, **+14** ;
+puts 9h23, 9h26 et 9h43 sur le triple sommet écartés par R1 ; **put 10h20 à 8 383** (cassure de 8 387-8 393,5 vers le
+bas), stop 8 395,5, cible 8 371, **ouvert à −4,5**. Total +9,5 net. Base et filtrée +33,5, minute +24.
+
+Lecture avec la carte de un an (hors suivi, les niveaux ont été fixés après 8h00) : comme cibles, rien ne change (les
+niveaux du jour suffisent) ; comme niveaux d'entrée (logique plusieursmois), 3 calls (9h07 → 8 380, 9h17 et 9h31 →
+8 387), **+15 net**, et pas de put à 10h20 (cible 8 380 à 3 points). Rapports stop/cible faibles (0,22 à 0,71) : la carte
+est dense (une zone tous les 7 à 20 points ici), les cibles sont proches.
