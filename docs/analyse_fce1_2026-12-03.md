@@ -180,3 +180,27 @@ les entrées. Un seul jour : aucune conclusion (règle 29), suivi en avant dès 
 - rebondmeche : C 9h07 (+14) ; C 9h51 8 374 → 10h02 8 387 (+12) ; P 10h20 (−13,5) ; C 10h34 8 394,5 → 10h45 8 387 (−8,5) ;
   P 11h16 (−6) ; C 11h30 8 396,5 → 11h34 8 389 (−8,5) ; P 11h38 (+14,5) ; C 12h02 ouvert (+2,5).
 - remed : aucune entrée.
+
+## Journée de 8h00 à 17h10
+
+Données jusqu'à 17h10, double contrôle CONCORDE (VWAP 8 379,2). Ouverture 8 371,5, plus bas 8 352,5 (8h06, 9h00),
+plus haut 8 399 (11h30), dernier 8 385.
+
+| Heure | De → à | Ce qui s'est passé |
+|---|---|---|
+| 8h00-9h00 | 8 371,5 → 8 352,5 → 8 373,5 → 8 352,5 | double creux 8 352,5, stops balayés sous le support |
+| 9h00-11h30 | 8 352,5 → 8 399 | sortie du pivot, trois contacts avec le plafond 8 387-8 400, double sommet 8 397-8 399 |
+| 11h30-13h22 | 8 399 → 8 364,5 | repli sur le haut du pivot (creux 8 370 à 12h01, 8 364,5 à 13h22) |
+| 13h22-16h22 | 8 364,5 ↔ 8 390,5 | range : sommets égaux 8 390,5 (14h25), 8 390 (15h18), 8 390,5 (16h22) ; creux 8 376,5, 8 365 (15h40) |
+| 15h30-15h45 | 8 383 → 8 365 → 8 382,5 | ouverture américaine : grande bougie rouge puis grande bougie verte (cause non vérifiée) |
+| 16h22-17h10 | 8 390,5 → 8 375 → 8 388,5 | avalement haussier 15m de 17h00, sous le plafond |
+
+Structure : journée de range entre 8 364,5 et 8 399 après 9h00, plafond 8 387-8 400 jamais clôturé au-dessus (le prix l'a
+touché 7 fois), plancher 8 364,5-8 370 sur le haut du pivot de la veille.
+
+Rejeu officiel (minute + R1 + R4) : **6 trades, +34 net, aucune position** : C 9h07 +14, P 10h20 −13,5, P 11h16 −6,
+P 11h38 +14,5, C 12h02 8 375,5 → 14h15 8 387 +10,5, P 15h24 8 386,5 → 15h36 8 371 +14,5. Puts sur le plafond écartés par
+R1 à 14h30, 14h37, 15h07, 15h14, 16h26 et 17h07 ; call de 15h47 bloqué par l'ISM de 16h00 (règle 35).
+Base +47,5 (11 trades), filtrée +41 (10 trades : F1 a écarté les puts de 14h30 et 16h30), minute +47,5.
+Règle 67 dans l'échantillon : plafond +64 (5 trades, aucun perdant), r1premier +48,5, pause +40, rebondmeche +28,5,
+rapport1 +23, origine +14, f1minute −3, remed 0.
