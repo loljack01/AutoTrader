@@ -1,0 +1,140 @@
+---
+name: analyse-fce1
+description: Analyse intraday du FCE1 (contrat à terme CAC 40) et tableau des puts et calls après coup, selon la règle 37 de docs/regles_execution.md. À utiliser quand l'utilisateur envoie une capture du FCE1, demande « analyse le FCE1 », « fais le tableau des puts et calls », « mets à jour le fce1 jusqu'à 22h », « refais le tableau avec indicateurs, bougies, support résistance, SMC », ou « enregistre les supports et résistances ». Lecture après coup : jamais un signal, jamais un ordre.
+---
+
+# Analyse intraday du FCE1 (règle 37)
+
+Référence : règle 37 de `docs/regles_execution.md` et le modèle `docs/analyse_fce1_2026-11-27.md`.
+Tout se fait en français, avec des niveaux FCE1 ET leur équivalent CAC 40 cash.
+
+## 0. Garde-fous (avant tout)
+
+- C'est une **lecture après coup** : pas un signal, pas un ordre, pas un test (règle 29). Ne jamais
+  calculer une règle nouvelle sur l'historique : ce serait un test (un par mois, décidé un dimanche).
+- Seul le **swing** est joué en argent réel. Aucun ordre sur capture ni hors alerte.
+- **Budget TradingView** (règle 34, environ 50 appels par jour) : l'analyse coûte 1 appel, 2 au plus.
+  Après 21h, réutiliser les barres 15m du bilan de 22h15 (0 appel). Ne jamais créer, modifier ou
+  supprimer d'alerte TradingView.
+- Demande ambiguë (période, entrées autorisées, ce qu'il faut enregistrer) : poser la question avant
+  de calculer.
+- **LuxAlgo écarté (règle 62)** : ne pas lire, recalculer ni commenter les zones LuxAlgo, même visibles sur une capture.
+- Séance du FCE1 : **8h00-22h00** (règle 35) ; 8h00-9h00 et 17h35-22h00 sont « peu échangé ».
+
+## 1. Données exactes (jamais la capture seule)
+
+1. `git pull origin claude/trading-environment-4w4s95`.
+2. Un appel `mcp__Trading_view_premium__mcp-tv-get-ohlcv` : symbol `EURONEXT:FCE1!`, interval `1m`,
+   count `2000`, format `columns` (le résultat dépasse la limite et est enregistré dans un fichier
+   tool-results ; le lire avec Python, ne jamais charger les barres dans la conversation).
+   Si le résultat revient dans la conversation, le réécrire tel quel dans un fichier JSON du scratchpad.
+3. La capture sert seulement à vérifier : ses valeurs (dernier cours, lignes, « Bas ») doivent
+   correspondre aux données. Signaler tout écart.
+
+## 2. Double contrôle (obligatoire avant de donner un chiffre)
+
+```
+python3 -W ignore scripts/lecture_fce1_jour.py <fichier 1m> --date AAAA-MM-JJ
+```
+
+Le script sort : ouverture, plus haut et plus bas avec l'heure, bougies 15m avec RSI(14), moyenne
+exponentielle 20, moyenne 50, prix moyen pondéré depuis 8h, volume rapporté aux 20 bougies
+précédentes, motif de bougie, sommets et creux (zigzag 12 points et 15m), trous de cotation 15m et 5m,
+gros volumes, et la ligne **DOUBLE CONTRÔLE : CONCORDE**. Si elle affiche DIFFÉRENT, chercher la cause
+avant de répondre. Pour la soirée, comparer aussi les bougies 15m du bilan aux bougies recalculées
+depuis le 1m (écart attendu : 0).
+
+## 3. Ordre de la réponse
+
+1. **La journée réelle** : règlement de la veille, ouverture, plus haut et plus bas (heures), dernier
+   cours ; tableau des grands mouvements (heure, de → à, points, ce qui s'est passé). Ne donner une
+   cause (annonce, actualité) que si elle est vérifiée ; sinon écrire « cause non vérifiée ».
+2. **Figures et structure** : bornes testées (combien de fois, quand), double sommet ou creux, triangle
+   et son objectif (constat après coup), balayages de liquidité, cassures et changements de
+   structure, trous de cotation, dernière bougie opposée avant l'impulsion, volumes. Après 17h, signaler un **sommet (ou creux) plat touché plusieurs fois avant le fixing** suivi d'une bougie 15m opposée à fort volume (règle 66, lecture seulement : R4 bloque déjà les entrées 17h15-17h45).
+3. **Le tableau** (format ci-dessous).
+4. **Bilan** : trades clos brut et net, trades ouverts, ce qui a marché, ce qui a échoué, limites.
+5. **Stratégies réelles** en une ligne : swing (seul argent réel), principale sans argent (le bilan de
+   22h15 fait foi).
+
+## 4. Méthode du tableau
+
+- Niveaux : ceux connus la veille dans `data/niveaux_cles.csv` (date_seance du jour) ; ne jamais
+  utiliser un niveau découvert pendant la séance pour une entrée.
+- Entrée (règle 43) : à la **clôture de la minute** qui franchit le niveau, après un retournement ou une
+  cassure sur une borne, jugés sur une bougie glissante des 15 dernières minutes (plus de décision à la
+  clôture des bougies de 15 minutes). Règle 49 : **pas de retournement contre le mouvement des 60
+  dernières minutes (R1)** et **aucune entrée entre 17h15 et 17h45 (R4, fixing)** ; les occasions ainsi
+  écartées sont listées avec la raison.
+  Entrées dès la clôture de 8h15, y compris 8h45, 9h00 et autour des annonces du matin, mais
+  **signalées** (« 9h00 », « annonce ») ; signaler aussi 15h30-15h45, 17h30-17h35 et les annonces
+  après 9h15 (règles 31 et 35).
+- Stop : 2 points derrière l'extrême du retournement (ou sous la borne cassée).
+- Sortie : à la **première zone touchée** ; depuis l'intérieur d'une zone, à son bord opposé ; au plus
+  tard à 22h00. Pas de trade si la cible est à 3 points ou moins. **1 point de frais** (écart 0,01 € du turbo CAC, parité 100 ; règle 41). Une position à
+  la fois (un « renfort » est signalé, pas compté).
+- **Passer en revue TOUS les creux et sommets qui touchent une borne** (creux ou sommets égaux, creux
+  montants, faux passages) avant de rendre le tableau. Lire la clôture de CHAQUE bougie 15m.
+- Format : lignes **ACHAT** et **VENTE** séparées, colonnes **CALL** et **PUT** côte à côte :
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+
+  Ajouter les occasions ignorées ou non détectées avec la raison (cible trop proche, aucun niveau,
+  heure exclue) et ce que le marché a fait ensuite.
+- Équivalent cash : écart FCE1 - cash mesuré le jour même (FCE1 à 17h35 contre la clôture du CAC
+  cash) ; sinon l'écart du dernier jour connu, en le disant.
+
+## 5. Rejeu « comme en direct » et trades perdants (règle 42)
+
+- Une fois les niveaux de la veille enregistrés et la séance terminée (ou à l'heure demandée), lancer le
+  rejeu causal : `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ` (il lit le cache 1m du FCE1! ; si la
+  séance n'y est pas encore, utiliser le fichier 1m récupéré et l'ingérer d'abord dans le cache, sans appel
+  TradingView de plus). Le rejeu applique les exclusions de la règle 35 (15h30-15h45, 17h30-17h35, 15 minutes autour des annonces ; 9h00 permise, règle 64) et affiche à chaque entrée ce qui est lisible. Le rejeu ne voit que les barres passées : c'est sa VERSION MINUTE + R1 + R4 qui fait
+  foi (règles 43 et 49 ; base, filtrée, minute et minute + R1 seulement pour la comparaison du test 16), le tableau fait
+  après coup sert d'explication. Montrer l'écart entre les deux (trades oubliés, surtout les perdants).
+- Ajouter CHAQUE trade perdant de la version minute + R1 + R4 du rejeu (règle 60, source « rejeu minute + R1 + R4
+  (version presentee, regle 49) ») à `data/journal_perdants_fce1.csv` (colonnes : date, source,
+  heure_entree, heure_sortie, sens, entree, stop, sortie, net_points_1pt, type_de_cause, detail,
+  lisible_avant_entree (la ligne « lisible a l'entree » du rejeu), connu_apres (ce qu'on n'a su qu'après ; règle 64) ;
+  `csv.writer(..., lineterminator="\n")`), avec un type de cause court et réutilisable (par exemple
+  « cloture a peine au-dela du bord », « trade au milieu d'une zone pivot », « vente contre une figure de
+  compression haussiere », « annonce pendant le trade ») et le détail vérifié dans les données. Ne pas
+  ajouter deux fois le même trade (vérifier date, source et heure d'entrée avant d'écrire).
+- Test 16 (suivi en avant ; filtres F1, F4 ; F2 et F3 supprimés le 29/11 ; versions minute, minute + R1, minute + R1 + R4 et minute + R1 + R7c, `docs/test_16_filtres_en_avant_fige_2026-11-29.md`) : pour
+  chaque séance à partir du 30/11, lancer `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ --annonces
+  HH:MM,... --suivi` (heures des annonces de forte importance du plan de 8h38 ; sans elles, F4 n'est pas
+  appliqué) et donner les six résultats : **minute + R1 + R4 (résultat présenté, sans entrée 17h15-17h45)**, puis
+  pour comparaison base (15 minutes), filtrée (F1, F4), minute (décision à chaque minute), minute + R1 (sans
+  retournement contre la dernière heure) et minute + R1 + R7c (sans cassure au premier passage près de
+  l'extrême du jour, règle 54). Le rejeu enregistre aussi sept versions d'information sans verdict
+  (règle 55), plus six à partir du 02/12 (règle 63 : aimant, lente, r1annonce ; règle 65 : bornes, zonestops, milieu) et sept à partir du 03/12 (règle 66 : stopzone, cassestops, volsec, interieur, attente, plusieursmois, r1lente ) et huit à partir du 04/12 (règle 67 : rapport1, origine, plafond, f1minute, pause, r1premier, rebondmeche, remed ; `--detail` affiche leurs trades) : les citer seulement dans un classement, jamais comme résultat. Ne jamais changer un filtre pendant le suivi.
+- Depuis le 30/11, une tâche programmée fait ce rejeu chaque soir à 22h20 avec `--suivi` et enregistre les niveaux
+  de la séance suivante (règle 59) : vérifier la date dans `data/suivi_test16_filtres.csv` (suivi reparti le 01/12/2026 après la correction D1, règle 61 : un retournement doit arriver du bon côté de la zone ; `--avant-d1` reproduit l'ancienne détection) avant de relancer
+  `--suivi` à la main (il refuse une date déjà présente).
+- Lecteur interactif si l'utilisateur veut rejouer lui-même : `--json fichier.json`, puis la page de rejeu
+  (modèle : l'artefact du 27/11).
+- Le journal est un constat : en tirer un filtre serait un nouveau test (règle 29).
+
+## 6. Enregistrement
+
+- **Seulement les 3 à 5 supports, résistances et pivots les plus importants** pour la séance suivante,
+  dans `data/niveaux_cles.csv` (colonnes : date_seance, symbole, horizon, niveau, role, importance,
+  raison, fixe_le ; fins de ligne `\n` ; écrire avec `csv.writer(..., lineterminator="\n")`).
+- Chaque niveau porte sa **zone de stops probable** (déduite, pas observée) : juste au-delà des plus
+  hauts et plus bas, sommets ou creux égaux, chiffres ronds et bornes cassées ; « pas de zone de stops »
+  pour un pivot en milieu de range. Ces zones servent à ne pas y placer son propre stop, pas à entrer.
+- Compléter ou créer `docs/analyse_fce1_AAAA-MM-JJ.md` sur le modèle du 27/11 (journée, figures,
+  tableau, erreurs corrigées, constat).
+- Commit et push sur `claude/trading-environment-4w4s95` avec le pied de commit habituel.
+
+## 7. Erreurs déjà commises (ne pas refaire)
+
+- Annoncer une entrée « possible seulement à 9h00 » alors que la bougie précédente clôturait déjà
+  au-delà de la borne.
+- Oublier un call sur deux creux égaux (13h50 le 27/11).
+- Calculer un rapport de volume en incluant la bougie elle-même dans la moyenne.
+- Conclure avant que les données soient complètes ; donner des chiffres tirés d'une capture.
+- Présenter d'abord la règle au lieu de la journée réelle (« ton analyse ne reflète pas la journée »).
+- Présenter le tableau après coup comme le résultat : le 27/11 il surestimait la journée de 17 points en
+  oubliant 4 perdants ; le rejeu causal fait foi.

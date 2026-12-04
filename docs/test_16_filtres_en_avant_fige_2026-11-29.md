@@ -1,0 +1,182 @@
+# Test 16 figé le 29/11/2026 : filtres F1 à F4 sur le rejeu du FCE1, suivi EN AVANT
+
+Décision de l'utilisateur du dimanche 29/11/2026 : « B » : les remarques tirées des trades perdants du
+27/11 ne sont PAS testées sur le passé (elles en viennent) mais appliquées en avant, à partir de la séance
+du lundi 30/11, dans chaque rejeu, à côté de la méthode de base. C'est le test de décembre (règle 29) ;
+l'utilisateur confirme formellement le dimanche 6/12 (sinon le suivi s'arrête et rien n'est jugé).
+
+## La règle (script `scripts/rejeu_fce1.py`, figé avant toute donnée en avant)
+
+Méthode de base : celle du rejeu causal (règles 37, 41, 42 ; niveaux enregistrés la veille, entrée à la
+clôture 15m, stop 2 points derrière, sortie à la première zone, 22h00 au plus tard, 1 point de frais).
+
+Version filtrée = base + :
+| Filtre | Règle |
+|---|---|
+| F1 | un retournement exige une clôture à au moins 2 points au-delà du bord de la zone (les cassures, déjà à 3 points, ne changent pas) |
+| F2 | **supprimé avant le départ du suivi** (voir l'amendement ci-dessous) |
+| F3 | **supprimé avant le départ du suivi** (amendement 3) |
+| F4 | pas d'entrée dans les 15 minutes avant une annonce de forte importance (heures du calendrier du plan de 8h38, passées par `--annonces`) ; si les heures manquent, F4 n'est pas appliqué et la ligne le note |
+
+La version filtrée a sa propre position, indépendante de la base. Les trades des deux versions sont
+ajoutés chaque séance à `data/suivi_test16_filtres.csv` (`--suivi`, une fois par date, à partir du 30/11).
+
+## Critère (fixé avant toute donnée en avant)
+
+- Contrôle à 30 trades clos de la version filtrée : si son total net est ≤ 0 OU inférieur au total net de
+  la base sur les mêmes séances : **rejetée** (arrêt du suivi). Sinon : **prometteuse**, le suivi continue.
+- Verdict à 100 trades clos de la version filtrée : total net > 0, meilleur que la base sur les mêmes
+  séances, et t ≥ 2 sur les trades filtrés : **retenue** pour la lecture des séances (pas d'argent réel
+  sans décision écrite de l'utilisateur) ; sinon **rejetée**.
+- Aucun réglage des filtres pendant le suivi (tout changement serait un nouveau test).
+
+Contrôle de fonctionnement sur le 27/11 (séance d'origine des filtres, donc sans valeur de preuve) : base
+13 trades +34,25 nets ; filtrée 7 trades +36,00 nets. Même sur le jour dont ils viennent, les filtres
+n'améliorent presque rien (ils retirent aussi des gagnants) : la probabilité de succès est faible.
+
+## Amendement avant le départ du suivi (dimanche 29/11/2026, avant toute donnée en avant)
+
+Décision de l'utilisateur « Corrige le f2 » puis « 1 » : F2 (zone pivot) est supprimé ; la version filtrée
+garde F1, F3 et F4. Raison : sur le 27/11, F2 retirait 3 des 4 gagnants bloqués (8h15, 10h15, 14h00). Cet
+ajustement est fait sur la journée d'origine ; le verdict reste jugé uniquement sur les séances à partir du
+30/11. Contrôle de fonctionnement sur le 27/11 (sans valeur de preuve) : base 13 trades +34,25 nets ;
+version filtrée F1-F3-F4 : 9 trades +52,00 nets. Plus aucun changement de filtre jusqu'au verdict.
+
+## Amendement 2 avant le départ du suivi (dimanche 29/11/2026) : version « minute »
+
+Décision de l'utilisateur « On est en minutes par minutes. Corrige » : le rejeu suit le marché minute par
+minute mais ne décidait qu'à la clôture des bougies de 15 minutes (règle 37), d'où par exemple l'entrée du
+25/11 à 16h00, 32 points au-dessus de la zone cassée. Une troisième version est ajoutée au suivi en avant :
+
+| Version minute | Règle |
+|---|---|
+| Décision | à la clôture de CHAQUE minute, de 8h15 à 21h30 |
+| Bougie de référence | glissante : les 15 dernières minutes (plus haut, plus bas) et la clôture de la minute |
+| Signal | mêmes règles que la base (rejet, rebond, cassure de 3 points), mais la clôture de la minute doit franchir le niveau (la minute précédente était de l'autre côté) |
+| Stop, cible, frais | comme la base ; pas de nouvelle entrée dans la minute d'une sortie |
+
+Critère, même modèle : contrôle à 30 trades clos de la version minute (rejetée si son total net est ≤ 0 ou
+inférieur à la base sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base, t ≥ 2).
+Les versions 15 minutes ne changent pas (base du 27/11 toujours 13 trades, +34,25 nets). Aucun résultat de
+la version minute n'est calculé ni montré sur les séances passées : elle est jugée uniquement en avant.
+
+## Amendement 3 avant le départ du suivi (dimanche 29/11/2026) : R1 ajoutée, F3 retiré (règle 45)
+
+Décision de l'utilisateur « option 1 avec R1, retirer F3 », après la relecture descriptive des 100 trades
+de la semaine (`docs/rejeu_fce1_semaine_2026-11-23.md`) :
+- **Version minute + R1** (quatrième version) : la version minute, sans aucun retournement (rejet ou
+  rebond) contre le mouvement des 60 dernières minutes (clôture de la minute comparée à celle d'il y a 60
+  minutes ; avant 9h00, à la première clôture de la séance) ; les cassures ne sont pas concernées.
+- **F3 retiré** de la version filtrée (les trades « contre une compression » étaient plutôt gagnants) ; la
+  version filtrée garde F1 et F4.
+
+Critère de la version minute + R1, même modèle : contrôle à 30 trades clos (rejetée si son total net est ≤ 0
+ou inférieur à la base sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base, t ≥ 2).
+Les quatre versions (base, filtrée F1-F4, minute, minute + R1) sont ajoutées chaque séance au suivi. Aucun
+résultat de la version minute + R1 n'est calculé sur les séances passées. Plus aucun changement jusqu'au
+verdict.
+
+## Amendement 4 avant le départ du suivi (dimanche 29/11/2026) : version minute + R1 + R4 (règle 49)
+
+Décision de l'utilisateur « On retient donc R1 + R4 pour la suite », puis « 1a, 2a », après les rejeux
+d'information des règles 47 et 48 (semaine du 23 au 27/11 : R1 47 trades +154,25 ; R1 + R4 45 trades
++182,25 ; aucune autre règle n'ajoutait quelque chose). Elle remplace, pour ce seul ajout, le « plus aucun
+changement » de l'amendement 3.
+- **Version minute + R1 + R4** (cinquième version, en plus des quatre autres) : la version minute + R1, sans
+  aucune entrée (retournement ou cassure) à la clôture d'une minute comprise entre 17h15 et 17h45 inclus
+  (fixing) ; les sorties ne changent pas.
+- C'est le **résultat présenté** dans les analyses de séance ; les quatre autres versions servent de
+  comparaison.
+
+Critère, même modèle : contrôle à 30 trades clos (rejetée si son total net est ≤ 0 ou inférieur à la base
+sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base, t ≥ 2). Pour information,
+écart avec la version minute + R1 sur les mêmes séances (apport propre de R4, tiré d'une seule séance, le
+25/11). Les cinq versions sont ajoutées chaque séance au suivi. Contrôle de l'outil : la semaine du 23 au
+27/11 redonne 45 trades, +182,25 nets (résultat flatteur, séances d'origine). Plus aucun changement
+jusqu'au verdict.
+
+## Amendement 5 avant le départ du suivi (dimanche 29/11/2026) : version minute + R1 + R7c (règle 54)
+
+Décision de l'utilisateur « Ajoute R1 + R7c au suivi du test 16 », après les rejeux d'information des règles
+52 et 53 (R1 + R7c : meilleure version à risque constant sur les 7 séances rejouables, +29,2 R ; mais réglée
+sur ces séances, et son avance sur les séances nouvelles tient à la matinée du 18/11). Elle remplace, pour ce
+seul ajout, le « plus aucun changement » des amendements 3 et 4.
+- **Version minute + R1 + R7c** (sixième version) : la version minute + R1, sans cassure qui soit À LA FOIS
+  un premier passage (la borne cassée, haut de zone pour un call, bas pour un put, a été franchie 2 fois ou
+  moins par les clôtures 1 minute de la séance avant cette minute) ET faite près de l'extrême du jour
+  (clôture de la minute à 2 points ou moins du plus haut du jour pour un call, du plus bas pour un put, ou
+  au-delà) ; retournements non concernés ; sans R4.
+- Comparaison seulement : le résultat présenté reste minute + R1 + R4.
+
+Critère, même modèle : contrôle à 30 trades clos (rejetée si son total net est ≤ 0 ou inférieur à la base
+sur les mêmes séances), verdict à 100 trades (total > 0, meilleur que la base, t ≥ 2). Pour information,
+écart avec minute + R1 et avec minute + R1 + R4 sur les mêmes séances. Les six versions sont ajoutées chaque
+séance au suivi. Contrôle de l'outil : les 7 séances rejouables redonnent 65 trades, +279,75 nets (flatteur).
+Plus aucun changement jusqu'au verdict.
+
+## Amendement 6 avant le départ du suivi (dimanche 29/11/2026) : sept versions d'information (règle 55)
+
+Décision de l'utilisateur « Et si on enregistre les 10 pour comparaisons », puis « a » : les sept autres
+versions classées le 29/11 sont enregistrées chaque séance, **sans verdict**, pour comparaison :
+
+| Version d'information | Rejeu des 7 séances (flatteur) |
+|---|---|
+| minute + R1 + R4 + R7c | 66 trades, +275,75 (+27,9 R) |
+| minute + R1 + R4 + R7b | 67 trades, +267,25 (+26,9 R) |
+| minute + R1 + R7a | 63 trades, +289,75 (+26 R) |
+| minute + R1 + R7b | 68 trades, +258,25 (+26 R) |
+| minute + R1 + R4 + R7a | 64 trades, +285,75 (+25,2 R) |
+| minute + R1 + R7 | 61 trades, +252,25 (+19,7 R) |
+| minute + R1 + R4 + R7 | 61 trades, +267,25 (+19,6 R) |
+
+Le verdict reste réservé aux six versions jugées ; le résultat présenté reste minute + R1 + R4. Une version
+d'information ne devient jugée que par décision écrite un dimanche, avec sa propre période en avant comptée
+à partir de cette décision (on ne la juge pas sur les séances déjà vues). Plus aucun changement jusqu'au
+verdict.
+
+Aucun argent réel ; aucune stratégie figée modifiée.
+
+## Amendement 7 (01/12/2026, règle 61) : correction D1 et nouveau départ du suivi
+
+Décision de l'utilisateur du 01/12/2026 (« Correction à ») : l'outil de rejeu exige désormais qu'un retournement
+arrive du bon côté de la zone (bougie de décision ouverte au plus au haut de la zone pour un put, au moins au bas
+pour un call), comme le dit le texte de la règle. La correction s'applique à toutes les versions. **Le suivi en avant
+repart le 01/12/2026** : `data/suivi_test16_filtres.csv` ne contient que des séances à partir du 01/12 ; la séance du
+30/11 (ancienne détection) est archivée dans `data/suivi_test16_filtres_avant_d1.csv` et ne compte pas. Contrôle à
+30 trades et verdict à 100 trades comptés depuis le 01/12, critères inchangés. `--avant-d1` reproduit l'ancienne
+détection ; `--suivi` la refuse.
+
+## Amendement 8 (01/12/2026, règle 63) : trois versions d'information de plus dès le 02/12
+
+Sur décision de l'utilisateur (limite levée), trois versions d'information sans verdict sont ajoutées à minute + R1 +
+R4 à partir de la séance du 02/12/2026 : `minute_r1_r4_aimant` (plus d'entrée après 4 franchissements d'une borne),
+`minute_r1_r4_lente` (cassure en au plus 5 minutes) et `minute_r1_r4_r1annonce` (R1 levé dans les 60 minutes après une
+annonce de forte importance). Les six versions jugées et leurs critères ne changent pas.
+
+## Amendement 9 (01/12/2026, règle 64) : exclusions de la règle 35 appliquées par le rejeu
+
+Sur décision de l'utilisateur, toutes les versions excluent les entrées à 15h30-15h45, 17h30-17h35 et 15 minutes avant
+et après chaque annonce de forte importance (`--annonces`), la minute de 9h00 restant permise. Appliqué dès le départ
+du suivi (01/12/2026), avant l'enregistrement de toute séance : le suivi n'est pas relancé. `--avant-d3` reproduit
+l'ancien outil ; `--suivi` le refuse. Pour la version filtrée, F4 (15 minutes avant une annonce) est désormais inclus
+dans cette exclusion plus large.
+
+## Amendement 10 (02/12/2026, règle 65) : trois versions d'information de plus dès le 02/12
+
+Sur décision de l'utilisateur (limite levée), `minute_r1_r4_bornes` (bornes du jour), `minute_r1_r4_zonestops` (pas
+d'entrée en zone de stops écrite la veille) et `minute_r1_r4_milieu` (pas d'entrée au milieu du range du jour) sont
+ajoutées aux versions d'information à partir du 02/12/2026. Les six versions jugées et leurs critères ne changent pas.
+
+## Amendement 11 (02/12/2026, règle 66) : sept versions d'information de plus dès le 03/12
+
+Sur décision de l'utilisateur (limite levée), `minute_r1_r4_stopzone`, `minute_r1_r4_cassestops`,
+`minute_r1_r4_volsec`, `minute_r1_r4_interieur`, `minute_r1_r4_attente`, `minute_r1_r4_plusieursmois` et
+`minute_r1_r4_r1lente` (pistes de l'analyste du 02/12) sont ajoutées aux versions d'information à partir du 03/12/2026.
+La séance du 02/12, d'où viennent les pistes, n'est pas comptée (`--pistes` l'affiche à part). Les six versions jugées et
+leurs critères ne changent pas.
+
+## Amendement 12 (03/12/2026, règle 67) : huit versions d'information de plus dès le 04/12
+
+Sur décision de l'utilisateur (limite levée), `minute_r1_r4_rapport1`, `origine`, `plafond`, `f1minute`, `pause`,
+`r1premier`, `rebondmeche` et `remed` (remédiations de la revue des pertes du 03/12) sont ajoutées aux versions
+d'information à partir du 04/12/2026. Le 03/12 n'est pas compté. Les six versions jugées et leurs critères ne changent pas.

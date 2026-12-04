@@ -1,0 +1,611 @@
+# Règles d'exécution (fixées le 05/11/2026 après l'audit)
+
+1. **Une seule source de signaux pour la stratégie principale** : le moteur officiel
+   (`scripts/incremental_engine.py`, utilisé par `scripts/day_plan.py`) et le suivi
+   `scripts/frozen_15m_calls_trend.py`, sur les bougies 15m de TradingView.
+   Les bougies 15m reconstruites à partir du 1m (dossier de travail) ne font **jamais**
+   foi : le 05/11 elles ont donné un put à 15h45 au lieu de 16h45.
+2. **« Exécute sur le fce1 »** : toujours lancer `day_plan.py` (ligne « Signal de la
+   principale ») AVANT toute lecture 1m/5m, et annoncer d'abord ce signal.
+3. **Indicateur Pine « Principale 15m »** : il sert d'alerte. En cas de différence avec
+   le moteur officiel, c'est le moteur officiel qui compte, et la différence est corrigée.
+4. **Données différées** (NQ1! ~10 min, NDX ~15 min) : jamais de décision en temps réel
+   sur ces séries ; utiliser une série en temps réel (ex. CAPITALCOM:US100) en
+   recalculant l'écart.
+5. **Garde-fous** (`scripts/risk_guard.py`, mis à jour le 06/11/2026) : en ARGENT RÉEL,
+   arrêt global si le résultat des 91 derniers jours atteint −500 €, arrêt du jour à −3R
+   réalisés, pas d'ordre inverse après un stop sans signal du système (point 10). Pour la
+   principale (sans argent) : arrêt du jour à −3R, pause si le suivi tombe 15R sous son
+   plus haut.
+6. **Ordre minimum de 500 €** (courtage gratuit) : levier du turbo = (risque en € × cours /
+   distance du stop en points) / 500.
+7. **Tailles (remplacé le 06/11/2026 : capital 10 000 €, tolérance 500 € sur 3 mois)** :
+   - swing : phase 1 en réel à **25 €** par trade, **5 positions au maximum** (priorité au
+     RSI(2) le plus bas), chaque exécution notée dans `data/journal_swing.csv` avec le
+     **cours de l'indice** (pas le prix du turbo) ; contrôle d'exécution à 30 trades ;
+     frein à −10R ; phase 2 plafonnée à **37,5 €** (jamais 50 €) ;
+   - principale : **sans argent**. L'audit du 06/11 lui donne environ 1 % de chances de
+     passer sa règle séquentielle avec la condition D. Si elle y passait un jour, ce
+     serait à **8-10 € par trade au plus** (à 25 €, une fenêtre de 3 mois sur quatre
+     atteindrait −500 € avec le swing) ;
+   - produit du swing : turbo call (infini de préférence), **ordre d'environ 500 €** (un peu
+     plus au maximum, précision de l'utilisateur du 07/11), levier = exposition / 500 (≈ 1,2
+     à 2,7 selon le stop), barrière à au moins 35 % du cours (levier ≤ 2,85) ; voir point 14.
+8. **Réponses de l'utilisateur du 06/11/2026** (questions du groupe de travail) :
+   - **perte maximale tolérée : 500 € sur 3 mois**, soit 20R à 25 €. Règle globale :
+     si le résultat réel cumulé de TOUTES les stratégies en argent sur les 3 derniers
+     mois atteint −500 €, tout s'arrête et on fait une révision avant de reprendre
+     (les freins propres à chaque stratégie restent en place).
+     Calcul descriptif (swing limité à 5 positions, 2012-2026, 1124 trades) : pire
+     période de 3 mois −13R, 5e centile −6,4R, pire baisse −31,3R. À 25 € la pire
+     période de 3 mois fait −325 € (compatible) ; à 1 % (50 €) elle ferait −650 €
+     (incompatible). Taille maximale du swing compatible avec la tolérance :
+     500 / 13 ≈ 38 € (0,75 %). La phase 2 du swing est donc plafonnée à 0,75 %.
+   - **disponible à 17h25 et à 21h50** : contrôles avant clôture du swing à ces heures
+     (indices européens, puis indices américains).
+   - **spread payé sur les turbos : 0,01 €** (sur le prix du turbo), soit en points du
+     sous-jacent 0,01 × parité (1 point CAC pour une parité de 100). Les coûts des
+     modèles (0,05 % du sous-jacent pour le swing, environ 4 points CAC ; 1 et 3 points
+     pour la principale) sont donc prudents, hors élargissement du spread à
+     l'ouverture et autour des annonces.
+9. **Capital porté à 10 000 € (06/11/2026, option D du groupe de travail).**
+   Le risque par trade n'est PAS doublé : il reste borné par la tolérance de 500 € sur
+   3 mois (pire période de 3 mois du swing : −13R).
+   - swing phase 1 : **25 €** par trade (0,25 %), inchangé ; phase 2 : jusqu'à
+     **37,5 €** (0,375 %) si le contrôle d'exécution passe ; 50 € (0,5 %) seulement si
+     la tolérance est relevée à environ 650-700 € sur 3 mois ;
+   - le capital supplémentaire sert à tenir les 5 positions avec peu ou pas de levier
+     (environ 700 à 900 € d'exposition chacune, soit 3 500 à 4 500 € au total : ETF ou
+     tracker, ou turbo de levier ≤ 1,5), ce qui réduit le risque de désactivation sur un
+     écart d'ouverture ;
+   - principale (sans argent jusqu'à son verdict) : même borne de 25 € par trade, et la
+     règle globale −500 € sur 3 mois s'applique à l'ensemble.
+10. **Réponses de l'utilisateur au coach de discipline (06/11/2026)** :
+   - ordres réels hors système depuis le 22/10 : **zéro** (le compteur global de −500 € sur
+     3 mois part donc de 0 €) ;
+   - après une perte : « j'arrête, ou je reprends dans l'autre sens en espérant ». Règle
+     ajoutée sur recommandation du coach : **après un stop, aucun ordre dans le sens inverse
+     sans signal du système** (moteur officiel ou contrôle swing) ; un ordre inverse « en
+     espérant » est un trade de revanche, il est interdit et noté au journal hors système
+     s'il est passé quand même ;
+   - temps disponible : variable selon les jours, souvent important. La routine reste de
+     25 minutes environ (9h05, 17h25, 21h50, 22h15) ; le temps en plus sert au journal et
+     à la revue du dimanche, pas à regarder le 1 minute.
+11. **Frais de vente des turbos : 0 €** (confirmé par l'utilisateur le 06/11/2026 sur son avis
+    d'opéré Boursorama). Achat et vente à 0 € pour les ordres >= 500 € : seul le spread
+    (0,01 € sur le prix du turbo) coûte, ce qui reste sous les coûts des modèles. Le swing
+    reste donc en turbos sur le compte-titres (avis du fiscaliste : le PEA n'exécute pas les
+    signaux US de 22h et sa vente d'ETF serait payante).
+12. **Discipline de recherche (audit complet du 06/11/2026, accord de l'utilisateur)** :
+    - **moratoire** : aucune nouvelle idée de stratégie testée avant le verdict du test 4
+      (P2, 150 trades) ;
+    - au plus **une modification de règle par semaine**, décidée le dimanche, jamais en
+      séance ni dans les 24 h qui suivent une perte ;
+    - la règle et son critère sont commités et poussés dans un commit, le résultat (avec la
+      sortie brute) dans un commit séparé ;
+    - chaque test et chaque changement de règle de passage est inscrit dans
+      `docs/registre_tests.csv` (seuil corrigé selon le nombre cumulé de tests).
+13. **Routines** : la « checklist pré-séance CAC 8h50 » (ancien plan v3, 100 € par trade) est
+    supprimée le 06/11/2026. Les semaines où la Bourse de New York ferme à 21h00 (heure de
+    Paris : Europe et États-Unis pas encore ou plus à la même heure d'été), le contrôle swing
+    US se fait à 20h42 (routine dédiée) ; `swing_preclose.py` affiche l'heure de clôture US.
+    Audit complet : `docs/audit_complet_2026-11-06.md`.
+14. **Ordre minimum de 500 € pour CHAQUE trade (rappel de l'utilisateur, 07/11/2026)** :
+    - swing : ordre = max(500 €, exposition / 2,85), au levier exposition / ordre (précisé le
+      07/11 : l'utilisateur engage environ 500 € par trade, un peu plus au maximum) ; le
+      risque reste de 25 € tant que le levier choisi vaut exposition / ordre. **Le montant
+      engagé n'est pas la perte** : la perte au stop vaut ordre × levier × distance du stop
+      (500 € × 1,6 × 3,2 % ≈ 25 €). Un turbo de levier trop élevé pour l'ordre (ex. levier 3,5
+      avec 500 € et un stop à 3,2 %) porterait le risque à ≈ 56 € : à éviter ;
+    - quand l'exposition pour 25 € de risque est inférieure à 500 € (2,5 % des signaux,
+      stops larges, surtout Nasdaq et FTSE MIB), l'ordre reste à 500 € au levier le plus bas
+      disponible (~1) : le risque réel monte alors jusqu'à ~34 € (médiane ~27 €), accepté
+      pour garder 100 % des signaux ; `swing_preclose.py` l'affiche ;
+    - principale (si un jour en réel à 8-10 €) : ordre de 500 € minimum, levier =
+      exposition / 500 (≈ 6 pour un stop CAC de 26 points à 10 €).
+15. **Décision de l'utilisateur du 07/11/2026 : 500 € par ordre, au minimum.** Le turbo call
+    au plus petit levier chez Boursomarkets est à environ 2,8 (CAC 40 : prix d'exercice
+    5 250, échéance 19/03/2027, levier 2,79, barrière à 35 % sous le cours). Avec 500 €
+    engagés, la perte au stop vaut 500 × 2,8 × distance du stop, **environ 40 à 50 € par trade
+    (1R ≈ 45 €)** au lieu de 25 €. Historique du swing (2012-2026) à 44 € par R : gain moyen
+    ≈ +211 € par an avant impôt, pire période de 3 mois ≈ −573 €, la limite de −500 € sur
+    3 mois aurait été atteinte une fois en 14 ans (arrêt et révision), pire baisse ≈ −1 375 €.
+    La limite globale reste fixée à −500 € sur 3 mois (l'utilisateur ne l'a pas changée) ;
+    le frein du swing reste à −10R (≈ −450 €) ; plus de « phase 2 » : la taille ne monte pas
+    au-delà. Si un turbo de levier plus bas apparaît, le prendre (perte plus faible).
+16. **Correction de l'utilisateur du 07/11/2026 : « ce n'est pas 500 € sur trois mois, c'est au
+    minimum 500 € par trade ».** Sa réponse « 500 € » du 06/11 désignait le montant minimum engagé par
+    ordre, pas une perte tolérée sur 3 mois : la « tolérance de 500 € sur 3 mois » des points 5, 7, 8, 9
+    et 15 était une mauvaise lecture. Question posée le 07/11 (« quelle perte totale en argent réel
+    acceptez-vous avant d'arrêter tout et de faire le point ? ») : **−500 € au total**. Règle en vigueur :
+    si le résultat réel cumulé de toutes les stratégies en argent depuis le premier trade atteint
+    −500 €, tout s'arrête et on fait une révision avant de reprendre (`risk_guard.py`, sans fenêtre de
+    3 mois). Les autres freins (swing −10R, arrêt du jour −3R, anti-revanche) restent en place.
+17. **Signal « A CONFIRMER » du contrôle avant clôture (accord de l'utilisateur, dimanche 08/11/2026)** :
+    le contrôle est suivi tel qu'il s'affiche, même quand il dit « A CONFIRMER » (cours à moins de
+    0,3 % d'un seuil, environ une ligne sur deux au rejeu du 07/11). Le lendemain, on s'aligne sur le
+    bilan de 22h15 : entrée faite mais que le modèle n'a pas prise → revente à l'ouverture suivante ;
+    sortie manquée (le modèle est sorti à la clôture) → vente à l'ouverture suivante ; sortie faite
+    alors que le modèle garde la position → pas de rachat. Chaque écart est noté au journal (colonne
+    `ecart`) et compte dans le contrôle d'exécution à 30 trades. Le swing ne prend que des calls :
+    les puts (règle miroir, RSI(2) > 90 sous la SMA200) ont été REJETÉS le 05/11 (425 trades,
+    −11,7R à 0,05 %, 3 indices positifs sur 10 ; `scripts/test_swing_rsi2.py`), sans nouvel essai.
+18. **Test 5 lancé le 08/11/2026 (moratoire levé pour ce seul test, à la demande explicite de
+    l'utilisateur)** : seuil RSI(2) < 15 du swing, règle et critère figés avant (commit `Freeze test 5`) :
+    **non adopté** (gain 117 % de la référence pour 120 % exigés, t = 2,06 pour 2,33). Le swing reste à
+    RSI(2) < 10 ; le moratoire sur les autres idées reste en vigueur jusqu'au verdict du test 4.
+19. **Test 6 lancé le 08/11/2026 (sur le feu vert explicite de l'utilisateur)** : seuil RSI(2) < 20 du
+    swing, règle et critère figés avant (commit `Freeze test 6`) : **non adopté** (117 % du gain de
+    référence pour 120 % exigés, t = 1,83 pour 2,39). Le swing reste à RSI(2) < 10, sans nouvel essai de
+    seuil. Le moratoire reste en vigueur pour toute autre idée jusqu'au verdict du test 4.
+20. **Test 7 lancé le 09/11/2026 (sur l'ordre explicite de l'utilisateur, moratoire levé pour ce seul test)** :
+    petit écart d'ouverture (moins de 0,25 ATR) joué dans le sens de la tendance, règle et critère figés avant
+    (commit `Freeze test 7`) : **rejeté** (425 trades, +4,0R à 1 pt, −13,5R à 3 pts, t = 0,35, sous le 95e centile
+    du hasard). Aucun autre test d'écart d'ouverture. Le moratoire reste en vigueur pour toute autre idée jusqu'au
+    verdict du test 4.
+21. **Audit trade par trade de la principale (10/11/2026)** : `docs/audit_trades_principale_2026-11-10.md`
+    (49 trades : 14 OK, 30 KO, 5 ouverts ; +13,2R dont +22,0R sur 4 trades). Recommandation appliquée à la
+    demande de l'utilisateur : **aucune règle modifiée** ; la seule piste jamais testée (stop suiveur structurel)
+    est figée comme test 8 (`docs/test_8_stop_suiveur_fige_2026-11-10.md`), **non lancée**, à lancer un
+    dimanche sur ordre explicite. Les autres pistes sont déjà rejetées (sorties du 26/10, filtres de
+    direction, entrée sur repli) ou déjà en suivi (variantes A, B, D, filtre delta).
+22. **Test 9 figé et lancé le 13/11/2026 (sur l'ordre explicite de l'utilisateur, moratoire levé pour ce seul
+    test)** : durée de la fenêtre balayage → retournement de la principale (1 h, 2 h, 6 h, 8 h face aux 4 h de
+    référence), `docs/test_9_fenetre_fige_2026-11-13.md`, `scripts/frozen_15m_window.py`. **Suivi en avant
+    uniquement** (trades entrés dès le 13/11 11h00), aucun résultat passé calculé ; verdict à 100 trades clos de
+    la référence. **La principale n'est pas modifiée.** Le moratoire reste en vigueur pour toute autre idée
+    jusqu'au verdict du test 4.
+23. **Test 10 figé et lancé le 13/11/2026 (sur l'ordre explicite de l'utilisateur, moratoire levé pour ce seul
+    test)** : les durées du test 9 refaites sur bougies de 5 et de 30 minutes (10 combinaisons face à la
+    principale 15 minutes / 4 h), `docs/test_10_fenetre_unites_fige_2026-11-13.md`,
+    `scripts/frozen_window_units.py`. **Suivi en avant uniquement** (trades entrés dès le 13/11 14h00), aucun
+    résultat passé calculé ; verdict à 100 trades clos de la référence, seuil t ≥ 2,84. **La principale n'est
+    pas modifiée.** Le moratoire reste en vigueur pour toute autre idée jusqu'au verdict du test 4.
+24. **Audit du 14/11/2026 « plusieurs ordres sur un même indice » (à la demande de l'utilisateur)** :
+    `docs/audit_ordres_multiples_2026-11-14.md`, mesures fixées avant le calcul. Trades simultanés (2, 3,
+    sans limite), sortie partielle à +1R et renfort à +1R sur la principale : **aucune piste ne ressort, aucune
+    règle modifiée**. Sur la version exécutable en turbo (D), aucun cas de trades simultanés depuis le 28/10.
+25. **Audit du 14/11/2026, suite : règle d'alternance de l'utilisateur** (« après un call un put, après un put
+    un call », jamais deux trades du même sens à la suite sur un indice), section 5 de
+    `docs/audit_ordres_multiples_2026-11-14.md`. L'alternance stricte avec retournement (A+R) ressort sur les
+    huit découpages (moins de trades, pire creux réduit de moitié) mais **n'est pas prouvée** (t ≤ 2,27, seuil
+    3,22). **Aucune règle modifiée** ; à figer en suivi en avant seulement sur décision de l'utilisateur.
+26. **Test 11 figé le 14/11/2026 (accord de l'utilisateur, moratoire levé pour ce seul test)** : règle
+    d'alternance de l'utilisateur (alternance stricte avec retournement) sur les signaux de la principale,
+    avec le filtre des calls (E1) et sans (E2), `docs/test_11_alternance_fige_2026-11-14.md`,
+    `scripts/frozen_15m_alternance.py`. **Suivi en avant uniquement** (trades entrés dès le dimanche 15/11 à
+    23h00), verdict à 100 trades clos par version, frein à −15R. **La principale n'est pas modifiée** et rien
+    ne passe en argent réel. Le moratoire reste en vigueur pour toute autre idée jusqu'au verdict du test 4.
+27. **Test 11 amendé le 14/11/2026, avant le départ du suivi (demande de l'utilisateur : « La même chose pour
+    les puts »)** : version E3 ajoutée (alternance avec le filtre de tendance sur les calls ET sur les puts :
+    puts seulement sous la moyenne 20 jours), même verdict ; E1 reste la version par défaut. Aucun trade en
+    avant n'existait au moment de l'amendement.
+28. **Contrôle du swing européen APRÈS la clôture (décision de l'utilisateur, dimanche 15/11/2026)** : la
+    routine « Swing avant clôture Europe » passe de 17h12 à **17h55**, avec les cours de clôture définitifs
+    (`scripts/swing_preclose.py --apres-cloture`). Raisons : le 13/11 la routine de 17h12 a tourné à 17h33,
+    après la clôture ; avant la clôture le signal n'est jamais certain (16 désaccords sur 41 au rejeu du
+    06/11) ; les cours du DAX et du SMI arrivent avec 15 minutes de retard chez TradingView, donc le
+    contrôle de 17h12 les lisait à 16h57 ; les turbos retenus cotent jusqu'à 22h. L'ordre se passe dès la
+    réponse de la routine. Journal : `prix_entree` = clôture de l'indice (le cours du signal), `heure_ordre`
+    renseignée, prix du turbo noté. Le stop affiché est provisoire (ATR de la veille) : le bilan de 22h15
+    donne le stop exact. La règle 17 (« À CONFIRMER ») ne concerne plus que les indices américains, dont le
+    contrôle reste avant la clôture (21h42), puisque les turbos cessent de coter à 22h. Limite : l'écart
+    entre la clôture et le cours réel au moment de l'achat n'est plus visible dans le cours d'indice du
+    journal ; il se lit sur le prix du turbo et l'heure.
+29. **Limite de recherche (décision de l'utilisateur, dimanche 15/11/2026 ; remplace le moratoire du
+    point 12)** : **au plus un nouveau test par mois calendaire**, décidé un dimanche. Compte comme test tout
+    calcul d'une règle ou d'une variante nouvelle, sur l'historique ou en suivi en avant, y compris dans un
+    « audit ». Ne comptent pas : relire ou décrire des trades existants, corriger l'outillage, lancer les
+    scripts déjà figés. Novembre 2026 est consommé (tests 9, 10, 11 et audits du 14/11) : prochain test
+    possible à partir du 1er décembre 2026. **Avant d'exécuter une demande qui dépasse la limite, Claude le
+    rappelle et n'exécute que si l'utilisateur confirme explicitement qu'il lève la limite pour ce test.** Le
+    test 8 (figé, non lancé) compte comme le test du mois où il est lancé. Les autres règles du point 12
+    restent : règle et critère dans un commit, résultat dans un autre, inscription au registre.
+30. **Arrêt de la famille de la principale si la condition D est abandonnée (décision de l'utilisateur,
+    dimanche 15/11/2026)** : si la variante D « exécutable turbo » est abandonnée selon sa règle
+    séquentielle (cumul plafonné à 5R ≤ −15R à un moment quelconque, ≤ 0 à partir de 200 trades, ou 600
+    trades sans passer), on arrête de lancer et de commenter : la principale (SMA20 et SMA10), les variantes
+    A à D, les tests 8 à 11, le filtre delta et le pétrole. Ne sont pas concernés : le swing, « l'écart
+    continue », P2, et le simple balayage (qui garde son verdict à 100 trades). `frozen_15m_variants.py`
+    affiche le rappel dès que D est abandonnée.
+31. **Règles de lecture du volume et de l'analyse de séance (décision de l'utilisateur, lundi 16/11/2026,
+    après l'analyse de la séance du FCE1 en 1, 5, 15 et 30 minutes)** : ce sont des règles de **lecture**
+    pour nos analyses et le suivi en direct. **Le volume n'entre dans aucune règle de stratégie** : aucune
+    règle figée n'est modifiée, et ces règles ne sont pas un test (règle 29).
+    1. **Le volume ne déclenche jamais un trade, il confirme ou il infirme.** Ordre de lecture fixe : le
+       niveau, puis la réaction du prix sur ce niveau, puis le volume. Un pic sans niveau ni réaction est
+       ignoré, quelle que soit sa taille.
+    2. **Le volume se compare à la normale de son heure, jamais aux bougies précédentes.** Référence : la
+       médiane du même créneau (heure de Paris) sur les séances passées (60 en 5 et 15 minutes, l'historique
+       disponible en 1 minute), avec le rang. **Anormal seulement au-delà du 90e rang (fort) ou en deçà du
+       10e (faible).** Raison : le 16/11, les « pics » lus à 9h00, 15h30 et 17h30 (dont un « climax de 11× »
+       à 17h34) étaient au niveau ou sous la normale de leur heure. Le suivi en direct affiche cette mesure
+       (ligne « Volume » de `scripts/live_fce1_turbo.py`).
+    3. **Minutes exclues de la lecture** (volume et mèches ne sont pas des signaux) : les enchères
+       d'ouverture (9h00) et de clôture (17h30 à 17h35) du cash, l'ouverture de Wall Street (15h30) et
+       les quelques minutes autour d'une publication macro du calendrier.
+    4. **Les niveaux clés sont listés avant 9h00** dans le plan de journée (plus haut et plus bas de la
+       veille, poches de liquidité, plus haut et plus bas sur 20 jours), puis complétés au fil de la séance
+       par le plus haut et le plus bas du jour. Un pic de volume ne compte que s'il se produit tout près
+       d'un de ces niveaux. Le 16/11, sur 8 épisodes de volume anormalement fort en 1 minute, les 3 utiles
+       étaient sur un niveau et les 5 autres au milieu du range ou du drapeau.
+    5. **Une réaction du prix est exigée dans la même minute ou la suivante** : une grande mèche contre le
+       mouvement au niveau (absorption) ou une clôture au-delà du niveau (initiative). Sinon, le volume ne
+       compte pas.
+    6. **On compte des épisodes, pas des minutes** : des pics à moins de 5 minutes d'écart forment un seul
+       épisode.
+    7. **Pour le jeu réel, le volume se lit sur les bougies de 15 minutes** (ligne « Volume » du suivi). La
+       bougie de 1 minute sert à comprendre une séance après coup, pas à décider : latence et écart de prix
+       d'un turbo.
+    8. **Le cache de 1 minute est rafraîchi** pour viser au moins 60 séances d'historique (43 au 16/11).
+    9. **Toute lecture de séance faite après coup le dit** : critères choisis en connaissant la fin, une
+       seule séance, aucune valeur de test. Les cibles et les bords de range utilisés sont ceux **connus au
+       moment de l'entrée**, jamais un sommet ou un creux apparu ensuite.
+    Une règle de trading tirée de ces lectures (par exemple « volume anormalement faible à l'approche d'un
+    bord du range, jouer le retour ») serait un nouveau test au sens de la règle 29 : définitions écrites
+    avant, décision un dimanche, au plus tôt en décembre 2026, jugement sur au moins une centaine
+    d'épisodes au seuil du registre.
+    **Complément du 20/11/2026 (décision de l'utilisateur : « Oui les 2 ») : semaine d'échéance du future.**
+    Le future CAC 40 expire le 3e vendredi du mois à 16h. Pendant la semaine d'échéance, les échanges passent
+    sur le contrat suivant alors que FCE1! reste sur le contrat sortant jusqu'au jour d'échéance : son volume
+    s'effondre (19/11 : 13 260 contrats sur novembre contre 32 519 sur décembre ; la « baisse sans vendeurs »
+    lue ce jour-là était un artefact, avec les contrats cumulés la baisse de 16h30 à 18h30 s'est faite sur un
+    volume anormalement fort, rangs 90 à 98). Outillage (ce n'est pas un test, règle 29) :
+    `scripts/volume_normal.py` (et la ligne « Volume » de `scripts/live_fce1_turbo.py`) calcule la normale
+    hors semaines d'échéance (du lundi au vendredi d'échéance) et, pendant une semaine d'échéance, ajoute au
+    volume de FCE1! celui du contrat suivant (`EURONEXT:FCE<code mois><année>`, par exemple
+    `EURONEXT:FCEZ2026`, un appel de plus, ingéré sous ce nom) ; sans lui, la lecture est marquée « non
+    fiable ». La fenêtre du règlement final (15h40-16h le jour d'échéance) s'ajoute aux minutes exclues. Les
+    niveaux de `data/niveaux_cles.csv` portent le nom du contrat quand il diffère de FCE1! (par exemple
+    `FCEZ2026` le 20/11, décembre = novembre + 7,5 points).
+32. **Signaux swing du 17/11/2026 non reçus à temps : comptés comme manqués (décision de l'utilisateur,
+    jeudi 19/11/2026, « Les compter comme manquer »)** : les 4 entrées à la clôture du 17/11 (Euro Stoxx 50
+    6212,12, FTSE MIB 50845,80, DAX 26045,37, CAC 40 8216,78) n'ont pas été transmises le soir même (quota
+    journalier de TradingView épuisé, contrôle de 17h55 et bilan de 22h15 sans données). Elles ne sont pas
+    achetées avec retard. Le modèle figé les garde comme positions prises (règles inchangées : elles
+    occupent leur place, l'indice reste OCCUPÉ, et la limite de 5 positions joue jusqu'à leur sortie) ; elles
+    comptent comme non exécutées dans le contrôle d'exécution à 30 trades. Rien n'est écrit au journal
+    `data/journal_swing.csv` pour ces signaux (aucune exécution). Cette décision vaut pour ces 4 signaux ;
+    une règle générale pour les signaux manqués reste à décider par l'utilisateur.
+    Le signal S&P 500 du 16/11/2026 (entrée 7416,59, stop 7136,83, transmis par le bilan du 16/11) n'a pas
+    été acheté non plus (l'utilisateur, 19/11/2026 : « Non je n'ai rien acheté ») : même traitement, non
+    exécuté, rien au journal, le modèle le garde. Au 19/11, aucune position réelle n'est ouverte.
+33. **Signal swing non exécuté le jour même : jamais acheté après coup (décision de l'utilisateur, jeudi
+    19/11/2026, « Oui, en faire la règle générale »)** : un signal d'entrée du swing qui n'est pas exécuté le
+    soir du signal (avant 22h, heure de fin de cotation des turbos), quelle qu'en soit la raison (signal non
+    transmis, données indisponibles, absence, choix de ne pas le prendre), n'est jamais acheté les jours
+    suivants. Il est compté comme manqué : rien au journal `data/journal_swing.csv`, non exécuté dans le
+    contrôle d'exécution à 30 trades. Le modèle figé n'est pas modifié : il garde la position, qui occupe
+    sa place (indice OCCUPÉ, limite de 5 positions) jusqu'à sa sortie selon ses règles. Les cas du 16/11
+    (S&P 500) et du 17/11 (règle 32) en sont la première application.
+34. **Budget d'appels TradingView (décision de l'utilisateur, jeudi 19/11/2026, « Allège les routines pour
+    rester sous le quota »)** : l'abonnement autorise environ 50 appels par jour (et environ 25 par minute) ;
+    les 17 et 18/11, le quota épuisé a fait échouer les contrôles swing et le bilan du soir. Priorité aux
+    appels du swing en argent réel. Budget d'une journée de semaine : plan du matin 4 appels (CAC seul en
+    données fraîches, Nasdaq et pétrole depuis le cache de la veille, plus d'actualités ni de calendrier des
+    résultats), contrôles swing 1 appel chacun, bilan du soir 34 appels (par groupes de 10, swing d'abord),
+    données 1 minute 5 appels les mardi, mercredi et jeudi (US mardi et jeudi, Europe mercredi) et 10 le
+    samedi, CAC40 cash 1 minute le samedi seulement. Les demandes en direct (lecture minute par minute)
+    coûtent un appel par point : au plus 15 minutes, ou un point toutes les 5 minutes.
+35. **Fenêtre des analyses du FCE1 : 8h00-22h00 (décision de l'utilisateur, jeudi 26/11/2026, « Les horaires
+    du fce1 vont de 8h00 à 22h, prends-le en compte pour toutes les analyses »)** : toutes les analyses de
+    séance, cartes de niveaux et tableaux de puts et calls après coup couvrent la séance complète du contrat
+    à terme, de 8h00 à 22h00 (heure de Paris), et non plus 9h15-17h35. Les périodes 8h00-9h00 et
+    17h35-22h00 sont lues et comptées, avec la mention « peu échangé » (moins d'ordres, clôtures moins
+    fiables). Restent exclues pour une entrée : la minute de 9h00 (ouverture du cash), 15h30-15h45
+    (ouverture américaine), 17h30-17h35 (fixing de clôture) et 15 minutes avant et après une annonce
+    (règle 31). Les niveaux du FCE1 sont donnés avec l'équivalent du CAC 40 cash (écart future - cash) quand
+    une analyse sert aux turbos. Cette règle d'analyse ne modifie aucune stratégie figée : la principale,
+    ses variantes (D garde ses entrées 8h-21h30), le swing et les tests en cours restent inchangés.
+36. **Test 12 hors limite de novembre (décision de l'utilisateur, jeudi 26/11/2026, « Les 2 »)** :
+    l'utilisateur lève la limite de la règle 29 pour un seul test supplémentaire en novembre, le test 12
+    « retournement confirmé sur une borne » (`docs/test_12_retournement_bornes_fige_2026-11-26.md`). La
+    limite de décembre reste entière (un test, décidé le dimanche 6/12). Aucun argent réel, aucune
+    stratégie figée modifiée.
+37. **Méthode des tableaux intraday du FCE1 après coup (décision de l'utilisateur, vendredi 27/11/2026,
+    « Entrées dès 8h00 » puis « Enregistre tout cela pour les fois suivantes »)** : chaque analyse de séance
+    du FCE1 avec tableau de puts et calls suit le modèle `docs/analyse_fce1_2026-11-27.md` :
+    (a) données exactes 1 minute (pas la capture), **double contrôle** par deux calculs indépendants
+    (`scripts/lecture_fce1_jour.py`) avant de donner un résultat ; (b) d'abord la journée réelle (grands
+    mouvements et où ils ont tourné), puis les figures et la structure, puis le tableau ; (c) tableau avec
+    les lignes ACHAT et VENTE séparées, les colonnes CALL et PUT côte à côte, l'heure, le niveau FCE1 et son
+    équivalent cash, et pour chaque entrée : bougie 15m, indicateurs (RSI(14), moyenne exponentielle 20,
+    moyenne 50 en 15m, prix moyen pondéré depuis 8h, volume rapporté aux 20 bougies précédentes),
+    support / résistance et figure, lecture smart money (balayage de liquidité, cassure ou changement de
+    structure, trou de cotation, dernière bougie opposée), cause et conséquence ; (d) **entrées dès la
+    clôture de 8h15**, y compris 8h45, 9h00 et autour des annonces du matin (ces entrées sont signalées
+    « annonce » ou « 9h00 ») ; restent signalées comme exclues 15h30-15h45, 17h30-17h35 et les annonces
+    après 9h15 (règles 31 et 35) ; (e) méthode : niveaux connus la veille (`data/niveaux_cles.csv`), entrée
+    à la clôture 15m après un retournement ou une cassure sur une borne, stop 2 points derrière, sortie à la
+    première zone touchée (depuis l'intérieur d'une zone : son bord opposé), pas de trade si la cible est à
+    3 points ou moins, 3 points de frais, une position à la fois ; **passer en revue tous les creux et
+    sommets qui touchent une borne** (creux ou sommets égaux, creux montants) avant de donner le tableau ;
+    (f) enregistrer ensuite dans `data/niveaux_cles.csv` SEULEMENT les supports, résistances et pivots les
+    plus importants (décision du 27/11 : « seulement les supports résistances et pivot les plus importants
+    sont à enregistrer »), en pratique 3 à 5 niveaux, chacun avec sa zone de stops probable (déduite, pas
+    observée : juste au-delà des plus hauts et plus bas, sommets ou creux égaux, chiffres ronds et bornes
+    cassées ; décision du 27/11 « Oui ajoute la zone de stops probable »). C'est une lecture après coup :
+    pas un signal, pas un test (règle 29), aucun ordre sur capture ; aucune stratégie figée n'est modifiée.
+38. **Test 13 hors limite de novembre (décision de l'utilisateur, dimanche 29/11/2026, « Cas 2 » : « Je lève
+    la limite pour B4 en plus, comme le test 12 »)** : l'utilisateur lève la limite de la règle 29 pour un
+    seul test supplémentaire en novembre, le test 13 « cassure puis retest d'une borne »
+    (`docs/test_13_cassure_retest_fige_2026-11-28.md`), calculé le 29/11 sur les données en cache jusqu'au
+    vendredi 27/11 inclus. La limite de décembre reste entière (un test, décidé le dimanche 6/12). Aucun
+    argent réel, aucune stratégie figée modifiée.
+39. **Test 14 hors limite de novembre (décision de l'utilisateur, dimanche 29/11/2026, « Cas 2 et OK »)** :
+    l'utilisateur lève la limite de la règle 29 pour un test supplémentaire en novembre, le test 14 « swing
+    force de la bougie (IBS) » (B1, `docs/test_14_ibs_swing_fige_2026-11-29.md`), et valide les 9 points
+    proposés. Calcul le 29/11 sur les données journalières jusqu'au 27/11 inclus. La limite de décembre reste
+    entière (un test, décidé le dimanche 6/12). Aucun argent réel, aucune stratégie figée modifiée (le swing
+    RSI(2) en réel est inchangé).
+40. **Test 15 hors limite de novembre (décision de l'utilisateur, dimanche 29/11/2026, « Cas 2, OK, pas de
+    courtage »)** : l'utilisateur lève la limite de la règle 29 pour un test supplémentaire en novembre, le
+    test 15 « tenue de nuit » (B2, `docs/test_15_tenue_de_nuit_fige_2026-11-29.md`), et valide la fiche :
+    écart achat-vente des turbos 0,01 € (donné par l'utilisateur), frais retenus 0,02 % par nuit, pas de
+    courtage. Calcul le 29/11 sur les données journalières jusqu'au 27/11. La limite de décembre reste
+    entière (un test, décidé le dimanche 6/12). Aucun argent réel, aucune stratégie figée modifiée.
+41. **Frais réels des turbos (décision de l'utilisateur, dimanche 29/11/2026, « Modifie les frais ils sont de
+    0.01 », puis « a et b »)** : écart achat-vente de 0,01 € par turbo, sans courtage. (a) Les tableaux de
+    puts et calls après coup du FCE1 (règle 37, skill `analyse-fce1`) comptent désormais **1 point** de frais
+    par trade (turbo CAC, parité 100 : 0,01 € = 1 point), au lieu de 3 ; les tableaux déjà publiés et les
+    verdicts des tests 12 et 13 restent à 3 points (calculés avant). (b) Swing RSI(2) recalculé pour
+    information (règle et verdicts inchangés, journal et suivi toujours à 0,05 % et 0,10 %), historique
+    2012-2026, 1332 trades : +92,5 R à 0,05 % ; +102,1 R avec l'écart réel de 0,01 € par indice ; +90,6 R avec
+    l'écart et un financement des turbos estimé à 3 % par an sur le prix d'exercice (4,4 jours de détention
+    en moyenne). Les 0,05 % retenus étaient donc réalistes une fois le financement compté. Le FTSE MIB est
+    plus cher (0,03 €, parité 1 000 : +2,6 R au lieu de +5,2 R).
+42. **Rejeu causal et journal des trades perdants (décision de l'utilisateur, dimanche 29/11/2026, « Oui »
+    à « que la skill analyse-fce1 alimente ce journal automatiquement »)** : chaque analyse de séance du FCE1
+    (règle 37) est complétée par le rejeu minute par minute sans regarder la suite
+    (`scripts/rejeu_fce1.py`, niveaux de la veille, 1 point de frais), qui fait foi face au tableau fait
+    après coup ; chaque trade perdant du rejeu est ajouté avec sa cause à `data/journal_perdants_fce1.csv`.
+    C'est un constat, pas une règle de trading : tout filtre tiré de ce journal serait un nouveau test
+    (règle 29). Aucune stratégie figée n'est modifiée.
+43. **Décisions à la minute, plus à la clôture de 15 minutes (décision de l'utilisateur, dimanche 29/11/2026,
+    « Ne plus prendre les décisions sur le 15 minutes »)** : dans les analyses de séance du FCE1, les tableaux
+    de puts et calls et les rejeux (règles 37 et 42), une entrée se décide à la clôture de CHAQUE minute, sur
+    une bougie glissante faite des 15 dernières minutes, quand la clôture de la minute franchit le niveau ;
+    stops, cibles, frais (1 point) et le reste de la méthode ne changent pas. Le résultat présenté d'une séance
+    est celui de la version minute de `scripts/rejeu_fce1.py`. Les versions 15 minutes (base et filtrée) ne
+    servent plus qu'à la comparaison du test 16 jusqu'à son verdict (suivi en avant inchangé). Les analyses
+    et tableaux déjà publiés restent tels quels. Ce n'est pas une règle de trading : aucun signal, aucun
+    argent réel ; aucune stratégie figée n'est modifiée.
+44. **Version minute rejouée sur la semaine du 23 au 27/11 (dimanche 29/11/2026)** : après deux rappels de
+    la règle 29, l'utilisateur a répété « Rejoue le fce1 minutes par minutes sur la semaine écoulée » ; sa
+    demande vaut levée de la limite pour ce seul calcul d'information. La version minute (règle 43, test 16)
+    n'est pas modifiée après ce résultat ; son verdict reste jugé en avant à partir du 30/11.
+45. **Test 16 : ajout de R1 et retrait de F3 avant le départ du suivi (décision de l'utilisateur, dimanche
+    29/11/2026, « option 1 avec R1, retirer F3 »)** : une quatrième version est suivie en avant à partir du
+    30/11, la version minute + R1 (pas de retournement, rejet ou rebond, contre le mouvement des 60 dernières
+    minutes ; cassures non concernées) ; le filtre F3 (compression) est retiré de la version filtrée, qui
+    garde F1 et F4. Raison : relecture des 100 trades de la semaine (contre la dernière heure : 56 % de
+    perdants, −201,5 ; « compression contre le trade » : 17 % de perdants). Plus aucun changement jusqu'au
+    verdict. Aucun argent réel, aucune stratégie figée modifiée.
+46. **Quatre versions du test 16 rejouées sur la semaine du 23 au 27/11 (décision de l'utilisateur, dimanche
+    29/11/2026, « Je lève la limite »)** : calcul d'information seulement, sur les séances d'où viennent R1 et
+    le retrait de F3 (résultat flatteur par construction). Aucune version n'est modifiée après ce résultat ;
+    le verdict du test 16 reste jugé en avant à partir du 30/11.
+47. **Règles R2 à R6 rejouées une à une avec R1 sur la semaine du 23 au 27/11 (dimanche 29/11/2026, « Je lève
+    la limite »)** : après le rappel de la règle 29, l'utilisateur a levé la limite pour ce seul calcul
+    d'information (« Rejoue chaque règle et compare les résultats […] R1 avec R2 compare avec le résultat R1 »).
+    Chaque règle proposée (R2 RSI ou stochastique extrême, R3 stop de plus de 20 points, R4 fixing 17h15-17h45,
+    R5 clôture à moins de 2 points au-delà du bord, R6 pas de retour sur une zone qui vient de perdre) est
+    ajoutée seule à la version minute + R1, par une copie de l'outil (`scripts/rejeu_fce1.py` n'est pas
+    modifié). Résultat flatteur par construction (mêmes séances que celles d'où viennent les règles). Aucune
+    version du test 16 n'est modifiée ; adopter une de ces règles serait un nouveau test, décidé un dimanche.
+48. **R2, R3, R5 et R6 ajoutées une à une à R1 + R4 sur la semaine du 23 au 27/11 (dimanche 29/11/2026, « a, je
+    lève la limite »)** : après le rappel de la règle 29, l'utilisateur a levé la limite pour ce seul calcul
+    d'information (quatre variantes). Même copie de l'outil que la règle 47 ; `scripts/rejeu_fce1.py` n'est pas
+    modifié. Résultat flatteur par construction. Aucune version du test 16 n'est modifiée ; adopter R4 ou une
+    combinaison serait un nouveau test, décidé un dimanche.
+49. **R1 + R4 retenues pour la suite (décision de l'utilisateur, dimanche 29/11/2026, « On retient donc r1 + r4
+    pour la suite », puis « 1a, 2a »)** : (1a) une cinquième version est suivie en avant dans le test 16 à
+    partir du 30/11, la version minute + R1 + R4 (la version minute + R1 sans aucune entrée à la clôture d'une
+    minute comprise entre 17h15 et 17h45, fixing), en plus des quatre autres ; même critère (contrôle à 30
+    trades, verdict à 100, t ≥ 2) et, pour information, écart avec minute + R1. Cette décision remplace, pour ce
+    seul ajout, le « plus aucun changement jusqu'au verdict » de la règle 45. (2a) Dans les analyses de séance
+    du FCE1 (règles 37, 42 et 43), le résultat présenté est celui de la version minute + R1 + R4 de
+    `scripts/rejeu_fce1.py` ; les autres versions servent de comparaison, et le tableau après coup écarte
+    aussi les retournements contre la dernière heure et les entrées 17h15-17h45. Fiche :
+    `docs/test_16_filtres_en_avant_fige_2026-11-29.md` (amendement 4). Plus aucun changement jusqu'au verdict.
+    Ce n'est pas une règle de trading : aucun signal, aucun argent réel ; aucune stratégie figée modifiée.
+50. **Cinq versions du test 16 rejouées sur les trois dernières semaines (dimanche 29/11/2026, « Je lève la
+    limite »)** : calcul d'information sur les séances rejouables du 9 au 27/11 (17, 18, 20, 23, 25, 26 et
+    27/11 ; les autres n'ont pas de niveaux fixés avant 8h00 et ne sont pas reconstruites après coup), avec
+    l'outil figé. Détail : `docs/rejeu_fce1_trois_semaines_2026-11-29.md`. Aucune version n'est modifiée après
+    ce résultat ; le verdict du test 16 reste jugé en avant à partir du 30/11.
+51. **Pistes de la partie C des candidats du 6/12 rejouées sur les 7 séances (dimanche 29/11/2026, « b, je
+    lève la limite »)** : calcul d'information, par une copie de l'outil (contrôlée identique à l'outil figé
+    pour minute + R1 et minute + R1 + R4), de R1 étendue aux cassures, de deux entrées au plus par zone et par
+    jour, des deux ensemble, et du résultat en R à risque constant. Les pistes viennent de ces mêmes séances
+    (résultat flatteur partout). `scripts/rejeu_fce1.py` et le test 16 ne sont pas modifiés. Détail :
+    `docs/rejeu_fce1_trois_semaines_2026-11-29.md`.
+52. **R7 rejouée avec R1 et avec R1 + R4 sur les 7 séances (dimanche 29/11/2026, « Je lève la limite »)** :
+    calcul d'information. R7, figée avant le calcul : pas de cassure si la borne cassée a été franchie 2 fois
+    ou moins dans la séance avant la minute de cassure (clôtures 1 minute depuis 8h00), ni si la clôture de la
+    minute de cassure est à 2 points ou moins du plus haut du jour (call) ou du plus bas du jour (put), ou
+    au-delà ; retournements non concernés. Critère tiré de ces mêmes séances (résultat flatteur). Copie de
+    l'outil contrôlée identique à l'outil figé ; `scripts/rejeu_fce1.py` et le test 16 ne sont pas modifiés.
+53. **Trois versions assouplies de R7 rejouées sur les 7 séances (dimanche 29/11/2026, « les trois, je lève la
+    limite »)** : calcul d'information, figé avant le calcul. Une cassure est bloquée : R7a si la minute de
+    cassure clôture à 2 points ou moins de l'extrême du jour (ou au-delà) ; R7b si la borne n'a jamais été
+    franchie avant dans la séance ; R7c si les deux conditions de R7 sont réunies à la fois (2 franchissements
+    ou moins avant ET près de l'extrême du jour). Chacune avec R1 et avec R1 + R4. Versions réglées sur les
+    séances où R7 venait d'échouer (résultat flatteur, risque de hasard élevé). Copie de l'outil contrôlée ;
+    `scripts/rejeu_fce1.py` et le test 16 ne sont pas modifiés ; une éventuelle adoption serait un nouveau
+    test décidé un dimanche.
+54. **R1 + R7c ajoutée au suivi du test 16 (décision de l'utilisateur, dimanche 29/11/2026, « Ajoute R1 + R7c au
+    suivi du test 16 »)** : une sixième version est suivie en avant à partir du 30/11, la version minute + R1
+    + R7c (minute + R1 sans cassure qui soit à la fois un premier passage, borne franchie 2 fois ou moins
+    avant dans la séance, ET faite à 2 points ou moins de l'extrême du jour ; pas de R4). Même critère que les
+    autres versions (contrôle à 30 trades, verdict à 100, t ≥ 2) ; pour information, écart avec minute + R1 et
+    avec minute + R1 + R4. Le résultat présenté des analyses de séance reste minute + R1 + R4 (règle 49).
+    Cette décision remplace, pour ce seul ajout, le « plus aucun changement jusqu'au verdict » des règles 45 et
+    49. Contrôle de l'outil : les 7 séances rejouables redonnent 65 trades, +279,75 (résultat flatteur : R7c a
+    été réglée sur ces séances, règle 53). Fiche : `docs/test_16_filtres_en_avant_fige_2026-11-29.md`
+    (amendement 5). Aucun argent réel ; aucune stratégie figée modifiée.
+55. **Sept versions d'information ajoutées au suivi du test 16 (décision de l'utilisateur, dimanche 29/11/2026,
+    « Et si on enregistre les 10 pour comparaisons », puis « a »)** : à partir du 30/11, `scripts/rejeu_fce1.py
+    --suivi` enregistre aussi, SANS verdict, minute + R1 + R4 + R7c, + R4 + R7b, + R4 + R7a, minute + R1 + R7a,
+    + R7b, + R7 et + R4 + R7 (définitions de R7, R7a, R7b, R7c : règles 52 et 53). Elles apparaissent dans le
+    classement de chaque contrôle, pour comparaison. Le verdict reste réservé aux six versions jugées (base,
+    filtrée, minute, minute + R1, minute + R1 + R4, minute + R1 + R7c), avec le résultat présenté inchangé
+    (minute + R1 + R4, règle 49). Faire passer une version d'information en version jugée demande une décision
+    écrite un dimanche, puis sa propre période en avant comptée à partir de cette décision. Contrôle de
+    l'outil : les sept versions redonnent sur les 7 séances rejouables les chiffres des règles 52 et 53. Aucun
+    argent réel ; aucune stratégie figée modifiée.
+56. **Swing : exécution réelle et 3 positions au plus (décision de l'utilisateur, dimanche 29/11/2026, « 1a avec 3
+    positions »)** : à la suite de l'audit du 29/11 (`docs/audit_strategies_2026-11-29.md` : 0 signal exécuté sur
+    5, et 5 R perdus en une journée par le modèle le 20/11, 45 % de la limite globale), les prochains signaux du
+    swing sont exécutés réellement le soir du signal et notés au journal `data/journal_swing.csv` (règles 32 et
+    33 inchangées). À partir des signaux de la clôture du lundi 30/11/2026, le modèle tient **3 positions
+    ouvertes au plus** au lieu de 5 (même ordre de priorité : signaux d'une même clôture par RSI(2) le plus bas ;
+    un signal qui trouve 3 positions ouvertes est ignoré). Les trades antérieurs du modèle ne changent pas.
+    `frozen_swing_rsi2.py` et `swing_preclose.py` appliquent la limite ; le contrôle de référence n'est pas
+    touché. Les autres règles du swing (500 EUR par ordre, turbo au plus petit levier, frein à −10 R, limite
+    globale de −500 EUR) ne changent pas.
+57. **Arrêt de P2 et de l'alternance E1 et E3 (décision de l'utilisateur, dimanche 29/11/2026, « 5 »)** : suivis
+    trop lents pour conclure (P2 : 8 trades en 3 semaines pour un verdict à 150 ; E1 : 5 trades et E3 : 6 pour un
+    verdict à 100). Ils sont arrêtés sans verdict : ne plus les lancer ni les commenter (les scripts affichent
+    « ARRÊTÉ » et leurs chiffres pour information seulement). L'alternance E2 continue. Le moratoire lié au
+    verdict du test 4 (P2) n'a plus d'objet : la limite de la règle 29 s'applique aux nouvelles idées.
+58. **Écart continue : verdict CONFIRMÉE, sans argent, suivi prolongé (décision de l'utilisateur, dimanche
+    29/11/2026, « 2 »)** : la règle fixée avant le suivi (au moins 100 trades clos, net > 0 à 1 et à 3 points, t à
+    1 point ≥ 1,65) est remplie au 100e trade clos, le 26/11 à 12h00 (102 trades clos à cette heure : +10,01 R,
+    +6,67 R à 3 points, t 1,82). Le verdict est lu une seule fois, à ce moment (script corrigé comme celui du
+    simple balayage). Aucun argent réel : le seuil de t est bas face au nombre de décisions du registre. Suivi
+    prolongé sur une période nouvelle : trades entrés à partir du 30/11/2026, mêmes critères, lus une fois au
+    100e trade clos. Seule une nouvelle décision écrite, après ce second verdict, pourrait ouvrir la question
+    de l'argent réel.
+59. **Rejeu automatique du FCE1 chaque soir pour le test 16 (décision de l'utilisateur, dimanche 29/11/2026, « 6 »,
+    et « Les heures du fce1 se font de 8h00 à 22h »)** : une tâche programmée du lundi au vendredi à 22h20 (après
+    la fin de séance du FCE1 à 22h00 et le bilan de 22h15) : (1) récupère les barres 1 minute du FCE1 de la
+    séance (1 appel TradingView) et les ingère dans le cache ; (2) récupère les heures des annonces de forte
+    importance du jour (1 appel) ; (3) lance `scripts/rejeu_fce1.py AAAA-MM-JJ --annonces ... --suivi` sur la
+    séance de 8h00 à 22h00 (entrées de 8h15 à 21h30, sortie au plus tard à 22h00) ; (4) enregistre dans
+    `data/niveaux_cles.csv` les 3 à 5 niveaux les plus importants pour la séance suivante, avec leur zone de
+    stops (skill `analyse-fce1`, section 6) ; (5) commit et push ; (6) donne en quelques lignes les six versions
+    jugées et le classement des sept versions d'information. Budget : 2 appels de plus par jour (environ 44 sur
+    50). Les trades perdants ne vont pas au journal tant que l'utilisateur ne l'a pas décidé.
+60. **Perdants de la version présentée au journal, pour améliorer la stratégie (décision de l'utilisateur, lundi
+    30/11/2026, « Ok prise en compte des perdants et leurs raisons pour améliorer la stratégie »)** : chaque trade
+    perdant de la version minute + R1 + R4 (résultat présenté, règle 49) est ajouté à
+    `data/journal_perdants_fce1.csv` avec un type de cause court et réutilisable et un détail vérifié dans les
+    données (source « rejeu minute + R1 + R4 (version presentee, regle 49) » ; une ligne par date, source et
+    heure d'entrée, jamais deux fois). Ajout fait le 30/11 : les 24 perdants des 7 séances rejouées le 29/11 et
+    les 2 perdants du 30/11 jusqu'à 10h10 ; ensuite chaque soir par la tâche de 22h20 (règle 59). Usage : le
+    journal est relu à chaque contrôle du test 16 (30 trades) et un dimanche par mois ; les causes qui se
+    répètent deviennent des candidats écrits. En tirer un filtre reste un nouveau test (règle 29), décidé un
+    dimanche et suivi en avant à côté du test 16 ; aucune version du test 16 n'est modifiée en cours de suivi.
+61. **Correction D1 de l'outil de rejeu du FCE1, suivi du test 16 relancé (décision de l'utilisateur, mardi 01/12/2026,
+    « Correction à », réponse « a » à la question posée après la revue des perdants
+    `docs/revue_perdants_fce1_2026-12-01.md`)** : dans `scripts/rejeu_fce1.py`, un retournement n'est accepté que si
+    le prix **arrive du bon côté de la zone**, comme le dit le texte de la règle (« la bougie monte jusqu'à une
+    zone ») : la bougie de décision (bougie 15m, ou bougie glissante des 15 dernières minutes en version minute) a
+    **ouvert au plus au haut de la zone pour un put** et **au moins au bas de la zone pour un call**. Une traversée
+    venue de l'autre côté n'est plus un retournement (stop placé à l'autre bout de la fenêtre) ; elle reste une
+    cassure si elle franchit le bord de 3 points (règle inchangée). Correction d'outillage (le code ne faisait pas ce
+    que la règle écrite dit) : elle ne compte pas dans la limite de la règle 29, mais elle change les versions jugées
+    du test 16 en cours de suivi ; donc : (1) elle s'applique à TOUTES les versions (base, filtrée, minute, minute +
+    R1, minute + R1 + R4 présentée, minute + R1 + R7c, et les sept versions d'information) ; (2) **le suivi en avant
+    du test 16 repart le 01/12/2026** (contrôle à 30 trades, verdict à 100, mêmes critères) ; les trades du 30/11
+    calculés avec l'ancienne détection sont archivés dans `data/suivi_test16_filtres_avant_d1.csv` et ne comptent
+    pas ; (3) l'option `--avant-d1` rejoue l'ancienne détection pour reproduire les résultats passés (rejeux du
+    29/11, règles 47 à 55) ; `--suivi` la refuse ; (4) le journal des perdants garde les lignes antérieures telles
+    quelles (constat de l'ancien outil) ; pour le 01/12, les perdants qui n'existent qu'avec l'ancienne détection
+    portent la source « rejeu minute + R1 + R4 avant correction D1 (regle 61) ». Les défauts D2 à D4 et les
+    évolutions de la revue ne sont pas appliqués : D2 et D4 restent à décider ; toute évolution qui change une règle
+    reste un nouveau test (règle 29).
+62. **Indicateur LuxAlgo écarté des analyses (décision de l'utilisateur, mardi 01/12/2026, « Ne prends plus en compte
+    Luxalgo »)** : les zones et pourcentages de l'indicateur « Institutional Order Flow Strength Classifier »
+    (LuxAlgo, version d'origine ou corrigée) ne sont plus lus, recalculés ni commentés dans les analyses du FCE1,
+    les tableaux, les revues de perdants et les comparaisons, même s'ils apparaissent sur une capture. Les fichiers
+    de l'audit et de la version corrigée (`tradingview/luxalgo_iofsc_*.pine`, `scripts/luxalgo_iofsc.py`) restent
+    dans le dépôt, sans usage.
+63. **Trois versions d'information de plus pour le rejeu du FCE1, dès le 02/12/2026 (décision de l'utilisateur,
+    mardi 01/12/2026, « je lève la limite pour D1, D2 et D3 en suivi dès demain », paramètres choisis le même jour :
+    4, 5 minutes, annonce de moins de 60 minutes)** : candidats D1 à D3 de `docs/candidats_test_decembre_2026-12-06.md`
+    (partie D), ajoutés à la version présentée minute + R1 + R4, sans verdict et sans changer le test 16 :
+    - **aimant (D1)** : plus d'entrée sur une borne déjà franchie 4 fois dans la séance (une clôture passée d'un
+      côté à l'autre de la zone compte pour un franchissement ; les clôtures dans la zone ne comptent pas) ;
+    - **lente (D2)** : cassure aussi quand la clôture passe de ≤ bord à ≥ bord + 3 points en au plus 5 minutes
+      (premier passage à bord + 3 depuis la dernière clôture ≤ bord ; stop inchangé) ;
+    - **r1annonce (D3)** : R1 ne bloque pas un retournement si une annonce de forte importance (liste `--annonces`
+      du plan de 8h38) a eu lieu dans les 60 minutes avant l'entrée.
+    Calculées seulement pour les séances à partir du 02/12/2026 (aucun calcul sur les séances antérieures) et
+    enregistrées par `--suivi` avec les autres versions d'information (labels `minute_r1_r4_aimant`,
+    `minute_r1_r4_lente`, `minute_r1_r4_r1annonce`). Limite de la règle 29 levée explicitement pour ces trois
+    versions (registre, ligne 79) ; le test de décembre du 6/12 reste à décider. Les faire passer en version jugée
+    demandera une décision écrite un dimanche et leur propre période en avant.
+64. **Corrections D3 et D4 de l'outil de rejeu du FCE1 (décision de l'utilisateur, mardi 01/12/2026, « D3 et d1
+    maintenant », précisé : « Tout sauf 9h00 » et « D4 : journal et affichage »)**, recommandation 1 de
+    `docs/solutions_pertes_fce1_2026-12-01.md` :
+    - **D3** : `scripts/rejeu_fce1.py` applique à TOUTES les versions les exclusions d'entrée de la règle 35 :
+      15h30-15h45 (ouverture américaine), 17h30-17h35 (fixing) et 15 minutes avant et après chaque annonce de
+      forte importance (liste `--annonces` du plan de 8h38). La minute de 9h00 reste permise et signalée (règle
+      37). Correction d'outillage (le rejeu ne suivait pas une règle écrite), hors limite de la règle 29. Elle
+      s'applique dès le départ du suivi du test 16 (01/12/2026, règle 61), aucune séance n'étant encore
+      enregistrée : le suivi n'est pas relancé. `--avant-d3` rejoue sans ces exclusions (reproduction des
+      résultats passés) ; `--suivi` le refuse. Le put de 11h12 du 01/12 (12 minutes après l'annonce de 11h00)
+      disparaît : sa ligne du journal porte la source « avant correction D3 (regle 64) ».
+    - **D4** : à chaque entrée, le rejeu affiche ce qui est lisible à l'entrée (distance du stop et de la cible,
+      rapport cible/stop, nombre de franchissements de la borne avant l'entrée, VWAP depuis 8h00 et distance de la
+      borne au VWAP, côté d'où vient le prix) ; aucune décision n'en dépend. Le journal des perdants a deux colonnes
+      de plus : `lisible_avant_entree` (cette ligne du rejeu) et `connu_apres` (ce qu'on n'a su qu'après l'entrée) ;
+      les lignes antérieures au 01/12 les laissent vides.
+65. **Trois versions d'information de plus nées des erreurs du 01/12 (décision de l'utilisateur, mercredi 02/12/2026 à
+    6h, « Lève », en réponse à la proposition A, B, C et à ses réglages par défaut ; limite de la règle 29 levée)** :
+    ajoutées à la version présentée minute + R1 + R4, sans verdict, sans changer le test 16, calculées seulement à
+    partir de la séance du 02/12/2026 :
+    - **bornes (A)** : en plus des niveaux de la veille, les sommets et creux égaux à 2 points près formés depuis 8h00
+      (pivots 15 minutes confirmés par deux bougies finies de chaque côté, égalité avec les voisines permise) servent
+      de zones, avec la même mécanique d'entrée (rejet, rebond, cassure), de stop et de cible ;
+    - **zonestops (B)** : aucune entrée dont le prix est dans une zone de stops écrite la veille dans
+      `data/niveaux_cles.csv` (bornes = plus petit et plus grand prix cités après « ZONE DE STOPS PROBABLE ») ;
+    - **milieu (C)** : aucune entrée sur une borne dont le centre est dans la bande centrale de 30 % du range formé
+      depuis 8h00 (|centre de la borne − milieu du range| ≤ 15 % de la largeur), quand ce range fait au moins 20 points.
+    Labels du suivi : `minute_r1_r4_bornes`, `minute_r1_r4_zonestops`, `minute_r1_r4_milieu` (registre, ligne 80).
+    La règle 37 (jamais un niveau découvert pendant la séance) reste celle de la version présentée et des tableaux.
+66. **Sept versions d'information de plus, nées de l'analyse graphique du 02/12 (décision de l'utilisateur, mercredi
+    02/12/2026 vers 18h40, « Lève la règle et mets à jour toutes les pistes », puis « Info en suivi » et « Dès le 03/12 » ;
+    limite de la règle 29 levée)** : ajoutées à la version présentée minute + R1 + R4, sans verdict, sans changer le
+    test 16, comptées seulement à partir de la séance du 03/12/2026. Les pistes viennent de la séance du 02/12 : leur
+    résultat ce jour-là est montré à part, « dans l'échantillon », et n'est pas enregistré. Réglages fixés le 02/12 au
+    soir avant toute donnée en avant :
+    - **stopzone** : le stop d'un rebond ou d'un rejet est placé 2 points au-delà de toute la zone (ou au-delà de
+      l'extrême de la fenêtre s'il est plus loin), au lieu de 2 points au-delà de l'extrême seul ;
+    - **cassestops** : une zone de stops écrite la veille devient aussi un niveau de cassure, dans le sens des stops
+      (stops des vendeurs : cassure vers le haut ; des acheteurs : vers le bas), avec la mécanique d'une cassure
+      (clôture à 3 points au-delà, stop 2 points de l'autre côté de la zone de stops) ;
+    - **volsec** : un rebond ou un rejet n'est pris que si le volume sèche : moyenne des 5 minutes avant la minute du
+      signal inférieure à 0,8 fois celle des 30 minutes précédentes (au moins 10) ; cassures non concernées ;
+    - **interieur** : un rebond ou un rejet dont la fenêtre de 15 minutes a ouvert dans la zone est traité comme une
+      cassure (stop 2 points de l'autre côté de la zone ; R1 ne s'applique plus, comme pour toute cassure) ;
+    - **attente** : un signal bloqué par une exclusion de la règle 35 est pris à la première minute permise, au plus
+      15 minutes après le dernier blocage, si le prix est encore du bon côté de la zone et du stop ;
+    - **plusieursmois** : les zones de plusieurs mois servent aussi de niveaux d'entrée, pas seulement de cibles ;
+    - **r1lente** : la cassure lente de la règle 63 est soumise à R1 (pas contre le mouvement des 60 dernières minutes).
+    La piste « prudence au fixing après un sommet plat » reste une lecture (R4 bloque déjà les entrées de 17h15 à
+    17h45) : elle est ajoutée à la revue de séance de la skill, sans version. Labels du suivi : `minute_r1_r4_stopzone`,
+    `minute_r1_r4_cassestops`, `minute_r1_r4_volsec`, `minute_r1_r4_interieur`, `minute_r1_r4_attente`,
+    `minute_r1_r4_plusieursmois`, `minute_r1_r4_r1lente` (registre, ligne 81). Le résultat présenté et les tableaux ne
+    changent pas.
+67. **Huit versions d'information de plus, nées de la revue des pertes du 03/12 (décision de l'utilisateur, jeudi
+    03/12/2026 vers 12h30, « exécute /fce1 avec tes remarques », puis « Lève : jour + suivi » et remédiations 1 à 5 ;
+    limite de la règle 29 levée)** : ajoutées à la version présentée minute + R1 + R4, sans verdict, sans changer le
+    test 16, comptées à partir de la séance du 04/12/2026 ; le 03/12, d'où viennent les pistes, est montré à part
+    (« dans l'échantillon », `--pistes`). Réglages fixés le 03/12 à midi :
+    - **rapport1** : pas d'entrée si la cible est plus proche que le stop (rapport cible/stop < 1) ;
+    - **origine** : une cassure exige que la fenêtre de 15 minutes ait ouvert du bon côté (au plus au haut de la zone pour
+      un call, au moins au bas pour un put) : ferme le contournement de R1 par une cassure venue de l'autre côté ;
+    - **plafond** : chaque zone du jour est fusionnée avec les zones de stops de la veille qui la touchent (écart ≤ 2
+      points), et le stop d'un retournement est placé 2 points au-delà de la zone fusionnée ;
+    - **f1minute** : un retournement exige une clôture de minute à au moins 2 points au-delà du bord (F1 en version minute) ;
+    - **pause** : pas de nouvelle entrée sur une zone moins de 60 minutes après un stop sur cette zone ;
+    - **r1premier** : R1 ne s'applique pas au premier contact d'une zone d'importance forte (aucune barre ne l'a touchée
+      avant la fenêtre de 15 minutes) ;
+    - **rebondmeche** : rebond ou rejet accepté quand une mèche des 3 dernières minutes a touché la zone sans clôture
+      dedans (clôture au-delà du bord et en progression) ;
+    - **remed** : rapport1 + origine + plafond + f1minute + pause ensemble.
+    Labels du suivi : `minute_r1_r4_<nom>` (registre, ligne 82). La carte des niveaux de plusieurs mois enregistrée le
+    03/12 (6 mois, 1 an) s'applique comme cibles dès le 04/12 dans toutes les versions. Le résultat présenté ne change pas.
