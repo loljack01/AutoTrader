@@ -227,3 +227,36 @@ remed +13 ; en queue : interieur −27,5, plusieursmois −18,5, rapport1 −17.
 
 Perdants ajoutés au journal (règle 60) : put 9h23 « vente juste au-dessus d'un support, cible plus proche que le stop »
 et call 12h53 « achat dans la zone de stops au-dessus d'une resistance ».
+
+## Indicateurs TradingView de 13h35 (captures « Données techniques ») et trades du jour
+
+**Vérification** : les valeurs des captures sont celles du FCE1 en **journalier** (bougie du jour en cours). Recalculées
+avec le cache 1D + la bougie du jour (dernier 8 391,5 à 13h32) : **toutes concordent** (écarts de 0 à 1,5, dus aux
+3 minutes d'écart) : RSI 64,3 (64,2), Stoch %K 94,9 (94,8), CCI 97,1 (96,8), ADX 18,7, AO 175,8, Momentum 457 (455,5),
+MACD 62,3 (62,1), Stoch RSI 87,3, Williams −2,0 (−2,2), Bull Bear 306,7 (307,1), Ultime 59,3 (59,1), EMA10 8 247,4,
+SMA20 8 211,4, SMA50 8 042,1, SMA200 8 193,4, Ichimoku 8 137,5, VWMA20 8 202,1 (8 203,1), Hull 8 426,5 (8 426,0).
+Pivots : les mêmes pivots mensuels (novembre) que ce matin. Votes : identiques à TradingView sauf AO (Buy chez nous,
+Neutre chez TradingView, qui exige une figure « soucoupe » ou un passage de zéro).
+
+**Journalier contre les trades** : tout le journalier est acheteur ou neutre (seule la Hull 9 est vendeuse). Il va donc
+dans le sens des deux calls (+10 et −9,5) et contre les trois puts (+3, +4, −13,5) : **il ne sépare pas les gagnants
+des perdants**.
+
+**Mêmes indicateurs en 15 minutes, à la minute d'entrée** (bougies 15m reconstruites depuis le 1m jusqu'à l'entrée,
+votes selon les règles publiques de TradingView, approximation) :
+
+| Indicateur (15m) | Put 9h03 +3 | Put 9h07 +4 | Put 9h23 −13,5 | Call 12h02 +10 | Call 12h53 −9,5 | Bilan |
+|---|---|---|---|---|---|---|
+| Moyennes 10 à 50 (EMA/SMA), VWMA20, Hull 9 | avec | avec | avec | avec | avec | toujours avec : ne trient pas |
+| MACD | avec | avec | avec | avec | avec | toujours avec : ne trie pas |
+| Momentum (10) | avec | avec | **contre** | avec | **contre** | avec les 3 gagnants, contre les 2 perdants |
+| AO | contre | avec | avec | avec | avec | avec les 2 perdants |
+| EMA100, EMA200, SMA200 | contre | contre | contre | avec | avec | sens du fond (haussier) |
+| ADX | – | – | avec | – | – | |
+| Ultime (UO) | – | – | – | – | avec | |
+| RSI, Stoch, CCI, Stoch RSI, Williams, Bull Bear | neutres | neutres | neutres | neutres | neutres | jamais en zone extrême à l'entrée |
+
+Constat (5 trades, une seule séance : **aucune conclusion, aucun filtre**, règle 29) : les moyennes et le MACD
+confirment le sens de chaque entrée, y compris les perdantes ; seul le Momentum (10) en 15m était contre les deux
+perdants : à 9h23 la baisse ralentissait déjà (triple creux), à 12h53 la hausse s'essoufflait (volume faible, sommet
+dans la zone de stops 8 400-8 402).
