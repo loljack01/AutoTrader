@@ -157,3 +157,73 @@ La chute de 9h00-9h09 commence avec l'ouverture du marché au comptant (Francfor
 - Lisible à l'entrée du put de 9h03 : stop 20 points pour une cible de 4 (rapport 0,20) ; trade gagnant mais
   très déséquilibré (les versions d'information rapport1 et remed ne l'auraient pas pris).
 - Écart avec le tableau après coup : aucun trade oublié.
+
+## Mise à jour de 13h32 (/analyse-fce1, avec la capture PX1 1m de 13h30)
+
+Données : 1 appel 1m (331 minutes, 8h00-13h32, dernière barre en formation), double contrôle **CONCORDE** (plus haut
+8 402 à 12h54, plus bas 8 356,5 à 9h09, VWAP 8 377,8, 23 bougies 15m).
+
+**Capture contre données** : la capture est le CAC **cash** (PX1), pas le FCE1. Cash : haut 8 393,50, bas 8 349,75,
+dernier 8 385,79 (+20,20, +0,24 %) ; clôture de la veille 8 365,59 (cohérente avec BFM). FCE1 au même moment : haut 8 402,
+bas 8 356,5, dernier 8 391,5. **Écart FCE1 - cash du jour ≈ +6 à +8,5** (haut +8,5, bas +6,75, dernier +5,7), plus
+faible que les −10,5 retenus le matin pour l'équivalent cash : à 13h30, cash ≈ FCE1 − 6.
+
+### Actualités (règle 68)
+
+| Heure de Paris | Source | Information | Statut |
+|---|---|---|---|
+| vendredi matin (Singapour 11h30) | Bloomberg | Bitcoin jusqu'à −3,7 % à 51 667 $, près de son plus bas de deux ans, après −14 % jeudi (crainte IA et ordinateurs quantiques) | titre et extrait |
+| vendredi matin | Bloomberg (blog en direct) | Les actions reculent sur un article du Wall Street Journal : la croissance des revenus d'OpenAI cale ; future S&P 500 −0,8 % | titre et extrait |
+| vers midi | Zonebourse | CAC 40 +0,11 % à l'approche de la mi-séance, Europe en timide hausse ; Thales +6 % | extrait |
+| 09h04 | AFP | Ouverture sans élan : Paris +0,13 %, Francfort −0,35 % | titre seulement |
+| 14h30 / 16h00 | calendrier | Emplois US (prévision 90 k, précédent 165 k), chômage 4,1 % ; Michigan 53 | à venir |
+
+Aucune déclaration de Trump trouvée ce matin. La remontée de 12h00-12h54 (+18 points à faible volume) n'a **pas de
+cause vérifiée**.
+
+### La journée réelle (8h00-13h32)
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h00-8h08 | 8 369 → 8 360,5 → 8 391,5 | −8,5 / +31 | perce le support puis monte dans le plafond |
+| 9h00-9h09 | 8 392,5 → 8 356,5 | −36 | balayage du sommet de 8h08, chute sous le pivot et le support, arrivée sur 8 352,5-8 356,5 |
+| 9h09-9h53 | 8 356,5 - 8 376,5 | 20 | **triple creux** 8 356,5 (9h09) / 8 358 (9h25) / 8 358,5 (9h53) au-dessus du support 8 352,5-8 356,5 |
+| 9h53-10h24 | 8 358,5 → 8 382,5 | +24 | remontée, retour dans le pivot 8 376-8 384 |
+| 10h24-12h00 | 8 374,5 - 8 384,5 | 10 | range dans le pivot, volume moyen |
+| 12h00-12h54 | 8 383,5 → 8 402 | +18,5 | cassure du pivot, traversée du plafond 8 387-8 399, sommet dans la zone de stops 8 400-8 402 ; volume faible (0,5-0,7x) |
+| 12h54-13h32 | 8 402 → 8 391,5 | −10,5 | avalement baissier 15m à 13h00, retour dans le plafond |
+
+### Figures et structure
+
+- Plafond 8 387-8 399 touché à 8h08, 9h00 et 12h00-13h00 ; sa zone de stops 8 400-8 402 atteinte une seule fois
+  (8 402 à 12h54) puis rejet : **balayage de liquidité** au-dessus du plafond.
+- Triple creux 9h09-9h53 au-dessus du support 8 352,5-8 356,5 (le cash marque son plus bas 8 349,75 sur la même
+  séquence) : le support a tenu.
+- Trous de cotation 15m haussiers : 10h00 (8 370,5-8 372,5), 12h00 (8 384-8 391), 12h30 (8 395-8 396,5), non comblés à 13h32
+  sauf le dernier en partie.
+- La hausse de midi s'est faite à volume faible (bougies 15m à 0,5-0,7 fois la moyenne) : peu de conviction avant les
+  emplois US de 14h30.
+
+### Rejeu minute + R1 + R4 (fait foi) : 5 trades, −1 brut, **−6 net**
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash, −6) | Raison | Résultat |
+|---|---|---|---|---|---|---|
+| 9h03 | ACHAT | | put | 8 374,5 (≈ 8 368,5) | rejet du pivot après le double sommet, stop 8 394,5 | |
+| 9h05 | VENTE | | put | 8 370,5 (≈ 8 364,5) | cible | +3 net |
+| 9h07 | ACHAT | | put | 8 361,5 (≈ 8 355,5) | cassure du support 8 364,5-8 370,5, stop 8 372,5 | |
+| 9h09 | VENTE | | put | 8 356,5 (≈ 8 350,5) | cible | +4 net |
+| 9h23 | ACHAT | | put | 8 360 (≈ 8 354) | nouvelle cassure du support, cible 8 356,5 à 3,5 pts, stop 12,5 | |
+| 10h07 | VENTE | | put | 8 372,5 (≈ 8 366,5) | **stop** (triple creux puis remontée) | **−13,5 net** |
+| *9h17* | *écarté* | *call* | | *8 364,5-8 370,5* | *R1 : retournement contre la dernière heure* | *le marché est remonté à 8 382,5* |
+| *10h16-11h03* | *écartés (4)* | | *put* | *8 376-8 384* | *R1* | *range, puis hausse de midi* |
+| 12h02 | ACHAT | call | | 8 388 (≈ 8 382) | cassure du pivot vers le haut, stop 8 374 | |
+| 12h49 | VENTE | call | | 8 399 (≈ 8 393) | cible : haut du plafond | **+10 net** |
+| 12h53 | ACHAT | call | | 8 400 (≈ 8 394) | rebond sur le plafond, cible 8 419,5 (plusieurs mois), stop 8 391,5 | |
+| 13h32 | VENTE | call | | 8 391,5 (≈ 8 385,5) | **stop** (balayage de 8 400-8 402 puis retour) | **−9,5 net** |
+
+Comparaison test 16 : base 3 trades −17 ; filtrée 2 trades −10 ; minute 8 trades −19 ; minute + R1 5 trades −6 ;
+minute + R1 + R7c 4 trades −10. Versions d'information (sans verdict, règle 55) en tête : plafond +20, zonestops +13,
+remed +13 ; en queue : interieur −27,5, plusieursmois −18,5, rapport1 −17.
+
+Perdants ajoutés au journal (règle 60) : put 9h23 « vente juste au-dessus d'un support, cible plus proche que le stop »
+et call 12h53 « achat dans la zone de stops au-dessus d'une resistance ».
