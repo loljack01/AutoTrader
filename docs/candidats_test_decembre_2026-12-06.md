@@ -186,3 +186,17 @@ les levées des règles 63, 65 et 66 s'y ajoutent hors limite (128 décisions au
 - Échéance des contrats à terme le 18/12 : passage au contrat suivant pour la semaine du 14 au 18/12.
 - Symbole du FTSE MIB futur : la routine du bilan dit bien « FIB1! » (qui fonctionne) ; le 27/11, j'ai
   utilisé à tort EUREX:FIB1! et IDEM:FIB1!, refusés. Rien à changer dans la routine.
+
+**Mise à jour du 04/12 au soir (séance du 04/12 : rejeu minute + R1 + R4, 9 trades, −39,5 net ; 5 perdants)**. Constats
+de la séance et du rapport de l'expert (`docs/analyse_expert_graphique_fce1_2026-12-04.md`), **non calculés** (règle 29) :
+- **N1. Pas de nouvelle entrée dans le même sens juste après une sortie gagnante** (9h07 → 9h23, 12h49 → 12h53 : deux
+  perdants, −23). Idée nouvelle, non suivie.
+- **N2. Pas de call contre une suite de sommets descendants des 2-3 dernières heures** (15h01, 16h17, 18h11 : −39).
+  Horizon plus long que R1 (60 minutes). Idée nouvelle, non suivie.
+- **N3. Cible au moins égale au stop** : déjà suivie (rapport1, règle 67) ; le 04/12 elle ne suffit pas seule (−35 sur 3 trades).
+- **N4. Pas d'entrée dans une zone de stops** : déjà suivie (zonestops, règle 65), en tête des versions d'information au cumul.
+- **N5. Borne franchie 5 fois ou plus** : 2 perdants, 1 gagnant le 04/12 : trop peu, constat seulement.
+Outillage (ne compte pas dans la limite) : équivalent cash mesuré à la même minute (corrigé le 04/12 : −8,5 au lieu de
+−10,5) ; sommets précis gardés dans la carte quand une zone large les englobe (8 407,5-8 408,5 noyés dans 8 400-8 420 le
+04/12 : changer la carte du rejeu modifie ses entrées, donc décision écrite nécessaire) ; coût du suivi minute par minute
+(environ 15 appels TradingView pour 30 minutes).
