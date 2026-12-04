@@ -283,3 +283,65 @@ avant les emplois US. Versions d'information qui ne l'ont pas pris : volsec (vol
 Points communs : entrée en bout de mouvement près d'un extrême, deuxième entrée dans le même sens juste après un gain,
 Momentum 15m contre. Ces versions d'information sont déjà suivies sans verdict ; rien n'est conclu avant les contrôles
 (dimanche 6/12 : confirmation du test 16).
+
+## Mise à jour de 18h46 (/analyse-fce1)
+
+Données : 1 appel 1m (643 minutes, 8h00-18h46), double contrôle **CONCORDE** (plus haut 8 412 à 14h43, plus bas 8 351 à
+17h33, VWAP 8 378,9, 44 bougies 15m). Équivalent cash du jour : FCE1 8 356 à 17h34 contre clôture du CAC 8 347,4 :
+**cash ≈ FCE1 − 8,5**.
+
+### Actualités (règle 68)
+
+| Heure de Paris | Source | Information | Statut |
+|---|---|---|---|
+| 14h30 | BLS via CNBC, Morningstar, Babypips | Emplois US : **−6 000** (prévision 80-90 k), révisions −78 000 sur sept.-oct. ; chômage 4,0 % (population active en baisse) ; salaires +0,2 % | vérifiée |
+| après 14h30 | Reuters (via Investing.com), Bloomberg | Taux US en baisse (10 ans ≈ 5,04 %, 2 ans ≈ 4,81 %) ; la hausse de la Fed des 8-9/12 reste attendue (≈ 97 %), moins de hausses en 2027 | extraits |
+| 15h30 | Reuters (via nglobenews) | Ouverture de Wall Street : Nasdaq −1,3 %, S&P 500 −0,7 % | extrait |
+| journée | Reuters (MarketScreener) | Europe hésitante, tech pénalisée (OpenAI) : ASML −2,3 %, Infineon −3,4 % | extrait |
+| 17h35 | TradingView | CAC 40 clôture 8 347,4 (−0,22 %) | vérifiée |
+
+Le pic de 14h30-14h43 (+10 à +12 points) concorde avec la publication des emplois ; la baisse de 16h45-17h33 n'a
+**pas de cause vérifiée** (ouverture négative de Wall Street une heure avant, puis fixing).
+
+### La journée réelle (suite)
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 13h00-14h15 | 8 402 → 8 386,5 → 8 403 | −15,5 / +16,5 | retour dans le plafond, creux 8 386,5 à 13h37, remontée avant l'annonce |
+| 14h30-14h43 | 8 399,5 → 8 412 | +12,5 | emplois US : pic au-dessus du plafond et de sa zone de stops (plus haut du jour) |
+| 14h45-14h59 | 8 412 → 8 394 | −18 | grande bougie 15m rouge (corps 14,5, 1,8x) : le dépassement échoue |
+| 15h00-15h50 | 8 407,5 → 8 379 | −28,5 | nouvel essai à 8 407,5 (15h07), puis baisse à l'ouverture de Wall Street |
+| 15h50-16h45 | 8 379 - 8 396 | 17 | range ; sommets plats 8 394,5-8 396 (16h02, 16h12, 16h19) sous le plafond |
+| 16h45-17h33 | 8 388,5 → 8 351 | −37,5 | cassure du pivot puis du support, plus bas du jour au fixing (bougie 15m 17h15 : 2,9x, 17h30 : 4,1x) |
+| 17h35-18h46 | 8 351 → 8 372,5 → 8 354,5 | +21,5 / −18 | rebond sous le support perdu puis rechute, séance peu échangée (0,2-0,5x) |
+
+**Figures** : faux dépassement du plafond après l'annonce (8 412 puis 8 407,5, sommets descendants) ; sommets plats
+8 394,5-8 396 avant le fixing, suivis de la grande bougie rouge de 16h45 et des bougies à fort volume de 17h15-17h30
+(règle 66, lecture seulement : R4 bloquait déjà les entrées) ; plus bas du jour 8 351 sous le support 8 352,5-8 356,5,
+dans sa zone de stops (8 350-8 352) ; trous de cotation baissiers 16h45, 17h00, 18h15, 18h30 non comblés.
+
+### Rejeu minute + R1 + R4 (fait foi) : 9 trades, −30,5 brut, **−39,5 net**
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash, −8,5) | Raison | Résultat |
+|---|---|---|---|---|---|---|
+| 9h03 → 9h05 | achat → vente | | put | 8 374,5 → 8 370,5 | rejet du pivot | +3 |
+| 9h07 → 9h09 | achat → vente | | put | 8 361,5 → 8 356,5 | cassure du support | +4 |
+| 9h23 → 10h07 | achat → vente | | put | 8 360 → 8 372,5 | 2e cassure, cible 3,5 / stop 12,5 | **−13,5** |
+| 12h02 → 12h49 | achat → vente | call | | 8 388 → 8 399 | cassure du pivot | +10 |
+| 12h53 → 13h32 | achat → vente | call | | 8 400 → 8 391,5 | « rebond » dans la zone de stops | **−9,5** |
+| *14h28, 14h33* | *bloqués* | *call* | | *plafond* | *règle 35 (emplois US)* | *pic à 8 412 puis rejet* |
+| 15h01 → 15h47 | achat → vente | call | | 8 402 (≈ 8 393,5) → 8 385 (≈ 8 376,5) | 2e cassure du plafond après l'échec de 14h45, stop 17 | **−18** |
+| *15h49-16h15* | *bloqués (6)* | *call/put* | | *pivot et plafond* | *règle 35 (Michigan 16h00)* | |
+| 16h17 → 16h59 | achat → vente | call | | 8 387,5 (≈ 8 379) → 8 374 (≈ 8 365,5) | cassure du pivot franchi 5 fois | **−14,5** |
+| *17h36, 17h56* | *bloqués* | *call* | | *supports* | *R1 (contre la dernière heure)* | |
+| *17h43* | *bloqué* | | *put* | *8 364,5-8 370,5* | *R4 (fixing)* | |
+| 18h11 → 18h15 | achat → vente | call | | 8 371 (≈ 8 362,5) → 8 365,5 (≈ 8 357) | rebond sur un support franchi 6 fois, après 17h35 | **−6,5** |
+| 18h17 → 18h38 | achat → vente | | put | 8 363 (≈ 8 354,5) → 8 356,5 (≈ 8 348) | rejet du support perdu | +5,5 |
+
+Comparaison test 16 : base 8 trades −22,5 ; filtrée 4 trades −15,5 ; minute 15 trades −59 ; minute + R1 10 trades −52 ;
+minute + R1 + R7c 9 trades −56. Versions d'information (sans verdict, règle 55) en tête : remed +13 (1 trade),
+zonestops −8, rebondmeche −9, origine −10,5 ; en queue : pause −45, interieur −54, R1+R7 −62.
+
+Perdants ajoutés au journal (règle 60) : call 15h01 « deuxième cassure après un faux dépassement, stop large », call
+16h17 « cassure d'une borne déjà franchie plusieurs fois (range) », call 18h11 « rebond sur une borne usée en séance
+peu échangée ». Ce soir, le rejeu de 22h20 enregistrera la séance au suivi (avec `--suivi`) et les niveaux du lundi 07/12.
