@@ -100,3 +100,60 @@ le pivot, écarté lui aussi (cible 8 387 à 1,5 point).
 - Ce qui reste à voir : une sortie du pivot par le haut (clôture minute au-dessus de 8 399, cible suivante
   la zone 8 400-8 420) ou par le bas (sous 8 364,5, cible 8 352,5-8 356,5).
 - Coût : environ 16 appels TradingView depuis le début de la journée (1 par mise à jour du suivi).
+
+## Mise à jour de 9h10 (/analyse-fce1)
+
+Données : 1 appel 1m (69 minutes, 8h00-9h09, la dernière barre peut être en formation), double contrôle **CONCORDE**
+(plus haut 8 392,5 à 9h00, plus bas 8 356,5 à 9h09, VWAP 8 376,8). Équivalent cash : −10,5 (FCE1 8 376 à 17h34-17h35
+le 03/12 contre la clôture du CAC 8 365,59).
+
+### Actualités (règle 68)
+
+| Heure de Paris | Source | Information | Statut |
+|---|---|---|---|
+| jeudi 03/12 | Bloomberg | Bitcoin jusqu'à −14 % (sous 52 000 $) sur la crainte d'une IA qui casse le chiffrement ; obligations refuges ; SOX +3,9 % | titres et extraits |
+| 05h26 → 08h38 | Stocktwits | Future Nasdaq-100 −1,7 % puis −2,2 % (alerte NSA sur le chiffrement, audition de J. Huang) | vérifiée |
+| jeudi 03/12 | Stocktwits (propos de Trump) | Trump dit que K. Warsh (Fed) lui annonce de « fortes » créations d'emplois ; hausse de taux de la Fed attendue la semaine prochaine | vérifiée |
+| 08h04 | AFP | « La Bourse de Paris attendue sans élan à l'ouverture » | titre seulement |
+| 09h04 | AFP | « Les Bourses européennes ouvrent sans élan : Paris +0,13 %, Francfort −0,35 %, Londres +0,23 % » | titre seulement |
+| 14h30 / 16h00 | calendrier | Emplois US (prévision 90 k, précédent 165 k), chômage 4,1 % ; Michigan 53 | à venir |
+
+La chute de 9h00-9h09 commence avec l'ouverture du marché au comptant (Francfort en baisse) ; aucune dépêche précise à
+9h00 : **cause non vérifiée**.
+
+### La journée réelle (8h00-9h09)
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h00 | 8 369 → 8 360,5 | −8,5 | perce le support 8 364,5-8 370,5 et sa zone de stops, reprise immédiate (311 lots) |
+| 8h01-8h08 | 8 360,5 → 8 391,5 | +31 | traverse le pivot, sommet dans le plafond 8 387-8 399 |
+| 8h10-8h58 | 8 372,5 - 8 387 | 14,5 | boucle dans le pivot 8 376-8 384, volume faible |
+| 8h59-9h00 | 8 369,5 → 8 392,5 | +23 | touche le haut du support (8 370,5) puis pointe à 8 392,5 à 9h00 (984 lots) : 1 point au-dessus du sommet de 8h08 |
+| 9h00-9h09 | 8 392,5 → 8 356,5 | −36 | rejet du plafond, cassure du pivot (9h02) et du support 8 364,5-8 370,5 (9h05-9h06), arrivée sur le support 8 352,5-8 356,5 |
+
+### Figures et structure
+
+- **Double sommet** 8 391,5 (8h08) / 8 392,5 (9h00) dans le plafond : le second passe le premier de 1 point,
+  **balayage de liquidité** au-dessus du sommet de 8h08 sans atteindre la zone de stops 8 400-8 402, puis retournement.
+- Bougie 15m de 9h00 : O 8 382,5, C 8 358, corps 24,5 points, volume **11,7 fois** la moyenne, RSI 34 : impulsion
+  baissière franche ; trou de cotation 5m baissier à 8h45 (8 380,5-8 385).
+- Le support 8 364,5-8 370,5, touché à 8h00 et 8h59 (creux montants 8 360,5 puis 8 369,5), a cédé au 3e passage.
+- Prix à 8 358 dans le support 8 352,5-8 356,5 ; zone de stops juste dessous (8 350-8 352) puis la zone de plusieurs
+  mois 8 343-8 349 (creux des 12 et 13/11, R1 Fibonacci mensuel 8 349,9).
+
+### Tableau (après coup) et rejeu (fait foi)
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 9h03 | ACHAT | | put | 8 374,5 (≈ 8 364) | 9h00 en cours, baissière | sous le VWAP 8 379,7, volume 2x | rejet de 8 376-8 384 (plus haut 8 392,5), stop 8 394,5, cible 8 370,5 | balayage du sommet de 8h08 puis retour | |
+| 9h05 | VENTE | | put | 8 370,5 (≈ 8 360) | | | haut du support | | **+4 brut, +3 net** |
+| 9h07 | ACHAT | | put | 8 361,5 (≈ 8 351) | 9h00 en cours | RSI 15m 34 | cassure de 8 364,5-8 370,5 vers le bas, stop 8 372,5, cible 8 356,5 | support cédé au 3e passage | |
+| 9h09 | VENTE | | put | 8 356,5 (≈ 8 346) | | | haut du support 8 352,5-8 356,5 | | **+5 brut, +4 net** |
+| *8h59* | *Achat écarté* | | *put* | *8 376 (≈ 8 365,5)* | | | *cassure du pivot vers le bas* | | *cible 8 370,5 à 2 points* |
+| *9h00* | *Base : achat écarté* | *call* | | *8 369,5 (≈ 8 359)* | | | *rebond sur le support* | | *cible 8 384 à 2,5 points ; le marché a ensuite cassé le support* |
+
+- **Rejeu minute + R1 + R4 (résultat présenté) : 2 trades, +9 brut, +7 net**, aucun perdant (rien à ajouter au journal
+  des perdants). Minute, minute + R1 : identiques ; minute + R1 + R7c : 1 trade, +3 net ; base et filtrée : 0 trade.
+- Lisible à l'entrée du put de 9h03 : stop 20 points pour une cible de 4 (rapport 0,20) ; trade gagnant mais
+  très déséquilibré (les versions d'information rapport1 et remed ne l'auraient pas pris).
+- Écart avec le tableau après coup : aucun trade oublié.
