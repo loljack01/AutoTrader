@@ -165,8 +165,10 @@ Données : 1 appel 1m (331 minutes, 8h00-13h32, dernière barre en formation), d
 
 **Capture contre données** : la capture est le CAC **cash** (PX1), pas le FCE1. Cash : haut 8 393,50, bas 8 349,75,
 dernier 8 385,79 (+20,20, +0,24 %) ; clôture de la veille 8 365,59 (cohérente avec BFM). FCE1 au même moment : haut 8 402,
-bas 8 356,5, dernier 8 391,5. **Écart FCE1 - cash du jour ≈ +6 à +8,5** (haut +8,5, bas +6,75, dernier +5,7), plus
-faible que les −10,5 retenus le matin pour l'équivalent cash : à 13h30, cash ≈ FCE1 − 6.
+bas 8 356,5, dernier 8 391,5. **Écart FCE1 - cash du jour ≈ +8 (±1,5)** : correction de l'expert, vérifiée dans les
+données (FCE1 8 395,5 à 13h30 contre cash 8 385,79 = +9,7 ; mon premier calcul comparait le cash de 13h30 au FCE1 de
+13h32). Les −10,5 du matin venaient du fixing de clôture de la veille (8 365,59, alors que le FCE1 cotait 8 383,5 à 17h29) :
+pour aujourd'hui, cash ≈ FCE1 − 8.
 
 ### Actualités (règle 68)
 
@@ -206,20 +208,20 @@ cause vérifiée**.
 
 ### Rejeu minute + R1 + R4 (fait foi) : 5 trades, −1 brut, **−6 net**
 
-| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash, −6) | Raison | Résultat |
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash, −8) | Raison | Résultat |
 |---|---|---|---|---|---|---|
-| 9h03 | ACHAT | | put | 8 374,5 (≈ 8 368,5) | rejet du pivot après le double sommet, stop 8 394,5 | |
-| 9h05 | VENTE | | put | 8 370,5 (≈ 8 364,5) | cible | +3 net |
-| 9h07 | ACHAT | | put | 8 361,5 (≈ 8 355,5) | cassure du support 8 364,5-8 370,5, stop 8 372,5 | |
-| 9h09 | VENTE | | put | 8 356,5 (≈ 8 350,5) | cible | +4 net |
-| 9h23 | ACHAT | | put | 8 360 (≈ 8 354) | nouvelle cassure du support, cible 8 356,5 à 3,5 pts, stop 12,5 | |
-| 10h07 | VENTE | | put | 8 372,5 (≈ 8 366,5) | **stop** (triple creux puis remontée) | **−13,5 net** |
+| 9h03 | ACHAT | | put | 8 374,5 (≈ 8 366,5) | rejet du pivot après le double sommet, stop 8 394,5 | |
+| 9h05 | VENTE | | put | 8 370,5 (≈ 8 362,5) | cible | +3 net |
+| 9h07 | ACHAT | | put | 8 361,5 (≈ 8 353,5) | cassure du support 8 364,5-8 370,5, stop 8 372,5 | |
+| 9h09 | VENTE | | put | 8 356,5 (≈ 8 348,5) | cible | +4 net |
+| 9h23 | ACHAT | | put | 8 360 (≈ 8 352) | nouvelle cassure du support, cible 8 356,5 à 3,5 pts, stop 12,5 | |
+| 10h07 | VENTE | | put | 8 372,5 (≈ 8 364,5) | **stop** (triple creux puis remontée) | **−13,5 net** |
 | *9h17* | *écarté* | *call* | | *8 364,5-8 370,5* | *R1 : retournement contre la dernière heure* | *le marché est remonté à 8 382,5* |
 | *10h16-11h03* | *écartés (4)* | | *put* | *8 376-8 384* | *R1* | *range, puis hausse de midi* |
-| 12h02 | ACHAT | call | | 8 388 (≈ 8 382) | cassure du pivot vers le haut, stop 8 374 | |
-| 12h49 | VENTE | call | | 8 399 (≈ 8 393) | cible : haut du plafond | **+10 net** |
-| 12h53 | ACHAT | call | | 8 400 (≈ 8 394) | rebond sur le plafond, cible 8 419,5 (plusieurs mois), stop 8 391,5 | |
-| 13h32 | VENTE | call | | 8 391,5 (≈ 8 385,5) | **stop** (balayage de 8 400-8 402 puis retour) | **−9,5 net** |
+| 12h02 | ACHAT | call | | 8 388 (≈ 8 380) | cassure du pivot vers le haut, stop 8 374 | |
+| 12h49 | VENTE | call | | 8 399 (≈ 8 391) | cible : haut du plafond | **+10 net** |
+| 12h53 | ACHAT | call | | 8 400 (≈ 8 392) | rebond sur le plafond, cible 8 419,5 (plusieurs mois), stop 8 391,5 | |
+| 13h32 | VENTE | call | | 8 391,5 (≈ 8 383,5) | **stop** (balayage de 8 400-8 402 puis retour) | **−9,5 net** |
 
 Comparaison test 16 : base 3 trades −17 ; filtrée 2 trades −10 ; minute 8 trades −19 ; minute + R1 5 trades −6 ;
 minute + R1 + R7c 4 trades −10. Versions d'information (sans verdict, règle 55) en tête : plafond +20, zonestops +13,
