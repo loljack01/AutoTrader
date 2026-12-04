@@ -609,3 +609,19 @@
     - **remed** : rapport1 + origine + plafond + f1minute + pause ensemble.
     Labels du suivi : `minute_r1_r4_<nom>` (registre, ligne 82). La carte des niveaux de plusieurs mois enregistrée le
     03/12 (6 mois, 1 an) s'applique comme cibles dès le 04/12 dans toutes les versions. Le résultat présenté ne change pas.
+
+68. **Actualités qui font bouger les indices dans toutes les analyses (décision de l'utilisateur, vendredi 04/12/2026 à
+    8h50, « Pour toutes analyses tient compte des informations importantes qui peut faire évoluer les indices. Prends ces
+    infos chez les spécialistes Bloomberg ou autres, Trump etc. »).** Chaque analyse (plan de 8h38, /analyse-fce1, suivis
+    en direct, contrôles swing de 17h55 et 21h42, bilan de 22h15) contient une partie « Actualités qui font bouger les
+    indices » :
+    - sources : agences et presse financière (Bloomberg, Reuters, Dow Jones/MarketWatch, Financial Times, Les Échos,
+      CNBC), déclarations de Trump et de la Maison-Blanche, banques centrales (Fed, BCE), OPEP+, géopolitique ;
+    - moyens : WebSearch en mode « extended » (ne coûte pas d'appel TradingView ; « standard » renvoie souvent des
+      articles anciens), et au plus 1 appel get-news TradingView par analyse (2 si un article doit être lu en entier) ;
+    - chaque information porte sa source et son heure de Paris, et l'une de ces mentions : « vérifiée » (article lu),
+      « titre seulement » (article payant ou non lu) ;
+    - une cause n'est attribuée à un mouvement que si l'heure de l'information et celle du mouvement concordent dans
+      les barres ; sinon « cause non vérifiée » ;
+    - c'est une **lecture de contexte** : jamais un signal, jamais un ordre, jamais un filtre des stratégies (un filtre
+      tiré des actualités serait un nouveau test, règle 29). Seul le swing est joué en argent réel.

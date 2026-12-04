@@ -20,5 +20,9 @@ les 3 à 5 supports, résistances et pivots les plus importants enregistrés ; p
 `scripts/rejeu_fce1.py` en version minute + R1 + R4, qui fait foi (règle 43 : plus de décision à la clôture de 15 minutes ;
 règle 49 : pas de retournement contre la dernière heure, aucune entrée 17h15-17h45), et les trades perdants ajoutés à `data/journal_perdants_fce1.csv`, règle 42).
 
+Actualités (règle 68) : chaque analyse contient une partie « Actualités qui font bouger les indices » (Bloomberg,
+Reuters, Dow Jones, Trump, Fed, BCE, OPEP+), avec source, heure de Paris et « vérifiée » ou « titre seulement » ;
+WebSearch « extended » (sans coût TradingView) et au plus 1 appel get-news ; jamais un signal, un ordre ni un filtre.
+
 Seul le swing est joué en argent réel. Aucune règle de stratégie figée n'est modifiée sans décision écrite
 de l'utilisateur dans `docs/regles_execution.md`.

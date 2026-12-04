@@ -8,6 +8,10 @@ Lecture après coup (règle 37) : pas un signal, pas un ordre. Seul le swing est
 - Future Nasdaq-100 −1,7 % à 5h26 Paris, −2,2 % à 8h38 ; S&P 500 −0,85 %, Dow −0,35 %. Le CAC future tient (+0,13 % à 8h38).
 - Cause : avertissement de la NSA (jeudi 03/12) sur des « découvertes récentes » menaçant les systèmes de chiffrement (ordinateurs quantiques), puis appel commun d'Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI et Oracle à passer plus vite aux normes post-quantiques du NIST. Vente massive des cryptomonnaies (bitcoin au plus bas depuis deux ans ; Strategy, Coinbase en forte baisse), valeurs de cybersécurité +13 % (Zscaler, CrowdStrike, Palo Alto).
 - S'y ajoutent l'audition de Jensen Huang (Nvidia) au Sénat et l'attente des emplois US de 14h30 ; la Fed est attendue en hausse de taux la semaine prochaine.
+- Bloomberg (03/12, titres et extraits via la recherche) : bitcoin jusqu'à −14 % jeudi, sous 52 000 $ ; Treasuries et Bund
+  recherchés (valeurs refuges) ; SOX +3,9 % emmené par Lattice Semiconductor +18 % (puces de chiffrement anti-quantique) ;
+  baisse du matin aussi liée à un article sur OpenAI en retard sur ses objectifs de revenus internes. Le Nasdaq-100 a
+  pourtant clôturé en hausse de 0,9 % ; la baisse des futures est venue la nuit.
 - L'écart future - cash du Nasdaq (−570 points le matin) vient de cette baisse de nuit, pas d'une erreur de données.
 
 ## Niveaux du jour (fixés le 03/12 à 22h26, règle 37)

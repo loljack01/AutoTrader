@@ -46,9 +46,14 @@ depuis le 1m (écart attendu : 0).
 
 ## 3. Ordre de la réponse
 
+0. **Actualités qui font bouger les indices (règle 68)** : 3 à 6 lignes, chacune avec heure de Paris, source
+   (Bloomberg, Reuters, Dow Jones, Trump, Fed, BCE, OPEP+…) et la mention « vérifiée » ou « titre seulement ».
+   Moyens : WebSearch en mode « extended » (sans coût TradingView) et au plus 1 appel get-news (2 pour lire un
+   article). Lecture de contexte : jamais un signal, un ordre ni un filtre (règle 29).
 1. **La journée réelle** : règlement de la veille, ouverture, plus haut et plus bas (heures), dernier
    cours ; tableau des grands mouvements (heure, de → à, points, ce qui s'est passé). Ne donner une
-   cause (annonce, actualité) que si elle est vérifiée ; sinon écrire « cause non vérifiée ».
+   cause (annonce, actualité) que si elle est vérifiée et que son heure concorde avec le mouvement dans les
+   barres ; sinon écrire « cause non vérifiée ».
 2. **Figures et structure** : bornes testées (combien de fois, quand), double sommet ou creux, triangle
    et son objectif (constat après coup), balayages de liquidité, cassures et changements de
    structure, trous de cotation, dernière bougie opposée avant l'impulsion, volumes. Après 17h, signaler un **sommet (ou creux) plat touché plusieurs fois avant le fixing** suivi d'une bougie 15m opposée à fort volume (règle 66, lecture seulement : R4 bloque déjà les entrées 17h15-17h45).
