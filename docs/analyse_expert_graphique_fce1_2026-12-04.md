@@ -190,3 +190,230 @@ Prix au moment de la capture : FCE1 8 391,5 (13h32) ; cash 8 385,79 (13h30). Con
 | Put 9h23 (−13,5) | vendu à 2-3 points du plus bas du jour | « cible plus proche que le stop » | la capture rend le défaut plus visible, sans information nouvelle |
 | Call 12h53 (−9,5) | achat au sommet, sans support visible | « achat dans la zone de stops » | la capture n'aurait pas donné ce signal ; elle ne l'interdisait pas |
 | Zones colorées et « Macro Delta Volume » | visibles | non utilisés | ignorés (règle 62, origine incertaine) |
+
+---
+
+# Séance complète (8h00-18h46)
+
+Rédigé le 04/12/2026 vers 19h (heure de Paris). **Lecture après coup (règles 37 et 66) : ni un signal ni un ordre.**
+Seul le swing est joué en argent réel. Aucune règle, variante ni filtre nouveau n'a été calculé (règle 29) : tout ce
+qui suit est un **constat**. Le test de décembre est le **test 16** (confirmation formelle dimanche 6/12). Zones
+LuxAlgo : ni lues ni commentées (règle 62).
+
+- **Données** : `data/cache/FCE1_1m.csv`, 643 minutes de 8h00 à **18h46** (heure de Paris, convertie de l'UTC), plus
+  `FCE1_15m.csv` et `FCE1_1D.csv` pour les jours précédents. **L'analyse s'arrête à 18h46** : la séance continue
+  jusqu'à 22h00, mais 17h35-22h00 est peu échangé (15 lots par minute en moyenne de 17h56 à 18h46). Aucun appel
+  TradingView ni IBKR.
+- **Double contrôle** (`scripts/lecture_fce1_jour.py`) : **CONCORDE** (plus haut 8 412 à 14h43, plus bas 8 351 à
+  17h33, VWAP 8 378,9, 44 bougies 15m). **Rejeu causal** (`scripts/rejeu_fce1.py 2026-12-04 --annonces 14:30,16:00`,
+  sans `--suivi`) : minute + R1 + R4, **9 trades, −30,5 brut, −39,5 net**, identique à la mise à jour de 18h46.
+- **Équivalent cash** : **cash ≈ FCE1 − 8,5** (FCE1 8 356 à 17h34, clôture du CAC 8 347,4). Il concorde avec le Haut
+  du cash lu à 13h30 (8 393,50 pour 8 402 FCE1) et avec le plus haut du cash publié (8 402,94 pour 8 412 FCE1). Avant
+  9h00 le cash n'est pas coté : l'équivalent est alors théorique.
+- Volumes : en lots par minute (1m) ou en multiple de la moyenne des bougies 15m (calcul du script à 18h46 ; la
+  bougie de 9h00 sort à 13,7 fois ici contre 11,7 fois à 9h10, parce que la moyenne porte sur plus de bougies).
+
+## Actualités qui font bouger les indices (règle 68)
+
+| Heure de Paris | Source | Information | Statut |
+|---|---|---|---|
+| nuit et matin | Bloomberg, Stocktwits, WSJ (repris de `analyse_fce1_2026-12-04.md`) | alerte NSA sur le chiffrement, bitcoin au plus bas de deux ans, future Nasdaq −2,2 % à 8h38, revenus d'OpenAI | voir l'analyse /fce1 |
+| 14h30 | BLS (repris de l'analyse /fce1) | emplois US **−6 000** (prévision 80-90 k), révisions −78 000, chômage 4,0 % | vérifiée ; **l'heure concorde** avec la bougie 14h30 (276 lots) |
+| 15h30 | Reuters (repris) | ouverture de Wall Street : Nasdaq −1,3 %, S&P 500 −0,7 % | extrait ; concorde avec 15h30 (166 lots) puis la baisse 15h45-15h50 |
+| séance | Idéal Investisseur | le CAC 40 « touche un plus haut de trois mois » à **8 402,94** puis cède du terrain à la clôture | extrait ; le chiffre concorde avec le FCE1 8 412 de 14h43 (−9) ; l'article dit « en matinée », ce qui **ne concorde pas** avec les barres (le matin, le cash n'a pas dépassé ≈ 8 384) |
+| 18h05 (heure de l'article) | Boursorama (Reuters) | « L'Europe finit sans direction, nouvelle vague de ventes à New York » ; CAC −0,22 % à 8 347,40, +2,35 % sur la semaine | titre et extrait |
+| séance | Option Finance / Zonebourse, BFM Bourse | « Le CAC 40 stoppe sa série, l'IA questionne encore » ; emplois US jugés décevants | titres et extraits |
+
+**Baisse de 16h45-17h33** : les dépêches parlent d'une « nouvelle vague de ventes à New York » sans heure précise ;
+aucune information datée entre 16h45 et 17h33 n'a été trouvée. **Cause non vérifiée** (la baisse s'est faite pendant
+la dernière heure du cash puis le fixing). **Chute de 14h58** (309 puis 192 lots) : aucune information à cette heure,
+**cause non vérifiée**. Une seule recherche WebSearch « extended » faite pour cette section, aucun appel get-news.
+Contexte seulement, jamais un signal ni un filtre.
+
+Sources : [Boursorama, 04/12/2026 18h05](https://www.boursorama.com/bourse/actualites/l-europe-finit-sans-direction-nouvelle-vague-de-ventes-a-new-york-8b9a985bb74c1b2b03ba8cf7ceb4b03f),
+[Idéal Investisseur](https://www.ideal-investisseur.fr/bourse-cryptos/le-cac-40-touche-un-plus-haut-de-trois-mois-mais-cede-du-terrain-a-la-cloture-34176.html),
+[Option Finance](https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-04-le-cac-40-stoppe-sa-serie-lia-questionne-encore.html),
+[Zonebourse](https://www.zonebourse.com/actualite-bourse/le-cac-40-stoppe-sa-serie-l-ia-questionne-encore-ce7851d2dc8afe25),
+[BFM Bourse](https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-vendredi-sans-relief-pour-le-cac-40-qui-s-adjuge-neanmoins-235-sur-l-ensemble-de-la-semaine-1175021.html).
+
+## 1. Le contexte des jours précédents
+
+- **Journalier** : forte remontée depuis le creux du 20/11 (7 866,5) ; le 02/12 gagne 143 points (8 226,5 → 8 369,5,
+  plus haut 8 389) ; le 03/12 reste entre 8 352,5 et 8 399. Au-dessus se trouve la **zone de plusieurs mois
+  8 400-8 420** : sommet de janvier 8 400,5, **8 408,5 le 12/11 (10h30)**, **8 407,5 le 16/11 (15h30)**, juste avant
+  la chute de 135 points du 17/11.
+- **Bougie journalière du 04/12, provisoire à 18h46** : plus haut 8 412 au-dessus de celui du 03/12 (8 399), plus bas
+  8 351 sous celui du 03/12 (8 352,5), dernier 8 359,5 sous l'ouverture (8 369) et sous la clôture du 03/12 (8 374).
+  C'est une **barre englobante baissière** (elle couvre toute la bougie de la veille et finit en bas), à confirmer à
+  22h00. Lecture seulement.
+
+## 2. Le récit de la séance en phases
+
+Prix en FCE1, cash ≈ FCE1 − 8,5 entre parenthèses.
+
+| # | Heure | FCE1 (≈ cash) | Volume | Structure | Ce qui s'est passé |
+|---|---|---|---|---|---|
+| 1 | 8h00-8h58 | 8 360,5 → 8 391,5 → 8 369,5 (cash non coté) | 33 lots/min | range | **Balayage** sous le support 8 364,5-8 370,5 à 8h00 (8 360,5, dans sa zone de stops, 311 lots) puis reprise ; montée jusqu'au plafond (8 391,5 à 8h08), rejet ; boucle de 15 points dans le pivot 8 376-8 384 |
+| 2 | 8h59-9h09 | 8 392,5 → 8 356,5 (≈ 8 384 → 8 348) | 278 lots/min ; bougie 15m 9h00 : 13,7x | tendance baissière | Pointe à 8 392,5 à 9h00 (984 lots, ouverture du cash) : 1 point au-dessus du sommet de 8h08 = **balayage**, puis **double sommet** ; cassure du creux 8 369,5 (8h59) à 9h05 = **changement de structure** baissier ; support 8 364,5-8 370,5 cédé à 9h06 ; arrêt pile sur le haut du support 8 352,5-8 356,5 |
+| 3 | 9h10-9h53 | 8 356,5 - 8 376,5 (≈ 8 348 - 8 368) | 70 lots/min, en baisse | range bas | Rebond jusqu'au bas du pivot (8 376,5 à 9h18), puis **triple creux** 8 356,5 (9h09) / 8 358 (9h25) / 8 358,5 (9h53) ; le volume sèche à chaque creux (984 → 81 → 57 lots) |
+| 4 | 9h54-10h30 | 8 358,5 → 8 384,5 (≈ 8 350 → 8 376) | 42 lots/min | retournement haussier | Reprise du support à 10h00 (clôture 8 371,5, au-dessus du sommet 8 370,5 de 9h45), puis du sommet 8 376,5 à 10h13 : **changement de structure** haussier ; trou de cotation 15m haussier 8 370,5-8 372,5 |
+| 5 | 10h31-12h00 | 8 374,5 - 8 385 (≈ 8 366 - 8 376,5) | 40 lots/min | range, compression | Range dans le pivot ; **sommets plats 8 384-8 385** (10h30, 11h00, 11h30, 11h45, 12h00) et **creux montants** 8 374,5 (11h02) → 8 376 → 8 380 → 8 379 : un **triangle ascendant** (plafond horizontal, creux qui montent) |
+| 6 | 12h01-12h54 | 8 384,5 → 8 402 (≈ 8 376 → 8 393,5) | 29 lots/min ; 15m à 0,5-0,7x | tendance haussière à faible volume | Sortie du triangle à 12h01 (clôture 8 388) ; retour à 8 389 à 12h30 (la « ligne rouge » cash 8 381,44 de la capture) ; sommet 8 402 à 12h54, haut exact de la zone de stops 8 400-8 402 = **balayage** |
+| 7 | 12h55-14h27 | 8 401,5 → 8 386,5 → 8 399,5 (≈ 8 393 → 8 378 → 8 391) | 22 lots/min, le plus faible du jour | range haut | Avalement baissier 15m à 13h00 ; creux 8 386,5 (13h37) et 8 387 (13h58) **pile sur le bas du plafond** : l'ancienne résistance sert de support (**changement de rôle**) ; remontée lente avant l'annonce |
+| 8 | 14h28-14h44 | 8 399 → 8 412 (≈ 8 390,5 → 8 403,5) | 62 lots/min ; 15m 14h30 : 1,7x | impulsion haussière | 8 402-8 403 dès 14h28-14h29 (2e visite de la zone de stops), puis emplois US : 8 410 à 14h30 (276 lots), creux 8 397,5 à 14h31, **plus haut du jour 8 412 à 14h43 et 14h44** (double pointe), 3,5 points au-dessus du sommet du 12/11 (8 408,5) |
+| 9 | 14h45-14h59 | 8 411 → 8 394 (≈ 8 402,5 → 8 385,5) | 63 lots/min ; 309 + 192 lots à 14h58-14h59 ; 15m 14h45 : 1,8x, corps 14,5 | **faux dépassement** | Retour sous les sommets de novembre à 14h49 ; à 14h58-14h59, cassure du creux 8 397,5 de 14h31 (le dernier creux avant le sommet) = **premier creux plus bas** : changement de structure baissier sur le 1m |
+| 10 | 15h00-15h29 | 8 397 → 8 407,5 → 8 392,5 (≈ 8 388,5 → 8 399 → 8 384) | 35 lots/min | retour de test | Nouvel essai à 8 407,5 à 15h07 (**sommet plus bas**, égal au sommet du 16/11) ; étoile filante 15m à 15h00, avalement baissier 15m à 15h15 ; le prix retombe sous 8 400 à 15h22 |
+| 11 | 15h30-15h50 | 8 397,5 → 8 379 (≈ 8 389 → 8 370,5) | 80 lots/min ; 318 lots à 15h41 | tendance baissière | Ouverture de Wall Street ; le plafond 8 387-8 399 est perdu à 15h47 ; creux 8 379 à 15h50, sous le creux de 13h37 (8 386,5) : la structure 15m devient baissière |
+| 12 | 15h51-16h44 | 8 376 - 8 396 (≈ 8 367,5 - 8 387,5) | 55 lots/min ; 313 lots à 16h07 | range sous le plafond | Annonce Michigan (16h00) ; **sommets plats 8 396 (16h02), 8 395 (16h07, mèche haute), 8 394,5 (16h12), 8 395 (16h19)** sous le haut du plafond ; creux 8 382,5, 8 380,5 puis 8 376 (16h29, bas du pivot) : creux descendants |
+| 13 | 16h45-17h14 | 8 388,5 → 8 366 (≈ 8 380 → 8 357,5) | 45 lots/min ; 15m 16h45 : corps 15 | cassure | Grande bougie 15m rouge de 16h45 ; pivot perdu à 16h58 ; pause de 15 minutes sur 8 366-8 373,5 (haut du support et clôture cash de la veille ≈ 8 374) ; trous de cotation baissiers 16h45 et 17h00 |
+| 14 | 17h15-17h35 | 8 369 → 8 351 → 8 358,5 (≈ 8 360,5 → 8 342,5 → 8 350) | 196 lots/min ; 15m 17h15 : 2,9x, 17h30 : 4,1x ; 844 et 798 lots à 17h34-17h35 | cassure au fixing | Support 8 364,5-8 370,5 perdu à 17h16, support 8 352,5-8 356,5 percé à 17h32 ; **plus bas du jour 8 351 à 17h33, dans la zone de stops 8 350-8 352** (balayage), retour au-dessus de 8 356,5 au fixing (17h35) ; clôture du cash 8 347,4 |
+| 15 | 17h36-17h55 | 8 358,5 → 8 372,5 (≈ 8 350 → 8 364) | 34 lots/min (0,5x) | rebond technique | **Rebond du soir** : +14 points à faible volume, arrêt à 8 372,5, 2 points au-dessus du support perdu, au niveau de la clôture cash de la veille (≈ 8 365,6 cash) : **test par en dessous** d'un support cassé |
+| 16 | 17h56-18h46 | 8 372,5 → 8 354,5 → 8 359,5 (≈ 8 364 → 8 346 → 8 351) | 15 lots/min (0,2x) | dérive baissière, peu échangée | Sommets plus bas 8 371,5 (18h11), 8 367 (18h23) ; support repassé dessous à 18h16 ; creux 8 354,5 à 18h40 sur le haut du support 8 352,5-8 356,5, qui tient ; trous de cotation baissiers 18h15 et 18h30. **Fin de l'analyse à 18h46 (8 359,5).** |
+
+En une phrase : **range et faux départs le matin, hausse lente à faible volume jusqu'à la zone de plusieurs mois,
+faux dépassement après les emplois US, puis une suite de sommets descendants jusqu'à la cassure du fixing.**
+
+## 3. Les niveaux qui ont vraiment compté
+
+### Contre la carte d'avant-séance (`niveaux_cles.csv`, fixée le 03/12 à 22h26)
+
+« Passages » = visites séparées d'au moins 10 minutes ; « franchissements » = clôtures 1m qui passent d'un côté à
+l'autre de la zone.
+
+| Zone FCE1 (≈ cash) | Rôle prévu | Passages | Franchissements | Ce qu'elle a fait | Verdict |
+|---|---|---|---|---|---|
+| 8 400-8 420 (≈ 8 391,5-8 411,5), plusieurs mois | résistance principale | 2 (12h51-13h01, 14h28-15h25) | aucune clôture au-dessus de 8 420 | sommet 8 402 puis 8 412 et 8 407,5 : tout s'est arrêté **dans le bas de la zone** | **respectée** |
+| 8 400-8 402 (≈ 8 391,5-8 393,5), zone de stops | stops des vendeurs | 3 (12h51, 14h28, 14h58) | 6 | balayée à 12h54 (8 402 pile), traversée à 14h28-14h30, reperdue à 14h58 et 15h22 | **juste** : deux balayages, une vraie sortie qui a échoué |
+| 8 387-8 399 (≈ 8 378,5-8 390,5), plafond | résistance forte | 7 | 2 | rejette 8h08 et 9h00 ; cassé à 12h52 ; **sert de support** de 13h00 à 14h28 (8 386,5 et 8 387) ; perdu à 15h47 ; plafonne de nouveau 16h02-16h19 | **le niveau du jour** : résistance, puis support, puis résistance |
+| 8 376-8 384 (≈ 8 367,5-8 375,5), pivot | milieu de range | 5 | 6 | range 8h10-8h58 et 10h24-12h00 ; bas tenu à 16h29 (8 376) ; cassé à 16h58 | **aimant** : le prix y revient sans cesse, aucun mouvement n'en part loin sans un autre niveau |
+| 8 364,5-8 370,5 (≈ 8 356-8 362), support fort | plancher | 4 | 7 | percé 8h00 (repris), cédé 9h06, repris 10h00, perdu 17h16, testé par en dessous 17h55-18h11, reperdu 18h16 | **usé** : plus il est traversé, moins il compte |
+| 8 360-8 364 (≈ 8 351,5-8 355,5), zone de stops | stops des acheteurs | 4 | 7 | balayée à 8h00 (8 360,5) ; occupée 9h06-9h57 | juste, mais c'est un lieu d'échange, pas un déclencheur |
+| 8 352,5-8 356,5 (≈ 8 344-8 348), support | support | 3 (9h09, 17h23-17h35, 18h38-18h40) | 2 (17h32 dessous, 17h35 dessus) | arrêt pile à 8 356,5 à 9h09 ; seule cassure au fixing, reprise en 3 minutes ; tient à 18h40 (8 354,5) | **respecté** (seul le fixing l'a percé) |
+| 8 350-8 352 (≈ 8 341,5-8 343,5), zone de stops | stops des acheteurs | 1 (17h32-17h34) | 0 | plus bas du jour 8 351 dedans | **balayage exact** au fixing |
+| 8 343-8 349, plusieurs mois | support | 0 | 0 | non atteint | sans objet |
+
+**Bilan de la carte** : les quatre zones et trois des quatre zones de stops ont joué, souvent au point près (8 402,
+8 356,5, 8 351). La carte décrivait bien la journée. Elle n'a pas trompé ; ce sont les entrées placées entre ses
+zones qui ont perdu (voir § 5).
+
+### Les niveaux qui manquaient
+
+| Niveau FCE1 (≈ cash) | D'où il vient | Ce qu'il a fait | Connu avant la séance ? |
+|---|---|---|---|
+| **8 407,5-8 408,5** (≈ 8 399-8 400) | sommets du 12/11 (8 408,5) et du 16/11 (8 407,5), dans la zone 8 400-8 420 | 8 412 à 14h43 = balayage de 3,5 points au-dessus ; 8 407,5 à 15h07 = sommet plus bas **exactement égal** au 16/11 | **oui** (cache 15m et `niveaux_cles.csv` du 24/11) mais noyé dans la zone de 20 points ; la cible du rejeu (8 419,5) passait par-dessus |
+| **ligne cash 8 404,66** (≈ 8 412-8 414) | capture PX1 de 13h30 | plus haut du cash 8 402,94, 1,7 point dessous | oui (relevée à 13h40 dans ce rapport) |
+| **8 394-8 397,5** (≈ 8 385,5-8 389) | né pendant la séance : creux 8 397,5 (14h31) et 8 394 (14h59) | support cassé à 14h58, puis **sommets plats** 8 394,5-8 396 de 16h02-16h19 : ancien support devenu résistance | non (formé à 14h31-14h59) |
+| **≈ 8 373-8 374** (cash 8 365,6, clôture de la veille) | clôture du cash du 03/12 | 9h02-9h05 cassé, repris 10h10-10h20 ; pause de la cassure 16h59-17h03 (8 371-8 373,5) ; arrêt du rebond du soir à 8 372,5 | oui (dans ce rapport à 13h40) ; absent de la carte FCE1 (entre support et pivot) |
+| **8 384-8 385** | plafond du triangle de 10h30-12h00 | cassé à 12h01, départ de la hausse de midi | non (formé pendant la séance) |
+
+## 4. Les figures
+
+- **Double sommet du matin** 8 391,5 (8h08) / 8 392,5 (9h00), creux intermédiaire 8 369,5-8 372,5 (8h58-8h59). Le
+  second sommet dépasse le premier de 1 point avec 984 lots (ouverture du cash) : **balayage** des ordres placés
+  au-dessus de 8h08, sans atteindre la zone de stops 8 400-8 402. Ligne de creux cassée à 9h05 (clôture 8 365).
+  Mesure classique (hauteur 23 points) : ≈ 8 346,5 ; le prix s'est arrêté à 8 356,5, sur le support de la carte.
+  Rappel du rapport de 13h40 : sur le cash, cette figure n'existe pas (ouverture vers 8 376 puis chute).
+- **Triple creux** 8 356,5 (9h09) / 8 358 (9h25) / 8 358,5 (9h53), sur le haut du support 8 352,5-8 356,5 (cash
+  8 349,75 / 8 350 / 8 351, sur le chiffre rond 8 350). Le volume sèche à chaque creux (984 lots à 9h00 contre 81 à
+  9h25 et 57 à 9h53) : les vendeurs s'épuisent. Confirmé à 10h00 (reprise de 8 370,5) et 10h13 (reprise de 8 376,5).
+- **Triangle ascendant** 10h30-12h00 : sommets plats 8 384-8 385, creux montants 8 374,5 → 8 380. Sortie vers le haut
+  à 12h01, sans volume (60 lots).
+- **Faux dépassement après les emplois US** : 8 412 à 14h43-14h44 (double pointe), au-dessus des sommets de novembre,
+  puis retour dessous à 14h49 ; cassure du dernier creux (8 397,5) à 14h58 avec le plus gros volume de l'après-midi
+  avant Wall Street (309 et 192 lots) ; nouvel essai **plus bas** à 8 407,5 (15h07). Deux sommets descendants dans la
+  zone de plusieurs mois : la sortie par le haut a échoué.
+- **Sommets plats 8 394,5-8 396 avant le fixing** (16h02, 16h07, 16h12, 16h19) : quatre essais sous le haut du
+  plafond et sur l'ancien support 8 394-8 397,5 ; mèche haute de 16h07 (8 395, clôture 8 387, 313 lots). En dessous,
+  les creux descendent (8 382,5, 8 380,5, 8 376) : un **triangle descendant** (creux qui baissent sous des sommets
+  plats), cassé vers le bas à 16h45-16h58.
+- **Cassure au fixing** (règle 66, lecture seulement ; R4 bloquait déjà les entrées de 17h15 à 17h45) : bougies 15m de
+  17h15 (2,9x) et 17h30 (4,1x), 844 et 798 lots à 17h34-17h35 ; support 8 364,5-8 370,5 perdu à 17h16, plus bas
+  8 351 à 17h33 dans la zone de stops 8 350-8 352, puis retour au-dessus de 8 356,5 à 17h35. La cassure du support fort
+  est **vraie** (il n'est pas repris durablement) ; la percée sous 8 352,5 est un **balayage** (reprise en 3 minutes).
+- **Rebond du soir** 17h36-17h55 : +14 points à 0,5x, arrêt à 8 372,5 (2 points au-dessus du support perdu et sur la
+  clôture cash de la veille). Puis sommets plus bas (8 371,5 à 18h11, 8 367 à 18h23) et retour à 8 354,5 (18h40). Un
+  rebond technique sous une borne perdue, dans un marché presque vide (moins de 20 lots par minute après 18h).
+
+## 5. Lecture graphique des 9 trades du rejeu (minute + R1 + R4, fait foi)
+
+Convention du rejeu : le prix d'entrée est la clôture de la minute précédant l'heure indiquée. « Avant » = seulement
+ce qui était visible à cette clôture.
+
+| Heure | Sens | Entrée (≈ cash) | Stop / cible | Résultat net | Ce qu'un graphiste voyait AVANT l'entrée | Ce qu'on n'a su qu'APRÈS |
+|---|---|---|---|---|---|---|
+| 9h03 → 9h05 | put | 8 374,5 (≈ 8 366) | 8 394,5 / 8 370,5 (rapport 0,20) | **+3** | Balayage de 8h08 par 1 point à 9h00 (984 lots) et retour immédiat sous le pivot (clôture 8 374,5) : double sommet en formation, impulsion baissière à gros volume. Mais stop 20 points pour une cible de 4, et le creux 8 369,5 de 8h59 juste dessous | Cassure de la ligne de creux à 9h05 ; le trade gagne en 2 minutes grâce à la vitesse de la chute, pas à son rapport |
+| 9h07 → 9h09 | put | 8 361,5 (≈ 8 353) | 8 372,5 / 8 356,5 (0,45) | **+4** | Double sommet confirmé (ligne de creux cassée à 9h05), support 8 364,5-8 370,5 cassé à 9h06 pour la 1re fois de la journée en clôture, bougie 15m en cours à volume exceptionnel ; cible = le support suivant de la carte | Arrêt **pile** sur 8 356,5 à 9h09 (fin de la chute) |
+| 9h23 → 10h07 | put | 8 360 (≈ 8 351,5) | 8 372,5 / 8 356,5 (0,28) | **−13,5** | Rebond de 9h18 arrêté au bas du pivot (8 376,5) = sommet plus bas, structure encore baissière. **Mais** : prix à 3,5 points d'un support déjà touché à 9h09, deuxième vente sur la même cassure après −36 points en 9 minutes, volume tombé de 984 à 60 lots : la baisse s'essoufflait au contact du plancher | Triple creux (9h25, 9h53), volume qui sèche, reprise du support à 10h00 et stop à 10h07 |
+| 12h02 → 12h49 | call | 8 388 (≈ 8 379,5) | 8 374 / 8 399 (0,79) | **+10** | **Triangle ascendant** de 1h30 (sommets 8 384-8 385, creux montants), sortie par le haut à 12h01, triple creux du matin derrière ; cible = haut du plafond, 11 points plus haut. Défauts visibles : sortie sans volume (60 lots), entrée déjà dans le bas du plafond | Le bas du plafond tient comme support (8 387 à 12h04, 8 389 à 12h30) ; cible atteinte à 12h49 |
+| 12h53 → 13h32 | call | 8 400 (≈ 8 391,5) | 8 391,5 / 8 419,5 (2,29) | **−9,5** | Hausse de 53 minutes à 0,5-0,7x, sans repli (plus bas récent 8 393,5) ; entrée au bord de la zone de stops 8 400-8 402 et au bas de la zone de plusieurs mois ; sommets de novembre 8 407,5-8 408,5 sur le chemin de la cible ; cash au plus haut du jour, sans support proche | Balayage à 8 402 à 12h54, avalement baissier 15m à 13h00, stop à 13h32 |
+| 15h01 → 15h47 | call | 8 402 (≈ 8 393,5) | 8 385 / 8 419,5 (1,03) | **−18** | **Faux dépassement déjà visible** : 8 412 (14h43-14h44) rejeté par la grande bougie 15m rouge de 14h45 (fermée à 15h00), creux 8 397,5 cassé à 14h58 avec le plus gros volume de l'après-midi : premier creux plus bas. L'entrée rachète le retour sur 8 402, au même endroit que le perdant de 12h53, 30 minutes avant Wall Street (Nasdaq déjà annoncé en baisse le matin) | Sommet plus bas 8 407,5 à 15h07, avalement 15m à 15h15, baisse à l'ouverture de Wall Street, stop à 15h47 |
+| 16h17 → 16h59 | call | 8 387,5 (≈ 8 379) | 8 374 / 8 399 (0,85) | **−14,5** | Suite de sommets descendants depuis 14h43 (8 412, 8 407,5, 8 396) ; plafond perdu à 15h47 et creux 8 379 sous celui de 13h37 ; **trois sommets plats** 8 394,5-8 396 (16h02, 16h07 avec mèche à 313 lots, 16h12) déjà en place **entre l'entrée et la cible** ; entrée au milieu du range 8 379-8 396, à 0,5 point du VWAP ; pivot franchi 5 fois avant | 4e sommet plat à 16h19 (8 395), creux 8 376 à 16h29, grande bougie rouge 16h45, stop à 16h59 |
+| 18h11 → 18h15 | call | 8 371 (≈ 8 362,5) | 8 365,5 / 8 376 (0,91) | **−6,5** | Support perdu au fixing ; rebond du soir à 0,5x arrêté à 8 372,5 (test **par en dessous**) ; bougie 15m de 18h00 rouge ; sommet 8 371,5 sous celui de 17h55 ; marché presque vide (13 à 37 lots par minute) ; support franchi 6 fois avant | Sommets descendants confirmés, support reperdu à 18h16 |
+| 18h17 → 18h38 | put | 8 363 (≈ 8 354,5) | 8 373,5 / 8 356,5 (0,62) | **+5,5** | Support reperdu à 18h16, sommets plus bas (8 372,5 → 8 371,5), sens de la cassure du fixing et de la dernière heure ; cible = le support qui avait tenu à 9h09 et au fixing | Cible atteinte à 18h38 sur des minutes à **7 lots** : un gain obtenu dans un marché très mince |
+
+**Ce que montrent les 9 trades** (constats, une seule séance) :
+
+- Les **4 gagnants** (+22,5 au total, +5,6 en moyenne) vont d'une zone de la carte à la **zone voisine** (4 à 11
+  points), dans le sens d'un mouvement qui vient de se confirmer : double sommet cassé (9h03, 9h07), triangle cassé
+  (12h02), support reperdu après un test par en dessous (18h17).
+- Les **5 perdants** (−62 au total, −12,4 en moyenne) ont tous un défaut **visible avant l'entrée** : vente collée
+  au plancher (9h23), achat au sommet d'une hausse sans volume (12h53), rachat d'un faux dépassement déjà raté
+  (15h01), achat au milieu d'un range sous trois sommets plats (16h17), achat d'un test par en dessous d'un support
+  perdu (18h11).
+- **Quatre des cinq perdants sont des calls pris après 12h53** ; à partir de 14h43, chaque sommet du FCE1 est plus bas
+  que le précédent (8 412, 8 407,5, 8 396, 8 395, 8 388,5, 8 373,5, 8 372,5). Les calls de 15h01, 16h17 et 18h11
+  achetaient contre cette suite.
+- Deux perdants entrent juste après un gain dans le même sens et plus loin (9h23 après 9h07 ; 12h53 après 12h49).
+- Pour mémoire (résultats déjà produits par le rejeu, rien de recalculé) : R1 a écarté le call de 17h36 et R4 le put
+  de 17h43 ; R4 n'a écarté aucun trade gagnant ce jour.
+
+## 6. Les grandes leçons de la séance (constats, pas des règles)
+
+Aucune de ces lignes n'est une règle, un filtre ou une variante (règle 29). Le test de décembre est le **test 16**,
+confirmé dimanche 6/12. Plusieurs constats rejoignent des versions d'information déjà suivies sans verdict
+(règle 55) ; elles ne sont ni recalculées ni retenues ici.
+
+1. **La carte d'avant-séance était bonne.** Les quatre zones et trois zones de stops ont joué, souvent au point près
+   (8 402, 8 356,5, 8 351). Les pertes ne viennent pas de niveaux faux mais d'entrées placées **entre** les niveaux
+   ou **au bout** d'un mouvement.
+2. **Le niveau qui manquait était au-dessus** : les sommets de novembre 8 407,5-8 408,5, inclus dans la zone de
+   plusieurs mois mais pas écrits comme niveau du jour. Le plus haut de la séance s'y est formé deux fois (8 412
+   balayage, 8 407,5 sommet plus bas), et les deux calls à 8 400-8 402 visaient 8 419,5 en passant par-dessus.
+3. **Une zone change de rôle** : le plafond 8 387-8 399 a été résistance (matin), support (13h00-14h28), puis de
+   nouveau résistance (16h02-16h19). Le niveau 8 394-8 397,5, né à 14h31-14h59, a fait de même.
+4. **Une borne traversée souvent devient un aimant.** Le prix revient sans cesse au pivot (6 franchissements) et au
+   support 8 364,5-8 370,5 (7 franchissements). Sur les trois trades pris sur une borne déjà franchie 5 fois ou plus,
+   deux perdent (16h17, 18h11) et un gagne sur des minutes de 7 lots (18h17) : trop peu pour conclure.
+5. **Le volume a départagé les mouvements.** Les deux mouvements qui ont tenu étaient à fort volume (chute de 9h00 :
+   13,7x ; fixing : 2,9x et 4,1x). Les hausses à faible volume (12h00-12h54 à 0,5-0,7x, rebond du soir à 0,5x) ont
+   été suivies d'un retournement depuis leur sommet.
+6. **Six balayages, un seul vrai départ.** 8 360,5 (8h00), 8 392,5 (9h00), 8 402 (12h54), 8 412 (14h43), 8 407,5
+   (15h07, sommet plus bas), 8 351 (17h33) : chaque fois, le prix dépasse l'extrême ou la zone de stops puis revient
+   dans les minutes qui suivent. La seule cassure qui a tenu est celle du support fort au fixing (17h16).
+7. **La structure de l'après-midi était lisible dès 14h58-15h07** (creux plus bas, puis sommet plus bas dans la zone
+   de plusieurs mois). Le rejeu, qui lit des zones et non la suite des sommets et des creux, a acheté trois fois
+   contre elle.
+8. **Après 17h35, le marché est mince** (15 lots par minute) : un gain (18h17) et une perte (18h11) s'y sont joués
+   sur quelques lots, des prix qu'un ordre réel n'aurait pas forcément obtenus.
+
+## 7. Tableau de synthèse
+
+| Phase | Niveau FCE1 (≈ cash) | Ce qui s'est passé | Lisible avant ? | Leçon (constat) |
+|---|---|---|---|---|
+| 8h00 | 8 360,5 (zone de stops 8 360-8 364) | balayage sous le support, reprise | oui (zone de stops écrite la veille) | une zone de stops attire le prix puis le relâche |
+| 8h08-9h00 | 8 391,5 / 8 392,5 (≈ 8 383 / 8 384) | double sommet, balayage de 1 point | oui à 9h00-9h02 (retour sous le pivot) | figure propre au future ; le cash ne la montre pas |
+| 9h00-9h09 | 8 392,5 → 8 356,5 (≈ 8 348) | chute à 13,7x, arrêt pile sur le support | la cassure oui, l'arrêt exact oui (support de la carte) | la carte donne la cible ; le volume donne la force |
+| 9h09-9h53 | 8 356,5 / 8 358 / 8 358,5 (≈ 8 348-8 350) | triple creux, volume qui sèche | en partie (au 2e creux, 9h25) | vendre collé au plancher après −36 points (put 9h23) |
+| 10h30-12h00 | 8 384-8 385 / creux 8 374,5 → 8 380 | triangle ascendant | oui | sortie de compression vers la zone voisine : gagnant (12h02) |
+| 12h01-12h54 | 8 402 (≈ 8 393,5) | hausse à 0,5-0,7x, balayage de la zone de stops | oui (volume, zone de stops, pas de repli) | acheter au sommet d'une hausse sans volume (12h53) |
+| 13h00-14h28 | 8 386,5-8 387 (bas du plafond) | ancienne résistance devenue support | oui | changement de rôle d'une zone |
+| 14h30-14h59 | 8 412 (≈ 8 403,5) ; sommets nov. 8 407,5-8 408,5 | faux dépassement après les emplois US, creux plus bas à 14h58 | le niveau oui (cache) mais absent de la carte du jour | le niveau qui manquait était au-dessus |
+| 15h00-15h50 | 8 407,5 (≈ 8 399) puis 8 379 | sommet plus bas, perte du plafond à l'ouverture de Wall Street | oui (avant 15h01 : rejet et creux plus bas) | racheter un faux dépassement raté (15h01) |
+| 15h51-16h44 | 8 394,5-8 396 (≈ 8 386-8 387,5) | quatre sommets plats sur l'ancien support, creux descendants | oui à 16h17 (trois sommets déjà en place) | cible derrière des sommets plats, entrée au milieu du range (16h17) |
+| 16h45-17h35 | 8 364,5-8 370,5 perdu ; 8 351 (≈ 8 342,5) | grande bougie rouge, cassure au fixing, balayage de 8 350-8 352 | la suite de sommets plus bas oui ; l'ampleur non | règle 66 : lecture seulement ; la cassure du support fort est la seule vraie de la journée |
+| 17h36-17h55 | 8 372,5 (≈ 8 364) | rebond à 0,5x arrêté sous / sur le support perdu | oui | un support perdu se teste par en dessous |
+| 17h56-18h46 | 8 371,5 → 8 354,5 (≈ 8 346) | dérive baissière, 15 lots/min, support 8 352,5-8 356,5 tient | oui (sommets plus bas) | marché mince : call 18h11 perdu, put 18h17 gagné sur 7 lots |
+| Journalier | 8 412 / 8 351 contre 8 399 / 8 352,5 la veille | barre englobante baissière provisoire | non (bougie finie à 22h) | à relire à la clôture de 22h ; lecture seulement |
+
+*Fin de la lecture à 18h46. Le rejeu du soir (22h20, avec `--suivi`) enregistrera la séance ; ce rapport n'écrit
+dans aucun autre fichier.*
