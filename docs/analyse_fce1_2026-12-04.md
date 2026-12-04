@@ -262,3 +262,24 @@ Constat (5 trades, une seule séance : **aucune conclusion, aucun filtre**, règ
 confirment le sens de chaque entrée, y compris les perdantes ; seul le Momentum (10) en 15m était contre les deux
 perdants : à 9h23 la baisse ralentissait déjà (triple creux), à 12h53 la hausse s'essoufflait (volume faible, sommet
 dans la zone de stops 8 400-8 402).
+
+## Défaillances des deux perdants (constat, règle 29 : aucun filtre nouveau)
+
+**Put 9h23 (−13,5)** : (1) rapport risque/gain de 0,28 (stop 12,5, cible 3,5) : la méthode n'exige qu'une cible > 3 points,
+sans regarder le stop ; (2) vente à 3,5 points d'un support déjà touché à 9h09 (cash posé sur 8 350) ; (3) deuxième
+entrée sur la même cassure, déjà gagnée à 9h07, après −36 points en 9 minutes ; (4) R1 a bloqué le call de rebond de
+9h17 et laissé passer le put, dans le sens d'un mouvement déjà épuisé ; (5) Momentum (10) 15m contre. Versions
+d'information qui ne l'ont pas pris : rapport1 (rapport < 1), plafond (support fusionné avec sa zone de stops
+8 360-8 370,5 : pas de cassure).
+
+**Call 12h53 (−9,5)** : (1) entrée dans la zone de stops 8 400-8 402 au-dessus du plafond, plus haut 8 402 une minute
+après (balayage) ; (2) « rebond » sans vrai repli (plus bas 8 393,5 dans le plafond ; sur le cash, aucun rebond :
+achat au sommet, constat de l'expert) ; (3) nouvelle entrée 4 minutes après la sortie gagnante de 12h49, plus haut ;
+(4) hausse à faible volume (0,5-0,7x), volume qui ne sèche pas au repli, Momentum (10) 15m contre ; (5) cible 8 419,5
+à 19,5 points sans niveau intermédiaire : la ligne cash 8 404,66 (≈ 8 412-8 414 FCE1) manquait à la carte ; (6) 1h30
+avant les emplois US. Versions d'information qui ne l'ont pas pris : volsec (volume qui ne sèche pas), plafond
+(premier call gardé jusqu'à 8 402, +13), remed, zonestops.
+
+Points communs : entrée en bout de mouvement près d'un extrême, deuxième entrée dans le même sens juste après un gain,
+Momentum 15m contre. Ces versions d'information sont déjà suivies sans verdict ; rien n'est conclu avant les contrôles
+(dimanche 6/12 : confirmation du test 16).
