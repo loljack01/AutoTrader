@@ -88,4 +88,4 @@ le pivot, écarté lui aussi (cible 8 387 à 1,5 point).
   donc la règle « pas de trade si la cible est à 3 points ou moins » a tout écarté. C'est un constat, pas un filtre nouveau (règle 29).
 - Ce qui reste à voir : une sortie du pivot par le haut (clôture minute au-dessus de 8 399, cible suivante
   la zone 8 400-8 420) ou par le bas (sous 8 364,5, cible 8 352,5-8 356,5).
-- Coût : environ 16 appels TradingView depuis le début de la journée, dont 13 pour ce suivi.
+- Coût : environ 16 appels TradingView depuis le début de la journée (1 par mise à jour du suivi).
