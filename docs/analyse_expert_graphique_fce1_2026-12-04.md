@@ -417,3 +417,413 @@ confirmé dimanche 6/12. Plusieurs constats rejoignent des versions d'informatio
 
 *Fin de la lecture à 18h46. Le rejeu du soir (22h20, avec `--suivi`) enregistrera la séance ; ce rapport n'écrit
 dans aucun autre fichier.*
+
+---
+
+# Audit complet de la séance du 04/12 (causes, conséquences, résolutions)
+
+Rédigé le samedi 05/12/2026 (heure de Paris), à la demande de l'utilisateur : « refaire un audit complet sur la journée
+d'hier avec causes, conséquences et résolution, en ne perdant pas les trades gagnants ».
+
+**Lecture après coup (règles 37 et 66) : ni un signal ni un ordre.** Seul le swing est joué en argent réel. Aucune règle
+figée n'est modifiée. Zones LuxAlgo : ni lues ni commentées (règle 62).
+
+**Règle 29 (limite de recherche).** C'est la lecture d'**une seule séance, dans l'échantillon** (« in-sample » : les idées
+sont jugées sur la journée même d'où elles viennent, ce qui les flatte toujours). J'ai relu les 9 trades existants et
+les barres du 04/12. Je n'ai programmé ni rejoué aucune règle nouvelle, et je n'ai rien calculé sur les 24 trades du
+suivi ni sur d'autres jours. Chaque résolution est un **candidat pour le dimanche 6/12**. Le test de décembre est le
+**test 16** (confirmation formelle le 6/12). Vérifier un candidat sur l'historique demanderait que l'utilisateur **lève
+la limite** pour ce candidat.
+
+- **Données** : `data/cache/FCE1_1m.csv`, 825 minutes de 8h00 à **21h59** (heures converties de l'UTC). **Double
+  contrôle** (`scripts/lecture_fce1_jour.py` sur `fce1_1m_0412full.json`) : **CONCORDE** (plus haut 8 412 à 14h43,
+  **plus bas 8 334,5 à 21h25**, VWAP 8 377,3, 56 bougies 15m).
+- **Rejeu causal** (`scripts/rejeu_fce1.py 2026-12-04 --annonces 14:30,16:00`, puis `--detail`, **sans `--suivi`**) : version
+  présentée minute + R1 + R4, **9 trades, −30,5 brut, −39,5 net**, identique au rejeu du soir. Les résultats des versions
+  d'information cités plus bas sont ceux que ce rejeu imprime déjà (rien n'est recalculé).
+- **Limite de cette vérification** : le rejeu n'imprime pas le détail des trades de quatre versions (aimant, lente,
+  milieu, bornes). Une relecture en important le module a été refusée par le garde-fou de la session ; je ne l'ai pas
+  contournée. Aimant est vérifié à la main à partir des comptes de franchissements affichés à chaque entrée ; lente,
+  milieu et bornes ne sont **pas vérifiés trade par trade**.
+- **Équivalent cash** : **cash ≈ FCE1 − 8,5** (FCE1 8 356 à 17h34, clôture du CAC 8 347,4). Après 17h35, le cash ne cote
+  plus : l'équivalent est théorique.
+- Noms courts des 9 trades (version présentée), utilisés dans tout l'audit :
+
+| Code | Trade | Net | Code | Trade | Net |
+|---|---|---|---|---|---|
+| **G1** | put 9h03 → 9h05 | +3 | **P1** | put 9h23 → 10h07 | −13,5 |
+| **G2** | put 9h07 → 9h09 | +4 | **P2** | call 12h53 → 13h32 | −9,5 |
+| **G3** | call 12h02 → 12h49 | +10 | **P3** | call 15h01 → 15h47 | −18 |
+| **G4** | put 18h17 → 18h38 | +5,5 | **P4** | call 16h17 → 16h59 | −14,5 |
+| | | | **P5** | call 18h11 → 18h15 | −6,5 |
+
+## Actualités qui font bouger les indices (règle 68), complément pour la soirée
+
+| Heure de Paris | Source | Information | Statut |
+|---|---|---|---|
+| 14h30 | BLS (déjà dans `analyse_fce1_2026-12-04.md`) | emplois US −6 000, révisions −78 000, chômage 4,0 % | vérifiée ; l'heure concorde (bougie 14h30, 276 lots) |
+| 22h00 (clôture US) | Anadolu, Yahoo Finance | S&P 500 −1,47 % (7 297), Nasdaq −2,37 % (24 187), Dow −0,77 % ; VIX +16,7 % à 21,5 ; technologie −3,8 % | extraits (chiffres concordants entre les sources) |
+| heure inconnue | Yahoo Finance, Proactive Investors (via la recherche) | Nvidia en tête de la baisse après un article sur un **report de son rapport trimestriel** ; crainte sur les revenus d'OpenAI ; bitcoin sous 50 000 $ | titres et extraits |
+
+**Baisse de 21h00-21h25** (8 346 → 8 334,5) : elle a lieu pendant la dernière heure de Wall Street, qui finit en forte
+baisse, mais aucune information n'a une heure qui tombe à 21h00-21h25. **Cause non vérifiée.** Une seule recherche
+WebSearch « extended » faite pour cet audit, aucun appel get-news. C'est du contexte : jamais un signal ni un filtre.
+
+Sources : [Anadolu, clôture du 04/12](https://www.aa.com.tr/en/economy/us-stocks-close-sharply-lower-on-surprise-job-losses-ai-sell-off/4148472),
+[Yahoo Finance, direct du 04/12](https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html),
+[Proactive Investors](https://www.proactiveinvestors.com/companies/news/1102960/markets-live-wall-street-technology-stocks-tumble-as-nvidia-filing-delay-and-openai-revenue-miss-rattle-investors-1102960.html).
+
+## 1. Vue d'ensemble de la séance complète, 8h00-21h59
+
+Prix en FCE1, cash ≈ FCE1 − 8,5 entre parenthèses. Les phases 1 à 16 résument le récit de 18h46 (plus haut dans ce
+fichier) ; les phases 17 à 20 sont nouvelles.
+
+| # | Heure | FCE1 (≈ cash) | Volume | Ce qui s'est passé | Trades |
+|---|---|---|---|---|---|
+| 1-2 | 8h00-9h09 | 8 360,5 → 8 392,5 → 8 356,5 (≈ 8 384 → 8 348) | 9h00 : 984 lots | balayage sous le support (8h00), double sommet 8 391,5 / 8 392,5, chute de 36 points à l'ouverture du cash, arrêt pile sur le support 8 352,5-8 356,5 | G1, G2 |
+| 3-4 | 9h10-10h30 | 8 356,5 - 8 384,5 (≈ 8 348 - 8 376) | en baisse à chaque creux | **triple creux** 8 356,5 / 8 358 / 8 358,5, le volume sèche (984 → 81 → 57 lots), retournement à 10h00-10h13 | **P1** |
+| 5-6 | 10h31-12h54 | 8 374,5 → 8 402 (≈ 8 366 → 8 393,5) | 0,5-0,7 fois la moyenne | triangle ascendant puis hausse lente, sommet dans la zone de stops 8 400-8 402 (balayage) | G3, **P2** |
+| 7 | 12h55-14h27 | 8 386,5 - 8 401,5 | le plus faible du jour | l'ancien plafond sert de support (changement de rôle) | |
+| 8-10 | 14h28-15h29 | 8 412 puis 8 407,5 (≈ 8 403,5 / 8 399) | 14h30 : 276 lots ; 14h58 : 309 lots | emplois US : **faux dépassement** au-dessus des sommets de novembre, creux plus bas à 14h58, sommet plus bas à 15h07 | **P3** |
+| 11-12 | 15h30-16h44 | 8 397,5 → 8 379 ; range 8 376-8 396 | 15h41 : 318 lots | ouverture de Wall Street, plafond perdu ; quatre sommets plats 8 394,5-8 396 sous l'ancien support | **P4** |
+| 13-14 | 16h45-17h35 | 8 388,5 → 8 351 (≈ 8 380 → 8 342,5) | fixing : 2,9 et 4,1 fois | cassure du pivot puis du support fort au fixing (seule vraie cassure du jour), balayage de 8 350-8 352 | |
+| 15-16 | 17h36-18h46 | 8 358,5 → 8 372,5 → 8 354,5 | 15 lots/min | rebond sous le support perdu (test par en dessous), puis sommets plus bas | **P5**, G4 |
+| **17** | **18h46-19h09** | 8 361 → **8 346,5** (≈ 8 352,5 → 8 338) | 7 lots/min | le support 8 352,5-8 356,5 cède à 19h05-19h06 (clôture 8 348), entrée dans la zone de plusieurs mois 8 343-8 349 | aucun |
+| **18** | **19h10-20h59** | range 8 345 - 8 357,5 (≈ 8 336,5 - 8 349) | 7 lots/min | creux 8 346,5 (19h09), 8 345,5 (20h01), 8 345 (20h58) **dans** la zone de plusieurs mois, qui tient deux heures ; retours sous le support perdu (8 357,5 à 19h30, 8 355,5 à 20h20) : l'ancien support sert de résistance ; **7 puts ignorés** (cible 8 349 à 3 points ou moins) et **1 put bloqué par R1** (20h41) | aucun |
+| **19** | **21h00-21h25** | 8 346 → **8 334,5** (≈ 8 337,5 → 8 326) | 15 lots/min ; 73 lots à 21h25 | cassure de 8 343-8 349 à 21h01-21h02 (clôture 8 341), 8 338 à 21h06, retour à 8 347,5 (21h21), **plus bas du jour 8 334,5 à 21h25**, à 3,5 points au-dessus du creux du 16/11 (8 331) | aucun |
+| **20** | **21h26-21h59** | 8 334,5 → 8 353,5 → 8 349 (≈ 8 326 → 8 345 → 8 340,5) | 176 lots les 5 dernières minutes | rebond de 19 points (marteau 15m à 21h15, avalement haussier 15m à 21h30), dernier cours 8 349 | aucun |
+
+- **Bougie journalière définitive** (cache 1D) : ouverture 8 369, plus haut 8 412, plus bas 8 334,5, clôture 8 356 (au
+  règlement de 17h35 ; dernier cours à 21h59 : 8 349). Elle dépasse le plus haut (8 399) et le plus bas (8 352,5) du 03/12
+  et finit sous son ouverture et sous la clôture du 03/12 (8 374) : **barre englobante baissière confirmée**. Lecture
+  seulement.
+- **En une phrase** : faux départs le matin, hausse lente sans volume jusqu'à la zone de plusieurs mois, faux dépassement
+  après les emplois US, sommets descendants jusqu'à la cassure du fixing, puis dérive baissière en marché vide jusqu'à
+  8 334,5.
+- **Le soir change peu le bilan** : aucune entrée après 18h38 dans la version présentée. Le volume moyen tombe à 9,5 lots
+  par minute de 18h46 à 21h59, contre 54 de 9h00 à 17h35.
+
+## 2. Les cinq perdants : cause, conséquence, résolution
+
+Les causes ne reprennent que ce qui était **visible avant l'entrée** (colonne « lisible à l'entrée » du rejeu, barres 1m
+et 15m, carte de la veille). Les codes des résolutions renvoient au § 4.
+
+### P1. Put 9h23 à 8 360 (≈ 8 351,5), stop 8 372,5, cible 8 356,5 : −13,5
+
+- **Causes visibles avant** : (1) c'est la deuxième vente sur la même cassure du support 8 364,5-8 370,5, 14 minutes après
+  le gain de G2 sur cette zone, après −36 points en 9 minutes ; (2) la cible est à 3,5 points pour un stop de 12,5
+  (rapport cible/stop 0,28) ; (3) le prix est à 3,5 points d'un support déjà touché à 9h09, et l'entrée est **dans la
+  zone de stops des acheteurs** 8 360-8 364 ; (4) le volume s'effondre (984 lots à 9h00, 60 à 9h22) ; (5) Momentum (10)
+  en 15m contre le trade.
+- **Conséquences** : −13,5. Le put occupe la seule position permise de 9h23 à 10h07, pendant les 2e et 3e creux puis le
+  vrai retournement (9h53-10h13, +24 points jusqu'à 8 382,5). Aucun achat n'était possible pendant ce temps (la version
+  plafond, qui n'a pas pris ce put, achète à 10h07 : +4). La journée passe de +7 à −6,5.
+- **Résolutions candidates** : C2 (même zone, même sens, moins de 60 minutes après un gain) ; C5 (indicateurs 15m).
+  Écartées parce qu'elles coûtent un gagnant : C1, zonestops, rapport1, remed (§ 4).
+
+### P2. Call 12h53 à 8 400 (≈ 8 391,5), stop 8 391,5, cible 8 419,5 : −9,5
+
+- **Causes visibles avant** : (1) entrée 4 minutes après le gain de G3, plus haut ; (2) entrée dans la zone de stops des
+  vendeurs 8 400-8 402, au bas de la zone de plusieurs mois ; (3) hausse de 53 minutes à 0,5-0,7 fois le volume moyen,
+  sans repli ; (4) cible à 19,5 points qui passe par-dessus les sommets de novembre 8 407,5-8 408,5 ; (5) Momentum 15m
+  contre.
+- **Conséquences** : −9,5, qui efface presque le gain de G3. Aucun signal manqué pendant le trade (13h00-14h27 n'en donne
+  pas). Surtout, la zone 8 400-8 402 devient l'endroit où le rejeu achète et perd : il y rachète à 15h01 (P3).
+- **Résolutions candidates** : C5 ; O1 (sommets précis dans la carte) ne la sauve pas (le prix ne dépasse pas 8 402 avant
+  le stop). Écartées : C1 (coûte G2), zonestops (coûte G2 et G4), volsec et f1minute (coûtent G1).
+
+### P3. Call 15h01 à 8 402 (≈ 8 393,5), stop 8 385, cible 8 419,5 : −18 (le plus gros perdant)
+
+- **Causes visibles avant** : (1) **faux dépassement déjà fait** : 8 412 à 14h43, grande bougie 15m rouge de 14h45 (corps
+  14,5, 1,8 fois), fermée à 15h00 ; (2) **creux plus bas** : 8 394 à 14h59 sous le creux 8 397,5 de 14h31 ; (3) rachat au
+  même endroit que P2, perdant 90 minutes plus tôt ; (4) stop de 17 points ; (5) 30 minutes avant l'ouverture de Wall
+  Street, sur une journée où le Nasdaq était déjà annoncé en baisse ; (6) Momentum 15m contre.
+- **Conséquences** : −18 ; le trade reste ouvert pendant l'ouverture américaine (la sortie y est permise) ; stop à 15h47,
+  puis la fenêtre de l'annonce de 16h00 bloque tout jusqu'à 16h15. Cumul de la journée : −24 à 15h47.
+- **Résolutions candidates** : C4 (pas de call après un creux plus bas), C9 (pas de deuxième achat sur une zone stoppée
+  dans les 3 heures), O1 (cible 8 407,5 : touchée à 15h07, le trade aurait gagné si rien d'autre ne change), C5.
+  Écartée : C3 symétrique (coûte G1).
+
+### P4. Call 16h17 à 8 387,5 (≈ 8 379), stop 8 374, cible 8 399 : −14,5
+
+- **Causes visibles avant** : (1) le pivot avait déjà été franchi 5 fois : une borne « aimant » (le prix y revient sans
+  cesse) ; (2) **trois sommets plats** 8 394,5-8 396 (16h02, 16h07, 16h12) entre l'entrée et la cible ; (3) sommets
+  descendants depuis 14h43 et creux plus bas (8 379 à 15h50) ; (4) entrée à 0,5 point du VWAP, au milieu du range
+  8 379-8 396 ; (5) entrée 2 minutes après la fin de l'exclusion de l'annonce de 16h00, pendant laquelle le rejeu avait vu
+  **à la fois** des calls (15h49, 15h52, 16h10) et des puts (16h06, 16h09, 16h15) : un range, pas un sens ; (6) moyennes
+  10-50 et MACD 15m contre.
+- **Conséquences** : −14,5. Le call prend la place des puts que le rejet du plafond offrait : à 16h16, 16h24, 16h33 ou
+  16h46, quatre versions déjà suivies vendent et gagnent (+4,5 à +7 chacune, § 3). Le prix tombe de 8 395 (16h19) à
+  8 376 (16h29) puis 8 371 (16h59). Cumul : −38,5.
+- **Résolutions candidates** : C8 (pas d'entrée dans le quart d'heure qui suit une fenêtre d'annonce aux signaux
+  contradictoires) ; C4 ; C5 ; versions déjà suivies **attente, rebondmeche, r1lente, origine** (§ 4). Écartées : aimant
+  et C6 (coûtent G4 ; aimant coûte aussi G3), C7 (coûte G4).
+
+### P5. Call 18h11 à 8 371 (≈ 8 362,5), stop 8 365,5, cible 8 376 : −6,5
+
+- **Causes visibles avant** : (1) le support 8 364,5-8 370,5 a été **perdu au fixing** ; le rebond du soir à 0,5 fois le
+  volume ne fait que le **tester par en dessous** ; (2) sommets plus bas (8 372,5 à 17h55, 8 371,5 à 18h11) et bougie 15m
+  de 18h00 rouge ; (3) borne franchie 6 fois ; (4) marché vide (13 à 37 lots par minute) ; (5) moyennes 10-50 et MACD
+  15m contre.
+- **Conséquences** : −6,5, en 4 minutes. Pas de trade manqué : le put G4 est pris 2 minutes après la sortie et gagne +5,5.
+- **Résolutions candidates** : C4, C5. Écartées : C6, C7, C10 et pause (coûtent toutes G4, l'autre trade du soir sur la
+  même borne).
+
+### Ce que les cinq ont en commun (constat)
+
+- Quatre perdants sur cinq sont des **calls pris après 12h53** ; à partir de 14h58, chaque call achète contre une suite
+  de creux plus bas et de sommets plus bas (P3, P4, P5 : −39).
+- Deux perdants **réentrent dans le même sens juste après un gain** (P1 après G2, P2 après G3 : −23). Mais G2 aussi
+  réentre 2 minutes après G1, et il gagne : c'est le piège du § 4.
+- Trois perdants entrent **dans une zone de stops** de la veille (P1, P2, P3). Mais G2 et G4 aussi.
+- Aucun perdant n'est dû à une carte fausse : la carte a joué au point près (8 402, 8 356,5, 8 351). Les pertes viennent
+  de **l'endroit** de l'entrée (bout de mouvement, milieu de range, zone de stops) et du **sens** (contre la structure
+  de l'après-midi).
+
+## 3. Les occasions manquées importantes
+
+### M1. La baisse du soir, 18h38-21h25 (8 356,5 → 8 334,5), non prise
+
+- **Cause** :
+  - **Pas de place dans la carte.** Le support du jour 8 352,5-8 356,5 est à 3,5 points de la zone de plusieurs mois
+    8 343-8 349, qui ne sert que de **cible**. Toute vente sur ce support visait donc 8 349, à 1 à 3 points : la règle
+    « pas de trade si la cible est à 3 points ou moins » a écarté les 7 puts de 19h18 à 20h36.
+  - Rien n'était écrit sous 8 343 comme niveau du jour.
+  - À 20h41, R1 bloque le dernier put : la clôture (8 352) est 2 points au-dessus de celle d'il y a une heure. Le prix
+    tournait en rond, et R1 lit ce surplace comme une hausse.
+  - Marché vide : 7 lots par minute de 18h46 à 20h59.
+- **Conséquence** : 0 trade en 3h20. Le gain réaliste était **petit** :
+  - la zone 8 343-8 349 a tenu trois fois (8 346,5, 8 345,5, 8 345) avant de céder à 21h01 ;
+  - le plus bas, 8 334,5, n'est que 8,5 points sous 8 343, et le prix est remonté à 8 353,5 avant 22h00 ;
+  - trois versions déjà suivies l'ont tenté : r1lente (put 19h07 → 8 343 à 21h01, **+4**), plafond (put 19h38,
+    **+5**), plusieursmois (put 21h15 à 8 342,5, cible 8 333 manquée de 1,5 point, stop à 21h39, **−7**).
+- **Résolution** :
+  - **Outillage de la carte, déjà fait.** La carte du lundi 07/12 (écrite le 05/12 à 7h16) contient 8 343-8 351 et
+    8 331-8 336 comme niveaux du jour.
+  - **Outillage d'affichage (O3)** : signaler dans le rejeu « cible écartée faute de place entre deux niveaux collés ».
+    C'est un simple message, il ne change aucune entrée.
+  - **Aucune résolution de stratégie retenue** : fusionner le support du jour avec la zone de plusieurs mois voisine
+    (O4) abîme G3 (§ 4), et prendre les zones de plusieurs mois comme niveaux d'entrée (plusieursmois) coûte G2 et G4.
+
+### M2. Les calls de 14h28 et 14h33 bloqués par la règle 35 (emplois US)
+
+- **Cause** : exclusion de 15 minutes avant et après l'annonce (règle 35).
+- **Conséquence** : **la règle a protégé.** La cible 8 419,5 n'a jamais été atteinte (plus haut 8 412), et le prix est
+  revenu à 8 382,5 à 15h47. La version déjà suivie « attente », qui reprend le signal après la fenêtre, achète à 14h46
+  (8 410,5) et perd **−18,5**.
+- **Résolution** : aucune. La règle 35 a raison ce jour-là.
+
+### M3. Les six signaux bloqués par la règle 35 autour de 16h00 (Michigan)
+
+- **Cause** : trois calls (rebond sur le pivot) et trois puts (rejet et cassure du plafond) bloqués entre 15h49 et 16h15.
+  Ces signaux contradictoires décrivaient un range 8 379-8 396. Après la fenêtre, la version présentée ne prend pas le put
+  à 16h16 : aucune nouvelle clôture ne franchit le niveau. Elle prend en revanche le call de cassure à 16h17 (P4).
+- **Conséquence** : −14,5 au lieu d'un gain. Le rejet du plafond était le bon sens : quatre versions déjà suivies
+  vendent sur ce rejet et gagnent :
+  - attente : 16h16, +4,5, puis 16h46, +7 ;
+  - rebondmeche : 16h16, +4,5, puis 16h33, +7 ;
+  - r1lente : 16h16, +4,5, puis 16h46, +7 ;
+  - origine : 16h24, +6,5, puis 16h46, +7.
+- **Résolution** : versions déjà suivies (attente, rebondmeche, r1lente, origine) et candidat nouveau C8.
+
+### M4. Le call de rebond de 9h17 (premier creux du futur triple creux) bloqué par R1
+
+- **Cause** : R1 (pas de retournement contre la dernière heure ; −36 points dans l'heure). À 9h17, un seul creux existait
+  (8 356,5 à 9h09) ; le 2e (9h25) et le 3e (9h53) n'étaient pas encore formés.
+- **Conséquence** : faible. La version minute sans R1 le prend : 8 371,5 → 8 376 à 9h18, **+3,5**. Elle prend aussi P1
+  ensuite : le blocage n'a pas causé P1. Sur la journée, **R1 rapporte +14** : il écarte les puts de 10h16 (−6,5) et de
+  10h53 (−10), et le call de 18h41 (−6). Il coûte le call de 9h17 (+3,5) et celui de 17h36 (+5). R4 écarte le put de
+  17h43 (−12,5) et ne coûte aucun gagnant.
+- **Résolution** : aucune. La version déjà suivie r1premier ne lève pas R1 ici : la zone avait été touchée à 8h00 et à
+  8h59. Lever R1 sur ce rebond lèverait aussi les deux puts perdants de 10h16 et 10h53, bloqués par la même règle.
+
+### M5. Le vrai retournement de 9h53-10h13 (+24 points), non pris
+
+- **Cause et conséquence** : P1 occupait la position (§ 2). Ce n'est pas une occasion séparée.
+
+## 4. Contrôle « ne pas perdre les gagnants » : chaque résolution, trade par trade
+
+### Les résolutions examinées
+
+**Déjà suivies** (versions d'information des règles 55 et 63 à 67, sans verdict). Leur résultat du 04/12 est celui que le
+rejeu imprime : rapport1, zonestops, remed, plafond, volsec, f1minute, pause, origine, attente, rebondmeche, r1lente,
+stopzone, interieur, plusieursmois, aimant, R4 + R7a/b/c, r1premier, cassestops, r1annonce.
+
+**Nouvelles, nées de cette séance** (candidats pour le 6/12, **non calculés**, vérifiés seulement à la main sur les 9
+trades) :
+
+| Code | Candidat | D'où il vient |
+|---|---|---|
+| C1 | N1 tel qu'écrit le 04/12 : pas de nouvelle entrée dans le même sens juste après une sortie gagnante | P1, P2 |
+| C2 | N1 restreint : pas de nouvelle entrée dans le même sens **sur la même zone** moins de 60 minutes après un gain sur cette zone | P1 |
+| C3 | N2 symétrique : pas de call quand le dernier creux confirmé (zigzag de 12 points en 1m) a été cassé ; pas de put quand le dernier sommet confirmé a été dépassé | P3, P4, P5 |
+| C4 | N2 pour les calls seulement | P3, P4, P5 |
+| C5 | Momentum (10) **et** moyennes 10-50 + MACD en 15m dans le sens du trade (tableau d'indicateurs déjà publié) | les 5 perdants |
+| C6 | N5 : pas d'entrée sur une borne franchie 5 fois ou plus | P4, P5 |
+| C7 | arrêt de la journée après 3 pertes (variante : après 2) | P4, P5 |
+| C8 | pas d'entrée dans les 15 minutes qui suivent une fenêtre d'annonce où des calls **et** des puts ont été bloqués | P4 |
+| C9 | pas de deuxième entrée dans le même sens sur une zone moins de 3 heures après un stop sur cette zone | P3 |
+| C10 | pas d'entrée après 17h35 (marché peu échangé) | P5 |
+| O1 | carte : garder les sommets précis (8 407,5-8 408,5) comme niveau quand une zone large (8 400-8 420) les contient | P3 |
+| O4 | carte : fusionner une zone du jour avec la zone de plusieurs mois qui la touche (écart ≤ 2 points) | M1 |
+
+### Tableau résolution × trade
+
+G = gardé tel quel ; **É** = évité ou écarté (bien pour un perdant, **mal pour un gagnant**) ; **A−** = abîmé (plus mauvais) ;
+A+ = amélioré ; R = remplacé par un autre trade (indiqué). Les trades ajoutés par une version sont dans la dernière
+colonne.
+
+| Résolution | G1 +3 | G2 +4 | P1 −13,5 | G3 +10 | P2 −9,5 | P3 −18 | P4 −14,5 | P5 −6,5 | G4 +5,5 | Net 04/12 (source) | Gagnants touchés |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| *Présentée* | G | G | G | G | G | G | G | G | G | −39,5 (rejeu) | – |
+| rapport1 | **É** | **É** | É | **É** | G | G | É | É | **É** | −35 (rejeu ; + put 9h42 −7,5) | **4** |
+| zonestops | G | **É** | É | G | É | É | G | G | **É** | −8 (rejeu) | **2** (G2, G4) |
+| remed | **É** | **É** | É | A+ (+13) | É | É | É | É | **É** | +13 (rejeu, 1 trade) | **3** |
+| plafond | G | **É** | É | A+ (+13) | É | G (15h03, −18,5) | G | A− (−14) | **É** | −22 (rejeu ; + call 10h07 +4, put 19h38 +5) | **2** (G2, G4) |
+| volsec | **É** | G | G | G | É | G | G | G | G | −33 (rejeu) | **1** (G1) |
+| f1minute | **É** | G | G | G | É | G | G | É | **É** | −32 (rejeu) | **2** (G1, G4) |
+| pause | G | G | G | G | G | G | G | G | **É** | −45 (rejeu) | **1** (G4) |
+| stopzone | G | G | G | G | A− (−16) | É (absorbé par P2) | G | A− (−9,5) | **É** | −36,5 (rejeu) | **1** (G4) |
+| interieur | G | G | G | **É** | A− (−16) | É (absorbé) | G | R (17h56, −10,5) | **A−** (18h27, +5) | −54 (rejeu ; + put 10h53 −11,5) | **2** (G3, G4 abîmé) |
+| plusieursmois | G | **É** | G | **A−** (+4,5, puis 12h17 +4) | G | G | A+ (+5) | G | **É** | −39,5 (rejeu ; 8 trades ajoutés, dont put 21h15 −7) | **3** |
+| aimant (à la main) | G | G | G | **É** (4 franchissements) | G | G | É | É | **É** | −20,5 (rejeu, 7 trades) | **2** (G3, G4) |
+| R4 + R7a / R7b / R7c | G | **É** | G | G | G | G | G | G | G | −43,5 (rejeu) | **1** (G2) |
+| r1premier, cassestops, r1annonce | G | G | G | G | G | G | G | G | G | −39,5 (rejeu, identiques) | 0 (aucun effet) |
+| **origine** | G | G | A− (−19,5) | G | G | A+ (−11) | R (puts 16h24 +6,5 et 16h46 +7) | G | G | **−10,5** (rejeu) | **0** |
+| **attente** | G | G | G | G | G | R (call 14h46, −18,5) | R (puts 16h16 +4,5 et 16h46 +7) | G | G | **−14** (rejeu) | **0** |
+| **rebondmeche** | G | G (stop 8 379) | G | G | G | G | R (puts 16h16 +4,5 et 16h33 +7) | G | G | **−9** (rejeu ; + put 9h20 +4,5) | **0** |
+| **r1lente** | G | G | G | G | G | G | R (puts 16h16 +4,5 et 16h46 +7) | G | G | **−9,5** (rejeu ; + put 19h07 +4) | **0** |
+| C1 (N1 tel qu'écrit) | G | **É** (2 min après G1) | É | G | É | G | G | G | G | ≈ −20,5 (à la main) | **1** (G2) |
+| **C2** (N1 même zone) | G | G | É | G | G | G | G | G | G | ≈ −26 (à la main) | **0** |
+| C3 (N2 symétrique) | **É** (structure haussière à 9h03) | G | G | G | G | É | É | É | G | ≈ −3,5 (à la main) | **1** (G1) |
+| **C4** (N2 calls seulement) | G | G | G | G | G | É | É | É | G | ≈ −0,5 (à la main) | **0** |
+| **C5** (indicateurs 15m) | G | G | É | G | É | É | É | É | G | ≈ +22,5 (à la main) | **0** |
+| C6 (borne ≥ 5) | G | G | G | G | G | G | É | É | **É** | ≈ −24 (à la main) | **1** (G4) |
+| C7 (3 pertes ; 2 pertes) | G | G | G | G | G | G (É) | É | É | **É** | ≈ −24 (≈ −6) | **1** (G4) |
+| **C8** (annonce contradictoire) | G | G | G | G | G | G | É | G | G | ≈ −25 (à la main) | **0** |
+| **C9** (même zone après un stop, 3 h) | G | G | G | G | G | É | G | G | G | ≈ −21,5 (à la main) | **0** |
+| C10 (rien après 17h35) | G | G | G | G | G | G | G | É | **É** | ≈ −38,5 (à la main) | **1** (G4) |
+| **O1** (sommets précis) | G | G | G | G | G (8 402 au plus) | A+ (cible 8 407,5 touchée à 15h07 : +4,5) | G | G | G | ≈ −17 (à la main) | **0** |
+| O4 (fusion jour + plusieurs mois) | G | G | G | **A−** (cible 8 420 jamais atteinte, stop à 16h59 : −15) | É (position occupée) | É | É | G | G | ≈ −22,5 (à la main) | **1** (G3 abîmé) |
+
+### Comment chaque vérification à la main a été faite (les gagnants d'abord)
+
+- **C1** : G2 entre à 9h07, 2 minutes après la sortie gagnante de G1 (9h05), dans le même sens. C1 l'écarte. **Coûte
+  G2.**
+- **C2** : G1 est sur le pivot, G2 sur le support : zones différentes, G2 gardé. P1 casse la même zone que G2, 14
+  minutes après le gain : écarté. G4 est sur cette même zone et dans le même sens que G2, mais 9 heures plus tard :
+  gardé. P2 est sur le plafond alors que G3 cassait le pivot : zones différentes, P2 n'est pas évité.
+- **C3 et C4** (zigzag de 12 points des barres 1m) :
+  - **G1** (9h03) : derniers creux 8 360,5 puis 8 369,5 (creux montants), derniers sommets 8 391,5 puis 8 392,5 (sommet
+    plus haut). Structure haussière : le put est contre elle. C3 l'écarte (**coûte G1**) ; C4 ne vise que les calls.
+  - **G2** : le creux 8 369,5 est cassé à 9h05. **G4** : creux 8 351 sous 8 376. Puts dans le sens, gardés.
+  - **G3** (12h02) : le sommet 8 376,5 a été repassé à 10h13 et les creux montent. Call gardé.
+  - **P3** : creux 8 397,5 cassé à 14h58. **P4** : creux 8 394 puis 8 379, sommets 8 412 puis 8 407,5. **P5** : creux
+    8 376 cassé au fixing. Les trois calls sont écartés.
+  - **P1** est un put dans le sens de la structure : C3 ne l'écarte pas.
+  - Limite : C3 ne voit pas qu'à 9h00 le sommet 8 392,5 était un **balayage** (1 point au-dessus du précédent, puis retour
+    immédiat).
+- **C5** : lu dans le tableau « Indicateurs à l'entrée de tous les trades » de `analyse_fce1_2026-12-04.md`.
+  - Les 4 gagnants avaient le Momentum **et** les moyennes 10-50 et le MACD avec eux.
+  - P1, P2 et P3 avaient le Momentum contre ; P4 et P5 avaient les moyennes et le MACD contre.
+- **C6** : nombre de franchissements affiché par le rejeu à l'entrée : G1 2, G2 0, P1 2, G3 4, P2 0, P3 1, P4 5, P5 6,
+  **G4 6**. **Coûte G4.**
+- **C7** : avec 3 pertes, l'arrêt vient après P3 (15h47) et retire P4, P5 et **G4**. Avec 2 pertes, l'arrêt vient après
+  P2 (13h32) et retire en plus P3. **Coûte G4** dans les deux cas.
+- **C8** : seule la fenêtre de 16h00 a des signaux des deux sens. Celle de 14h30 n'a que des calls et ne touche pas P3.
+  Aucun gagnant n'entre près d'une annonce.
+- **C9** : P3 rachète le plafond où P2 a été stoppé 89 minutes plus tôt. G4 vend une zone où P1 (put) a été stoppé, mais
+  8 heures avant : gardé. P5 est un call sur une zone sans call stoppé : gardé.
+- **O1** : les cibles des 4 gagnants sont toutes sous 8 400, donc inchangées. P3 touche 8 407,5 à 15h07 sans avoir touché
+  son stop (plus bas 8 397 avant 15h07). P2 ne dépasse pas 8 402 avant son stop. **Mais** une zone de plus crée aussi
+  de nouvelles entrées, impossibles à vérifier à la main.
+- **O4** : le plafond 8 387-8 399 et la zone 8 400-8 420 deviennent un seul plafond 8 387-8 420. G3, entré à l'intérieur
+  de ce plafond, vise son bord opposé, 8 420, jamais atteint. Son stop 8 374 est touché à 16h59 : environ −15 au lieu de
+  +10. La position, occupée jusque-là, évite P2, P3 et P4. **Abîme G3.**
+
+**À dire franchement.**
+
+- **Coûtent un gagnant ou plus** :
+  - **déjà suivies** : rapport1 (les 4), remed (3), plusieursmois (3), zonestops (2), plafond (2), f1minute (2),
+    aimant (2), interieur (2), volsec (1), pause (1), stopzone (1), R7 (1) ;
+  - **nouvelles** : C1, C3, C6, C7 et C10 ; O4 abîme G3.
+- **Deux versions bien placées au cumul coûtent des gagnants ce jour-là** : zonestops (−8, mais sans G2 et G4) et remed
+  (+13, mais un seul trade : G3 allongé, G1, G2 et G4 perdus).
+- **N1 tel qu'il est écrit dans les candidats du 6/12 coûte G2** : il faut le restreindre à la même zone (C2) pour
+  préserver les gagnants.
+
+## 5. Classement final des résolutions
+
+### Résolutions retenues (aucun gagnant du 04/12 touché)
+
+Bénéfice = écart avec la version présentée (−39,5) sur le 04/12 seul, dans l'échantillon.
+
+| Rang | Résolution | Bénéfice 04/12 | Perdants évités ou réparés | Statut | Réserve |
+|---|---|---|---|---|---|
+| 1 | **C5** indicateurs 15m (Momentum et moyennes 10-50 + MACD avec le trade) | +62 | les 5 | nouvelle | **cas d'école du surajustement** (une règle taillée sur les données qu'elle doit juger) : séparation parfaite sur 9 trades. Le constat déjà publié sur les 24 trades du suivi montre un tri faible : le Momentum est avec 7 perdants sur 12, les moyennes avec 8 sur 12. Je ne calcule pas la combinaison (ce serait un test). |
+| 2 | **C4** pas de call après un creux plus bas | +39 | P3, P4, P5 | nouvelle (N2 réécrit) | **forme dissymétrique choisie après coup** : la forme symétrique C3 coûte G1. À ne juger qu'en avant. |
+| 3 | **rebondmeche** | +30,5 | P4 remplacé par 2 puts gagnants ; + put 9h20 | **déjà suivie** (règle 67) | aucune ce jour-là |
+| 4 | **r1lente** | +30 | P4 remplacé par 2 puts gagnants ; + put du soir 19h07 | **déjà suivie** (règle 66) | aucune ce jour-là |
+| 5 | **origine** | +29 | P4 remplacé (+13,5) ; P3 réduit (−11) | **déjà suivie** (règle 67) | abîme un perdant (P1 : −19,5 au lieu de −13,5) |
+| 6 | **attente** | +25,5 | P4 remplacé (+11,5) | **déjà suivie** (règle 66) | prend le call de 14h46 (−18,5) à la place de P3 : ce jour-là, la règle 35 avait raison à 14h30 |
+| 7 | **O1** sommets précis dans la carte | +22,5 (si rien d'autre ne change) | P3 devient gagnant | outillage de carte, **mais** change les entrées du rejeu : décision écrite nécessaire | les nouvelles entrées ne sont pas vérifiables à la main ; la carte du 07/12 l'applique déjà (zone 8 402-8 412) |
+| 8 | **C9** pas de 2e achat sur une zone stoppée dans les 3 heures | +18 | P3 | nouvelle | **proche de R6** (« pas de retour sur une zone perdante »), à écarter depuis le 29/11 (−51,5), et de « pause » (qui coûte G4) |
+| 9 | **C8** pas d'entrée après une fenêtre d'annonce aux signaux contradictoires | +14,5 | P4 | nouvelle | un seul cas ; les versions 3 à 6 font mieux sur P4 en prenant les puts |
+| 10 | **C2** N1 restreint à la même zone (60 minutes après un gain) | +13,5 | P1 | nouvelle | un seul cas ; P2 n'est pas couvert |
+| – | r1premier, cassestops, r1annonce | 0 | – | déjà suivies | sans effet ce jour-là |
+
+**Lecture du classement** :
+
+- **Une seule faute du 04/12 est réparée sans toucher un gagnant par plusieurs versions déjà suivies : P4.** C'est le
+  call pris à la sortie de la fenêtre de 16h00. Quatre versions (rebondmeche, r1lente, origine, attente) le remplacent
+  par deux puts gagnants. C'est le constat le plus solide de la journée, parce qu'il ne demande aucune règle nouvelle :
+  il suffit de laisser le suivi en avant juger ces versions.
+- **Les calls de l'après-midi** (P3, P4, P5) relèvent d'une lecture de structure (creux plus bas), que le rejeu ne fait
+  pas. La forme sans gagnant perdu (C4) est dissymétrique, donc suspecte.
+- **P1 et P2** (réentrée juste après un gain) ne sont couverts sans dommage que dans une forme étroite (C2, P1 seul).
+- Pour la confirmation du test 16 le 6/12 : **aucune de ces résolutions n'est à adopter sur la foi du 04/12.** Les
+  candidats nouveaux (C2, C4, C5, C8, C9) ne peuvent être vérifiés sur l'historique que si l'utilisateur **lève la
+  limite** de la règle 29 pour l'un d'eux ; sinon, ils restent des constats.
+
+### Résolutions qui coûtent un gagnant (non retenues)
+
+| Résolution | Bénéfice 04/12 | Gagnant(s) perdu(s) ou abîmé(s) | Statut |
+|---|---|---|---|
+| C3 N2 symétrique | +36 | G1 | nouvelle |
+| remed | +52,5 | G1, G2, G4 (G3 amélioré) | déjà suivie |
+| zonestops | +31,5 | G2, G4 | déjà suivie |
+| C7 arrêt après 2 pertes / 3 pertes | +33,5 / +15,5 | G4 | nouvelle |
+| aimant | +19 | G3, G4 | déjà suivie |
+| C1 N1 tel qu'écrit | +19 | G2 | nouvelle (candidat N1 du 6/12) |
+| plafond | +17,5 | G2, G4 (P5 abîmé) | déjà suivie |
+| O4 fusion jour + plusieurs mois | +17 | G3 abîmé (+10 → −15) | nouvelle (carte) |
+| C6 borne franchie 5 fois | +15,5 | G4 | nouvelle (N5) |
+| f1minute | +7,5 | G1, G4 | déjà suivie |
+| volsec | +6,5 | G1 | déjà suivie |
+| rapport1 | +4,5 | les 4 | déjà suivie (N3) |
+| stopzone | +3 | G4 | déjà suivie |
+| R4 + R7a/b/c | −4 | G2 | déjà suivies |
+| pause | −5,5 | G4 | déjà suivie |
+| plusieursmois | 0 | G2, G4 (G3 abîmé) | déjà suivie |
+| interieur | −14,5 | G3 (G4 abîmé) | déjà suivie |
+| C10 rien après 17h35 | +1 | G4 | nouvelle |
+
+### Ce qui relève de l'outillage, pas de la stratégie (ne compte pas dans la limite)
+
+1. **Équivalent cash mesuré à la même minute** (O2) : −8,5 ce jour (FCE1 8 356 à 17h34 contre 8 347,4), et non −10,5 (fixing
+   de la veille) ni −6 (décalage de 2 minutes). Correction déjà notée le 04/12 ; aucun effet sur les trades.
+2. **Carte des niveaux** :
+   - les sommets précis inclus dans une zone large (O1) et le niveau suivant sous une zone de plusieurs mois collée au
+     support (M1) sont **déjà écrits** dans la carte du 07/12 (8 402-8 412, 8 343-8 351, 8 331-8 336) ;
+   - la routine du soir (règle 37 f) suffit à les écrire ;
+   - **mais** les donner au rejeu change ses entrées : cela demande une décision écrite, pas une correction.
+3. **Affichage (O3)** : signaler « cible écartée faute de place entre deux niveaux collés » (7 puts du soir). C'est un
+   message seulement, sans effet sur les entrées.
+4. **Données** : 11 minutes manquent dans le 1m entre 18h46 et 21h59 (183 barres pour 194 minutes ; minutes sans échange
+   en marché vide). Il faut le signaler dans les lectures du soir. Le double contrôle concorde.
+5. **Détail des versions d'information** : le rejeu `--detail` n'imprime pas les trades de aimant, lente, milieu et bornes.
+   Les ajouter à l'affichage est une correction d'outillage (comme D4, règle 64). Elle rendrait ce contrôle complet
+   sans calcul nouveau.
+
+*Fin de l'audit. Aucun autre fichier n'a été modifié, aucun commit. Les candidats C2, C4, C5, C8, C9 et O1 sont des
+idées pour le dimanche 6/12, pas des règles.*
