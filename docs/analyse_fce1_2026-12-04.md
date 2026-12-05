@@ -345,3 +345,29 @@ zonestops −8, rebondmeche −9, origine −10,5 ; en queue : pause −45, inte
 Perdants ajoutés au journal (règle 60) : call 15h01 « deuxième cassure après un faux dépassement, stop large », call
 16h17 « cassure d'une borne déjà franchie plusieurs fois (range) », call 18h11 « rebond sur une borne usée en séance
 peu échangée ». Ce soir, le rejeu de 22h20 enregistrera la séance au suivi (avec `--suivi`) et les niveaux du lundi 07/12.
+
+## Indicateurs à l'entrée de tous les trades (séance complète, et suivi depuis le 01/12)
+
+Indicateurs du tableau TradingView recalculés en **15 minutes** à la minute d'entrée (bougies reconstruites depuis le
+1m jusqu'à l'entrée ; votes selon les règles publiques de TradingView, approximation ; « avec » = dans le sens du trade).
+Constat seulement (règle 29) : aucun filtre, aucune conclusion.
+
+| Trade 04/12 | Résultat | Moyennes 10-50, VWMA, Hull | MACD | Momentum 10 | AO | Moyennes 100-200 | ADX | Autres |
+|---|---|---|---|---|---|---|---|---|
+| put 9h03 | +3 | avec | avec | avec | contre | contre | – | neutres |
+| put 9h07 | +4 | avec | avec | avec | avec | contre | – | neutres |
+| put 9h23 | −13,5 | avec | avec | **contre** | avec | contre | avec | neutres |
+| call 12h02 | +10 | avec | avec | avec | avec | avec | – | neutres |
+| call 12h53 | −9,5 | avec | avec | **contre** | avec | avec | – | UO avec |
+| call 15h01 | −18 | avec | avec | **contre** | avec | avec | – | neutres |
+| call 16h17 | −14,5 | **contre** | **contre** | avec | – | avec | – | Stoch RSI avec |
+| call 18h11 | −6,5 | **contre** | **contre** | avec | contre | avec | contre | neutres |
+| put 18h17 | +5,5 | avec | avec | avec | avec | – | avec | neutres |
+
+Le 04/12 : chacun des 5 perdants avait soit le Momentum 15m contre (9h23, 12h53, 15h01), soit les moyennes 10-50 et le
+MACD contre (16h17, 18h11) ; les 4 gagnants avaient les deux avec lui.
+
+Sur les 24 trades de la version présentée depuis le 01/12 (12 gagnants, 12 perdants), le tri est beaucoup plus faible :
+Momentum 10 avec 10 gagnants sur 12 mais aussi 7 perdants sur 12 ; moyennes 10-50 avec 7 gagnants et 8 perdants ; MACD
+avec 6 gagnants et 8 perdants ; RSI, Stochastique et CCI presque toujours neutres à l'entrée. Le journalier (tout acheteur)
+ne trie rien. 24 trades ne suffisent pas : en tirer une règle serait un nouveau test (règle 29).
