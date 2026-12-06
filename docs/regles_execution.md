@@ -645,4 +645,6 @@
     décision : 0 ordre réel sur 5 signaux depuis le 05/11 (audit du 29/11, point 1). **Aucune stratégie n'est donc jouée
     en argent réel depuis le 06/12/2026** ; la limite de −500 EUR au total et l'arrêt du jour restent inscrits pour le jour
     où une stratégie repasserait en réel, ce qui demandera une décision écrite. Le journal `data/journal_swing.csv` reste
-    en place, vide.
+    en place, vide. Le même jour, sur décision de l'utilisateur (« Oui désactive les contrôles de 17h55 et 21h42 »), les
+    tâches programmées de contrôle swing de 17h55, 21h42 et 20h42 sont **désactivées** : le bilan de 22h15 suffit au suivi
+    sans argent et le quota TradingView est gardé pour lui.
