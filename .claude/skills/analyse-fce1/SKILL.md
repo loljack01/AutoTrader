@@ -12,7 +12,7 @@ Tout se fait en français, avec des niveaux FCE1 ET leur équivalent CAC 40 cash
 
 - C'est une **lecture après coup** : pas un signal, pas un ordre, pas un test (règle 29). Ne jamais
   calculer une règle nouvelle sur l'historique : ce serait un test (un par mois, décidé un dimanche).
-- Seul le **swing** est joué en argent réel. Aucun ordre sur capture ni hors alerte.
+- **Aucune stratégie en argent réel** depuis le 06/12 (règle 70 : le swing est suivi sans argent). Aucun ordre sur capture ni hors alerte.
 - **Budget TradingView** (règle 34, environ 50 appels par jour) : l'analyse coûte 1 appel, 2 au plus.
   Après 21h, réutiliser les barres 15m du bilan de 22h15 (0 appel). Ne jamais créer, modifier ou
   supprimer d'alerte TradingView.
@@ -59,7 +59,7 @@ depuis le 1m (écart attendu : 0).
    structure, trous de cotation, dernière bougie opposée avant l'impulsion, volumes. Après 17h, signaler un **sommet (ou creux) plat touché plusieurs fois avant le fixing** suivi d'une bougie 15m opposée à fort volume (règle 66, lecture seulement : R4 bloque déjà les entrées 17h15-17h45).
 3. **Le tableau** (format ci-dessous).
 4. **Bilan** : trades clos brut et net, trades ouverts, ce qui a marché, ce qui a échoué, limites.
-5. **Stratégies réelles** en une ligne : swing (seul argent réel), principale sans argent (le bilan de
+5. **Stratégies** en une ligne : aucune en argent réel (swing suivi sans argent depuis le 06/12, règle 70), principale sans argent (le bilan de
    22h15 fait foi).
 
 ## 4. Méthode du tableau

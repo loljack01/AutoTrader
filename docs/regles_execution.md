@@ -637,3 +637,12 @@
       calculé d'ici là.
     - Carte du rejeu **inchangée** pendant le test 16 : les sommets précis noyés dans une zone large de plusieurs mois
       (8 407,5-8 408,5 le 04/12) sont seulement choisis dans les 3 à 5 niveaux du jour.
+
+70. **Swing passé en suivi sans argent (décision de l'utilisateur, dimanche 06/12/2026, « Passe le swing en suivi sans
+    argent »).** Le swing « repli en tendance » (RSI(2), calls) n'est plus joué en argent réel : ses signaux sont calculés
+    et suivis comme avant (bilan de 22h15, contrôles de 17h55 et 21h42), mais **aucun ordre n'est demandé ni passé**.
+    Cela remplace la règle 56 sur ce point (3 positions au plus : conservé dans le modèle). Constat qui a motivé la
+    décision : 0 ordre réel sur 5 signaux depuis le 05/11 (audit du 29/11, point 1). **Aucune stratégie n'est donc jouée
+    en argent réel depuis le 06/12/2026** ; la limite de −500 EUR au total et l'arrêt du jour restent inscrits pour le jour
+    où une stratégie repasserait en réel, ce qui demandera une décision écrite. Le journal `data/journal_swing.csv` reste
+    en place, vide.
