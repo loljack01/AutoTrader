@@ -184,3 +184,8 @@ d'information à partir du 04/12/2026. Le 03/12 n'est pas compté. Les six versi
 **Confirmation formelle du 06/12/2026 (règle 69)** : l'utilisateur confirme le test 16 comme test de décembre. La version
 minute a passé son contrôle à 30 trades (prometteuse : +114 contre +83,5 pour la base sur les mêmes séances) ; les autres
 versions jugées n'y sont pas encore. Rien ne change jusqu'aux verdicts.
+
+**Règle 71 (06/12/2026)** : arrêt, à partir du 07/12, des versions d'information minute + R1 + R7, R7a, R7b, minute + R1 +
+R4 + R7, R7a, pause, rapport1, r1premier et f1minute ; règle de promotion d'une version d'information en version jugée à
+son 30e trade (plus de 30 points de mieux que minute + R1 + R4 sur les mêmes séances et au moins 8 gagnants sur 10 gardés) ;
+affichage enrichi du rejeu (zone de stops de la veille, structure 3h, minutes manquantes), sans effet sur les entrées.

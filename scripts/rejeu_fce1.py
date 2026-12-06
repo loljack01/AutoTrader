@@ -78,6 +78,10 @@ pour une seance anterieure (dans l'echantillon, non enregistrees) ; --detail aff
 Versions d'information de la regle 67 (decision du 03/12/2026, limite levee ; comptees des le 04/12/2026) : rapport1,
 origine, plafond, f1minute, pause, r1premier, rebondmeche et remed (voir PISTES67 et docs/regles_execution.md, regle 67).
 
+Regle 71 (decision du 06/12/2026) : versions d'information R1+R7, R1+R7a, R1+R7b, R1+R4+R7, R1+R4+R7a, pause, rapport1,
+r1premier et f1minute arretees a partir du 07/12 (STOPPED71) ; affichage seulement : zone de stops de la veille et structure
+3h dans la ligne « lisible a l'entree », minutes manquantes de la seance ; --detail couvre aussi R7 et les regles 63/65.
+
 Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi] [--avant-d1] [--avant-d3] [--pistes] [--detail]
   --suivi : ajoute les trades de la seance (les six versions jugees et les sept d'information, plus les trois
   versions d'information de la regle 63 a partir du 02/12/2026 : aimant, lente, r1annonce) a data/suivi_test16_filtres.csv (une seule fois
@@ -138,6 +142,10 @@ PISTES = (("stopzone", "stop au-dela de toute la zone, regle 66"),
 # la seance du 04/12/2026 (--pistes les montre pour une seance anterieure, dans l'echantillon). Parametres fixes le 03/12
 # a midi avant toute donnee en avant.
 CAND3_START, F1M_DIST, PAUSE_MIN, FUSE_GAP, REB_MIN = "2026-12-04", 2.0, 60, 2.0, 3
+# Regle 71 (decision du 06/12/2026) : versions d'information arretees a partir du 07/12 (clairement en perte au 04/12).
+STOP71_START = "2026-12-07"
+STOPPED71 = {"minute_r1_r7", "minute_r1_r7a", "minute_r1_r7b", "minute_r1_r4_r7", "minute_r1_r4_r7a",
+             "minute_r1_r4_pause", "minute_r1_r4_rapport1", "minute_r1_r4_r1premier", "minute_r1_r4_f1minute"}
 PISTES67 = (("rapport1", "cible au moins egale au stop, regle 67"),
             ("origine", "cassure seulement si le prix vient du bon cote, regle 67"),
             ("plafond", "zone fusionnee avec sa zone de stops, stop au-dela, regle 67"),
@@ -307,6 +315,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     pos_zone, stopped = None, {}  # regle 67 (pause) : zone de la position, minute du dernier stop par zone
     fused = fuse_zones(zday, szones) if "plafond" in c67 else None
     pv, vv = 0.0, 0.0  # VWAP since 8h00 (affichage D4 seulement, aucune decision)
+    # Regle 71 (outillage, affichage seulement, aucune decision) : zones de stops ecrites la veille et structure 3h
+    disp_sz = stop_zones_for(f"{d.index[0]:%Y-%m-%d}") if len(d) else []
     day_highs, day_lows = [], []
     tag = f"[minute+R1+R4+{cand}] " if cand else f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
     for ts, r in d.iterrows():
@@ -622,6 +632,16 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         lisible = (f"stop {dstop:g} pts, cible {'-' if dtgt is None else f'{dtgt:g} pts'}"
                    f"{'' if not dtgt else f', rapport {dtgt / dstop:.2f}'} ; borne franchie {nfr} fois avant ; "
                    f"VWAP {vwap:.1f} (borne a {min(abs(vwap - lo_), abs(vwap - hi_)):.1f} pts) ; prix venu {cote} de la zone")
+        # regle 71 (affichage seulement) : entree dans une zone de stops de la veille ; structure des 3 dernieres heures
+        in_sz = [f"{a:g}-{b:g}" for a, b in disp_sz if a - 0.001 <= c <= b + 0.001]
+        if len(day_lows) >= 180:
+            lows3 = [min(day_lows[-180 + 60 * k:len(day_lows) - 120 + 60 * k]) for k in range(3)]
+            highs3 = [max(day_highs[-180 + 60 * k:len(day_highs) - 120 + 60 * k]) for k in range(3)]
+            st_ = ("creux descendants" if lows3[0] > lows3[1] > lows3[2] else "creux montants" if lows3[0] < lows3[1] < lows3[2] else "creux mixtes")
+            st_ += (", sommets descendants" if highs3[0] > highs3[1] > highs3[2] else ", sommets montants" if highs3[0] < highs3[1] < highs3[2] else ", sommets mixtes")
+        else:
+            st_ = "moins de 3h de seance"
+        lisible += f" ; zone de stops de la veille : {', '.join(in_sz) if in_sz else 'non'} ; structure 3h (par heure) : {st_}"
         if verbose:
             print(f"  {tag}{close_hm}  ACHAT {side.upper()} a {c:g}, stop {stop:g}, cible "
                   f"{'aucune (sortie 22h)' if tgt is None else f'{tgt:g} ({src})'} -- {why}")
@@ -655,6 +675,18 @@ def main():
           + " | cibles de secours (plusieurs mois) : " + ", ".join(f"{lo:g}-{hi:g}" for lo, hi in zmulti))
     print("Exclusions de la regle 35 : " + ("appliquees (D3, regle 64 : 15h30-15h45, 17h30-17h35, 15 min autour des annonces "
           + (",".join(annonces) if annonces else "NON FOURNIES") + " ; 9h00 permise et signalee)" if D3 else "NON appliquees (--avant-d3)"))
+    full = pd.date_range(f"{day} 08:00", f"{day} 21:59", freq="1min", tz=TZ)
+    miss = full.difference(d.index)
+    if len(miss):
+        runs, start = [], miss[0]
+        for a, b in zip(miss, miss[1:]):
+            if b - a != pd.Timedelta(minutes=1):
+                runs.append((start, a)); start = b
+        runs.append((start, miss[-1]))
+        print(f"Minutes manquantes (regle 71, controle des donnees) : {len(miss)} sur {len(full)} : "
+              + ", ".join(f"{a:%H:%M}" if a == b else f"{a:%H:%M}-{b:%H:%M}" for a, b in runs[:12]) + (" ..." if len(runs) > 12 else ""))
+    else:
+        print(f"Minutes manquantes (regle 71, controle des donnees) : 0 sur {len(full)}")
     print("Detection des retournements : " + ("corrigee D1 (regle 61, le prix doit arriver du bon cote de la zone)" if D1 else "ANCIENNE (--avant-d1, avant la regle 61)"))
     print("METHODE DE BASE")
     tb, eb = simulate(d, zday, zmulti, pivots, False, annonces, True)
@@ -673,14 +705,16 @@ def main():
         print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     info = []
     for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
-        t, _ = simulate(d, zday, zmulti, pivots, False, annonces, False, minute=True, r1=True, r4=r4_, r7=r7_)
+        if day >= STOP71_START and f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}" in STOPPED71:
+            continue
+        t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=r4_, r7=r7_)
         info.append((f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}", f"Minute+R1{'+R4' if r4_ else ''}+{r7_}", t))
     if day >= CAND_START:
         szones = stop_zones_for(day)
         for cd_, lab_ in (("aimant", "borne aimant, D1, regle 63"), ("lente", "cassure lente, D2, regle 63"),
                           ("r1annonce", "R1 leve apres annonce, D3, regle 63"), ("bornes", "bornes du jour, A, regle 65"),
                           ("zonestops", "pas d'entree en zone de stops, B, regle 65"), ("milieu", "pas d'entree au milieu du range, C, regle 65")):
-            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, False, minute=True, r1=True, r4=True, cand=cd_, szones=szones)
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True, cand=cd_, szones=szones)
             info.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
     pistes = []
     if day >= CAND2_START or "--pistes" in args:
@@ -698,12 +732,16 @@ def main():
         szones = stop_zones_for(day)
         fortes = strong_zones_for(day)
         for cd_, lab_ in PISTES67:
+            if day >= STOP71_START and f"minute_r1_r4_{cd_}" in STOPPED71:
+                continue
             t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
                             cand=cd_, szones=szones, sdir=sdir, fortes=fortes)
             pistes67.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
         if day >= CAND3_START:
             info += pistes67
     print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66 et 67, sans verdict)")
+    if day >= STOP71_START:
+        print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
@@ -735,6 +773,8 @@ def main():
             done = {row["date"] for row in csv.DictReader(open(SUIVI))}
         if day in done:
             sys.exit(f"--suivi : la seance du {day} est deja dans {SUIVI.name}.")
+        if len(miss) > 15:
+            print(f"ATTENTION --suivi : {len(miss)} minutes manquent dans la seance du {day} (donnees incompletes ?).")
         new = not SUIVI.exists()
         with open(SUIVI, "a", newline="") as f:
             w = csv.writer(f, lineterminator="\n")

@@ -648,3 +648,27 @@
     en place, vide. Le même jour, sur décision de l'utilisateur (« Oui désactive les contrôles de 17h55 et 21h42 »), les
     tâches programmées de contrôle swing de 17h55, 21h42 et 20h42 sont **désactivées** : le bilan de 22h15 suffit au suivi
     sans argent et le quota TradingView est gardé pour lui.
+
+71. **Ménage des versions d'information, règle de promotion et outillage du rejeu (décision de l'utilisateur, dimanche
+    06/12/2026, « Oui pour tout »).**
+    - **Versions d'information arrêtées à partir du 07/12** (clairement en perte au 04/12 ; arrêter un suivi n'est pas un
+      test) : minute + R1 + R7 (−66), minute + R1 + R7a (−44,5), minute + R1 + R7b (−22), minute + R1 + R4 + R7 (−53,5),
+      minute + R1 + R4 + R7a (−32), pause (−45), rapport1 (−35), r1premier (−39,5), f1minute (−32). Leurs lignes déjà
+      enregistrées restent dans `data/suivi_test16_filtres.csv`. Les six versions jugées du test 16 ne changent pas
+      (minute + R1 + R7c reste jugée).
+    - **Règle de promotion fixée à l'avance** (la règle 55 interdisait toute promotion) : une version d'information est
+      **promue au rang de version jugée** du test 16 (mêmes critères : contrôle à 30 trades, verdict à 100) quand, à son
+      30e trade clos, (1) son total net dépasse de plus de 30 points celui de la version présentée minute + R1 + R4 sur les
+      mêmes séances, et (2) elle garde au moins 8 gagnants sur 10 de la version présentée sur ces séances (appariement :
+      même date, même sens, entrée à 10 minutes près). Sinon elle reste en information. Une promotion ne change ni le
+      résultat présenté ni l'argent réel : remplacer le résultat présenté demandera une décision écrite.
+    - **Outillage du rejeu (affichage seulement, aucune entrée ne change ; vérifié : 01/12 au 04/12 identiques)** :
+      la ligne « lisible à l'entrée » indique aussi si l'entrée est dans une zone de stops écrite la veille et la
+      structure des 3 dernières heures (creux et sommets par heure : montants, descendants, mixtes) ; `--detail` affiche
+      aussi les trades des versions R7 et des règles 63 et 65 ; le rejeu affiche les minutes manquantes de la séance
+      (8h00-21h59 ; le soir, une minute sans échange n'a pas de barre) et avertit avec `--suivi` au-delà de 15.
+    - **Équivalent cash** : l'écart FCE1 - cash se mesure à la même minute (soir : barre FCE1 de 17h34 contre la clôture
+      du CAC cash ; en séance : les deux cours d'un même appel ou d'une même capture), jamais en comparant deux minutes
+      différentes (erreur du 04/12).
+    - **Échéance du 18/12** : le soir du 18/12, comparer le contrat continu FCE1! avant et après le passage au contrat de
+      mars (saut de prix) et décaler la carte des niveaux de plusieurs mois si le continu n'est pas ajusté.

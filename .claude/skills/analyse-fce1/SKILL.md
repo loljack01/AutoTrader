@@ -87,8 +87,9 @@ depuis le 1m (écart attendu : 0).
 
   Ajouter les occasions ignorées ou non détectées avec la raison (cible trop proche, aucun niveau,
   heure exclue) et ce que le marché a fait ensuite.
-- Équivalent cash : écart FCE1 - cash mesuré le jour même (FCE1 à 17h35 contre la clôture du CAC
-  cash) ; sinon l'écart du dernier jour connu, en le disant.
+- Équivalent cash (règle 71) : écart FCE1 - cash mesuré **à la même minute** : le soir, barre FCE1 de 17h34 contre
+  la clôture du CAC cash ; en séance, les deux cours d'un même appel ou d'une même capture (jamais deux minutes
+  différentes : erreur du 04/12). Sinon l'écart du dernier jour connu, en le disant.
 
 ## 5. Rejeu « comme en direct » et trades perdants (règle 42)
 
@@ -113,7 +114,7 @@ depuis le 1m (écart attendu : 0).
   pour comparaison base (15 minutes), filtrée (F1, F4), minute (décision à chaque minute), minute + R1 (sans
   retournement contre la dernière heure) et minute + R1 + R7c (sans cassure au premier passage près de
   l'extrême du jour, règle 54). Le rejeu enregistre aussi sept versions d'information sans verdict
-  (règle 55), plus six à partir du 02/12 (règle 63 : aimant, lente, r1annonce ; règle 65 : bornes, zonestops, milieu) et sept à partir du 03/12 (règle 66 : stopzone, cassestops, volsec, interieur, attente, plusieursmois, r1lente ) et huit à partir du 04/12 (règle 67 : rapport1, origine, plafond, f1minute, pause, r1premier, rebondmeche, remed ; `--detail` affiche leurs trades) : les citer seulement dans un classement, jamais comme résultat. Ne jamais changer un filtre pendant le suivi.
+  (règle 55), plus six à partir du 02/12 (règle 63 : aimant, lente, r1annonce ; règle 65 : bornes, zonestops, milieu) et sept à partir du 03/12 (règle 66 : stopzone, cassestops, volsec, interieur, attente, plusieursmois, r1lente ) et huit à partir du 04/12 (règle 67 : rapport1, origine, plafond, f1minute, pause, r1premier, rebondmeche, remed ; `--detail` affiche leurs trades) : les citer seulement dans un classement, jamais comme résultat. Règle 71 : depuis le 07/12, R1 + R7, R7a, R7b, R1 + R4 + R7, R7a, pause, rapport1, r1premier et f1minute ne sont plus suivies ; une version d'information est promue en version jugée à son 30e trade si elle fait plus de 30 points de mieux que minute + R1 + R4 sur les mêmes séances en gardant au moins 8 gagnants sur 10 ; la ligne « lisible à l'entrée » montre aussi la zone de stops de la veille et la structure 3h, et le rejeu affiche les minutes manquantes. Ne jamais changer un filtre pendant le suivi.
 - Depuis le 30/11, une tâche programmée fait ce rejeu chaque soir à 22h20 avec `--suivi` et enregistre les niveaux
   de la séance suivante (règle 59) : vérifier la date dans `data/suivi_test16_filtres.csv` (suivi reparti le 01/12/2026 après la correction D1, règle 61 : un retournement doit arriver du bon côté de la zone ; `--avant-d1` reproduit l'ancienne détection) avant de relancer
   `--suivi` à la main (il refuse une date déjà présente).
