@@ -180,3 +180,7 @@ leurs critères ne changent pas.
 Sur décision de l'utilisateur (limite levée), `minute_r1_r4_rapport1`, `origine`, `plafond`, `f1minute`, `pause`,
 `r1premier`, `rebondmeche` et `remed` (remédiations de la revue des pertes du 03/12) sont ajoutées aux versions
 d'information à partir du 04/12/2026. Le 03/12 n'est pas compté. Les six versions jugées et leurs critères ne changent pas.
+
+**Confirmation formelle du 06/12/2026 (règle 69)** : l'utilisateur confirme le test 16 comme test de décembre. La version
+minute a passé son contrôle à 30 trades (prometteuse : +114 contre +83,5 pour la base sur les mêmes séances) ; les autres
+versions jugées n'y sont pas encore. Rien ne change jusqu'aux verdicts.

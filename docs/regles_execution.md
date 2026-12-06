@@ -625,3 +625,15 @@
       les barres ; sinon « cause non vérifiée » ;
     - c'est une **lecture de contexte** : jamais un signal, jamais un ordre, jamais un filtre des stratégies (un filtre
       tiré des actualités serait un nouveau test, règle 29). Seul le swing est joué en argent réel.
+
+69. **Confirmation formelle du test 16 et décisions du dimanche 06/12/2026 (décision de l'utilisateur, dimanche 06/12/2026).**
+    - Le test 16 (rejeu causal du FCE1 suivi en avant depuis le 01/12, résultat présenté minute + R1 + R4) est
+      **confirmé comme test de décembre** (règle 29). Le suivi continue sans changement jusqu'aux contrôles à 30 trades
+      et aux verdicts à 100 trades. État au 04/12 : minute + R1 + R4 24 trades +65,5 ; base 34 trades +55 ; filtrée
+      27 trades +62,5 ; minute 37 trades +67 (contrôle à 30 trades passé : **prometteuse**, +114 contre +83,5 pour la
+      base sur les mêmes séances) ; minute + R1 25 trades +53 ; minute + R1 + R7c 23 trades −22.
+    - Les pistes nées de la séance du 04/12 (pas de call après un creux plus bas ; Momentum et moyennes 15 min dans le
+      sens du trade ; pas de nouvelle entrée juste après un gain) sont **gardées pour le test de janvier** : rien n'est
+      calculé d'ici là.
+    - Carte du rejeu **inchangée** pendant le test 16 : les sommets précis noyés dans une zone large de plusieurs mois
+      (8 407,5-8 408,5 le 04/12) sont seulement choisis dans les 3 à 5 niveaux du jour.

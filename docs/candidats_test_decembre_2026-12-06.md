@@ -200,3 +200,6 @@ Outillage (ne compte pas dans la limite) : équivalent cash mesuré à la même 
 −10,5) ; sommets précis gardés dans la carte quand une zone large les englobe (8 407,5-8 408,5 noyés dans 8 400-8 420 le
 04/12 : changer la carte du rejeu modifie ses entrées, donc décision écrite nécessaire) ; coût du suivi minute par minute
 (environ 15 appels TradingView pour 30 minutes).
+
+**Décisions du 06/12 (règle 69)** : test 16 confirmé comme test de décembre ; pistes du 04/12 (N1, N2, Momentum et
+moyennes 15 min dans le sens du trade) gardées pour le test de janvier ; carte du rejeu inchangée.
