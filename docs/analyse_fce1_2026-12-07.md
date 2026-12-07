@@ -329,3 +329,56 @@ la cible est à 3 points ou moins, R1 pour les retournements, pas d'entrée 15h3
 Aucune annonce de forte importance aujourd'hui : pas d'autre exclusion que 15h30-15h45, 17h30-17h35 et R4.
 Lecture seulement : pas un signal, pas un ordre, aucune stratégie en argent réel.
 
+## Mise à jour de 9h54 (/analyse-fce1)
+
+Données : 1 appel 1m (séance jusqu'à 9h54), double contrôle **CONCORDE** (plus haut 8 362 à 9h19, plus bas 8 335,5 à 9h00,
+VWAP 8 350,4, 8 bougies 15m). Dernier 8 356,5 (+0,5 sur le règlement 8 356). Équivalent cash mesuré à la même minute :
+9h37, CAC 8 345,99 (cotation web) contre FCE1 8 354,5 → **écart 8,5**, identique à celui du 04/12.
+
+Actualités (règle 68) :
+- 9h40, Reuters : « L'Europe ouvre en baisse, plombée par la tech et la défense avant les banques centrales » (titre seulement ; repris par Boursorama à 9h40-9h44).
+- 9h10, AFP : « Les Bourses européennes ouvrent prudemment » (titre seulement) ; 9h02, AFP : « Paris −0,16 % » (titre seulement).
+- Abcbourse : « La Bourse de Paris plie face aux craintes sur l'IA » (titre seulement, heure non lue) ; doutes sur la rentabilité de l'IA et Nvidia.
+- Calendrier : PIB détaillé du 3e trimestre de la zone euro aujourd'hui (heure à vérifier, pas classé de forte importance) ; Fed mercredi 09/12 à 20h00 ; CPI américain jeudi 10/12.
+- Aucune de ces nouvelles n'a une heure qui concorde avec un mouvement de 9h05-9h54 : **cause non vérifiée**.
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 9h05-9h09 | 8 352,5 → 8 339,5 | −13 | repli après l'ouverture ; creux plus haut que 9h00 |
+| 9h09-9h19 | 8 339,5 → 8 362 | +22,5 | remontée au-dessus de la zone 8 343-8 351, du règlement et de la ligne de cou 8 359 en mèche (bougie 15m 9h15 : étoile filante, mèche haute 8, volume 4,5 fois) |
+| 9h19-9h54 | 8 348,5-8 361 | | range sous 8 359-8 362 : sommets 8 361,5 (9h25), 8 361 (9h43), 8 360,5 (9h50) ; creux 8 348,5 (9h33) puis 8 353 |
+
+Figures et structure :
+- **Plafond plat 8 359-8 362 touché 5 fois** (8h45, 9h19, 9h25, 9h43, 9h50), juste sous le pivot 8 365-8 376 ; aucune bougie
+  15m n'a clôturé au-dessus (8 353,5, 8 355, 8 356,5).
+- **Creux montants** 8 335,5 (9h00) → 8 339,5 (9h09) → 8 348,5 (9h33) → 8 353 (9h45) sous ce plafond : compression
+  haussière (triangle ascendant, constat). Objectif théorique en cas de sortie par le haut : 8 362 + 22,5 = 8 384,5
+  (proche de l'objectif du double creux, 8 382,5), sous la résistance 8 386,5-8 396. Rien de validé à 9h54.
+- Trois dojis 15m de suite (9h15, 9h30, 9h45) et volume en baisse (4,5 → 3,1 → 1,3 fois) : indécision sous le plafond.
+- Trou de cotation 5m haussier 8 349,5-8 353 (8h35) toujours ouvert ; RSI 15m 51, prix au-dessus de l'EMA20 (8 353,1) et de la VWAP.
+
+Tableau (explication ; le rejeu fait foi) :
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 8h15 | ACHAT | | 8 342 | rejet de 8 343-8 351 (8 334,5-8 342,5) | 8h00 étoile filante | RSI 35, sous EMA20 | bas de la zone | entrée dans la zone de stops 8 340-8 342 | |
+| 8h40 | VENTE | | 8 355,5 (stop) | | 8h30 grande verte | RSI 49 | retour au-dessus de la zone | | **−14,5 net** |
+| 9h00 | ignoré | | cassure vers le bas | 8 343-8 351 | 9h00 | | cible 8 336 à 2 points | | ignoré (cible ≤ 3) ; rebond ensuite |
+| 9h01-9h03 | bloqué | rebond sur 8 331-8 336 | | 8 335,5 (≈ 8 327) | | | double creux | balayage du creux de 8h00 | bloqué par R1 (version d'information seulement) |
+| 9h06 | ACHAT | 8 352,5 | | rebond sur 8 343-8 351, plus bas 8 335,5 (≈ 8 344) | 9h00 grande verte, 13,1 fois | RSI 49, au niveau de l'EMA20, au-dessus de la VWAP 8 345,6 | sortie par le haut de la zone, stop 8 333,5 sous le support fort | absorption probable à l'ouverture du cash | **ouvert** : +4 brut à 9h54 |
+| — | VENTE | cible 8 365 (≈ 8 356,5) | | bas du pivot | | | plafond 8 359-8 362 à 3 points sous la cible | | rapport 0,66 ; plus haut 8 362 |
+| 9h16-9h50 | non détecté | | rejet du plafond 8 359-8 362 | aucun niveau fixé avant la séance | 9h15 étoile filante | | plafond plat 5 touches | | une position à la fois, et pas de niveau ; range 8 348,5-8 361 ensuite |
+
+Rejeu (fait foi) : **minute + R1 + R4 : 2 trades, 1 clos −14,5 net, 1 ouvert (call de 9h06, +4 brut, +3 net à 9h54)**.
+Comparaison : base 3 trades (dont le call de 9h15 par cassure, ouvert) −30 net au cours de 9h54 ; filtrée −15,5 ; minute,
+minute + R1 et minute + R1 + R7c identiques à la version présentée. Versions d'information (classement seulement) : balayee
+et reglement +3 (le call seul), plusieursmois −8 (call sorti à 8 360 : +6,5), volsec −13,5, interieur −26, milieu −14,5,
+remed 0. Écart avec le tableau après coup : aucun trade oublié ; le plafond 8 359-8 362 n'est pas un niveau de la veille.
+
+Bilan à 9h54 : un perdant clos (−14,5, déjà au journal), un gagnant latent ouvert. Ce qui a marché : le support fort 8 331-8 336
+(trois appuis) et le rebond sur 8 343-8 351. Ce qui a échoué : la vente de 8h15 en bas de mouvement. Limite : la cible 8 365 est
+au-dessus d'un plafond formé pendant la séance.
+
+Stratégies : aucune en argent réel (swing suivi sans argent depuis le 06/12, règle 70) ; principale sans argent, le bilan de
+22h15 fait foi.
+
