@@ -27,6 +27,7 @@ principale,Euro Stoxx 50,put,04/12 16:00,6221.0,6253.4,6134.0,open,
 principale,Euro Stoxx 50,call,06/11 16:00,6171.0,6128.6,6385.0,take,5.028
 principale,Euro Stoxx 50,call,11/11 09:15,6394.0,6362.6,6495.0,stop,-1.025
 principale,Euro Stoxx 50,call,11/11 16:45,6389.0,6353.6,6495.0,stop,-1.023
+principale,Euro Stoxx 50,call,07/12 07:45,6182.0,6157.6,6322.0,open,
 principale,S&P 500,put,09/11 09:30,7429.25,7455.36,7385.75,stop,-1.038
 principale,S&P 500,put,10/11 08:15,7588.5,7601.79,7568.75,take,1.413
 principale,S&P 500,put,19/11 10:30,7418.25,7438.89,7380.5,stop,-1.047
@@ -100,7 +101,7 @@ A sortie le jour meme,CAC 40,call,06/11 15:45,8112.5,7996.5,8387.0,eod,0.056
 A sortie le jour meme,DAX,put,09/11 07:30,25874.0,25949.92,25748.0,stop,-1.043
 A sortie le jour meme,DAX,put,24/11 18:15,25202.0,25347.71,25000.0,eod,-0.139
 A sortie le jour meme,DAX,call,17/11 06:15,26573.0,26508.08,26953.0,stop,-1.05
-A sortie le jour meme,DAX,call,04/12 10:15,25886.0,25683.08,26953.0,eod,-0.1
+A sortie le jour meme,DAX,call,04/12 10:15,25886.0,25683.08,26953.0,eod,-0.06
 A sortie le jour meme,Euro Stoxx 50,put,06/11 14:15,6157.0,6206.4,6071.0,eod,0.146
 A sortie le jour meme,Euro Stoxx 50,put,10/11 13:30,6365.0,6389.4,6145.0,eod,-0.197
 A sortie le jour meme,Euro Stoxx 50,put,11/11 08:00,6371.0,6397.4,6145.0,stop,-1.03
@@ -115,13 +116,15 @@ A sortie le jour meme,Euro Stoxx 50,put,30/11 09:15,6139.0,6160.4,6019.0,eod,1.4
 A sortie le jour meme,Euro Stoxx 50,put,03/12 01:15,6213.0,6233.4,6134.0,stop,-1.039
 A sortie le jour meme,Euro Stoxx 50,put,03/12 10:45,6205.0,6237.4,6134.0,stop,-1.025
 A sortie le jour meme,Euro Stoxx 50,put,04/12 03:30,6227.0,6247.4,6134.0,stop,-1.039
-A sortie le jour meme,Euro Stoxx 50,put,04/12 16:00,6221.0,6253.4,6134.0,eod,0.932
+A sortie le jour meme,Euro Stoxx 50,put,04/12 16:00,6221.0,6253.4,6134.0,eod,0.901
+A sortie le jour meme,Euro Stoxx 50,put,07/12 13:00,6208.0,6228.4,6134.0,stop,-1.039
 A sortie le jour meme,Euro Stoxx 50,call,06/11 16:00,6171.0,6128.6,6385.0,eod,-0.538
 A sortie le jour meme,Euro Stoxx 50,call,11/11 09:15,6394.0,6362.6,6495.0,stop,-1.025
 A sortie le jour meme,Euro Stoxx 50,call,11/11 16:45,6389.0,6353.6,6495.0,eod,0.655
 A sortie le jour meme,Euro Stoxx 50,call,12/11 04:15,6422.0,6397.6,6495.0,stop,-1.033
 A sortie le jour meme,Euro Stoxx 50,call,12/11 16:45,6415.0,6386.57,6495.0,stop,-1.028
 A sortie le jour meme,Euro Stoxx 50,call,13/11 08:00,6399.0,6380.6,6495.0,stop,-1.043
+A sortie le jour meme,Euro Stoxx 50,call,07/12 07:45,6182.0,6157.6,6322.0,eod,1.606
 A sortie le jour meme,S&P 500,put,09/11 09:30,7429.25,7455.36,7385.75,stop,-1.038
 A sortie le jour meme,S&P 500,put,10/11 08:15,7588.5,7601.79,7568.75,take,1.413
 A sortie le jour meme,S&P 500,put,19/11 10:30,7418.25,7438.89,7380.5,stop,-1.047
@@ -159,6 +162,7 @@ A sortie le jour meme,FTSE 100,call,11/11 14:45,10831.0,10800.6,10948.5,stop,-1.
 A sortie le jour meme,SMI,put,16/11 16:15,15227.0,15260.29,15096.0,eod,1.839
 A sortie le jour meme,SMI,call,18/11 09:15,14975.0,14927.6,15047.0,stop,-1.038
 A sortie le jour meme,SMI,call,04/12 17:30,15163.0,15116.86,15236.0,eod,-0.191
+A sortie le jour meme,SMI,call,07/12 17:15,15149.0,15112.14,15207.0,eod,1.036
 A sortie le jour meme,Dow Jones,put,10/11 10:15,52685.0,52810.14,52476.0,take,1.617
 A sortie le jour meme,Dow Jones,put,11/11 17:15,52343.0,52528.36,52056.0,stop,-1.036
 A sortie le jour meme,Dow Jones,put,12/11 14:45,52549.0,52804.36,52056.0,stop,-1.026
@@ -221,6 +225,7 @@ B entrees 8h-22h,Euro Stoxx 50,put,04/12 16:00,6221.0,6253.4,6134.0,open,
 B entrees 8h-22h,Euro Stoxx 50,call,06/11 16:00,6171.0,6128.6,6385.0,take,5.028
 B entrees 8h-22h,Euro Stoxx 50,call,11/11 09:15,6394.0,6362.6,6495.0,stop,-1.025
 B entrees 8h-22h,Euro Stoxx 50,call,11/11 16:45,6389.0,6353.6,6495.0,stop,-1.023
+B entrees 8h-22h,Euro Stoxx 50,call,07/12 08:00,6184.0,6157.6,6322.0,open,
 B entrees 8h-22h,S&P 500,put,09/11 09:30,7429.25,7455.36,7385.75,stop,-1.038
 B entrees 8h-22h,S&P 500,put,10/11 08:15,7588.5,7601.79,7568.75,take,1.413
 B entrees 8h-22h,S&P 500,put,19/11 10:30,7418.25,7438.89,7380.5,stop,-1.047
@@ -366,12 +371,14 @@ D executable turbo,Euro Stoxx 50,put,30/11 09:15,6139.0,6160.4,6019.0,eod,0.944
 D executable turbo,Euro Stoxx 50,put,03/12 08:00,6222.0,6234.4,6134.0,stop,-1.065
 D executable turbo,Euro Stoxx 50,put,03/12 10:45,6205.0,6237.4,6134.0,stop,-1.025
 D executable turbo,Euro Stoxx 50,put,04/12 16:00,6221.0,6253.4,6134.0,eod,0.932
+D executable turbo,Euro Stoxx 50,put,07/12 13:00,6208.0,6228.4,6134.0,stop,-1.039
 D executable turbo,Euro Stoxx 50,call,06/11 16:00,6171.0,6128.6,6385.0,eod,-0.585
 D executable turbo,Euro Stoxx 50,call,11/11 09:15,6394.0,6362.6,6495.0,stop,-1.025
 D executable turbo,Euro Stoxx 50,call,11/11 16:45,6389.0,6353.6,6495.0,eod,0.768
 D executable turbo,Euro Stoxx 50,call,12/11 10:15,6431.0,6406.6,6495.0,stop,-1.033
 D executable turbo,Euro Stoxx 50,call,12/11 16:45,6415.0,6386.57,6495.0,stop,-1.028
 D executable turbo,Euro Stoxx 50,call,13/11 08:00,6399.0,6380.6,6495.0,stop,-1.043
+D executable turbo,Euro Stoxx 50,call,07/12 08:00,6184.0,6157.6,6322.0,eod,1.485
 D executable turbo,S&P 500,put,09/11 09:30,7429.25,7455.36,7385.75,stop,-1.038
 D executable turbo,S&P 500,put,10/11 08:15,7588.5,7601.79,7568.75,take,1.413
 D executable turbo,S&P 500,put,19/11 10:30,7418.25,7438.89,7380.5,stop,-1.047
@@ -402,6 +409,7 @@ D executable turbo,FTSE 100,call,11/11 14:45,10831.0,10800.6,10948.5,stop,-1.045
 D executable turbo,SMI,put,16/11 16:15,15227.0,15260.29,15096.0,eod,2.199
 D executable turbo,SMI,call,18/11 09:15,14975.0,14927.6,15047.0,stop,-1.038
 D executable turbo,SMI,call,04/12 17:30,15163.0,15116.86,15236.0,eod,-0.191
+D executable turbo,SMI,call,07/12 17:15,15149.0,15112.14,15207.0,eod,1.118
 D executable turbo,Dow Jones,put,10/11 10:15,52685.0,52810.14,52476.0,take,1.617
 D executable turbo,Dow Jones,put,11/11 17:15,52343.0,52528.36,52056.0,stop,-1.036
 D executable turbo,Dow Jones,put,12/11 14:45,52549.0,52804.36,52056.0,stop,-1.026
