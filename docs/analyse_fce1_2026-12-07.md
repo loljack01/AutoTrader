@@ -28,3 +28,16 @@ Rejeu minute + R1 + R4 (fait foi) : **put à 8h15 à 8 342** (rejet de 8 343-8 3
 cible 8 336 ; lisible à l'entrée : stop 13,5 pour une cible de 6 (rapport 0,44), entrée **dans la zone de stops de la
 veille 8 340-8 342**. **Ouvert** à 8h26 (8 344 : −2 brut). Même trade dans la base, la minute et minute + R1 ; filtrée
 sans trade (F4 non appliqué : annonces non fournies à l'heure du rejeu).
+
+## Mise à jour de 8h41
+
+Données : 1 appel 1m (60 barres), double contrôle **CONCORDE** (plus haut 8 356,5 à 8h41, plus bas 8 336 à 8h00).
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h22 | 8 338,5 | | creux au-dessus du support fort 8 331-8 336 (deuxième appui après 8 336 à 8h00) |
+| 8h22-8h41 | 8 338,5 → 8 356,5 | +18 | remontée, retour dans puis au-dessus de la zone 8 343-8 351, au-dessus du règlement 8 356 ; grande bougie 15m verte à 8h30 (corps 12) |
+
+Rejeu minute + R1 + R4 : **put de 8h15 stoppé à 8h40 à 8 355,5 : −13,5 brut, −14,5 net**. Ajouté au journal des perdants
+(« vente dans la zone de stops de la veille, stop large pour une cible proche »). Constat : la version d'information
+zonestops (pas d'entrée dans une zone de stops de la veille) n'a pris aucun trade (0) ; règle 55, sans verdict.
