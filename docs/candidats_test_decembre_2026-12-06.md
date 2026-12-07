@@ -203,3 +203,10 @@ Outillage (ne compte pas dans la limite) : équivalent cash mesuré à la même 
 
 **Décisions du 06/12 (règle 69)** : test 16 confirmé comme test de décembre ; pistes du 04/12 (N1, N2, Momentum et
 moyennes 15 min dans le sens du trade) gardées pour le test de janvier ; carte du rejeu inchangée.
+
+## Ajout du 07/12/2026
+
+Règles candidates de l'expert sur les 14 perdants du 01/12 au 07/12 (en mots, non calculées) : voir
+`docs/perdants_regles_candidates_2026-12-07.md`. Nouvelles par rapport à cette liste : cible déjà défendue avec rapport < 1,
+retournement à l'extrême loin de la VWAP, borne aimant près de la VWAP, entrée après le balayage ; repère de régime
+serré lisible avant la séance.
