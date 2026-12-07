@@ -382,3 +382,63 @@ au-dessus d'un plafond formé pendant la séance.
 Stratégies : aucune en argent réel (swing suivi sans argent depuis le 06/12, règle 70) ; principale sans argent, le bilan de
 22h15 fait foi.
 
+## Mise à jour de 13h40 (capture de 13h40)
+
+Données : 1 appel 1m (séance jusqu'à 13h40), double contrôle **CONCORDE** (plus haut **8 397 à 12h39**, plus bas 8 335,5 à
+9h00, VWAP 8 367,1, 23 bougies 15m). Capture vérifiée : 8 380,5 (+24,5, +0,29 %) = dernier cours ; « Haut » 8 397 = données ;
+8 335,5 = plus bas du jour. Zones colorées, « Bear Wick », étiquette « B » et « Delta Volume » non lus (règle 62).
+Équivalent cash : écart 8,5 mesuré à 9h37 (même minute) ; BFM Bourse donne le CAC à 8 381,48 (+0,4 %) à la mi-journée.
+
+Actualités (règle 68) :
+- 9h59, AFP : « La Bourse de Paris prudente, entre Fed et IA » (titre seulement).
+- Mi-journée, BFM Bourse : CAC 8 381,48 (+0,4 %), « tutoie les 8 400 points » avant la dernière réunion de la Fed de 2026 ;
+  prudence sur l'IA après le report par Nvidia de la publication de ses résultats (titre et extrait seulement, heure non lue).
+- Bourse Direct / Zonebourse : « bon début de semaine », accalmie sur les taux obligataires (titre seulement).
+- Aucune nouvelle dont l'heure concorde avec la hausse de 10h00-10h20 ni avec la baisse de 13h00-13h29 : **cause non vérifiée**.
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 9h45-10h14 | 8 353 → 8 365 | +12 | sortie du plafond 8 359-8 362 par le haut (triangle ascendant), cible du call de 9h06 touchée |
+| 10h14-10h39 | 8 365 → 8 388 | +23 | traversée du pivot 8 365-8 376 sans arrêt (bougie 15m de 10h15 : corps 13,5, volume 2 fois ; trous de cotation 8 368,5-8 380,5) ; touche la résistance 8 386,5-8 396 |
+| 10h39-11h03 | 8 388 → 8 375 | −13 | rejet de la résistance, retour sur le haut du pivot |
+| 11h03-12h39 | 8 375 → 8 397 | +22 | creux montants (8 375, 8 383,5, 8 385,5), plus haut du jour 8 397 en haut de la résistance, volumes faibles (0,3 à 0,7 fois) |
+| 12h39-13h29 | 8 397 → 8 373,5 | −23,5 | double sommet 8 397 (12h39, 12h42), grandes bougies 15m rouges à 13h00 et 13h15, 271 lots à 13h25 ; retour dans le pivot |
+| 13h29-13h40 | 8 373,5 → 8 383,5 → 8 380,5 | +10 / −3 | rebond depuis le haut du pivot |
+
+Figures et structure :
+- Le triangle ascendant de 9h54 est sorti par le haut : objectif théorique 8 384,5 atteint à 10h39 (8 388) ; l'objectif du double
+  creux (8 382,5) aussi. Constats après coup.
+- La résistance 8 386,5-8 396 a été touchée trois fois (10h39 8 388, 11h15 et 11h45 8 393,5, 12h39 8 397) sans clôture 15m
+  au-dessus de 8 396 ; la résistance forte 8 402-8 412 n'a pas été atteinte.
+- Le double sommet 8 397 s'est fait sur peu de volume ; la baisse de 13h00 a laissé un trou de cotation 15m baissier
+  8 384-8 389.
+- Le pivot 8 365-8 376 a servi de support à 11h03 (8 375) et 13h29 (8 373,5). Structure : creux plus bas que 11h03, la série de
+  creux montants depuis 9h00 est cassée.
+
+Rejeu minute + R1 + R4 (fait foi) : **4 trades, −8,5 net**.
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 8h15 | ACHAT | | 8 342 | rejet de 8 343-8 351 | 8h00 étoile filante | RSI 35 | bas de la zone | zone de stops de la veille | |
+| 8h40 | VENTE | | 8 355,5 (stop) | | | | | | **−14,5** |
+| 9h06 | ACHAT | 8 352,5 | | rebond sur 8 343-8 351 (≈ 8 344) | 9h00 grande verte | VWAP 8 345,6 | double creux 8 336 / 8 335,5 | absorption à l'ouverture du cash | |
+| 10h14 | VENTE | 8 365 (cible) | | bas du pivot (≈ 8 356,5) | 10h00 | RSI 57 | sortie du triangle | | **+11,5** |
+| 10h42 | bloqué | | rejet de 8 386,5-8 396 | 8 386 | 10h30 étoile filante | RSI 64 | 1er contact de la résistance | | R1 ; ensuite 8 375 à 11h03 (la version minute a gagné +9) |
+| 11h06 | ACHAT | 8 378 | | rebond sur 8 365-8 376 (≈ 8 369,5) | 11h00 mèche basse 6,5 | RSI 65, rapport 1,70 | haut du pivot | | |
+| 11h15 | VENTE | 8 386,5 (cible) | | bas de la résistance | | | | | **+7,5** |
+| 11h36 | bloqué | | rejet de 8 386,5-8 396 | 8 384 | 11h30 marteau | RSI 66 | 2e contact | | R1 ; ensuite 8 397 (la version minute a perdu −12,5) |
+| 12h39 | ACHAT | 8 396,5 | | rebond sur 8 386,5-8 396, clôture 0,5 point au-dessus du bord (≈ 8 388) | 12h30, 0,4 fois | RSI 67, 21,6 points au-dessus de la VWAP, rapport 0,46 | plus haut du jour, sous la résistance forte | achat dans la liquidité au-dessus des sommets | |
+| 13h08 | VENTE | 8 384,5 (stop) | | | 13h00 grande rouge | | double sommet 8 397 | | **−13** (journal des perdants) |
+| 13h31 | bloqué | rebond sur 8 365-8 376 | | 8 377 | 13h15 grande rouge | RSI 49 | 2e appui sur le pivot | | R1 ; 8 380,5 à 13h40 |
+
+Comparaison test 16 : base 6 trades −7 net ; **filtrée 5 trades +7,5** ; minute 7 trades −9,5 (dont un call ouvert à 13h31) ;
+minute + R1 et minute + R1 + R7c −8,5. Versions d'information (classement seulement) : plafond +11,5, balayee, reglement et
+zonestops +6, lente +5, r1lente 0, interieur −3, plusieursmois −19, milieu −20, volsec −18, remed 0.
+
+Bilan à 13h40 : 2 gagnants (+11,5, +7,5), 2 perdants (−14,5, −13), aucun trade ouvert. Ce qui a marché : les rebonds sur une
+zone de la veille avec une cible au bord suivant (9h06, 11h06). Ce qui a échoué : les deux entrées en bout de mouvement, avec
+une cible plus proche que le stop (8h15 rapport 0,44 ; 12h39 rapport 0,46). Écart avec le tableau après coup : aucun trade
+oublié ; R1 a bloqué un put gagnant (10h42) et un put perdant (11h36).
+
+Stratégies : aucune en argent réel (swing suivi sans argent, règle 70) ; principale sans argent, le bilan de 22h15 fait foi.
+
