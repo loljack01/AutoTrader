@@ -42,6 +42,39 @@ Rejeu minute + R1 + R4 : **put de 8h15 stoppé à 8h40 à 8 355,5 : −13,5 brut
 (« vente dans la zone de stops de la veille, stop large pour une cible proche »). Constat : la version d'information
 zonestops (pas d'entrée dans une zone de stops de la veille) n'a pris aucun trade (0) ; règle 55, sans verdict.
 
+## Mise à jour de 8h57 (capture de 8h56)
+
+Données : 1 appel 1m (30 barres, 8h28-8h57), double contrôle **CONCORDE** (plus haut 8 359 à 8h45, plus bas 8 336 à
+8h00, VWAP 8 347,2). Capture vérifiée : 8 345 (−11) = clôture de 8h56 ; « Haut » 8 359 = données ; « Bas » 8 334,5
+n'est **pas** le plus bas du jour (8 336 à 8h00) mais un plus bas antérieur affiché par le graphique. Les zones colorées,
+pourcentages, « Bear Wick » et « Macro Delta Volume » ne sont pas lus (règle 62).
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h28-8h32 | 8 343,5-8 346,5 | | appui sur le bas de la zone 8 343-8 351 |
+| 8h33-8h45 | 8 343,5 → 8 359 | +15,5 | remontée au-dessus de la zone et du règlement 8 356 (stop du put touché à 8h40) ; plus haut 3 points au-dessus du règlement |
+| 8h45-8h56 | 8 359 → 8 345 | −14 | rejet immédiat : grande bougie 15m rouge de 8h45 (corps 10,5, volume 1,2 fois la moyenne), retour dans la zone 8 343-8 351 |
+| 8h57 | 8 348,5 | | dans la zone 8 343-8 351, 1,3 point au-dessus de la VWAP (8 347,2) |
+
+Figures : creux montants 8 336 (8h00) → 8 338,5 (8h22) → 8 343,5 (8h32) ; sommets 8 353,5 (8h03) → 8 359 (8h45) ;
+le passage au-dessus du règlement 8 356 n'a pas tenu (faux passage, aucune clôture 15m au-dessus). Trou de cotation 5m
+haussier 8 349,5-8 353 (8h35) déjà en partie comblé ; trou baissier 8 348,5-8 351,5 (8h50) au-dessus du prix.
+Volumes faibles (heure peu échangée) : 54 lots à 8h52 au plus.
+
+Rejeu minute + R1 + R4 (fait foi) : **toujours 1 trade, le put de 8h15 : −14,5 net**. Aucune nouvelle entrée de 8h41 à
+8h57. La méthode de base (15 minutes, comparaison seulement) a un call ouvert à 8h45 à 8 356,5 (cassure de 8 343-8 351,
+stop 8 341, cible 8 365 ; rapport 0,55, entré à 3 points du plus haut du jour) : −8 brut à 8h57 ; la version minute ne
+l'a pas pris. Règle 72 (information, sans verdict) : **balayee** et **reglement** n'ont pris aucun trade (le stop du put,
+8 355,5, était à 0,5 point du règlement 8 356).
+
+À surveiller (niveaux de la veille seulement) : au-dessus, 8 359 puis le pivot 8 365-8 376 (≈ cash 8 356,5-8 367,5) ;
+dessous, la zone 8 343-8 351 où se trouve le prix (≈ cash 8 334,5-8 342,5), puis le support fort 8 331-8 336
+(≈ cash 8 322,5-8 327,5). Ouverture du cash à 9h00 (signalée, règle 64).
+
+Actualités (règle 68) : aucune nouvelle dont l'heure concorde avec la remontée de 8h33-8h45 ni avec le rejet de 8h45 :
+**cause non vérifiée**. CNBC (live du 06/12) annonçait une ouverture du CAC 40 à −0,41 % et du DAX à −0,79 % (titre
+seulement) ; clôture du cash le 04/12 : 8 347,40 (Google Finance). Fed mercredi 09/12 à 20h00, CPI américain jeudi 10/12.
+
 ## Pourquoi le put de 8h15 a perdu (expert)
 
 *Lecture après coup d'un trade déjà enregistré : jamais un signal, jamais un ordre. Aucune stratégie en argent réel
