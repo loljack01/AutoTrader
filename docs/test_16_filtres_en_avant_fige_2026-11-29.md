@@ -189,3 +189,7 @@ versions jugées n'y sont pas encore. Rien ne change jusqu'aux verdicts.
 R4 + R7, R7a, pause, rapport1, r1premier et f1minute ; règle de promotion d'une version d'information en version jugée à
 son 30e trade (plus de 30 points de mieux que minute + R1 + R4 sur les mêmes séances et au moins 8 gagnants sur 10 gardés) ;
 affichage enrichi du rejeu (zone de stops de la veille, structure 3h, minutes manquantes), sans effet sur les entrées.
+
+**Règle 72 (07/12/2026, limite levée)** : versions d'information `minute_r1_r4_balayee` (pas d'entrée dans une zone de stops
+de la veille déjà balayée) et `minute_r1_r4_reglement` (pas d'entrée si le stop est à moins de 2 points du règlement de la
+veille), comptées dès le 07/12. Les six versions jugées et leurs critères ne changent pas.

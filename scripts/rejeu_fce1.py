@@ -82,6 +82,10 @@ Regle 71 (decision du 06/12/2026) : versions d'information R1+R7, R1+R7a, R1+R7b
 r1premier et f1minute arretees a partir du 07/12 (STOPPED71) ; affichage seulement : zone de stops de la veille et structure
 3h dans la ligne « lisible a l'entree », minutes manquantes de la seance ; --detail couvre aussi R7 et les regles 63/65.
 
+Regle 72 (decision du 07/12/2026, limite levee ; comptees des le 07/12) : versions d'information balayee (pas d'entree dans
+une zone de stops de la veille deja balayee dans la seance) et reglement (pas d'entree si le stop est a moins de 2 points
+du reglement de la veille).
+
 Usage : python3 -W ignore scripts/rejeu_fce1.py 2026-11-27 [--annonces 08:45,14:30] [--json f.json] [--suivi] [--avant-d1] [--avant-d3] [--pistes] [--detail]
   --suivi : ajoute les trades de la seance (les six versions jugees et les sept d'information, plus les trois
   versions d'information de la regle 63 a partir du 02/12/2026 : aimant, lente, r1annonce) a data/suivi_test16_filtres.csv (une seule fois
@@ -144,6 +148,20 @@ PISTES = (("stopzone", "stop au-dela de toute la zone, regle 66"),
 CAND3_START, F1M_DIST, PAUSE_MIN, FUSE_GAP, REB_MIN = "2026-12-04", 2.0, 60, 2.0, 3
 # Regle 71 (decision du 06/12/2026) : versions d'information arretees a partir du 07/12 (clairement en perte au 04/12).
 STOP71_START = "2026-12-07"
+# Regle 72 (decision du 07/12/2026, limite levee) : deux versions d'information comptees des le 07/12.
+CAND4_START, REGL_DIST = "2026-12-07", 2.0
+PISTES72 = (("balayee", "pas d'entree dans une zone de stops de la veille deja balayee dans la seance, regle 72"),
+            ("reglement", "pas d'entree si le stop est a moins de 2 points du reglement de la veille, regle 72"))
+
+
+def settlement_before(day):
+    """Regle 72 (reglement) : cloture journaliere du FCE1! (reglement) de la seance precedant `day`, connue avant 8h00."""
+    dd = cache.load("FCE1!", "1D")
+    if dd.empty:
+        return None
+    dd.index = pd.to_datetime(dd.index, utc=True)
+    prev = dd[dd.index.tz_convert(TZ).date < pd.Timestamp(day).date()]
+    return float(prev.Close.iloc[-1]) if len(prev) else None
 STOPPED71 = {"minute_r1_r7", "minute_r1_r7a", "minute_r1_r7b", "minute_r1_r4_r7", "minute_r1_r4_r7a",
              "minute_r1_r4_pause", "minute_r1_r4_rapport1", "minute_r1_r4_r1premier", "minute_r1_r4_f1minute"}
 PISTES67 = (("rapport1", "cible au moins egale au stop, regle 67"),
@@ -308,7 +326,7 @@ def swings(b15):
 
 
 def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None, cand=None,
-             szones=(), sdir=(), fortes=()):
+             szones=(), sdir=(), fortes=(), regl=None):
     pos, trades, prev_close, bar, events, b15, win, closes = None, [], None, [], [], [], [], []
     vols, pend = [], None  # regle 66 : volumes 1 minute (volsec) ; signal en attente (attente)
     c67 = {"remed": {"rapport1", "origine", "plafond", "f1minute", "pause"}}.get(cand, {cand})  # regle 67
@@ -609,6 +627,21 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         src = "jour"
         if tgt is None:
             tgt, src = target(side, c, zmulti), "plusieurs mois"
+        # regle 72 (versions d'information) : zone de stops de la veille deja balayee ; stop colle au reglement
+        if cand == "balayee" and sdir:
+            prev_lo, prev_hi = min(day_lows[:-1], default=c), max(day_highs[:-1], default=c)
+            swept = [(a, b) for a, b, dr in sdir if a - 0.001 <= c <= b + 0.001
+                     and ((dr == "bas" and prev_lo <= a) or (dr == "haut" and prev_hi >= b))]
+            if swept:
+                if verbose:
+                    print(f"  {tag}{close_hm}  ({why}) {side} BLOQUE : zone de stops {swept[0][0]:g}-{swept[0][1]:g} deja balayee")
+                events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; zone de stops deja balayee"))
+                continue
+        if cand == "reglement" and regl is not None and abs(stop - regl) < REGL_DIST:
+            if verbose:
+                print(f"  {tag}{close_hm}  ({why}) {side} BLOQUE : stop {stop:g} a {abs(stop - regl):.1f} pt du reglement {regl:g}")
+            events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; stop colle au reglement"))
+            continue
         if "rapport1" in c67 and tgt is not None and abs(tgt - c) < abs(c - stop):
             if verbose:
                 print(f"  {tag}{close_hm}  ({why}) {side} IGNORE : rapport {abs(tgt - c) / abs(c - stop):.2f} (cible plus proche que le stop)")
@@ -739,12 +772,27 @@ def main():
             pistes67.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
         if day >= CAND3_START:
             info += pistes67
-    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66 et 67, sans verdict)")
+    pistes72 = []
+    if day >= CAND4_START or "--pistes" in args:
+        sdir = stop_zones_for(day, with_dir=True)
+        regl = settlement_before(day)
+        for cd_, lab_ in PISTES72:
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                            cand=cd_, sdir=sdir, regl=regl)
+            pistes72.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
+        if day >= CAND4_START:
+            info += pistes72
+    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67 et 72, sans verdict)")
     if day >= STOP71_START:
         print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if pistes72 and day < CAND4_START:
+        print(f"PISTES DE LA REGLE 72 DANS L'ECHANTILLON (seance anterieure au {CAND4_START} : non comptees, non enregistrees)")
+        for _, lab, t in pistes72:
+            tot = sum(x["brut"] for x in t)
+            print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes67 and day < CAND3_START:
         print(f"PISTES DE LA REGLE 67 DANS L'ECHANTILLON (seance anterieure au {CAND3_START} : non comptees, non enregistrees)")
         for _, lab, t in pistes67:

@@ -672,3 +672,18 @@
       différentes (erreur du 04/12).
     - **Échéance du 18/12** : le soir du 18/12, comparer le contrat continu FCE1! avant et après le passage au contrat de
       mars (saut de prix) et décaler la carte des niveaux de plusieurs mois si le continu n'est pas ajusté.
+
+72. **Deux versions d'information nées du put perdant de 8h15 le 07/12 (décision de l'utilisateur, lundi 07/12/2026,
+    « Ajoute l'amélioration tout de suite », choix « Zone de stops déjà balayée » et « Stop collé au règlement », mode
+    « Information dès ce soir » ; limite de la règle 29 levée pour ces deux hypothèses, registre ligne 83).** Ajoutées à
+    minute + R1 + R4, comptées dès la séance du 07/12, sans verdict (règle 55) et jugées par la règle de promotion
+    (règle 71) :
+    - **balayee** : pas d'entrée (call ou put) quand le prix d'entrée est dans une zone de stops écrite la veille que le
+      prix a déjà traversée plus tôt dans la séance (zone « stops des acheteurs » sous un support : plus bas de la séance
+      déjà au bord bas de la zone ou dessous ; zone « stops des vendeurs » au-dessus d'une résistance : plus haut déjà au
+      bord haut ou dessus) ;
+    - **reglement** : pas d'entrée quand le stop est à moins de 2 points du règlement de la veille (clôture journalière du
+      FCE1!).
+    Le 07/12, toutes deux auraient écarté le put de 8h15 (zone 8 340-8 342 balayée à 8h00 ; stop 8 355,5 à 0,5 point du
+    règlement 8 356) : c'est la séance d'origine, elle ne prouve rien. Aucun calcul sur les séances passées. Le résultat
+    présenté reste minute + R1 + R4 ; aucune stratégie en argent réel (règle 70).
