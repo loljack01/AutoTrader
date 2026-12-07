@@ -297,3 +297,35 @@ résistance 8 386,5-8 396.
 absorption probable à l'ouverture du cash. À 9h05, il n'est pas validé : le prix est 12,5 points sous la ligne de cou
 8 359, les stops sous 8 330 n'ont pas été pris et le prix est revenu au milieu du range.
 
+## Puts et calls de la règle du rejeu à 9h52 (demande « ce que la règle prendrait »)
+
+Choix de l'utilisateur : pas d'entrée tirée du double creux (ce serait un nouveau test, règle 29) ; seulement ce que la
+règle actuelle (minute + R1 + R4) prendrait sur les niveaux fixés avant la séance. Données : 1 appel 1m (séance jusqu'à
+9h52), double contrôle **CONCORDE** : plus haut **8 362 à 9h19**, plus bas 8 335,5 à 9h00, dernier 8 354,5, VWAP 8 350,3.
+
+**Déjà pris par le rejeu** : **call à 9h06 à 8 352,5** (rebond sur 8 343-8 351, plus bas 8 335,5), stop 8 333,5, cible
+8 365 (bas du pivot) ; lisible à l'entrée : stop 19 pour une cible de 12,5 (rapport 0,66). **Ouvert** à 9h52 : +2 brut.
+Plus haut atteint 8 362, à 3 points de la cible. (La ligne « fin de séance 22h00 » du rejeu vient de la fin des données.)
+
+Double creux : la ligne de cou 8 359 a été dépassée en mèche (8 362 à 9h19, 8 361, 8 360,5) mais aucune bougie 15m n'a
+clôturé au-dessus (8 353,5, 8 355, 8 354,5) : **pas validé** à 9h52, trois sommets 8 359-8 362.
+
+Ce que la règle ferait ensuite (une position à la fois, entrée à la clôture de la minute, stop 2 points derrière
+l'extrême de la fenêtre de 15 minutes ou de l'autre côté de la zone cassée, cible = premier bord de zone, pas de trade si
+la cible est à 3 points ou moins, R1 pour les retournements, pas d'entrée 15h30-15h45 ni 17h15-17h45, dernière entrée
+21h30) :
+
+| Cas | Ordre | Déclencheur (clôture d'une minute) | Stop | Cible | Remarque |
+|---|---|---|---|---|---|
+| Call ouvert | VENTE CALL | 8 365 touché (≈ 8 356,5) | 8 333,5 (≈ 8 325) | | +12,5 brut, +11,5 net ; au stop −19 brut, −20 net |
+| Au-dessus | ACHAT CALL | cassure du pivot : clôture ≥ 8 379 après une clôture ≤ 8 376 | 8 363 | 8 386,5 | R1 ne s'applique pas aux cassures |
+| Au-dessus | ACHAT PUT | rejet du pivot : clôture < 8 365 après une clôture ≥ 8 365 | plus haut de la fenêtre + 2 | 8 351 | bloqué par R1 si le prix est plus haut qu'il y a 60 minutes |
+| Milieu | ACHAT CALL | nouveau rebond : clôture > 8 351 après une clôture ≤ 8 351, fenêtre ouverte ≥ 8 343 | plus bas de la fenêtre − 2 | 8 365 | soumis à R1 |
+| Milieu | ACHAT PUT | rejet : clôture < 8 343 après une clôture ≥ 8 343, fenêtre ouverte ≤ 8 351 | plus haut de la fenêtre + 2 | 8 336 | pris seulement si la clôture est au-dessus de 8 339 (cible > 3 points) ; soumis à R1 |
+| Milieu | ACHAT PUT | cassure : clôture ≤ 8 340 après une clôture ≥ 8 343 | 8 353 | 8 336 | pris seulement si la clôture est entre 8 339,5 et 8 340 (ignoré à 9h00 pour cette raison) |
+| Dessous | ACHAT CALL | rebond sur le support fort : clôture > 8 336 après une clôture ≤ 8 336, fenêtre ouverte ≥ 8 331 | plus bas de la fenêtre − 2 | 8 343 | pris seulement si la clôture est sous 8 340 ; soumis à R1 (bloqué à 9h01-9h03) |
+| Dessous | ACHAT PUT | cassure du support fort : clôture ≤ 8 328 après une clôture ≥ 8 331 | 8 338 | 8 311 (zone de plusieurs mois 8 311-8 333) | sous la zone de stops probable 8 328-8 330 |
+
+Aucune annonce de forte importance aujourd'hui : pas d'autre exclusion que 15h30-15h45, 17h30-17h35 et R4.
+Lecture seulement : pas un signal, pas un ordre, aucune stratégie en argent réel.
+
