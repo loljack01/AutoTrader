@@ -687,3 +687,28 @@
     Le 07/12, toutes deux auraient écarté le put de 8h15 (zone 8 340-8 342 balayée à 8h00 ; stop 8 355,5 à 0,5 point du
     règlement 8 356) : c'est la séance d'origine, elle ne prouve rien. Aucun calcul sur les séances passées. Le résultat
     présenté reste minute + R1 + R4 ; aucune stratégie en argent réel (règle 70).
+
+73. **Quatre versions d'information nées des mouvements manqués du 07/12 (décision de l'utilisateur, lundi 07/12/2026 au
+    soir, « Lève la limite pour mise à jour aujourd'hui », choix « Pas d'achat à l'extrême », « Entrer après le
+    balayage », « Sortie au 2e bord », « Pas de 2e tentative », mode « Information dès ce soir » ; limite de la règle 29
+    levée pour ces quatre hypothèses, registre ligne 84).** Ajoutées à minute + R1 + R4, sans verdict (règle 55), jugées
+    par la règle de promotion (règle 71). Paramètres fixés le 07/12 au soir :
+    - **extreme** : pas de rebond ni de rejet quand le prix d'entrée est à 2 points ou moins du plus haut du jour (call)
+      ou du plus bas du jour (put) **et** à plus de 15 points de la VWAP du même côté ; les cassures restent permises ;
+    - **balayage** : signal de plus, prioritaire : le prix dépasse de 3 points au plus un extrême de la séance formé il y a
+      plus de 15 minutes, ou entre de 3 points au plus dans une zone de stops écrite la veille, puis une minute clôture de
+      retour de l'autre côté (dans les 15 minutes) ; stop 2 points derrière l'extrême balayé ; R1 ne s'applique pas à ce
+      signal (R4 et la règle 35 oui) ;
+    - **sortie2** : quand la cible (premier bord) est touchée, la position reste ouverte avec le stop au point d'entrée et
+      la cible au bord de zone suivant ; sans bord suivant, sortie au premier bord comme avant ;
+    - **deuxieme** : pas de nouvelle entrée de même sens sur la même zone pendant 60 minutes après un gain sur cette zone,
+      ou après un dépassement refusé (bougie 15m close qui dépasse la zone puis clôture de retour, corps d'au moins 10
+      points) ; l'entrée dans le sens du refus reste permise.
+    **Comptées à partir de la séance du 08/12** : les idées viennent de la séance du 07/12 ; elle est montrée à part
+    (`--pistes`, dans l'échantillon, non enregistrée), comme pour les règles 66 et 67. Correction faite le soir même avant
+    tout enregistrement : la première écriture de « balayage » prenait pour référence l'extrême de la minute précédente et
+    donnait un signal à chaque nouveau plus haut en tendance ; la référence est l'extrême formé il y a plus de 15 minutes.
+    Sur le 07/12 (dans l'échantillon, ne prouve rien) : extreme +19,5 net (écarte les achats de 12h39 et 16h12), sortie2
+    +43,5, balayage −22,5, deuxieme −25,5, contre −14 pour minute + R1 + R4. Le résultat présenté reste minute + R1 + R4 ;
+    aucune stratégie en argent réel (règle 70).
+

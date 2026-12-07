@@ -193,3 +193,8 @@ affichage enrichi du rejeu (zone de stops de la veille, structure 3h, minutes ma
 **Règle 72 (07/12/2026, limite levée)** : versions d'information `minute_r1_r4_balayee` (pas d'entrée dans une zone de stops
 de la veille déjà balayée) et `minute_r1_r4_reglement` (pas d'entrée si le stop est à moins de 2 points du règlement de la
 veille), comptées dès le 07/12. Les six versions jugées et leurs critères ne changent pas.
+
+**Règle 73 (07/12/2026 au soir, limite levée)** : versions d'information `minute_r1_r4_extreme`, `minute_r1_r4_balayage`,
+`minute_r1_r4_sortie2` et `minute_r1_r4_deuxieme`, comptées à partir du 08/12 (le 07/12, séance d'origine, est montré à
+part avec `--pistes`). Les six versions jugées et leurs critères ne changent pas.
+
