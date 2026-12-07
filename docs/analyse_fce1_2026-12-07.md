@@ -211,3 +211,89 @@ de l'entrée (bas du mouvement, zone de stops déjà vidée, 6 points au-dessus 
 
 Source actualités : [CNBC, live du 06/12/2026](https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html)
 (titre et extrait seulement).
+
+## Double creux de 9h00 (expert)
+
+Lecture après coup sur les barres 1m arrêtées à 9h05, chiffres vérifiés dans les données. Pas un signal, pas un ordre ;
+aucune zone LuxAlgo (règle 62) ; aucune statistique sur l'historique (règle 29). Cash ≈ FCE1 − 8,5.
+
+### 1. La figure
+
+| Point | Heure | FCE1 (≈ cash) | Écart | Volume | Clôture de la minute |
+|---|---|---|---|---|---|
+| Creux 0 | ven. 21h25 | 8 334,5 (8 326) | référence | 73 lots, le plus fort de la soirée | 8 336 |
+| Sommet | ven. 21h59 et 8h03 | 8 353,5 (8 345) | deux sommets au même prix | 60 / 40 | rejet |
+| Creux 1 | 8h00 | 8 336 (8 327,5) | +1,5 par rapport à C0 | 143 | 8 352 (+16) |
+| Creux relais | 8h22 | 8 338,5 (8 330) | +2,5 | 14 | 8 338,5 |
+| **Ligne de cou** | 8h45 | **8 359** (8 350,5) | plus haut entre C1 et C2 | **4 lots** | 8 357,5 |
+| Creux 2 | 9h00 | 8 335,5 (8 327) | −0,5 par rapport à C1, +1 par rapport à C0 | **740** (+132 à 8h59) | 8 346,5 |
+| Dernier cours | 9h05 | 8 346,5 (8 338) | 12,5 sous la ligne de cou | 11 (barre en formation) | |
+
+Les trois creux tiennent dans 1,5 point (8 334,5-8 336), tous dans le support fort 8 331-8 336. La ligne de cou du double
+creux 8h00/9h00 est **8 359**, le plus haut atteint entre les deux creux. Le plafond 8 353,5, touché deux fois, est la ligne
+de cou d'une figure plus petite et le premier obstacle.
+
+À 9h05, la figure **n'est pas validée** : après 9h00, le plus haut est 8 349 et aucune minute n'a clôturé au-dessus de
+8 351, de 8 353,5 ni de 8 359.
+
+Objectif théorique si elle l'était (constat, pas une cible) : hauteur 8 359 − 8 335,5 = 23,5 points, donc
+**8 382,5 (≈ 8 374)** (8 383,5 en partant du creux de vendredi). Il traverse le pivot 8 365-8 376 et s'arrête sous la
+résistance 8 386,5-8 396.
+
+### 2. Lecture de la liquidité
+
+- **Le 2e creux a balayé le 1er de 0,5 point seulement** (8 335,5 contre 8 336). Le creux de vendredi (8 334,5) n'a **pas**
+  été pris.
+- **Les stops probables sous 8 330 et 8 328 n'ont pas été touchés** : le plus bas est resté 5,5 points au-dessus. Cette
+  liquidité restante sous la figure peut attirer le prix.
+- **Ouverture du cash à 9h00.**
+  - L'essentiel de la baisse s'est fait à 8h59 (−11 points sur 132 lots, cash encore fermé).
+  - La minute de 9h00 ouvre à 8 338, descend de 2,5 points de plus sur 740 lots, puis clôture à 8 346,5 : corps vert de
+    8,5, mèche basse de 2,5, clôture à 81 % de son étendue.
+  - 8h59 et 9h00 ensemble forment presque un marteau : ouverture 8 347,5, bas 8 335,5, clôture 8 346,5, mèche basse de
+    11 points sur 13,5.
+  - Beaucoup de volume pour presque pas de baisse en plus : lecture d'**absorption** probable, pas de capitulation (les
+    stops n'ont pas été déclenchés). Limite : 9h00 est une enchère d'ouverture toujours très chargée, donc le volume
+    seul ne prouve rien.
+- **Actualités.**
+  - Chute de 8h59 : **cause non vérifiée** ; seule l'heure concorde avec l'ouverture du cash.
+  - AFP 9h02, « Paris −0,16 % » (titre seulement) : la dépêche décrit l'ouverture, elle n'en est pas la cause. −0,16 % sur
+    la clôture cash de 8 347,40 donne ≈ 8 334 cash, soit ≈ 8 342,5 en FCE1, ce qui concorde avec 9h01-9h02.
+- **De 9h01 à 9h04**, les creux montent (8 341, 8 342,5, 8 343,5, 8 343,5) et les sommets plafonnent (8 349 puis
+  8 346,5-8 348,5) : compression 8 343,5-8 348,5 autour du prix moyen pondéré (8 345,4). Le rebond a du volume mais
+  n'avance pas.
+
+### 3. Ce qui confirmerait ou invaliderait la figure
+
+| Étape | Seuil FCE1 (≈ cash) | Ce que c'est |
+|---|---|---|
+| Confirmation 1 | clôture au-dessus de 8 349-8 351 (≈ 8 340,5-8 342,5) | plus haut de 9h00, haut de la zone 8 343-8 351 |
+| Confirmation 2 | au-dessus de 8 353,5 (≈ 8 345) | double sommet |
+| Validation | clôture et maintien au-dessus de 8 356-8 359 (≈ 8 347,5-8 350,5) | règlement et ligne de cou |
+| Fragilité | retour sous 8 343 puis 8 341 (≈ 8 334,5 / 8 332,5) | bas de la zone, creux de 9h01 |
+| Invalidation | échange sous 8 334,5 (≈ 8 326) | creux de vendredi |
+| Invalidation nette | échange sous 8 330 / 8 328 (≈ 8 321,5 / 8 319,5) et clôture sous 8 331 | cassure du support fort |
+
+### 4. Lien avec la journée
+
+- **La ligne de cou est le faux passage de 8h45** (8 359 sur 4 lots, suivi de l'avalement baissier clôturant à 8 338).
+  Valider la figure, c'est réussir là où ce passage a échoué ; les stops des vendeurs sont au-dessus de 8 359.
+- **Le put de 8h15** visait 8 336 : la cible a été atteinte à 9h00, 20 minutes après le stop de 8h40. Le support a tenu
+  une troisième fois, ce qui confirme la cause n°2 de l'analyse du put.
+- Le rebond de 9h00-9h03 a été bloqué par R1 et la cassure vers le bas de 9h00 a été ignorée (cible à 2 points), puis le
+  prix a rebondi : constats, sans verdict.
+- **Le prix est au milieu du range** 8 335,5-8 359 (milieu 8 347,25). Structure neutre : le dernier creux est plus bas que
+  celui de 8h22 et le dernier sommet (8 349) plus bas que 8 359.
+
+### 5. Limites
+
+- Avant 9h00, les échanges sont très faibles (sommet de 8h45 sur 4 lots, entrée du put de 8h15 sur 1 lot) : la ligne de
+  cou repose sur peu de volume.
+- Le creux de vendredi vient de la séance du soir, peu active.
+- Les données s'arrêtent à 9h05 (barre en formation) et la figure est courte (environ 60 minutes).
+- L'écart cash/FCE1 date du 04/12 ; aucune statistique de réussite n'est calculée (règle 29).
+
+**Constat** : un double creux 8 336 / 8 335,5 (trois creux avec 8 334,5 vendredi) s'est formé sur le support fort, avec une
+absorption probable à l'ouverture du cash. À 9h05, il n'est pas validé : le prix est 12,5 points sous la ligne de cou
+8 359, les stops sous 8 330 n'ont pas été pris et le prix est revenu au milieu du range.
+
