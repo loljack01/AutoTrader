@@ -75,6 +75,52 @@ Actualités (règle 68) : aucune nouvelle dont l'heure concorde avec la remonté
 **cause non vérifiée**. CNBC (live du 06/12) annonçait une ouverture du CAC 40 à −0,41 % et du DAX à −0,79 % (titre
 seulement) ; clôture du cash le 04/12 : 8 347,40 (Google Finance). Fed mercredi 09/12 à 20h00, CPI américain jeudi 10/12.
 
+## Mise à jour de 9h05 (/analyse-fce1)
+
+Données : 1 appel 1m (2 000 barres, séance jusqu'à 9h05), double contrôle **CONCORDE** (plus haut 8 359 à 8h45, plus bas
+**8 335,5 à 9h00**, VWAP 8 345,4, 5 bougies 15m). Dernier cours 8 346,5 (−9,5 sous le règlement 8 356).
+
+Actualités (règle 68) :
+- 8h21, AFP : « La Bourse de Paris attendue en recul » (titre seulement).
+- 9h02, AFP : « Les Bourses européennes ouvrent prudemment : Paris −0,16 %, Francfort −0,35 %, Londres −0,05 % » (titre seulement).
+- Dimanche soir, CNBC : CAC 40 attendu à −0,41 %, DAX −0,79 % (titre seulement) ; RTTNews : ouverture attendue en baisse,
+  le commerce de l'IA freiné par l'affaire Nvidia (titre seulement).
+- Vendredi 04/12 vers 18h, Reuters : « L'Europe finit sans direction, nouvelle vague de ventes à New York » (titre seulement).
+- Fed mercredi 09/12 à 20h00, CPI américain jeudi 10/12 (contexte).
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h45-8h58 | 8 359 → 8 345 → 8 348 | −14 / +3 | rejet du passage au-dessus du règlement |
+| 8h59 | 8 348 → 8 337 | −11 | une minute avant l'ouverture du cash, 132 lots (heure concorde avec l'ouverture du cash ; pas d'autre cause vérifiée) |
+| 9h00 | 8 338 → 8 335,5 → 8 349 | −2,5 / +13,5 | ouverture du cash, 740 lots (7,4 fois la moyenne sur la bougie 15m) : plus bas du jour 0,5 point sous le creux de 8h00, dans le support fort 8 331-8 336, puis rebond |
+| 9h01-9h05 | 8 341 → 8 348,5 | | oscillation dans la zone 8 343-8 351, autour de la VWAP |
+
+Figures et structure :
+- **Balayage au-dessus** : 8h40-8h45, le prix dépasse le sommet de 8h03 (8 353,5) et le règlement 8 356 jusqu'à 8 359, puis la
+  bougie 15m de 8h45 clôture à 8 338 (**avalement baissier**, corps 21, volume 1,9 fois) : faux passage.
+- **Balayage au-dessous** : 9h00, 8 335,5 passe 0,5 point sous le creux de 8h00 (8 336), reste au-dessus de la zone de stops
+  probable (sous 8 330 et 8 328), rebond de 13,5 points : **double creux 8 336 / 8 335,5** sur le support fort.
+- Range du jour 8 335,5-8 359 ; le prix est au milieu, dans 8 343-8 351. Trou de cotation 5m haussier 8 349,5-8 353 (8h35) pas comblé ;
+  le trou baissier de 8h50 a été comblé à 9h00.
+
+Tableau après coup (explication ; le rejeu fait foi) :
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 8h15 | ACHAT | | 8 342 | 8 343-8 351 (8 334,5-8 342,5) | 8h00 étoile filante | RSI 35, sous EMA20 | rejet du bas de la zone | entrée dans la zone de stops 8 340-8 342 | |
+| 8h40 | VENTE | | 8 355,5 (stop) | | 8h30 grande verte | RSI 49 | retour au-dessus de la zone | | **−14,5 net** (version présentée) |
+| 8h45 | ACHAT | 8 356,5 | | cassure de 8 343-8 351 | 8h30 | rapport 0,55 | 3 points sous le plus haut du jour | achat dans le balayage | base et filtrée seulement |
+| 8h59 | VENTE | 8 341 (stop) | | | 8h45 avalement baissier | volume 1,9 fois | faux passage | | −16,5 net (base, filtrée) |
+| 9h00 | ignoré | | cassure vers le bas | 8 343-8 351 | | | cible 8 336 à 2 points | | ignoré (cible ≤ 3 points) ; le prix a rebondi à 8 349 |
+| 9h00-9h03 | bloqué | rebond sur 8 331-8 336 | | 8 335,5 (≈ 8 327) | 9h00, 7,4 fois | | double creux | balayage du creux de 8h00 | version d'information rebondmeche seulement, **bloqué par R1** ; +13,5 ensuite |
+
+Rejeu minute + R1 + R4 (fait foi) : **1 trade, −14,5 net** (put de 8h15, déjà au journal des perdants). Base −31 net
+(2 trades), filtrée −16,5, minute, minute + R1 et minute + R1 + R7c −14,5. Versions d'information sans trade (aucun verdict) :
+zonestops, remed, balayee, reglement.
+
+À surveiller (niveaux de la veille ; cash ≈ FCE1 − 8,5, écart du 04/12) : 8 351 puis 8 359 et le pivot 8 365-8 376
+(≈ 8 356,5-8 367,5) au-dessus ; 8 343 puis le support fort 8 331-8 336 (≈ 8 322,5-8 327,5) et sa zone de stops sous 8 330.
+
 ## Pourquoi le put de 8h15 a perdu (expert)
 
 *Lecture après coup d'un trade déjà enregistré : jamais un signal, jamais un ordre. Aucune stratégie en argent réel
