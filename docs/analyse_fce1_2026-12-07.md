@@ -442,3 +442,110 @@ oublié ; R1 a bloqué un put gagnant (10h42) et un put perdant (11h36).
 
 Stratégies : aucune en argent réel (swing suivi sans argent, règle 70) ; principale sans argent, le bilan de 22h15 fait foi.
 
+## Journée complète jusqu'à 20h39 (/analyse-fce1 « sur toute la journée »)
+
+Données : 1 appel 1m (759 minutes, 8h00-20h39 ; minute de 18h45 manquante), double contrôle **CONCORDE** (plus haut
+**8 404,5 à 19h26**, plus bas 8 335,5 à 9h00, VWAP 8 370,7, 51 bougies 15m). Dernier 8 397,5 (+41,5 sur le règlement 8 356).
+Séance non terminée (22h00) : le bilan de 22h15 et le rejeu de 22h20 feront foi pour la fin de soirée.
+
+**Équivalent cash (règle 71, même minute)** : FCE1 à 17h34 = 8 354,5 ; clôture du CAC = 8 346,75 (−0,01 %) → **écart 7,75**
+(8,5 mesuré à 9h37). Les ≈ cash ci-dessous utilisent 7,75.
+
+### Actualités qui font bouger les indices (règle 68)
+
+| Heure | Source | Information | Statut |
+|---|---|---|---|
+| 9h02-9h40 | AFP, Reuters | ouverture prudente, « plombée par la tech et la défense avant les banques centrales » | titre seulement |
+| après-midi | Boursorama, Abcbourse, BFM Bourse | abandon du projet de fusion SpaceX-Tesla, Tesla −10 % ; semi-conducteurs (STMicro −4,9 %) et luxe (Hermès, Kering −2,5 %) sous pression ; le CAC gagnait encore 0,37 % peu après 16h | titre et extrait seulement ; heure de l'annonce Tesla non vérifiée |
+| 17h39 | AFP | « Paris (−0,01 %) et Londres (+0,01 %) terminent à l'équilibre, Francfort perd 0,45 % » | titre seulement |
+| 18h15 | Reuters | « L'Europe s'essouffle en fin de séance, Wall Street à nouveau sous pression » | titre seulement |
+| 18h35 | AFP | « La Bourse de Paris termine quasi à l'équilibre » (8 346,75) | vérifiée (plusieurs sources concordent) |
+| semaine | Fed (décision mercredi 09/12 à 20h00), CPI américain jeudi 10/12, composition du CAC jeudi, inflation française vendredi | contexte |
+
+Aucune annonce n'a une heure vérifiée qui concorde avec un mouvement : **cause non vérifiée** partout. La hausse de 15h30
+commence à l'ouverture de Wall Street (heure concordante, contenu non vérifié).
+
+### La journée réelle
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h00-9h00 | 8 340,5 → 8 359 → 8 335,5 | +18,5 / −23,5 | faux passage au-dessus du règlement, puis double creux 8 336 / 8 335,5 à l'ouverture du cash |
+| 9h00-10h39 | 8 335,5 → 8 388 | +52,5 | triangle ascendant sous 8 359-8 362, sortie à 10h00, traversée du pivot (10h15 corps 13,5, volume 2 fois) |
+| 10h39-12h39 | 8 375-8 397 | | rejet de la résistance 8 386,5-8 396 puis creux montants jusqu'au sommet 8 397 (volumes faibles) |
+| 12h39-14h52 | 8 397 → 8 363,5 | −33,5 | double sommet 8 397, retour dans le pivot, double creux 8 366 (14h00) / 8 363,5 (14h52) sur son bas |
+| 15h00-16h11 | 8 368 → 8 397,5 | +29,5 | ouverture américaine (15h30 : 3,8 fois le volume ; 15h45 : corps 14,5), triple sommet 8 397-8 397,5 |
+| 16h11-17h31 | 8 397,5 → 8 350,5 | −47 | 4 grandes bougies 15m rouges (16h30-17h15), cassure lente du pivot (clôtures 8 365 → 8 362 de 17h00 à 17h10), fixing |
+| 17h31-18h14 | 8 350,5 → 8 394,5 | +44 | creux plat 8 350,5-8 351,5 au fixing (17h29-17h33), avalement haussier 15m de 17h30 (3,5 fois), 17h34 : 606 lots ; 18h00 corps 23,5 |
+| 18h14-18h48 | 8 394,5 → 8 382 | −12,5 | repli, volumes très faibles (0,1-0,3 fois) |
+| 19h00-19h26 | 8 383 → 8 404,5 | +21,5 | plus haut du jour dans la résistance forte 8 402-8 412 |
+| 19h26-20h39 | 8 392,5-8 403,5 | | range sous 8 402-8 404,5 ; dernier 8 397,5 |
+
+### Figures et structure
+
+- **Résistance 8 386,5-8 396** : touchée ou dépassée en mèche à 10h39, 11h15, 11h45, 12h39, 16h11, 18h14 ; dépassée en
+  clôture seulement après 19h00. Triple sommet 8 397-8 397,5 (12h39, 12h42, 16h11) avant la baisse de 16h11.
+- **Pivot 8 365-8 376** : support à 11h03, 13h29, 14h00, 14h52, 15h14 ; cassé en lente glissade à 17h00-17h10, repris à 17h45-18h00.
+- **Support 8 343-8 351** : touché à 8h00, 9h00 et au fixing (8 350,5 à 17h31), jamais cassé en clôture 15m.
+- **Règle 66 (après 17h, lecture seulement)** : creux plat 8 350,5-8 351,5 touché 5 fois (17h29-17h33) avant le fixing, puis
+  bougie 15m opposée à fort volume (17h30, avalement haussier, 3,5 fois) : retournement de +44 points jusqu'à 18h14. R4
+  bloquait déjà les entrées 17h15-17h45.
+- **Écart du soir** : le cash finit à 8 346,75 alors que le FCE1 remonte à 8 397,5 après 17h35 (séance peu échangée, 0,1 à
+  0,4 fois le volume).
+- Trous de cotation 15m encore ouverts : haussier 19h00 8 387,5-8 395,5 ; baissier 16h45 8 369-8 379 comblé à 18h00.
+
+### Tableau de la journée (rejeu minute + R1 + R4, fait foi)
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
+|---|---|---|---|---|---|---|---|---|---|
+| 8h15 | ACHAT | | 8 342 | rejet de 8 343-8 351 (≈ 8 334) | 8h00 étoile filante | RSI 35 ; rapport 0,44 | bas de la zone | dans la zone de stops de la veille | |
+| 8h40 | VENTE | | 8 355,5 (stop) | | | | | | **−14,5** |
+| 9h06 | ACHAT | 8 352,5 | | rebond sur 8 343-8 351 (≈ 8 345) | 9h00, 13,1 fois | VWAP 8 345,6 ; rapport 0,66 | double creux | absorption à l'ouverture du cash | |
+| 10h14 | VENTE | 8 365 (cible) | | bas du pivot | | | sortie du triangle | | **+11,5** |
+| 11h06 | ACHAT | 8 378 | | rebond sur 8 365-8 376 (≈ 8 370) | 11h00 mèche basse 6,5 | rapport 1,70 | haut du pivot | | |
+| 11h15 | VENTE | 8 386,5 (cible) | | | | | | | **+7,5** |
+| 12h39 | ACHAT | 8 396,5 | | 0,5 point au-dessus de la résistance (≈ 8 389) | 12h30, 0,4 fois | 21,6 au-dessus de la VWAP ; rapport 0,46 | plus haut du jour | achat dans la liquidité | |
+| 13h08 | VENTE | 8 384,5 (stop) | | | 13h00 grande rouge | | double sommet 8 397 | | **−13** |
+| 14h53 | ACHAT | | 8 364,5 | 0,5 point sous le pivot (≈ 8 357) | 14h45 avalement haussier | rapport 1,59 | double creux 8 366 / 8 363,5 | vente sur un creux défendu | |
+| 15h00 | VENTE | | 8 373 (stop) | | 15h00 | | | | **−9,5** |
+| 15h14 | ACHAT | 8 376,5 | | rebond sur 8 365-8 376 (≈ 8 369) | 15h00 | rapport 0,83 | 3e appui sur le pivot | | |
+| 15h51 | VENTE | 8 386,5 (cible) | | | 15h45 grande verte | | ouverture américaine | | **+9** |
+| 16h12 | ACHAT | 8 397 | | 1 point au-dessus de la résistance (≈ 8 389) | 16h00 étoile filante | 16,3 au-dessus de la VWAP ; rapport 0,40 | 3e sommet 8 397,5 | dans la zone de stops de la veille 8 397-8 399 | |
+| 16h18 | VENTE | 8 384,5 (stop) | | | | | triple sommet | | **−13,5** |
+| 18h02 | ACHAT | 8 380,5 | | cassure du pivot vers le haut (≈ 8 373) | 18h00 corps 23,5 | rapport 0,34 | après le creux plat du fixing | | |
+| 18h11 | VENTE | 8 386,5 (cible) | | | | | | | **+5** |
+| 20h03 | ACHAT | 8 397,5 | | rebond sur 8 386,5-8 396 (≈ 8 390) | 20h00 | rapport 0,64 ; 16 au-dessus de la VWAP | sous la résistance forte | | |
+| 20h10 | VENTE | 8 402 (cible) | | bas de la résistance forte | | | | | **+3,5** |
+
+**Occasions écartées ou non détectées** (version minute sans R1 pour les résultats, enregistrés, sans recalcul) :
+
+| Heure | Signal | Raison | Ensuite |
+|---|---|---|---|
+| 9h00 | put, cassure de 8 343-8 351 | cible à 2 points | rebond de 13,5 |
+| 10h42 | put, rejet de la résistance | R1 | version minute : +9 |
+| 11h36 | put, rejet de la résistance | R1 | version minute : −12,5 |
+| 13h31, 13h55 | calls, rebond sur le pivot | R1 | version minute : −6,5 et −10 |
+| 16h31-16h37 | put, rejet de la résistance | R1 | version minute : +8,5 (puis baisse jusqu'à 8 350,5) |
+| 16h59-17h10 | put, cassure du pivot | non détectée : cassure lente (clôtures 8 365 → 8 362 sans franchir 3 points en une minute) | −15 jusqu'au fixing ; la version filtrée (15 minutes) a pris +8 à 17h15 |
+| 17h15-17h45 | creux plat du fixing | R4 (fixing) | +44 jusqu'à 18h14 |
+| 18h22-18h54 | puts, rejet de la résistance | R1 | version minute : −13 |
+| 19h26-20h15 | puts, rejet de la résistance forte | R1 | version minute : −5, +3,5, +4,5 |
+
+### Bilan de la journée (jusqu'à 20h39)
+
+- **Version présentée (minute + R1 + R4) : 9 trades, −5 brut, −14 net** ; 5 gagnants (+11,5, +7,5, +9, +5, +3,5 = +36,5 net),
+  4 perdants (−14,5, −13, −9,5, −13,5 = −50,5 net). Aucun trade ouvert à 20h39.
+- Comparaison test 16 : base 13 trades +5 ; **filtrée 11 trades +15** ; minute 19 trades −35,5 ; minute + R1 et minute + R1 +
+  R7c −14. R1 a évité −21,5 points aujourd'hui (minute −35,5 contre −14).
+- Versions d'information (classement seulement) : zonestops +10,5 ; plafond +2 ; balayee et reglement +0,5 ; rebondmeche −2 ;
+  lente −3,5 ; volsec −7 ; aimant, stopzone, plusieursmois −22 ; interieur −31 ; milieu −30.
+- **Ce qui a marché** : les rebonds sur une zone de la veille vers le bord suivant (9h06, 11h06, 15h14) et la cassure de 18h02.
+- **Ce qui a échoué** : les quatre perdants ont une clôture à 0,5-1 point au-delà du bord ; deux sont des achats au plus haut du
+  jour sous un sommet déjà refusé (12h39 et 16h12, même entrée à 8 396,5-8 397, rapport 0,40-0,46, plus de 16 points au-dessus
+  de la VWAP) ; les deux autres sont des ventes sur un support défendu (8h15, 14h53).
+- **Limites** : la cassure lente du pivot (16h59-17h10) et le retournement du fixing (R4) ont fait les deux plus grands
+  mouvements de l'après-midi sans trade ; la soirée n'est pas finie.
+- Journal des perdants : 14h53 et 16h12 ajoutés (« clôture à peine au-delà du bord »).
+
+Stratégies : aucune en argent réel (swing suivi sans argent, règle 70) ; principale sans argent, le bilan de 22h15 fait foi.
+Les niveaux du 08/12 seront enregistrés par le rejeu de 22h20 (règle 59).
+
