@@ -549,3 +549,27 @@ commence à l'ouverture de Wall Street (heure concordante, contenu non vérifié
 Stratégies : aucune en argent réel (swing suivi sans argent, règle 70) ; principale sans argent, le bilan de 22h15 fait foi.
 Les niveaux du 08/12 seront enregistrés par le rejeu de 22h20 (règle 59).
 
+## « Et pourtant il y avait des calls et des puts à trader » (capture vers 21h)
+
+Capture vérifiée : 8 398,5 (+42,5, +0,51 %) dans le range 8 392,5-8 404,5 de la soirée ; « Haut » 8 404,5 = données (19h26) ;
+« Bas » 8 334,5 = plus bas du vendredi 04/12 (21h25), pas celui du jour (8 335,5). Lignes, étiquettes « B », « Bear Wick » et
+zones colorées non lues (règle 62). Aucun appel TradingView de plus.
+
+Les grands mouvements du jour (zigzag 12 points, barres 1m) et ce que la règle en a pris :
+
+| Mouvement | Amplitude | Lisible avant (niveaux de la veille, figure) | Pris par la règle | Pourquoi pas plus |
+|---|---|---|---|---|
+| 9h00 8 335,5 → 10h39 8 388 | +52,5 | double creux sur le support fort, absorption à l'ouverture du cash | call 9h06 +12,5 brut, call 11h06 +8,5 | sortie à la première zone (8 365 puis 8 386,5) ; rebond de 9h01-9h03 bloqué par R1 |
+| 12h39 8 397 → 14h52 8 363,5 | −33,5 | double sommet 8 397 sous la résistance forte | aucun (le call de 12h39 a perdu) | cassure de 8 386,5 lente (clôtures 8 387,5 → 8 384 → 8 382, jamais 3 points en une minute) ; calls de 13h31-13h55 bloqués par R1 |
+| 14h52 8 363,5 → 16h11 8 397,5 | +34 | double creux 8 366 / 8 363,5 sur le bas du pivot | call 15h14 +10 brut (le put de 14h53 a perdu) | sortie à 8 386,5 |
+| 16h11 8 397,5 → 17h31 8 350,5 | −47 | triple sommet 8 397-8 397,5 sous la résistance forte | aucun (le call de 16h12 a perdu) | put de 16h31 bloqué par R1 ; cassure du pivot lente (16h59-17h10) ; R4 dès 17h15 |
+| 17h31 8 350,5 → 18h14 8 394,5 | +44 | creux plat au fixing sur le support 8 343-8 351, avalement haussier 15m à 3,5 fois le volume | call 18h02 +6 brut | R4 jusqu'à 17h45 ; sortie à 8 386,5 |
+| 18h48 8 382 → 19h26 8 404,5 | +22,5 | creux sur la résistance devenue support | aucun | pas de signal de la règle (cible 8 402 à quelques points) ; puts de 18h22-18h54 bloqués par R1 |
+
+Constat : environ 230 points de mouvements de 22 points ou plus ; la règle en a pris 36,5 nets en gagnants et a perdu 50,5 sur
+des entrées au bout de ces mouvements. Les causes sont dans la méthode elle-même : sortie au premier bord de zone (zones
+espacées de 10 à 15 points), R1 qui bloque les retournements au sommet et au creux, cassures lentes non détectées, fenêtre
+R4 au fixing. Ces mouvements sont évidents après coup ; la lecture avant l'entrée (double creux, triple sommet, creux plat au
+fixing) correspond aux règles candidates 2 et 6 de l'expert (`docs/perdants_regles_candidates_2026-12-07.md`). Les mesurer
+serait un nouveau test (règle 29).
+
