@@ -283,3 +283,29 @@ Journal des perdants : 12h55 et 16h01 ajoutés (5 perdants dans la journée).
 
 Bilan : six puts, dont cinq gagnants dans le sens de la baisse (+33,5 net) et un perdant au 5e passage d'une borne (−5) ; les
 quatre calls (contre la tendance du jour, cible proche ou rapport faible) ont tous perdu (−48 net) ; la grande baisse finale (cassure lente du support fort) n'a pas été prise.
+
+## Perdants de l'après-midi du 08/12 (expert, 18h)
+
+Analyse de l'expert graphique (chiffres vérifiés dans les barres et le rejeu ; rien n'est calculé, règle 29).
+
+| Trade | Lisible avant l'entrée | Cause | Connu seulement après |
+|---|---|---|---|
+| 12h55 call 8 380 (−18) | range plat 8 373-8 383 depuis 11h35, bord 8 376 traversé en clôture plus de huit fois ; minute du signal +4 sur 24 lots ; 21 points sous la VWAP ; sommets descendants 8 420,5 → 8 415 → 8 385 → 8 383 ; cible 8 386,5 au-dessus de deux sommets refusés ; rapport 0,38 | « cassure » au milieu d'un range collé au bord, contre la structure, vers une cible déjà refusée ; R1 ne vise pas les cassures, l'achat bloqué huit fois de 11h38 à 12h38 passe par cette porte | jamais positif (plus haut 8 380), ventes de 12h59-13h02 (56 à 97 lots), stop à 13h31 |
+| 16h01 call 8 353 (−13) | chute 8 374,5 → 8 343 (15h34-15h51, avalement baissier 15m) ; creux unique en V ; 34 points sous la VWAP ; cible 8 365 = bas du pivot cassé à 15h36 ; stop juste sous la zone de stops 8 342 ; rapport 1,00 ; R1 ne bloque plus car l'heure est nette proche de zéro (+27,5 puis −31,5) | achat contre les sommets descendants juste après le plus gros volume vendeur de l'après-midi, cible sur un support qui vient de céder | plus haut 8 359,5 puis sommets descendants dans le rebond, stop à 16h40 |
+| 16h55-17h06, non pris | 2e contact du support fort sans mèche basse, clôtures au plus bas (8 334 → 8 329 → 8 328,5 → 8 322), 42 à 56 lots | cassure lente : les 3 points sont franchis en deux minutes, la règle attend une seule minute | plus bas 8 314,5 à 17h06 |
+
+- Version d'information « lente » (règle 63, classement sans verdict) : put à 17h00 à 8 322 (stop 8 338, cible 8 311), −2 à la sortie
+  provisoire ; elle prend aussi un call à 11h42 (−18,5) et un call à 15h12 (+8,5) ; 12 trades, −13,5 net contre −19,5. Une cassure
+  lente se confirme tard, quand le mouvement est en partie consommé.
+- Les puts gagnants (13h36 +12,5, 16h50 +5,5) entrent après un refus visible sous un bord cassé, dans le sens des sommets
+  descendants, stop derrière ce sommet ; les calls perdants entrent sans creux plus haut, vers un niveau où l'autre camp vient
+  d'agir. Le rapport cible/stop et la distance à la VWAP ne les distinguent pas ; seul le sens par rapport à la VWAP les sépare.
+- Fil du jour : 4 calls sur 4 perdants (−48), 5 puts sur 6 gagnants (+33,5). La tendance était lisible avant 12h55 (le rejeu
+  affichait « creux descendants, sommets descendants », prix 21 points sous la VWAP depuis 11h, trous de cotation baissiers non
+  comblés). Familles : 12h55 = F1, F4 (et F3 au sens d'un bord traversé) ; 16h01 = F4, F1 en partie, F2 par son stop ; règles
+  candidates 1 et 5 en mots.
+- Limites : une seule séance, de tendance ; le 07/12 des rebonds après une baisse ont gagné ; quatre calls ne font pas une statistique.
+
+**Constat** : les deux perdants de l'après-midi achètent contre une structure descendante lisible depuis 11h, vers un niveau où les
+vendeurs venaient d'agir, alors que les puts gagnants entrent après un refus visible ; la cassure lente du support fort était
+lisible à l'œil mais sa détection arrive tard, et rien de cela ne justifie une règle sans test.
