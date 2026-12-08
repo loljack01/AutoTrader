@@ -198,3 +198,21 @@ veille), comptées dès le 07/12. Les six versions jugées et leurs critères ne
 `minute_r1_r4_sortie2` et `minute_r1_r4_deuxieme`, comptées à partir du 08/12 (le 07/12, séance d'origine, est montré à
 part avec `--pistes`). Les six versions jugées et leurs critères ne changent pas.
 
+## Contrôles à 30 trades atteints le 07/12/2026 (rejeu fait le 08/12 au matin, critères fixés le 29/11)
+
+Méthode identique au contrôle de la version minute du 04/12 : total net des 30 premiers trades clos de la version, contre
+le total net de la base sur la même période (trades de la base entrés au plus tard à l'heure d'entrée du 30e trade).
+
+| Version | 30e trade | Total des 30 trades | Base même période | Contrôle |
+|---|---|---|---|---|
+| minute (rappel, 04/12) | 04/12 | +114 | +83,5 | prometteuse |
+| filtrée F1-F4 | 07/12 10h14 | +59,5 | +37,5 | **prometteuse** |
+| minute + R1 | 07/12 14h53 | +35 | +48 | **rejetée** (inférieure à la base) |
+| minute + R1 + R4 (présentée) | 07/12 15h14 | +56,5 | +48 | **prometteuse** |
+| minute + R1 + R7c | 07/12 16h12 | −44,5 | +54 | **rejetée** (total ≤ 0) |
+
+Règle de promotion (règle 71), versions d'information arrivées à 30 trades : aucune promue (lente +22,5 contre la version
+présentée, r1annonce +14, r1lente +22,5, plusieursmois −4,5, R7b et R7c avec R4 −75 ; seuil : plus de 30 points).
+Le critère prévoit l'arrêt du suivi des versions rejetées ; le script les enregistre encore tant que l'utilisateur n'a
+pas confirmé l'arrêt.
+
