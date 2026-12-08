@@ -101,3 +101,25 @@ hauteurs.
 | 8 700-8 722 | 8 692-8 714 | résistance | chiffre rond 8 700 ; sommets 8 717 (04/08) et 8 722 (05/08) |
 | **8 768,5** | 8 761 | **résistance très forte** | plus haut historique (07/08/2026) |
 | 8 800, 8 900, 9 000 | 8 792, 8 892, 8 992 | chiffres ronds | aucun historique au-dessus de 8 768,5 |
+
+## Mise à jour de 8h23
+
+Données : 1 appel 1m (24 minutes), double contrôle **CONCORDE** (plus haut 8 420,5 à 8h09, plus bas 8 410,5 à 8h01,
+VWAP 8 415,2). Dernier 8 417 (≈ 8 409 cash), +62,5 sur le règlement 8 354,5.
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h00-8h02 | 8 415 → 8 410,5 → 8 417 | | écart d'ouverture, creux 8 410,5 dans le haut de la résistance forte, racheté (471 lots en 3 minutes) |
+| 8h09 | 8 420,5 | +3,5 | plus haut du jour : 1 point au-dessus du bas de la zone de plusieurs mois 8 419,5-8 441, rejeté |
+| 8h10-8h23 | 8 415,5-8 418,5 | | range de 3 points, volumes très faibles (3 à 30 lots par minute) |
+
+Figures : bougie 15m de 8h00 en doji (corps 0,5, mèches 5 et 4,5), 8h15 en cours sur 0,3 fois le volume ; indécision
+entre le haut de l'ancienne résistance (8 410,5-8 412) et la première résistance de plusieurs mois (8 419,5). RSI 15m 66,
+prix 21 points au-dessus de l'EMA20 15m (8 396) : l'écart d'ouverture 8 397-8 410,5 n'est pas comblé.
+
+Rejeu minute + R1 + R4 : **aucun trade** à 8h23. Pas de signal possible pour l'instant : le prix a ouvert au-dessus de la
+zone 8 402-8 412 sans la franchir en clôture (ni cassure ni rebond d'une minute à l'autre), et la seule cible au-dessus
+(8 419,5, zone de plusieurs mois) serait à moins de 3 points.
+
+Actualités (règle 68) : rien de nouveau depuis Reuters 7h58 (« L'Europe vue dans le vert en attendant le marathon des
+banques centrales », titre seulement) ; cause de l'écart non vérifiée. Fed mercredi 09/12 à 20h00.
