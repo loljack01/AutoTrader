@@ -60,3 +60,25 @@ Cash ≈ FCE1 − 7,75.
 | 8 297-8 308,5 | 8 289-8 301 | pivot | sommets de juin, 8 300,5 (02/12) |
 | 8 265,5-8 285,5 | 8 258-8 278 | support fort | creux de juillet |
 | 8 249,5-8 263,5 | 8 242-8 256 | support | creux égaux 8 250 / 8 249,5 (02-03/09) |
+
+### Précision de l'utilisateur (8h20) et supports plus bas
+
+L'utilisateur retient **8 404** : plus haut du 07/12 (8 404,5 à 19h26) et sommets égaux du soir 8 403,5-8 404 ; c'est le
+milieu de la zone 8 400-8 412 (en cash, 8 404 ≈ 8 412 FCE1, plus haut du 04/12). Lecture seulement : pas un niveau
+d'entrée aujourd'hui (règle 37) ; il pourra entrer dans la carte du 09/12 ce soir.
+
+Supports sous 8 250 (niveaux de plusieurs mois déjà enregistrés, moyennes journalières du cache au 07/12) :
+
+| Zone FCE1 | ≈ cash | Rôle | Pourquoi |
+|---|---|---|---|
+| 8 240-8 248 | 8 232-8 240 | support | creux 8 240 (08/07), plus haut du 01/12 8 243,5 cassé le 02/12 |
+| 8 200-8 230 | 8 192-8 222 | support fort | ancienne résistance principale de novembre ; moyennes journalières 20 (8 215), 100 (8 217) et 200 (8 192) ; plus bas du 17/11 8 214,5 |
+| 8 166,5-8 190,5 | 8 159-8 183 | pivot fort | sommets 8 189 (19/12/2025), 8 190,5 (23/09) ; creux 8 171,5 (01/12) |
+| 8 128,5-8 150 | 8 121-8 142 | support fort | creux de juin, 8 138,5 (18/11), 8 148,5 (30/11) |
+| 8 068-8 090,5 | 8 060-8 083 | support | sommets de mars-mai, creux du 26/11 8 096 au-dessus |
+| 8 000-8 035 | 7 992-8 027 | **support très fort** | 5 rebonds en 12 mois (8 004,5, 8 011, 8 033, 8 035), chiffre rond 8 000 ; moyenne 50 jours 8 047 juste au-dessus |
+| 7 942-7 979 | 7 934-7 971 | support | creux du 23/11 (7 942) et du 25/11 (7 979) |
+| 7 813-7 866,5 | 7 805-7 859 | support | creux égaux 7 862,5 (04/05) et 7 866,5 (20/11) |
+| 7 678,5-7 765,5 | 7 671-7 758 | support fort | double creux d'octobre 7 678,5 (08/10) et 7 744 (23/10), 7 764 (09/03) |
+| 7 641 | 7 633 | support | creux du 27/03 |
+| 7 509,5 | 7 502 | support fort | plus bas sur 12 mois (23/03/2026) |
