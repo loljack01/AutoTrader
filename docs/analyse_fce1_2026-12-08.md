@@ -82,3 +82,22 @@ Supports sous 8 250 (niveaux de plusieurs mois déjà enregistrés, moyennes jou
 | 7 678,5-7 765,5 | 7 671-7 758 | support fort | double creux d'octobre 7 678,5 (08/10) et 7 744 (23/10), 7 764 (09/03) |
 | 7 641 | 7 633 | support | creux du 27/03 |
 | 7 509,5 | 7 502 | support fort | plus bas sur 12 mois (23/03/2026) |
+
+### Résistances au-dessus de 8 418 (détail, 8h30)
+
+Niveaux de plusieurs mois déjà enregistrés et sommets journaliers du cache (sommet entouré de deux séances plus basses de
+chaque côté). 8 768,5 (07/08/2026) est le **plus haut historique** du FCE1 continu dans le cache (depuis 2007) : au-delà,
+seulement les chiffres ronds. Lecture seulement (règle 37). Contrat continu : le roulement du 18/12 peut décaler un peu ces
+hauteurs.
+
+| Zone FCE1 | ≈ cash | Rôle | Pourquoi |
+|---|---|---|---|
+| 8 419,5-8 441 | 8 412-8 433 | première résistance | sommets 8 421,5 (01/07), 8 428,5 (26/06), 8 430,5 (30/06), 8 437 (28/08), 8 441 (31/08) |
+| 8 445-8 461 | 8 437-8 453 | résistance | sommet 8 454,5 (12/02), 8 460 (25/06), creux d'août 8 445,5-8 461 ; chiffre rond 8 450 |
+| 8 464,5-8 490 | 8 457-8 482 | résistance | sommets 8 467,5 (16/06), 8 483 (27/07), 8 488,5 (22/07), 8 490 (18/06) |
+| **8 500-8 530** | 8 492-8 522 | **résistance forte** | chiffre rond 8 500 ; sommets 8 512 (15/06), 8 519,5 (19/06), 8 514,5 (02/07), 8 529,5 (03/07) ; double sommet 8 521,5 / 8 521 (25-26/08) |
+| 8 569,5-8 590 | 8 562-8 582 | résistance | sommets 8 590 (14/04) et 8 569,5 (06/07) |
+| **8 655-8 671,5** | 8 647-8 664 | **résistance forte** | double sommet 8 656 / 8 663 (26-27/02), 8 655 (03/08), 8 671,5 (14/08) |
+| 8 700-8 722 | 8 692-8 714 | résistance | chiffre rond 8 700 ; sommets 8 717 (04/08) et 8 722 (05/08) |
+| **8 768,5** | 8 761 | **résistance très forte** | plus haut historique (07/08/2026) |
+| 8 800, 8 900, 9 000 | 8 792, 8 892, 8 992 | chiffres ronds | aucun historique au-dessus de 8 768,5 |
