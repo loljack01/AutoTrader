@@ -186,3 +186,24 @@ Comparaison : base +18,5 (4 trades), filtrée +14 (3), minute −32,5 (3), minut
 Bilan à 10h58 : la règle a joué six fois le même bord 8 402-8 412 (borne « aimant » au milieu du range 8 381-8 420,5) ; les
 gagnants sont les puts de 9h19 et 10h24 (cible 8 396 à 4-5,5 points), les perdants les calls sous un plafond qui se forme et un
 put au 5e franchissement.
+
+## Mise à jour de 11h53
+
+Données : 1 appel 1m (séance jusqu'à 11h53), double contrôle **CONCORDE** (plus bas du jour **8 374,5 à 11h35**, VWAP 8 399,3).
+Dernier 8 377 (≈ 8 369 cash), +22,5 sur le règlement.
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 10h58-11h35 | 8 386 → 8 374,5 | −11,5 | sortie par le bas du pivot 8 386,5-8 396, plus bas du jour sous le creux de 9h00 (8 381), entrée dans le haut du pivot 8 365-8 376 |
+| 11h35-11h53 | 8 374,5-8 381,5 | | double creux 8 374,5 (11h35, 11h45-11h53), bougies 15m petites (0,4 à 0,7 fois le volume) |
+
+Structure : sommets et creux descendants depuis 10h12 (8 415 → 8 394 → 8 381,5 ; 8 395,5 → 8 381 → 8 374,5) ; prix 22 points
+sous la VWAP ; trous de cotation 15m baissiers non comblés 8 387,5-8 391 (10h45), 8 394-8 395,5 (10h30), 8 399-8 403,5 (10h15).
+
+Rejeu minute + R1 + R4 : le put de 10h59 est confirmé à **8 385** (la minute de 10h58 a clôturé à 8 385), cible 8 376 touchée à
+11h34 : **+8 net**. Calls de rebond sur 8 365-8 376 à 11h38 et 11h52 **bloqués par R1**. **Bilan à 11h53 : 6 trades, −0,5 brut,
+−6,5 net** (gagnants 9h19 +4,5, 10h24 +3, 10h59 +8 ; perdants 8h47 −7,5, 9h57 −5, 10h17 −9,5). Comparaison : base +19, filtrée
++14,5, minute −41.
+
+Actualités : rien de nouveau à heure vérifiée depuis AFP 10h56 (« dans le vert, les marchés attendent la Fed ») ; la baisse de
+10h12-11h35 n'a pas de cause vérifiée.
