@@ -232,3 +232,54 @@ après coup, rien n'est calculé (règle 29).
 **Constat** : les trois perdants achètent ou vendent contre le côté qui vient de tenir, sur une borne collée à la VWAP et vers une
 cible déjà défendue, alors que les gagnants entrent dans le sens du dernier refus ; mais ils partagent la borne aimant et le petit
 rapport cible/stop, donc rien ne justifie une règle sans test.
+
+## Mise à jour de 17h47 (/analyse-fce1)
+
+Données : 1 appel 1m (séance jusqu'à 17h47), double contrôle **CONCORDE** (plus haut 8 420,5 à 8h09, **plus bas 8 314,5 à
+17h06**, VWAP 8 369). Dernier 8 323 (≈ 8 317 cash), −31,5 sous le règlement 8 354,5. Équivalent cash : Bourse en Direct donne le
+CAC à 8 313,90 (−0,39 %, plus bas 8 307,90) en fin de séance (une source, à confirmer) contre FCE1 8 319,5 à 17h34 → écart ≈ 5,5
+à 6 (≈ 7,75 la veille).
+
+Actualités (règle 68) : ideal-investisseur 16h27 : CAC à 8 348,88 (+0,03 %), « retient son souffle avant la Fed » (titre et extrait) ;
+Bourse en Direct : 8 313,90 (−0,39 %) (titre seulement). Les grandes baisses de 15h30-15h51 (ouverture américaine, heure
+concordante, contenu non vérifié) et de 16h45-17h06 n'ont **pas de cause vérifiée**. Fed mercredi 09/12 à 20h00 (hausse attendue).
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 11h35-12h54 | 8 373-8 383 | | range sur le haut du pivot 8 365-8 376 (creux 8 373-8 374,5 répétés), volumes faibles |
+| 12h55-13h41 | 8 380,5 → 8 357 | −23,5 | fausse sortie par le haut puis cassure du pivot (grande bougie 15m rouge de 13h00) |
+| 13h41-15h34 | 8 357 → 8 347 → 8 374,5 | | range 8 347-8 374,5 ; creux 8 347 à 15h07 (haut du support 8 343-8 351) |
+| 15h30-15h51 | 8 374,5 → 8 343 | −31,5 | **ouverture américaine** : avalement baissier 15m (corps 21, 1,9 fois le volume) |
+| 15h51-16h04 | 8 343 → 8 359,5 | +16,5 | rebond sur le support 8 343-8 351 |
+| 16h04-17h06 | 8 359,5 → 8 314,5 | −45 | cassure du support 8 343-8 351 puis **du support fort 8 331-8 336 en glissade** (clôtures 8 334 → 8 329 → 8 328,5 → 8 322, 16h55-16h59) ; plus bas du jour sous la zone de stops 8 328-8 330 |
+| 17h06-17h47 | 8 314,5-8 330 | | rebond plat ; creux 8 317 à 17h34 (1 397 lots au fixing) ; 17h30 doji-marteau (mèche basse 10,5, 5,8 fois le volume) |
+
+Figures : journée de tendance baissière (−106 points du plus haut au plus bas) ; sommets descendants 8 420,5 → 8 415 → 8 383 →
+8 374,5 → 8 359,5 → 8 330 ; tous les supports de la carte cassés (8 386,5-8 396, 8 365-8 376, 8 343-8 351, 8 331-8 336). Règle 66
+(lecture) : creux 8 317-8 320 touché plusieurs fois avant le fixing (17h05-17h34) puis bougie 15m de 17h30 en marteau à fort
+volume ; R4 bloque déjà les entrées 17h15-17h45. Trous de cotation 15m baissiers non comblés jusqu'à 8 327-8 335,5 (16h45).
+
+Rejeu minute + R1 + R4 (fait foi) : **10 trades, −9,5 brut, −19,5 net** à 17h47 (aucun trade ouvert).
+
+| Entrée → sortie | CALL | PUT | Niveau FCE1 (≈ cash) | Lisible avant l'entrée | Résultat |
+|---|---|---|---|---|---|
+| 8h47 → 8h59 | 8 414 → 8 407,5 | | rebond sur 8 402-8 412 | rapport 0,85, zone de stops vidée | −7,5 |
+| 9h19 → 9h48 | | 8 401,5 → 8 396 | rejet de 8 402-8 412 | rapport 0,39 | +4,5 |
+| 9h57 → 9h59 | | 8 401,5 → 8 405,5 | rejet de 8 402-8 412 | 5e passage, borne aimant | −5 |
+| 10h17 → 10h20 | 8 413,5 → 8 405 | | rebond sur 8 402-8 412 | 3e sommet, rapport 0,71 | −9,5 |
+| 10h24 → 10h28 | | 8 400 → 8 396 | rejet de 8 402-8 412 | rapport 0,24 | +3 |
+| 10h59 → 11h34 | | 8 385 → 8 376 | rejet de 8 386,5-8 396 | rapport 0,72 | +8 |
+| 11h38-12h38 | 8 rebonds bloqués | | 8 365-8 376 | R1 | le prix a ensuite cassé le pivot |
+| **12h55 → 13h31** | **8 380 → 8 363** | | cassure de 8 365-8 376 (≈ 8 374) | **rapport 0,38**, structure descendante, 21 points sous la VWAP | **−18** |
+| 13h36 → 15h00 | | 8 364,5 → 8 351 | rejet de 8 365-8 376 (≈ 8 359) | rapport 1,59 | **+12,5** |
+| 15h06-15h58 | rebonds bloqués | | 8 343-8 351 | R1 ; 15h37 put bloqué (règle 35, 15h30-15h45) | |
+| **16h01 → 16h40** | **8 353 → 8 341** | | rebond sur 8 343-8 351 (≈ 8 347) | rapport 1,00, contre les sommets descendants, 34 points sous la VWAP | **−13** |
+| 16h50 → 16h54 | | 8 342,5 → 8 336 | rejet de 8 343-8 351 | rapport 0,65 | +5,5 |
+| 16h55-17h06 | | non détecté | cassure de 8 331-8 336 | cassure lente (aucune minute ne passe de ≥ 8 331 à ≤ 8 328) | −14 de plus jusqu'à 8 314,5 |
+
+Comparaison : base +18,5 (11 trades), filtrée +3,5, minute −34,5. Versions d'information (classement, sans verdict) : sortie2 +5,
+remed +1,5, plafond +0,5, aimant et deuxieme −6,5 à −8, balayee et zonestops −16, présentée −19,5, balayage −27,5, stopzone −43,5.
+Journal des perdants : 12h55 et 16h01 ajoutés (5 perdants dans la journée).
+
+Bilan : les quatre puts dans le sens de la baisse ont gagné (+29,5 net en tout) ; les cinq calls (contre la tendance du jour,
+cible proche ou rapport faible) ont tous perdu (−53 net) ; la grande baisse finale (cassure lente du support fort) n'a pas été prise.
