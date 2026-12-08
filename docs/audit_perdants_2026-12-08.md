@@ -65,6 +65,8 @@ suivies ; avec 45 trades, la meilleure d'entre elles battra la version présent�
 ## 5. Limites
 
 Six séances, 45 trades, traits choisis après avoir vu les résultats (une vingtaine de traits comparés : un 8/0 peut être du
-hasard). Les règles 1 et 2 recoupent en partie les versions d'information « plafond » (règle 67) et « extreme » (règle 73).
+hasard). La règle 2 recoupe en partie la version d'information « extreme » (règle 73, qui exige en plus 15 points d'écart
+à la VWAP) ; aucune version suivie ne teste la règle 1 (« plusieursmois », règle 66, ajoute des niveaux d'entrée, elle ne
+retire pas de cibles).
 Décembre a déjà eu trois levées de la règle 29 ; la solution ne peut être testée qu'en janvier, décidée un dimanche, sauf
 levée explicite de l'utilisateur.
