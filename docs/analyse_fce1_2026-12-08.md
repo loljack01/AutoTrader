@@ -123,3 +123,18 @@ zone 8 402-8 412 sans la franchir en clôture (ni cassure ni rebond d'une minute
 
 Actualités (règle 68) : rien de nouveau depuis Reuters 7h58 (« L'Europe vue dans le vert en attendant le marathon des
 banques centrales », titre seulement) ; cause de l'écart non vérifiée. Fed mercredi 09/12 à 20h00.
+
+## Suivi minute par minute 8h34-8h52 (20 mises à jour, demande de l'utilisateur)
+
+Données : 1 appel 1m par minute (choix « Chaque minute, 20 appels », bilan du soir réduit faute de quota), double contrôle
+**CONCORDE** à chaque fois. Le cache 1m est enregistré à chaque minute.
+
+| Heure | Dernier | Ce qui s'est passé | Rejeu minute + R1 + R4 |
+|---|---|---|---|
+| 8h34-8h37 | 8 417 → 8 413 | glissement sous 8 417, 1 à 24 lots par minute | aucun signal |
+| 8h38-8h39 | 8 412 → 8 409,5 | balayage du creux de 8h01 (8 410,5) puis plus bas 8 409,5, 125 lots à 8h38 | aucun signal |
+| 8h40-8h42 | 8 410,5 → 8 412 | retour sur le haut de la résistance forte 8 402-8 412 | aucun signal |
+| 8h43-8h44 | 8 412-8 412,5 | un rebond provisoire (bloqué par R1) disparaît à la clôture de 8h43 (8 412, sur le bord) | aucun signal |
+| 8h45 | 8 411 | bougie 15m de 8h30 close en avalement baissier (−7) | aucun signal |
+| **8h47** | **8 414** | clôture au-dessus du bord 8 412 après une clôture sur le bord | **ACHAT CALL 8 414**, stop 8 407,5, cible 8 419,5 (zone de plusieurs mois), rapport 0,85 ; entrée dans la zone de stops de la veille 8 405-8 415 déjà balayée (balayee et zonestops l'auraient bloqué) |
+| 8h48-8h52 | 8 414-8 414,5 | petit plafond 8 415,5-8 416,5 au niveau de la VWAP (8 414,8), 2 à 17 lots | call **ouvert**, 0 à +0,5 brut |
