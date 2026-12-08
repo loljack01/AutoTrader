@@ -309,3 +309,15 @@ Analyse de l'expert graphique (chiffres vérifiés dans les barres et le rejeu ;
 **Constat** : les deux perdants de l'après-midi achètent contre une structure descendante lisible depuis 11h, vers un niveau où les
 vendeurs venaient d'agir, alors que les puts gagnants entrent après un refus visible ; la cassure lente du support fort était
 lisible à l'œil mais sa détection arrive tard, et rien de cela ne justifie une règle sans test.
+
+## Mise à jour de 18h14 (captures de 18h13)
+
+Données : 1 appel 1m (jusqu'à 18h14), double contrôle **CONCORDE**. Captures vérifiées : 8 333 (−21,5) = clôture de 18h12 ;
+8 334,5 (−20) = 18h13 ; « Haut » 8 420,5 et « Bas » 8 314,5 = données ; 8 354,5 = règlement du 07/12. Zones colorées, étiquettes
+et « Delta Volume » non lus (règle 62).
+
+- 17h06-18h14 : rebond de 8 314,5 à 8 338,5 (18h01) puis 8 333-8 335,5 ; le prix est **revenu dans l'ancien support fort
+  8 331-8 336 par le bas** (retest d'une borne cassée), sur des volumes très faibles (1 à 57 lots, séance du soir).
+- Bougies 15m : 17h30 doji-marteau (mèche basse 10,5, 5,8 fois le volume), 17h45 +2,5, 18h00 +4 (0,3 fois le volume).
+- Rejeu minute + R1 + R4 : **aucun nouveau trade** ; 18h00 : put sur le rejet de 8 331-8 336 **bloqué par R1** (le prix est plus
+  haut qu'il y a une heure). Journée inchangée : 10 trades, −19,5 net.
