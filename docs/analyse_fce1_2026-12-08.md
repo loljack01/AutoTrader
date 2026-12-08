@@ -427,3 +427,12 @@ bouger d'ici 22h.
 **Constat** : la carte de la veille a servi d'escalier descendant, chaque support cassé redevenant une résistance ; la règle a gagné sur
 les nouveaux tests dans le sens de la baisse et perdu sur tous les achats contre elle, ce que la structure montrait dès 10h30, mais une
 seule séance ne justifie aucune règle sans test.
+
+## Calls perdants (−48) : décision du soir (règle 74)
+
+Relecture des trades déjà enregistrés de minute + R1 + R4, 01-08/12 : calls 26 trades, 12 gagnants, +14 net ; puts 19
+trades, 11 gagnants, +18,5 net. Les pertes viennent des entrées contre le sens de la journée (calls des 04 et 08/12, puts
+du 07/12), pas des calls en soi (le 02/12, un call fait +71). Décision de l'utilisateur : limite de la règle 29 levée pour
+une version d'information **creux15** (pas de call après un creux 15m cassé en clôture dans les 3 dernières heures et non
+repris, symétrique pour les puts), comptée à partir du 09/12. Dans l'échantillon (ne prouve rien) : +51,5 contre +32,5 sur
+six séances ; le 08/12, +16,5 contre −19,5 (écarte 12h55 et 16h01, pas 8h47 ni 10h17). La version présentée ne change pas.

@@ -161,6 +161,31 @@ PISTES73 = (("extreme", "pas de rebond ni de rejet a 2 points de l'extreme du jo
             ("balayage", "retournement apres le balayage d'un extreme ou d'une zone de stops (3 points au plus), R1 leve, regle 73"),
             ("sortie2", "sortie au 2e bord, stop au point d'entree quand le 1er bord est touche, regle 73"),
             ("deuxieme", "pas de 2e tentative de meme sens sur la zone 60 min apres un gain ou un depassement refuse, regle 73"))
+# Regle 74 (decision du 08/12/2026, limite de la regle 29 levee) : version d'information creux15, ajoutee a minute + R1 + R4,
+# sans verdict, comptee a partir de la seance du 09/12/2026 (idee tiree des seances du 01 au 08/12 : --pistes la montre a
+# part). Pas de call tant qu'un creux 15m confirme (2 bougies de chaque cote, plus bas strict) a ete casse par une CLOTURE
+# 15m dans les 3 dernieres heures (12 bougies) sans cloture 15m revenue au-dessus ; symetrique pour les puts avec un sommet
+# 15m. Une meche seule ne compte pas. S'applique a toutes les entrees (rebond, rejet, cassure). Parametres fixes le 08/12.
+CAND6_START, CR15_BARS = "2026-12-09", 12
+PISTES74 = (("creux15", "pas de call apres un creux 15m casse en cloture, pas de put apres un sommet 15m casse, 3 h, regle 74"),)
+
+
+def creux15_state(b15):
+    """Regle 74 : {'call': raison, 'put': raison} pour les creux (sommets) 15m casses en cloture et non repris."""
+    n, out = len(b15), {"call": None, "put": None}
+    for j in range(2, n - 2):
+        lo, hi = b15[j][2], b15[j][1]
+        is_low = lo < min(b15[j - 1][2], b15[j - 2][2]) and lo < min(b15[j + 1][2], b15[j + 2][2])
+        is_high = hi > max(b15[j - 1][1], b15[j - 2][1]) and hi > max(b15[j + 1][1], b15[j + 2][1])
+        for ok, side, lvl, brk, back, lab in ((is_low, "call", lo, lambda c, v: c < v, lambda c, v: c > v, "creux"),
+                                               (is_high, "put", hi, lambda c, v: c > v, lambda c, v: c < v, "sommet")):
+            if not ok:
+                continue
+            k = next((m for m in range(j + 3, n) if brk(b15[m][3], lvl)), None)
+            if k is None or k < n - CR15_BARS or any(back(b15[m][3], lvl) for m in range(k + 1, n)):
+                continue
+            out[side] = f"{lab} 15m {lvl:g} casse en cloture il y a {(n - 1 - k) * 15 + 15} min, non repris"
+    return out
 
 
 def settlement_before(day):
@@ -342,6 +367,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     pos_zone, stopped = None, {}  # regle 67 (pause) : zone de la position, minute du dernier stop par zone
     phase2 = False  # regle 73 (sortie2) : 1er bord deja touche, stop au point d'entree, cible au 2e bord
     won, refused = {}, {}  # regle 73 (deuxieme) : (zone, sens) -> minute du dernier gain / du dernier depassement refuse
+    cr15 = {"call": None, "put": None}  # regle 74 (creux15) : raison de blocage par sens, mise a jour a chaque cloture 15m
     sweeps = {}  # regle 73 (balayage) : (sens, reference) -> [reference, extreme atteint, index de la minute du balayage]
     edges = sorted({e for z in zday for e in z})  # regle 73 (sortie2) : bords des zones du jour
     fused = fuse_zones(zday, szones) if "plafond" in c67 else None
@@ -415,6 +441,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             b = pd.DataFrame(bar)
             b15.append((b.Open.iloc[0], b.High.max(), b.Low.min(), b.Close.iloc[-1]))
             bar = []
+            if cand == "creux15":
+                cr15 = creux15_state(b15)
             if cand == "deuxieme":
                 # regle 73 : depassement refuse = bougie 15m qui depasse la zone puis cloture de retour, corps >= DEUX_CORPS
                 o5, h5, l5, c5 = b15[-1]
@@ -599,6 +627,16 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     if verbose:
                         print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : {why_}")
                     events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque : {why_}"))
+                    continue
+                kept.append(cd)
+            cands = kept
+        if cand == "creux15" and cands:
+            kept = []
+            for cd in cands:
+                if cr15.get(cd[0]):
+                    if verbose:
+                        print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : {cr15[cd[0]]}")
+                    events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque : {cr15[cd[0]]}"))
                     continue
                 kept.append(cd)
             cands = kept
@@ -878,12 +916,25 @@ def main():
             pistes73.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
         if day >= CAND5_START:
             info += pistes73
-    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72 et 73, sans verdict)")
+    pistes74 = []
+    if day >= CAND6_START or "--pistes" in args:
+        for cd_, lab_ in PISTES74:
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                            cand=cd_)
+            pistes74.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
+        if day >= CAND6_START:
+            info += pistes74
+    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73 et 74, sans verdict)")
     if day >= STOP71_START:
         print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if pistes74 and day < CAND6_START:
+        print(f"PISTES DE LA REGLE 74 DANS L'ECHANTILLON (seance anterieure au {CAND6_START} : non comptees, non enregistrees)")
+        for _, lab, t in pistes74:
+            tot = sum(x["brut"] for x in t)
+            print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes73 and day < CAND5_START:
         print(f"PISTES DE LA REGLE 73 DANS L'ECHANTILLON (seance anterieure au {CAND5_START} : non comptees, non enregistrees)")
         for _, lab, t in pistes73:

@@ -712,3 +712,18 @@
     +43,5, balayage −22,5, deuxieme −25,5, contre −14 pour minute + R1 + R4. Le résultat présenté reste minute + R1 + R4 ;
     aucune stratégie en argent réel (règle 70).
 
+74. **Version d'information « creux15 » née des calls perdants du 08/12 (décision de l'utilisateur, mardi 08/12/2026 au
+    soir, après « −48 est inadmissible » ; choix « Lever règle 29 : info » et définition « Creux 15m cassé » ; limite de
+    la règle 29 levée pour cette hypothèse, troisième levée de décembre, registre ligne 85).** Ajoutée à minute + R1 + R4,
+    sans verdict (règle 55), jugée par la règle de promotion (règle 71). Paramètres fixés le 08/12 au soir :
+    - **creux15** : pas de call tant qu'un creux 15m confirmé (plus bas strictement sous les deux bougies 15m de chaque
+      côté) a été cassé par une **clôture** 15m dans les 3 dernières heures (12 bougies) sans qu'une clôture 15m soit
+      revenue au-dessus ; symétrique pour les puts avec un sommet 15m cassé en clôture ; une mèche seule ne compte pas ;
+      s'applique à toutes les entrées (rebond, rejet, cassure) ; l'état est mis à jour à chaque clôture 15m.
+    C'est la règle candidate 5 de l'expert (`docs/perdants_regles_candidates_2026-12-07.md`), avec sa version symétrique.
+    **Comptée à partir de la séance du 09/12** ; les séances du 01 au 08/12, d'où vient l'idée, sont montrées à part
+    (`--pistes`, dans l'échantillon, non enregistrées). Sur ces six séances (ne prouve rien, idée choisie après les avoir
+    vues) : creux15 +51,5 net en 41 trades contre +32,5 en 45 pour minute + R1 + R4 ; 08/12 +16,5 contre −19,5 (écarte
+    les calls de 12h55 et 16h01, pas ceux de 8h47 et 10h17, aucun creux 15m n'étant encore cassé), 04/12 −33 contre −39,5,
+    mais 03/12 +19,5 contre +34 (écarte un put gagnant) et 07/12 −22,5 contre −13,5 (écarte un call gagnant). Le résultat
+    présenté reste minute + R1 + R4 ; aucune stratégie en argent réel (règle 70).
