@@ -206,7 +206,7 @@ le total net de la base sur la même période (trades de la base entrés au plus
 | Version | 30e trade | Total des 30 trades | Base même période | Contrôle |
 |---|---|---|---|---|
 | minute (rappel, 04/12) | 04/12 | +114 | +83,5 | prometteuse |
-| filtrée F1-F4 | 07/12 10h14 | +59,5 | +37,5 | **prometteuse** |
+| filtrée F1-F4 | 07/12 10h30 | +59,5 | +37,5 | **prometteuse** |
 | minute + R1 | 07/12 14h53 | +35 | +48 | **rejetée** (inférieure à la base) |
 | minute + R1 + R4 (présentée) | 07/12 15h14 | +56,5 | +48 | **prometteuse** |
 | minute + R1 + R7c | 07/12 16h12 | −44,5 | +54 | **rejetée** (total ≤ 0) |
