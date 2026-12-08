@@ -277,7 +277,7 @@ Rejeu minute + R1 + R4 (fait foi) : **10 trades, −9,5 brut, −19,5 net** à 1
 | 16h50 → 16h54 | | 8 342,5 → 8 336 | rejet de 8 343-8 351 | rapport 0,65 | +5,5 |
 | 16h55-17h06 | | non détecté | cassure de 8 331-8 336 | cassure lente (aucune minute ne passe de ≥ 8 331 à ≤ 8 328) | −14 de plus jusqu'à 8 314,5 |
 
-Comparaison : base +18,5 (11 trades), filtrée +3,5, minute −34,5. Versions d'information (classement, sans verdict) : sortie2 +5,
+Comparaison : base +18,5 (11 trades), filtrée +3,5, minute −34,5 (correction à 18h20 : les deux premiers sont bruts, le troisième net ; à 18h14, base +18,5 brut / +7,5 net, filtrée +3,5 / −7,5, minute −30 / −40). Versions d'information (classement, sans verdict) : sortie2 +5,
 remed +1,5, plafond +0,5, aimant et deuxieme −6,5 à −8, balayee et zonestops −16, présentée −19,5, balayage −27,5, stopzone −43,5.
 Journal des perdants : 12h55 et 16h01 ajoutés (5 perdants dans la journée).
 
@@ -321,3 +321,109 @@ et « Delta Volume » non lus (règle 62).
 - Bougies 15m : 17h30 doji-marteau (mèche basse 10,5, 5,8 fois le volume), 17h45 +2,5, 18h00 +4 (0,3 fois le volume).
 - Rejeu minute + R1 + R4 : **aucun nouveau trade** ; 18h00 : put sur le rejet de 8 331-8 336 **bloqué par R1** (le prix est plus
   haut qu'il y a une heure). Journée inchangée : 10 trades, −19,5 net.
+
+## Journée complète du 08/12 (expert, 18h20)
+
+*Lecture après coup : jamais un signal, jamais un ordre. Aucune stratégie en argent réel (règle 70). Aucune zone LuxAlgo (règle 62).
+Rien n'est calculé (règle 29). Données de 8h00 à 18h14, double contrôle CONCORDE. Chiffres clés revérifiés dans les barres 1m et le
+rejeu (8h59 451 lots, 9h00 1 379 lots, plus bas 8 314,5 à 17h06, 17h34 1 397 lots, 18h01 8 338,5 ; totaux des versions ci-dessous).*
+
+### 1. La journée en phases
+
+| Heure | De → à | Points | Volume | Ce qui change |
+|---|---|---|---|---|
+| 8h00-8h58 | 8 415 → 8 420,5 → 8 408 | 12,5 | 3 à 30 lots/min (15m : 0,4 à 1,7×) | ouverture en écart au-dessus de la carte, stops 8 405-8 415 pris (235 lots à 8h00) ; 8 419,5-8 420,5 refusé deux fois (8h09, 8h26) ; le prix ne s'installe pas au-dessus |
+| 8h59-9h00 | 8 408 → 8 381 | −27 | 451 puis 1 379 lots | **balayage** : écart 8 397-8 410,5 comblé, stops sous 8 385 pris |
+| 9h00-10h12 | 8 381 → 8 413,5, puis range 8 394,5-8 415 | +32,5 | 14,2× puis 3,7×, 1,9×, 1,8×, 0,9× | rebond complet sur un volume qui baisse ; **triple sommet 8 413,5 / 8 414,5 / 8 415** ; prix collé à la VWAP (8 401-8 403) |
+| 10h12-11h35 | 8 415 → 8 374,5 | −40,5 | 0,6 à 1,2× | avalement baissier 15m de 10h15 : **dernière clôture au-dessus de la VWAP** ; trois trous baissiers d'affilée (10h15, 10h30, 10h45) |
+| 11h35-12h54 | 8 373-8 383 | 10 | 0,3 à 0,6× | palier sur le haut du pivot 8 365-8 376 ; EMA20 15m passe sous la SMA50 à 12h45 |
+| 12h55-13h41 | 8 380,5 → 8 357 | −23,5 | 0,7× | cassure du pivot (13h00 grande rouge, corps 10) |
+| 13h41-15h34 | 8 347-8 374,5 | 27,5 | 0,5 à 1,7× | range de reprise ; sommet 8 374,5 dans le pivot cassé, juste au-dessus de l'EMA20 15m (8 369) |
+| 15h34-15h51 | 8 374,5 → 8 343 | −31,5 | 1,9× | ouverture américaine (heure concordante, contenu non vérifié) |
+| 15h51-16h04 | 8 343 → 8 359,5 | +16,5 | 1,4× | seul rebond net de l'après-midi |
+| 16h04-17h06 | 8 359,5 → 8 314,5 | −45 | 1,1 à 1,2×, puis 2,1× | cassure de 8 343-8 351, puis **glissade** sur 8 331-8 336 (clôtures 8 334 → 8 329 → 8 328,5 → 8 322, 42 à 56 lots) ; stops 8 328-8 330 pris sans réaction |
+| 17h06-17h47 | 8 314,5-8 330 | 15,5 | 2,3× et **5,8×** | fixing (règle 66) |
+| 17h47-18h14 | 8 323 → 8 338,5 → 8 334 | +15,5 | 1 à 57 lots | retour par le bas dans 8 331-8 336 |
+
+- **Structure.** Sommets descendants : 8 420,5 → 8 415 → 8 383 → 8 374,5 → 8 359,5 → 8 330. Creux descendants : 8 381 → 8 374,5 →
+  8 357 → 8 347 → 8 343 → 8 314,5. Premier creux plus haut : 8 317 (17h34), puis un sommet plus haut, 8 338,5 (18h01), sur 7 à 23 lots.
+- **VWAP.** De 8 414,8 à 8 368,2 ; plafond de 10h15 jusqu'à la fin ; écart de plus de 30 points de 16h30 à 18h. RSI 15m de 66 à 29 (16h45).
+- **Trous de cotation.** Comblés : 13h00 et 14h45 (à 15h15-15h34), 15h30 (à 16h04), 16h45 8 327-8 335,5 (à 18h01). Encore ouverts :
+  8 399-8 403,5, 8 394-8 395,5, 8 387,5-8 391 et 8 345,5-8 347.
+- **Fixing (règle 66).** Creux 8 317-8 320 touché environ huit fois de 17h05 à 17h35. Bougie 15m de 17h30 : doji-marteau, mèche basse
+  10,5, 3 639 lots (5,8×), dont 1 397 lots à 17h34. Même forme que le 07/12 (3,5×, puis +44) ; ici +21,5 seulement, sous le support
+  cassé. La hausse de 18h01 (8 338,5) a pris les stops posés à 8 338 au-dessus de 8 336.
+
+### 2. La carte fixée le 07/12
+
+| Zone | Rôle prévu | Contacts | Ce qui s'est passé |
+|---|---|---|---|
+| 8 402-8 412 | résistance forte | au moins 6 franchissements | support de 8h01 à 8h58 (creux 8 410,5 et 8 409,5), cassé à 8h59, puis résistance (triple sommet) ; « borne aimant » de 9h à 10h15 ; perdue à 10h15 |
+| 8 386,5-8 396 | pivot | environ 5 | percé à 9h00 (8 381), aussitôt repris ; support à 9h52 et de 10h30 à 10h43 ; cassé de 10h45 à 11h00 ; rejet par le bas à 10h59 ; plus jamais repris |
+| 8 365-8 376 | pivot | environ 8 | support de 11h35 à 12h54 ; cassé à 13h00 sur un volume faible ; résistance à 13h15, 13h53 et 15h34 |
+| 8 343-8 351 | support | 4 | a tenu à 15h07 et à 15h51 (8 343, 1 point au-dessus des stops à 8 342) ; cassé de 16h30 à 16h40 ; rejet par le bas à 16h50 |
+| 8 331-8 336 | support fort | 3 | cassure lente de 16h55 à 16h59 ; plus bas 8 314,5 (dans la zone de plusieurs mois 8 311-8 333) ; nouveau test par le bas de 17h28 à 18h14 |
+
+La carte a servi d'**escalier** : les cinq zones ont cédé l'une après l'autre, chaque fois cassure en clôture, nouveau test par le bas,
+puis suite de la baisse. L'ouverture au-dessus de toute la carte ne laissait au départ qu'une borne proche et une cible de secours
+(8 419,5) à 5 ou 6 points.
+
+### 3. Comportement de la règle (minute + R1 + R4, fait foi : 10 trades, −9,5 brut, −19,5 net)
+
+- **Les quatre calls perdent (−48).** 8h47, 10h17 et 16h01 achètent le premier contact d'une zone par le haut contre une structure
+  qui descend ; 12h55 est une cassure vers le haut au milieu d'un palier. Chaque cible est un niveau où les vendeurs venaient d'agir.
+- **Cinq puts sur six gagnent (+33,5).** Nouveaux tests d'une borne cassée, dans le sens des sommets descendants : 9h19, 10h24, 10h59,
+  13h36, 16h50. Le perdant de 9h57 (−5) est au 5e passage de la borne aimant, à 0,7 point de la VWAP.
+- **R1** a bloqué 18 calls de rebond et le put de 18h00 (la version minute le prend, arrêté dans la minute, −5,5). Il laisse passer
+  les cassures (12h55, −18) et les heures au solde presque nul (16h01, −13). Minute −40 net contre −19,5.
+- **Cassures lentes manquées.** La glissade de 16h55-16h59 n'est pas détectée ; la version « lente » l'a prise à 8 322 mais a été
+  arrêtée à 18h01 (−17).
+- **Minute de 8h59, deux jours de suite** : double creux puis +52,5 le 07/12 ; −21 en une minute, +32,5 puis plafond le 08/12. Les deux
+  fois R1 a bloqué le rebond. Cause non vérifiée ; deux séances ne font pas une régularité.
+- **Familles et règles candidates (en mots).** 8h47 = F1 + F2 ; 9h57 = F1 + F3 + F4 ; 10h17 = F1 à F4 ; 12h55 = F1 + F4 ; 16h01 = F4
+  (F1, F2 en partie). Candidates 1, 3, 4 et 5 les décrivent ; la 2 ne s'applique pas (aucune entrée à 2 points de l'extrême) ; la 6
+  décrit le motif de 9h00 et du fixing.
+- **Classement affiché à 18h14 (net, sans verdict)** : sortie2 +5 ; rebondmeche et deuxieme −6,5 ; aimant −8 ; origine −9,5 ;
+  attente −12,5 ; remed −13,5 ; plafond −14,5 ; balayee et zonestops −16 ; présentée −19,5 (même total pour r7c, r7b, bornes, milieu,
+  reglement, extreme, r1annonce) ; volsec −21 ; balayage −24,5 ; lente −28,5 ; cassestops −30,5 ; r1lente −36,5 ; stopzone −43,5 ;
+  plusieursmois −63,5 ; interieur −66,5. Test 16 : base +18,5 brut / +7,5 net, filtrée +3,5 / −7,5, minute −30 / −40. Lente, plafond
+  et remed ont reculé depuis 17h47 (puts arrêtés à 8 338 à 18h01).
+
+### 4. Comparaison avec le 07/12
+
+| | 07/12 (range) | 08/12 (tendance) |
+|---|---|---|
+| Ouverture du cash | double creux sur un support, triangle ascendant, sortie à 10h00 (2×) | balayage, rebond sans volume, plafond sous les sommets égaux |
+| VWAP | traversée plusieurs fois | plafond dès 10h15 |
+| Supports | 8 343-8 351 jamais cassé en clôture 15m | les cinq zones cassées |
+| Trous de cotation | comblés | trois trous baissiers d'affilée non comblés le matin |
+| Fixing | marteau sur un support tenu, +44 | marteau sous un support cassé, +21,5 |
+
+Lisible vers 10h30-11h : écart d'ouverture non tenu, rebond de 9h00 au volume décroissant, triple sommet, clôture 15m sous la VWAP,
+creux 15m 8 394,5 cassé en clôture, trois trous baissiers d'affilée.
+
+### 5. À surveiller (lecture seulement ; ≈ cash = FCE1 − 6, une source)
+
+| FCE1 | ≈ cash | Lecture |
+|---|---|---|
+| 8 343-8 351 (trou 8 345,5-8 347) | 8 337-8 345 | ancien support, refusé à 16h50 |
+| **8 331-8 338,5** | 8 325-8 332,5 | support fort cassé, en test par le bas ; repris, le prix revient dans le range 8 331-8 412 tenu depuis le 12/11 |
+| 8 365-8 376 et VWAP 8 368 | 8 359-8 370 | pivot devenu résistance |
+| **8 314,5-8 317** | 8 308,5-8 311 | double creux du jour et du fixing, dans 8 311-8 333 (plusieurs mois) |
+| 8 297-8 308,5 (8 300) | 8 291-8 302,5 | pivot, sommets de juin |
+| 8 265,5-8 285,5 | 8 259,5-8 279,5 | support fort |
+
+- La soirée du FCE1 (18h14-22h00) est peu échangée ; le 07/12 au soir, environ +45 points sans le cash ont formé l'écart d'ouverture du
+  08/12, effacé dans la journée.
+- Le 09/12, la Fed annonce à 20h00, après la clôture du cash : réaction visible seulement le soir sur le FCE1.
+- En journalier, la séance du 08/12 englobe celle du 07/12 avec une clôture près du plus bas ; à confirmer à 22h.
+
+### 6. Limites
+
+Une seule séance ; quatre calls ne font pas une statistique. Données arrêtées à 18h14, minute de 8h51 manquante. Équivalent cash
+instable (écart de 5,5 à 7,75). Contrat continu (roulement le 18/12). Aucune baisse n'a de cause vérifiée. Les totaux peuvent encore
+bouger d'ici 22h.
+
+**Constat** : la carte de la veille a servi d'escalier descendant, chaque support cassé redevenant une résistance ; la règle a gagné sur
+les nouveaux tests dans le sens de la baisse et perdu sur tous les achats contre elle, ce que la structure montrait dès 10h30, mais une
+seule séance ne justifie aucune règle sans test.
