@@ -138,3 +138,51 @@ Données : 1 appel 1m par minute (choix « Chaque minute, 20 appels », bilan du
 | 8h45 | 8 411 | bougie 15m de 8h30 close en avalement baissier (−7) | aucun signal |
 | **8h47** | **8 414** | clôture au-dessus du bord 8 412 après une clôture sur le bord | **ACHAT CALL 8 414**, stop 8 407,5, cible 8 419,5 (zone de plusieurs mois), rapport 0,85 ; entrée dans la zone de stops de la veille 8 405-8 415 déjà balayée (balayee et zonestops l'auraient bloqué) |
 | 8h48-8h52 | 8 414-8 414,5 | petit plafond 8 415,5-8 416,5 au niveau de la VWAP (8 414,8), 2 à 17 lots | call **ouvert**, 0 à +0,5 brut |
+
+## Mise à jour de 10h58 (/analyse-fce1)
+
+Données : 1 appel 1m (séance jusqu'à 10h58, minute 08h51 manquante), double contrôle **CONCORDE** (plus haut 8 420,5 à 8h09,
+**plus bas 8 381 à 9h00**, VWAP 8 402,3). Dernier 8 386 (≈ 8 378 cash), +31,5 sur le règlement 8 354,5. Cash ≈ FCE1 − 7,75
+(écart du 07/12).
+
+Actualités (règle 68) :
+- 8h31, AFP : « La Bourse de Paris attendue en hausse à l'ouverture » (titre seulement).
+- 9h04, AFP : « Les Bourses européennes ouvrent en hausse : Paris +0,53 %, Francfort +0,44 %, Londres +0,20 % » (titre seulement) ;
+  ideal-investisseur : CAC à l'ouverture 8 403,81 (+0,68 %), plus haut de trois mois 8 404,91, banques en tête (Société
+  Générale +3 %) (titre et extrait).
+- 9h39, Reuters : « L'Europe ouvre dans le vert, les banques centrales au premier plan » (titre seulement).
+- 10h56, AFP : « La Bourse de Paris dans le vert, les marchés attendent la Fed » (titre seulement).
+- 8h00 : production industrielle allemande d'octobre −2,8 % (attendu −0,1 %) : pas de mouvement du FCE1 à cette heure
+  (8 415 → 8 410,5, dans le bruit de l'ouverture). Aucune nouvelle n'a l'heure de la chute de 8h58-9h00 : **cause non vérifiée**.
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h00-8h58 | 8 415-8 420,5 → 8 412 | | écart d'ouverture au-dessus de la carte, range étroit, très peu de volume |
+| 8h58-9h00 | 8 412 → 8 381 | −31 | **chute une minute avant l'ouverture du cash** (8h59 : −21 points, 451 lots ; 9h00 : 1 379 lots), sous le pivot 8 386,5-8 396 et dans sa zone de stops (sous 8 385) ; même forme que le 07/12 à 8h59 |
+| 9h00-9h12 | 8 381 → 8 413,5 | +32,5 | rebond complet jusqu'au haut de la résistance forte |
+| 9h12-10h12 | 8 394,5-8 415 | | range : sommets 8 413,5 (9h12), 8 414,5 (9h35), 8 415 (10h12) ; creux 8 399 (9h19), 8 394,5 (9h52) |
+| 10h12-10h58 | 8 415 → 8 385,5 | −29,5 | **triple sommet 8 413,5-8 415** puis baisse régulière (avalement baissier 15m à 10h15), retour dans le pivot 8 386,5-8 396 |
+
+Figures : triple sommet sous 8 415 (haut de la zone de stops des vendeurs de la veille) ; écart d'ouverture 8 397-8 410,5 comblé
+à 9h00 ; le creux de 9h00 (8 381) a balayé les stops sous 8 385 ; trous de cotation 15m baissiers 8 399-8 403,5 (10h15) et
+8 394-8 395,5 (10h30).
+
+Rejeu minute + R1 + R4 (fait foi) : **5 trades clos, −14,5 net**, puis un put à 10h59 (provisoire, minute en formation).
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Lisible avant l'entrée | Résultat |
+|---|---|---|---|---|---|---|
+| 8h47 → 8h59 | achat → stop | 8 414 → 8 407,5 | | rebond sur 8 402-8 412 (≈ 8 406) | rapport 0,85, zone de stops déjà balayée | **−7,5** |
+| 9h02-9h13 | bloqué | rebonds sur 8 386,5-8 396 et 8 402-8 412 | | | R1 (contre la dernière heure) | le prix est remonté à 8 413,5 |
+| 9h19 → 9h48 | achat → cible | | 8 401,5 → 8 396 | rejet de 8 402-8 412 (≈ 8 394) | rapport 0,39 | **+4,5** |
+| 9h57 → 9h59 | achat → stop | | 8 401,5 → 8 405,5 | rejet de 8 402-8 412 | 5e franchissement, borne à 0,7 point de la VWAP | **−5** |
+| 10h17 → 10h20 | achat → stop | 8 413,5 → 8 405 | | rebond sur 8 402-8 412 (≈ 8 406) | rapport 0,71, 6e franchissement, zone de stops de la veille | **−9,5** |
+| 10h24 → 10h28 | achat → cible | | 8 400 → 8 396 | rejet de 8 402-8 412 | rapport 0,24 | **+3** |
+| 10h30-10h43 | bloqué | rebonds sur 8 386,5-8 396 | | | R1 | le prix a continué de baisser (8 385,5) |
+| 10h59 (provisoire) | achat | | 8 386 | rejet du pivot 8 386,5-8 396 (≈ 8 378) | stop 8 397,5, cible 8 376 (haut du pivot 8 365-8 376), rapport 0,87 | ouvert |
+
+Comparaison : base +18,5 (4 trades), filtrée +14 (3), minute −32,5 (3), minute + R1 et R7c −15,5. Journal des perdants : 8h47,
+9h57 et 10h17 ajoutés.
+
+Bilan à 10h58 : la règle a joué six fois le même bord 8 402-8 412 (borne « aimant » au milieu du range 8 381-8 420,5) ; les
+gagnants sont les puts de 9h19 et 10h24 (cible 8 396 à 4-5,5 points), les perdants les calls sous un plafond qui se forme et un
+put au 5e franchissement.
