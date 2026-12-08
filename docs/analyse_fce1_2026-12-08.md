@@ -207,3 +207,28 @@ Rejeu minute + R1 + R4 : le put de 10h59 est confirmé à **8 385** (la minute d
 
 Actualités : rien de nouveau à heure vérifiée depuis AFP 10h56 (« dans le vert, les marchés attendent la Fed ») ; la baisse de
 10h12-11h35 n'a pas de cause vérifiée.
+
+## Perdants du 08/12 (expert, 12h)
+
+Analyse de l'expert graphique sur les 3 perdants de 8h47, 9h57 et 10h17 (chiffres vérifiés dans les barres et le rejeu). Lecture
+après coup, rien n'est calculé (règle 29).
+
+| Trade | Lisible avant l'entrée | Cause principale | Connu seulement après |
+|---|---|---|---|
+| 8h47 call 8 414 (−7,5) | milieu du range d'avant le cash 8 409,5-8 420,5, sommets descendants 8 420,5 → 8 416,5, bougie 15m de 8h30 en avalement baissier, zone de stops 8 405-8 415 déjà vidée, écart 8 397-8 410,5 non comblé dessous, cible 8 419,5 déjà refusée à 8h09 et 8h26, rapport 0,85, 3 à 39 lots par minute | achat au milieu d'un petit range qui s'effrite, vers une cible déjà refusée, stop dans le bruit d'avant le cash | 8h59 −21 points (451 lots), 9h00 8 381 (1 379 lots) : écart comblé et stops sous 8 385 pris (cause non vérifiée) |
+| 9h57 put 8 401,5 (−5) | 9 minutes après le gain de 9h19 sur la même borne ; cible 8 396 venait de tenir (creux 8 394,5-8 395,5 avec 104 et 110 lots) ; 5e passage, borne à 0,7 point de la VWAP, centre du range 8 381-8 420,5 | vente vers un support qui vient d'être défendu, borne aimant, nouvelle entrée juste après un gain | stop à 9h59, puis 8 415 à 10h12 |
+| 10h17 call 8 413,5 (−9,5) | 3e sommet sous 8 415 (8 413,5, 8 414,5, 8 415), haut de la zone de stops vidée à 8h00, 96 % du range, 10 points au-dessus de la VWAP, 6e passage, 73 lots à 10h16 sans dépasser 8 415, rapport 0,71, 2e call sur ce bord après 8h47 | achat sous un plafond plat vers une cible déjà défendue | triple sommet confirmé (avalement baissier 15m de 10h15), baisse jusqu'à 8 374,5 |
+
+- La taille du stop n'est pas la cause : la version stopzone (stop au-delà de toute la zone) perd aussi les trois (−15, −13,5, −14,5).
+- Les trois gagnants (puts 9h19, 10h24, 10h59) entrent **dans le sens du dernier refus** (échec par le haut, sommets descendants),
+  avec un stop derrière le dernier extrême ; les perdants entrent contre le côté qui vient de tenir. Le rapport cible/stop ne les
+  distingue pas (gagnants 0,39, 0,24, 0,72 ; perdants 0,85, 1,38, 0,71) et les puts de 9h19 et 10h24 sont aussi sur la borne aimant.
+- Contexte : ouverture au-dessus de toute la carte (une seule borne proche, cible de secours à 5-6 points : régime serré) ; minute
+  de 8h59 deux jours de suite (balayage avant le cash probable, cause non vérifiée, deux séances ne font pas une régularité).
+- Familles d'hier : 8h47 = F1 + F2 (jumeau inversé de P13 ; la règle candidate 6 l'aurait au contraire favorisé) ; 9h57 = F1 + F3 +
+  F4 (comme P8 et P7) ; 10h17 = F1 à F4 (même forme que 12h39 et 16h12 le 07/12). Classement déjà affiché, sans verdict : aimant +5,
+  balayee et zonestops +2,5, présentée −6,5, balayage −16,5, stopzone −30,5.
+
+**Constat** : les trois perdants achètent ou vendent contre le côté qui vient de tenir, sur une borne collée à la VWAP et vers une
+cible déjà défendue, alors que les gagnants entrent dans le sens du dernier refus ; mais ils partagent la borne aimant et le petit
+rapport cible/stop, donc rien ne justifie une règle sans test.
