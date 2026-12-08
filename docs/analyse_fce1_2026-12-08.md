@@ -436,3 +436,72 @@ du 07/12), pas des calls en soi (le 02/12, un call fait +71). Décision de l'uti
 une version d'information **creux15** (pas de call après un creux 15m cassé en clôture dans les 3 dernières heures et non
 repris, symétrique pour les puts), comptée à partir du 09/12. Dans l'échantillon (ne prouve rien) : +51,5 contre +32,5 sur
 six séances ; le 08/12, +16,5 contre −19,5 (écarte 12h55 et 16h01, pas 8h47 ni 10h17). La version présentée ne change pas.
+
+## Séance complète 8h00-22h00 (analyse de 22h05)
+
+*Un appel TradingView (1m, 2000 barres), double contrôle CONCORDE (plus haut 8 420,5 à 8h09, plus bas 8 314,5 à 17h06,
+VWAP 8 367,2, 56 bougies 15m). Minutes manquantes : 08:51, 19:56, 20:32, 20:47, 21:09, 21:18. Lecture après coup, jamais un
+signal ; aucune stratégie en argent réel (règle 70).*
+
+**Journée réelle** : règlement du 07/12 8 354,5 ; ouverture 8 415 ; plus haut 8 420,5 (8h09) ; plus bas 8 314,5 (17h06) ;
+dernier 8 363,5 à 21h59 (+9 sur le règlement de la veille, 49 points au-dessus du plus bas).
+CAC 40 cash : clôture 8 310,46 (−0,43 %, −36,29) ; FCE1 à 17h34 8 319,5 → **≈ cash = FCE1 − 9** ce soir (l'écart de −6 noté
+plus tôt venait d'une seule source et d'un cours avant la clôture ; il est remplacé).
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h00-17h06 | 8 420,5 → 8 314,5 | −106 | voir « Journée complète du 08/12 (expert) » : escalier descendant, les cinq zones cassées |
+| 17h06-17h47 | 8 314,5-8 330 | 15,5 | fixing, doji-marteau 15m de 17h30 (5,8× le volume) |
+| 17h47-18h30 | 8 323 → 8 338,5 → 8 330,5 | 15,5 | retest par le bas de 8 331-8 336, puis retour dedans |
+| 18h30-21h59 | 8 330,5 → 8 365 | +34,5 | **reprise du support fort 8 331-8 336, puis de 8 343-8 351** ; montée régulière sur 0,1 à 0,2× le volume (séance du soir peu échangée) ; arrêt sous la VWAP 8 367 et dans le bas du pivot cassé 8 365-8 376 |
+
+Le soir efface donc le « marteau sous un support cassé » : le prix a repris 8 331-8 336 puis 8 343-8 351 et finit sous la
+VWAP du jour, comme le 07/12 au soir (montée sans volume avant la séance suivante). La correction de l'expert à confirmer à
+22h (« clôture près du plus bas ») ne se confirme pas : clôture au milieu de la séance, qui englobe toujours celle du 07/12.
+
+**Rejeu minute + R1 + R4 (fait foi) : 12 trades, +10 brut, −2 net**
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash − 9) | Setup | Sortie | Net |
+|---|---|---|---|---|---|---|---|
+| 8h47 | achat | 8 414 | | 8 402-8 412 | rebond, cible 8 419,5 (plusieurs mois) | stop 8 407,5 (8h59) | −7,5 |
+| 9h19 | achat | | 8 401,5 | 8 402-8 412 | rejet | cible 8 396 (9h48) | +4,5 |
+| 9h57 | achat | | 8 401,5 | 8 402-8 412 | rejet (5e passage) | stop 8 405,5 (9h59) | −5 |
+| 10h17 | achat | 8 413,5 | | 8 402-8 412 | rebond, cible 8 419,5 (plusieurs mois) | stop 8 405 (10h20) | −9,5 |
+| 10h24 | achat | | 8 400 | 8 402-8 412 | rejet | cible 8 396 (10h28) | +3 |
+| 10h59 | achat | | 8 385 | 8 386,5-8 396 | rejet | cible 8 376 (11h34) | +8 |
+| 12h55 | achat | 8 380 | | 8 365-8 376 | cassure | stop 8 363 (13h31) | −18 |
+| 13h36 | achat | | 8 364,5 | 8 365-8 376 | rejet | cible 8 351 (15h00) | +12,5 |
+| 16h01 | achat | 8 353 | | 8 343-8 351 | rebond | stop 8 341 (16h40) | −13 |
+| 16h50 | achat | | 8 342,5 | 8 343-8 351 | rejet | cible 8 336 (16h54) | +5,5 |
+| **18h21** | achat | 8 337 | | 8 331-8 336 (≈ 8 328) | rebond (2 passages avant) | cible 8 343 (19h04) | **+5** |
+| **19h48** | achat | 8 351,5 | | 8 343-8 351 (≈ 8 342,5) | rebond | cible 8 365 (21h31) | **+12,5** |
+
+Calls : 6 trades, 2 gagnants, −30,5 net. Puts : 6 trades, 5 gagnants, +28,5 net. Les deux trades du soir sont gagnants (aucun
+perdant de plus : le journal garde les 5 perdants du 08/12). Bloqués : le put de 18h00 (R1), les rebonds du matin et de
+midi (R1).
+
+**Test 16 (comparaison)** : base 12 trades +17,5 brut / +5,5 net ; filtrée −10 / −21 ; minute −10,5 / −22,5 ; minute + R1
++10 / −2 ; minute + R1 + R7c +10 / −2. **Versions d'information (classement, sans verdict, net)** : sortie2 +29 ; rebondmeche
+et deuxieme +11 ; aimant +9,5 ; origine +8 ; attente +5 ; plafond +2 ; zonestops et balayee +1,5 ; présentée −2 (même total
+pour r7c, r7b, r1annonce, bornes, milieu, reglement, extreme) ; volsec −3,5 ; balayage −6,5 ; lente −11 ; cassestops −13 ;
+remed −13,5 ; r1lente −19 ; stopzone −26 ; interieur −49 ; plusieursmois −51. creux15 (règle 74) n'est compté qu'à partir
+du 09/12.
+
+**Actualités qui font bouger les indices (règle 68 ; jamais un signal, un ordre ni un filtre)**
+
+| Heure (Paris) | Source | Information | Statut |
+|---|---|---|---|
+| 17h35 | MoneyVox, Ad-hoc News, Bourse Direct | CAC 40 clôture 8 310,46, −0,43 % ; « prudence avant la Fed » | vérifiée (clôture : 8 346,75 − 36,29) |
+| journée | Les Affaires, Boursorama, La Libre | Fed mercredi 09/12 (annonce 20h00 Paris) : hausse de 0,25 point jugée quasi certaine ; conférence de presse du président de la Fed | titre seulement (les fourchettes citées divergent selon les sources) |
+| journée | Reuters (cité par Les Affaires) | Brent autour de 90 $, remonté sur les perturbations du trafic dans le détroit d'Ormuz | titre seulement |
+| matin | XTB | OPEP+ : maintien des quotas de production jusqu'en 2027 (A. Novak) ; l'AIE prévoit un surplus ce trimestre | titre seulement |
+| 15h30-15h52 | Boursorama | Wall Street ouvre en légère hausse, rebond de la tech avant la Fed (après −1,2 % pour le S&P 500 la veille) | titre seulement ; le FCE1 baisse de 8 374,5 à 8 343 dans la même demi-heure |
+| — | — | Trump, BCE : rien trouvé pour la séance | — |
+
+Une source (Les Affaires) écrit « CAC 40 +0,6 % en milieu de séance » : contraire aux données (FCE1 sous le règlement de la
+veille de 10h45 à 18h45) ; non retenue.
+
+**Constat** : journée de tendance baissière jusqu'au fixing, puis reprise sans volume le soir. La règle finit à −2 net : les
+puts dans le sens de la baisse ont gagné (5 sur 6), les calls du jour contre elle ont perdu (4 sur 4), les deux calls du soir
+après la reprise du support ont gagné. Les traits de l'audit du soir (`docs/audit_perdants_2026-12-08.md`) se retrouvent :
+les calls de 8h47 et 10h17 visaient un niveau « plusieurs mois ».
