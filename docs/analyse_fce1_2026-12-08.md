@@ -281,5 +281,5 @@ Comparaison : base +18,5 (11 trades), filtrée +3,5, minute −34,5. Versions d'
 remed +1,5, plafond +0,5, aimant et deuxieme −6,5 à −8, balayee et zonestops −16, présentée −19,5, balayage −27,5, stopzone −43,5.
 Journal des perdants : 12h55 et 16h01 ajoutés (5 perdants dans la journée).
 
-Bilan : les quatre puts dans le sens de la baisse ont gagné (+29,5 net en tout) ; les cinq calls (contre la tendance du jour,
-cible proche ou rapport faible) ont tous perdu (−53 net) ; la grande baisse finale (cassure lente du support fort) n'a pas été prise.
+Bilan : six puts, dont cinq gagnants dans le sens de la baisse (+33,5 net) et un perdant au 5e passage d'une borne (−5) ; les
+quatre calls (contre la tendance du jour, cible proche ou rapport faible) ont tous perdu (−48 net) ; la grande baisse finale (cassure lente du support fort) n'a pas été prise.
