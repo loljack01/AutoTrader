@@ -498,8 +498,8 @@ du 09/12.
 | 15h30-15h52 | Boursorama | Wall Street ouvre en légère hausse, rebond de la tech avant la Fed (après −1,2 % pour le S&P 500 la veille) | titre seulement ; le FCE1 baisse de 8 374,5 à 8 343 dans la même demi-heure |
 | — | — | Trump, BCE : rien trouvé pour la séance | — |
 
-Une source (Les Affaires) écrit « CAC 40 +0,6 % en milieu de séance » : contraire aux données (FCE1 sous le règlement de la
-veille de 10h45 à 18h45) ; non retenue.
+Une source (Les Affaires) écrit « CAC 40 +0,6 % en milieu de séance » : cohérent seulement avec la matinée (FCE1 entre
+8 394 et 8 415 jusqu'à 10h15, soit ≈ cash +0,4 à +0,7 %) ; à midi le FCE1 était à 8 375-8 380 (≈ +0,3 %) ; titre seulement.
 
 **Constat** : journée de tendance baissière jusqu'au fixing, puis reprise sans volume le soir. La règle finit à −2 net : les
 puts dans le sens de la baisse ont gagné (5 sur 6), les calls du jour contre elle ont perdu (4 sur 4), les deux calls du soir
