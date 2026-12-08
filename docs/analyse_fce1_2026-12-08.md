@@ -35,3 +35,28 @@ Rejeu minute + R1 + R4 : pas d'entrée avant 8h15 (aucun trade à 8h06).
 Actualités (règle 68) : 7h58, Reuters : « L'Europe vue dans le vert en attendant le marathon des banques centrales » (titre
 seulement) ; l'écart d'ouverture se forme pendant la nuit, aucune nouvelle à heure vérifiée ne l'explique : **cause non
 vérifiée**. Contexte : la veille, Wall Street a baissé (Tesla −10 %, Nvidia −5,8 %) ; Fed mercredi 09/12 à 20h00.
+
+## Supports et résistances importants (relevé de 8h10, lecture seulement)
+
+Tirés des niveaux déjà enregistrés (jour et plusieurs mois) et des barres journalières du cache ; aucun niveau nouveau
+pour une entrée aujourd'hui (règle 37). Le FCE1 (8 418) sort par le haut du range 8 331-8 412 tenu depuis le 12/11.
+Cash ≈ FCE1 − 7,75.
+
+| Zone FCE1 | ≈ cash | Rôle | Pourquoi |
+|---|---|---|---|
+| 8 768,5 | 8 761 | résistance forte | plus haut sur 12 mois (07/08) |
+| 8 700,5-8 722 | 8 693-8 714 | résistance | sommets du 04-05/08 (1 an) |
+| 8 655-8 671,5 | 8 647-8 664 | résistance forte | double sommet 8 656 / 8 663 (26-27/02), 8 671,5 (14/08) |
+| 8 570-8 590 | 8 562-8 582 | résistance | sommets d'avril et de juillet |
+| 8 505-8 530 | 8 497-8 522 | résistance forte | double sommet 8 521,5 / 8 521 (25-26/08), sommets de juin-juillet ; chiffre rond 8 500 |
+| 8 464,5-8 490 | 8 457-8 482 | résistance | sommets de juin-juillet |
+| 8 445-8 461 | 8 437-8 453 | résistance | base du range d'août ; chiffre rond 8 450 |
+| **8 419,5-8 441** | 8 412-8 433 | **première résistance** | sommets 8 430,5 (30/06), 8 441 (31/08) ; le prix y est |
+| **8 400-8 412** | 8 392-8 404 | **première support (ancienne résistance principale)** | sommets 8 400,5 (14/01), 8 408,5 (12/11), 8 407,5 (16/11), 8 412 (04/12) ; creux du jour 8 410,5 ; trou d'ouverture 8 397-8 410,5 non comblé |
+| 8 386,5-8 396 | 8 379-8 388 | pivot | triple sommet 8 387 / 8 393,5 / 8 389 (4 mois), résistance du 07/12 cassée à 19h |
+| 8 360-8 380 | 8 352-8 372 | pivot | congestion de juin-juillet, pivot du 07/12 |
+| 8 343-8 351 | 8 335-8 343 | support | creux égaux 8 343,5 (12-13/11), plus bas du fixing du 07/12 |
+| 8 311-8 336 | 8 303-8 328 | support fort | double creux 8 336 / 8 335,5 (07/12), 8 331 (16/11), creux de juin-juillet |
+| 8 297-8 308,5 | 8 289-8 301 | pivot | sommets de juin, 8 300,5 (02/12) |
+| 8 265,5-8 285,5 | 8 258-8 278 | support fort | creux de juillet |
+| 8 249,5-8 263,5 | 8 242-8 256 | support | creux égaux 8 250 / 8 249,5 (02-03/09) |
