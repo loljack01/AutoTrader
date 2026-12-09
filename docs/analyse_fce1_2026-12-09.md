@@ -183,3 +183,40 @@ Bougie 15m = dernière bougie close à l'entrée. ≈ cash = FCE1 − 9.*
 | 9h59 | PUT, rejet | R1 | plein V haussier (avalement 15m de 9h45, trou de cotation 5m) | perdu (8 371 à 10h00) : R1 a évité la perte |
 | 10h36, 10h47, 10h51, 10h57 | PUT, rejet | R1 | compression sous des sommets descendants | à l'équilibre (ni stop ni cible) |
 | 8h00-8h29 (+21), 9h46-10h08 (+28,5), 10h08-10h27 (−18,5) | — | pas de signal sur une borne | montée d'ouverture, V haussier, retour après la fausse sortie | non pris |
+
+## 18h08 (capture)
+
+Un appel TradingView (1m), double contrôle CONCORDE (plus haut 8 413 à 17h01, plus bas 8 340,5 à 9h02, VWAP 8 371,1). La
+capture concorde (Haut 8 413, dernier 8 377,5, +59 sur 8 318,5) ; son « Bas 8 341,5 » est le plus bas de la fenêtre
+affichée (14h47), pas celui du jour. Zones et étiquettes LuxAlgo non lues (règle 62). Clôture du CAC cash non trouvée :
+≈ cash = FCE1 − 9 (écart du 08/12).
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 12h00-14h47 | 8 364,5 → 8 343 (13h10) → 8 355 → 8 341,5 | −23 | dérive sans volume (0,3 à 0,7×) sous la VWAP ; creux 8 343 (13h10) puis 8 341,5 (14h47) : double creux avec 8 340,5 du matin, stops sous 8 342 visités |
+| 14h47-15h34 | 8 341,5 → 8 365 | +23,5 | grande verte 15m de 14h45 (corps 10) ; retour au-dessus de la VWAP |
+| 15h35-17h01 | 8 365 → 8 413 | +48 | ouverture américaine : 15m de 15h30 grande verte (corps 23, 3,3×), trous haussiers 15m de 15h30 et 15h45 (8 360,5-8 384) ; résistance 8 365-8 376 puis 8 386,5-8 396 franchies ; EMA20 15m passe au-dessus de la SMA50 à 16h45 ; RSI 15m 75 ; cause non vérifiée (Boursorama 15h24 : « Wall Street vue dans le rouge », titre seulement) |
+| 17h01-17h34 | 8 413 → 8 376 | −37 | 17h15 grande rouge (2,9×), fixing 17h30 : 4 123 lots (5,9×), 1 212 lots à 17h34, mèche basse 9,5 ; trous baissiers 15m de 17h15 et 17h30 |
+| 17h34-18h09 | 8 376 → 8 387,5 → 8 376,5 | ±11 | rebond sous l'ancienne résistance 8 386,5-8 396, puis retour sur le haut de 8 365-8 376 (ancienne résistance, testée par le dessus) |
+
+**Tableau des puts et calls de l'après-midi avec l'analyse graphique** (net ; « ouvert » valorisé à 8 376,5)
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Présentée | zonestops | lente | creux15 / principeA |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 11h02 → 12h49 | ACHAT / VENTE | | 8 361 → 8 351 | 8 365-8 376 (8 356-8 367) | 10h45 avalement baissier | sous EMA20 et SMA50 15m | plancher 8 362 cassé sous des sommets descendants | compression cédée à la baisse | **+9** | +9 | +10 (entrée 10h25) | +9 |
+| 13h49 → 15h34 | ACHAT / VENTE | 8 355 → 8 365 | | 8 343-8 351 | 13h30 avalement haussier (0,5×) | sous la VWAP 8 358,6 | cassure lente du pivot par le haut | — | — | — | **+9** | — |
+| 13h57 → 14h12 | ACHAT / VENTE | 8 351,5 → 8 346,5 | | 8 343-8 351 (8 334-8 342) | 13h45 doji, étoile filante | RSI 42 ; 7 sous la VWAP ; EMA20 et SMA50 au-dessus | rebond dans un palier, creux 15m 8 353,5 cassé | pas d'acheteurs (0,5×) | **−6** | −6 | — (en position) | bloqué (séance baissière) |
+| 14h48 → 14h53 | ACHAT / VENTE | | 8 342 → 8 351 | 8 343-8 351 ; zone de stops 8 342-8 343 | 14h30 (0,7×) | 15,7 sous la VWAP | vente sous le pivot **après** le balayage de 8 341,5 (double creux avec 8 340,5) ; cible 3,5, stop 9 | les stops sous 8 342 venaient d'être pris : vente du côté des vendeurs piégés | **−10** | bloqué (zone de stops) | — | **−10** |
+| 14h57 → 15h34 | ACHAT / VENTE | 8 352 → 8 365 | | 8 343-8 351 | 14h45 grande verte (corps 10) | RSI 47 ; retour vers la VWAP | double creux 8 340,5 / 8 341,5 sur le pivot, reprise du haut de la zone | balayage des stops sous 8 342 puis reprise : rebond après balayage | **+12** | +12 | — | bloqué (séance baissière) |
+| 15h51-16h06 | — | | 4 rejets | 8 386,5-8 396 | 15h45 grande verte | RSI 67 | rejets pendant la hausse | — | bloqués (annonce de 16h00) | | | |
+| 16h36 | — | rebond | | 8 386,5-8 396 | 16h15 (2,0×) | RSI 69 | cible 8 400 à 1,5 point | — | ignoré | bloqué (zone de stops) | | bloqué (cible plusieurs mois) |
+| 17h49 → | ACHAT | | 8 385 | 8 386,5-8 396 (8 377,5-8 387) | 17h30 fixing 5,9×, mèche basse 9,5 | 15,6 au-dessus de la VWAP 8 370,9 ; RSI 57 | rejet par le bas de l'ancienne résistance après la chute du fixing ; cible 8 376 | rebond du fixing sans volume (22 à 40 lots) sous la zone cassée | ouvert (+7,5) | ouvert | ouvert | bloqué (séance haussière) |
+
+**Journée à 18h09** : présentée 8 trades, 7 clos **+19 net**, 1 ouvert (+7,5) ; zonestops +29 clos ; lente +43 clos ;
+creux15 et principeA (piste) +13. Mouvement non pris : 8 365 → 8 413 (+48) après la sortie au 1er bord à 15h34 ; les puts
+de 15h51-16h06 bloqués par l'annonce auraient perdu.
+
+Lecture des versions sur cette séance (constat, sans verdict) : principeA et creux15 ont lu une « séance baissière » à
+13h57-14h57 (creux 15m 8 353,5 cassé, sous la VWAP) alors que la séance était un range ; ils ont bloqué le rebond gagnant de
+14h57 et gardé le put perdant de 14h48, puis bloqué le put de 17h49 (« séance haussière »). zonestops a écarté le put perdant
+de 14h48 (entrée dans la zone de stops 8 342-8 343).
