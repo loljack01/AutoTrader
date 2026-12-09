@@ -419,3 +419,23 @@ balayage ; elle perd quand elle entre avant le balayage (stop sur la liquidité)
 ne prend pas les impulsions de 15h30 et du fixing. La règle qui ressort de façon répétée est zonestops ; sa promotion se joue
 ce soir. Ajouter des versions (cinq levées de la règle 29 en décembre, une trentaine de versions suivies) augmente le risque de
 retenir une version chanceuse : il vaut mieux attendre les contrôles à 30 trades que d'en créer d'autres.
+
+## 20h15 (après la Fed)
+
+Un appel TradingView, double contrôle CONCORDE (VWAP 8 371,6). ≈ cash = FCE1 − 9.
+
+- 18h19-19h59 : remontée sans volume (0,1 à 0,7×) jusqu'à 8 393,5 (18h3x), dans l'ancienne résistance 8 386,5-8 396 ;
+  stationnement 8 381-8 391 jusqu'à 19h59 (8 388,5).
+- **20h00 : 8 388 → 8 370 dans la minute (101 lots)**, puis 8 365 (20h01), rebond à 8 377 (20h03), et 8 350,5 à 20h15 : **−38
+  en 15 minutes**, bougie 15m de 20h00 grande rouge (corps 35) sur 494 lots seulement (0,6×). La baisse commence à la minute de
+  l'annonce. Décision : hausse de 0,25 point à 4,00-4,25 % à l'unanimité, médiane des projections à 4,6 % fin 2027 (deux
+  hausses de plus) — titre seulement (gsmglobalnews, blog CNBC), contenu non lu ; heure concordante, cause non vérifiée au-delà.
+- Carte : 8 386,5-8 396 a servi de plafond (rejet à 19h00, R1) ; 8 365-8 376 cassée vers le bas à 20h00-20h05 ; plus bas
+  8 350,5 sur le haut du pivot 8 343-8 351 (≈ cash 8 341,5).
+
+| Heure | Trade | Présentée | zonestops | lente | principeA | suiveuse |
+|---|---|---|---|---|---|---|
+| 17h49 → 18h09 | PUT 8 385 → 8 376 | +8 | +8 | +8 | bloqué | −1 (sortie à l'entrée à 18h42) |
+| 19h16 → 20h00 | PUT 8 383,5 (cassure vers le bas de 8 386,5-8 396, stop 8 398) → 8 376 | **+6,5** | +6,5 | +6,5 | +6,5 | ouvert +27 à 8 355,5 |
+| 20h06 | PUT, cassure de 8 365-8 376 vers le bas | bloqué (annonce, règle 35) | bloqué | bloqué | bloqué | (en position) |
+| **Journée** | | **9 trades, +33,5** | **8, +43,5** | **8, +57,5** | **6, +19,5** | **7, +63 (dont +27 ouvert)** |
