@@ -207,6 +207,10 @@ d'entrée à 1 point de l'extrême du jour, pas d'entrée contre la séance : VW
 à partir du 10/12 (les séances du 01 au 09/12 sont montrées à part avec `--pistes`). Les six versions jugées et leurs
 critères ne changent pas.
 
+**Règle 76 (09/12/2026 au soir, limite levée)** : version d'information `minute_r1_r4_suiveuse` (au 1er bord, stop au prix
+d'entrée et plus de cible, puis stop suiveur sous le plus bas de la dernière bougie 15m − 2 points), comptée à partir du 10/12
+(les séances du 01 au 09/12 sont montrées à part avec `--pistes`). Les six versions jugées et leurs critères ne changent pas.
+
 ## Contrôles à 30 trades atteints le 07/12/2026 (rejeu fait le 08/12 au matin, critères fixés le 29/11)
 
 Méthode identique au contrôle de la version minute du 04/12 : total net des 30 premiers trades clos de la version, contre

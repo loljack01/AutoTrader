@@ -177,6 +177,15 @@ PISTES74 = (("creux15", "pas de call apres un creux 15m casse en cloture, pas de
 # casse en cloture dans les 3 dernieres heures sans etre repris (creux15_state) ; symetrique pour les puts. Parametres fixes
 # le 09/12.
 CAND7_START, A_EXT = "2026-12-10", 1.0
+# Regle 76 (decision du 09/12/2026 vers 18h30, limite de la regle 29 levee : « Leve la limite pour tester la sortie
+# suiveuse », choix « Creux 15m ») : version d'information suiveuse, ajoutee a minute + R1 + R4, sans verdict, comptee a
+# partir de la seance du 10/12/2026 (--pistes montre les seances d'avant a part). Entree, stop initial et 1er bord
+# inchanges ; quand le 1er bord est touche (sans que le stop le soit dans la meme minute), le stop passe au prix d'entree et
+# la cible est supprimee ; ensuite, a chaque cloture 15m, le stop monte sous le plus bas de la derniere bougie 15m close
+# moins SUIV_MARGE points (call) ou descend au-dessus de son plus haut plus SUIV_MARGE (put), sans jamais reculer ; sortie
+# au stop ou a 22h00. Parametres fixes le 09/12.
+CAND8_START, SUIV_MARGE = "2026-12-10", 2.0
+PISTES76 = (("suiveuse", "au 1er bord stop a l'entree puis stop suiveur sous le plus bas de la derniere bougie 15m - 2 pts, sans cible, regle 76"),)
 PISTES75 = (("principeA", "cible du jour obligatoire, pas d'entree a 1 pt de l'extreme, pas contre la seance (VWAP + creux 15m casse), regle 75"),)
 
 
@@ -401,13 +410,20 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     phase2, hit_t = True, False
                     if verbose:
                         print(f"  {tag}{ts:%H:%M}  1er bord {tgt:g} touche : stop au point d'entree {entry:g}, cible {t2:g}")
+            if cand == "suiveuse" and hit_t and not hit_s and not phase2:
+                # regle 76 : 1er bord touche -> stop au prix d'entree, plus de cible ; le stop suit ensuite les bougies 15m
+                pos = (side, entry, entry, None, t_in)
+                phase2, hit_t = True, False
+                if verbose:
+                    print(f"  {tag}{ts:%H:%M}  1er bord {tgt:g} touche : stop au point d'entree {entry:g}, sortie suiveuse")
             if hit_s or hit_t:
                 px = stop if hit_s else tgt
                 pts = (px - entry) if side == "call" else (entry - px)
+                lab_s = "suiveur" if (cand == "suiveuse" and phase2 and hit_s) else ("stop" if hit_s else "cible")
                 trades.append(dict(entree=t_in, sortie=f"{ts:%H:%M}", sens=side, prix_entree=entry, stop=stop,
-                                   cible=tgt, prix_sortie=px, raison="stop" if hit_s else "cible", brut=pts))
+                                   cible=tgt, prix_sortie=px, raison=lab_s, brut=pts))
                 if verbose:
-                    print(f"  {tag}{ts:%H:%M}  VENTE {side.upper()} a {px:g} ({'stop' if hit_s else 'cible'}) : "
+                    print(f"  {tag}{ts:%H:%M}  VENTE {side.upper()} a {px:g} ({lab_s}) : "
                           f"{pts:+.2f} brut, {pts - COST:+.2f} net")
                 events.append(dict(t=f"{ts:%H:%M}", kind="sortie", side=side, px=px, why="stop" if hit_s else "cible",
                                    net=round(pts - COST, 2)))
@@ -451,6 +467,14 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             b = pd.DataFrame(bar)
             b15.append((b.Open.iloc[0], b.High.max(), b.Low.min(), b.Close.iloc[-1]))
             bar = []
+            if cand == "suiveuse" and phase2 and pos:
+                # regle 76 : a chaque cloture 15m, le stop suit le plus bas (plus haut) de la bougie 15m close, sans reculer
+                s_side, s_entry, s_stop, s_tgt, s_tin = pos
+                nst = max(s_stop, b15[-1][2] - SUIV_MARGE) if s_side == "call" else min(s_stop, b15[-1][1] + SUIV_MARGE)
+                if nst != s_stop:
+                    pos = (s_side, s_entry, nst, s_tgt, s_tin)
+                    if verbose:
+                        print(f"  {tag}{ts:%H:%M}  stop suiveur {s_stop:g} -> {nst:g}")
             if cand == "creux15":
                 cr15 = creux15_state(b15)
             if cand == "deuxieme":
@@ -962,12 +986,25 @@ def main():
             pistes75.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
         if day >= CAND7_START:
             info += pistes75
-    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74 et 75, sans verdict)")
+    pistes76 = []
+    if day >= CAND8_START or "--pistes" in args:
+        for cd_, lab_ in PISTES76:
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                            cand=cd_)
+            pistes76.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
+        if day >= CAND8_START:
+            info += pistes76
+    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75 et 76, sans verdict)")
     if day >= STOP71_START:
         print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if pistes76 and day < CAND8_START:
+        print(f"PISTES DE LA REGLE 76 DANS L'ECHANTILLON (seance anterieure au {CAND8_START} : non comptees, non enregistrees)")
+        for _, lab, t in pistes76:
+            tot = sum(x["brut"] for x in t)
+            print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes75 and day < CAND7_START:
         print(f"PISTES DE LA REGLE 75 DANS L'ECHANTILLON (seance anterieure au {CAND7_START} : non comptees, non enregistrees)")
         for _, lab, t in pistes75:

@@ -745,3 +745,18 @@
     −4 / +88 / +19,5 / −5,5 / +13 / +41 contre −4,5 / +75,5 / +34 / −39,5 / −13,5 / −2. Elle écarte aussi des gagnants
     (put de 15h24 le 03/12, call de 18h21 le 08/12) et en remplace certains trades par d'autres (puts perdants de 8h49
     et 8h58 le 01/12). Le résultat présenté reste minute + R1 + R4 ; aucune stratégie en argent réel (règle 70).
+
+76. **Version d'information « suiveuse » (décision de l'utilisateur, mercredi 09/12/2026 vers 18h30, « Lève la limite pour
+    tester la sortie suiveuse », choix « Creux 15m » ; limite de la règle 29 levée pour cette hypothèse, cinquième levée de
+    décembre, registre ligne 87).** Ajoutée à minute + R1 + R4, sans verdict (règle 55), jugée par la règle de promotion
+    (règle 71). Entrée, stop initial et 1er bord inchangés. Quand le 1er bord est touché (sans que le stop le soit dans la
+    même minute), le stop passe au prix d'entrée et la cible est supprimée ; ensuite, à chaque clôture 15m, le stop monte
+    sous le plus bas de la dernière bougie 15m close moins 2 points (call), ou descend au-dessus de son plus haut plus 2
+    points (put), sans jamais reculer ; sortie au stop ou à 22h00. Paramètres fixés le 09/12.
+    **Comptée à partir de la séance du 10/12** ; les séances du 01 au 09/12 sont montrées à part (`--pistes`). Dans
+    l'échantillon (01-09/12, le 09/12 jusqu'à 18h19 ; ne prouve rien) : suiveuse 44 trades, +18,5 net, contre 55 trades,
+    +77 pour minute + R1 + R4 ; par séance −33,5 / +48 / −14 / −41,5 / +14 / +1 / +44,5 contre −4,5 / +75,5 / +34 / −39,5 /
+    −13,5 / −2 / +27. Elle gagne sur les longs mouvements (02/12 +60,5 sur un seul call, 07/12, 08/12 au soir, 09/12) mais
+    rend souvent le gain du 1er bord (stop ramené à l'entrée, retour du prix : puts de 12h00 et 15h36 le 03/12 sortis à +1
+    au lieu de +14,5) et reste en position pendant d'autres signaux. Le résultat présenté reste minute + R1 + R4 ; aucune
+    stratégie en argent réel (règle 70).

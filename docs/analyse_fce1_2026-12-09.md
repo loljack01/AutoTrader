@@ -242,7 +242,7 @@ principeA est une piste (comptée à partir du 10/12) ; creux15 a les mêmes tra
 | | **Clos** | | | | | **7 trades, +19** | **6 trades, +29** | **6 trades, +43** | **5 trades, +13** |
 | | **Avec l'ouvert** | | | | | **+26,5** | **+36,5** | **+50,5** | **+13** |
 
-Calls : présentée 4 trades clos, +7,5 ; puts : 3 clos, +11,5, plus le put ouvert.
+Calls : présentée 3 trades clos, +13,5 ; puts : 4 clos, +5,5, plus le put ouvert (corrigé le 09/12 à 18h40, relevé par l'expert).
 
 **Signaux bloqués ou non pris (version présentée)**
 
@@ -253,8 +253,8 @@ Calls : présentée 4 trades clos, +7,5 ; puts : 3 clos, +11,5, plus le put ouve
 | 10h36-10h57 (4) | PUT, rejet | R1 | 10h36 : +12 dans la version minute (cible à 12h49) ; la présentée a pris le même mouvement à 11h02 (+9) |
 | 12h51 | CALL, rebond 8 343-8 351 | R1 | perdu (−6) : R1 a évité la perte |
 | 13h18 | CALL, rebond (plus bas 8 343) | R1 | gagné (+12,5 à 15h34) |
-| 13h45 | CALL, rebond | R1 | non évalué |
-| 15h51-16h06 (4) | PUT, rejet 8 386,5-8 396 | annonce de 16h00 (règle 35) | auraient perdu (hausse jusqu'à 8 413) |
+| 13h45 | CALL, rebond | R1 | probablement perdu (la méthode de base, stop 8 343, est arrêtée à 14h27) |
+| 15h51-16h06 (4) | PUT, rejet 8 386,5-8 396 | annonce de 16h00 (règle 35) | auraient probablement perdu (hausse jusqu'à 8 413 ; stops non affichés) |
 | 16h36 | CALL, rebond 8 386,5-8 396 | cible 8 400 à 1,5 point | 8 413 à 17h01 |
 | 15h35-17h01 | hausse 8 365 → 8 413 (+48) | sortie au 1er bord à 15h34, puis signaux bloqués ou cible trop proche | non pris |
 | 17h01-17h34 | baisse 8 413 → 8 376 (−37) | fixing (R4 17h15-17h45), aucun signal avant | non pris |
@@ -270,3 +270,100 @@ Un appel TradingView, double contrôle CONCORDE. Dernier 8 376,5 ; bougie 15m de
 8 365-8 376), clôture 8 376,5 ; 18h15 doji à 0,1× le volume. Le put de 17h49 (8 385) touche sa cible 8 376 à 18h09 : **+8 net**
 (présentée, zonestops et lente). Rebonds sur 8 365-8 376 à 18h12 et 18h15 bloqués par R1. Journée : présentée 8 trades clos,
 **+27 net** ; zonestops 7 trades, +37 ; lente 7 trades, +51 ; principeA (piste) 5 trades, +13. Aucun trade ouvert.
+
+
+## Journée complète du 09/12 (expert, 18h20)
+
+*Lecture après coup (règle 37), jamais un signal ni un ordre ; aucune stratégie en argent réel (règle 70) ; pas de LuxAlgo
+(règle 62) ; rien n'est calculé (règle 29). Données 1m jusqu'à 18h09, double contrôle CONCORDE. ≈ cash = FCE1 − 9.*
+
+### Phases
+
+| Heure | De → à | Points | Ce qui change |
+|---|---|---|---|
+| 8h00-9h02 | 8 350,5 → 8 368,5 → 8 340,5 | +18 / −28 | trou de la nuit comblé ; bas de 8 365-8 376 refusé ; stops sous 8 342 pris à l'enchère (2 054 lots en trois minutes) |
+| 9h02-12h00 | range 8 340,5-8 379 | 38,5 | couloir : 8 365-8 376 refusé cinq fois (fausse sortie à 8 379 à 10h08), pivot tenu, VWAP plate |
+| 12h00-14h47 | 8 364,5 → 8 341,5 | −23 | dérive sans vendeurs (24 lots/min) : triangle descendant posé sur le pivot ; à 14h47, seule clôture 1m de la journée sous 8 343, stops sous 8 342 pris de 0,5 point |
+| 14h47-15h29 | 8 341,5 → 8 360,5 | +19 | **double creux 8 340,5 / 8 341,5**, le 2e sur 53 lots : vendeurs épuisés ; grande verte 15m de 14h45 |
+| 15h30-17h01 | 8 355,5 → 8 413 | +57,5 | ouverture américaine : 8 365-8 376 traversée en six minutes (15h39-15h44) « dans le vide » (trous 5m et 15m sur toute la zone), 46 minutes d'acceptation dans 8 386,5-8 396 avec creux montants (l'annonce de 16h00 ne fait que 7,5 points), cassure en clôture à 16h35 (stops au-dessus de 8 397-8 399 pris), puis extension sans zone du jour au-dessus ; RSI 15m 75 ; cause non vérifiée |
+| 17h01-17h34 | 8 413 → 8 376 | −37 | fixing (ci-dessous) |
+| 17h34-18h09 | 8 376 → 8 387,5 → 8 376,5 | ±11 | rebond sans volume sous 8 386,5-8 396, retour sur le haut de 8 365-8 376 |
+
+**Fixing (règle 66)** : sommet plat 8 412-8 413 touché trois fois (16h55, 17h01, 17h02), sommets descendants, plancher 8 401
+cédé à 17h26 ; bougie 15m opposée à fort volume à 17h15 (grande rouge, 2,9×) puis 4 123 lots (5,9×) ; arrêt à 8 376 sur le
+haut de 8 365-8 376 (1 212 lots, mèche basse 9,5). Trois séances de suite, le fixing a retourné l'après-midi (07/12 −47 puis
++44 ; 08/12 −45 puis +21,5 ; 09/12 +48 puis −37), chaque fois loin de la VWAP. Cause non vérifiée ; trois séances ne font
+pas une régularité.
+
+### La carte fixée le 08/12
+
+| Zone | Rôle tenu | État à 18h09 |
+|---|---|---|
+| 8 386,5-8 396 | aucun rôle stable : acceptée 46 min, cassée en clôture à 16h35, retraversée au fixing, butée dessous à 17h46 et 17h54 | résistance provisoire |
+| 8 365-8 376 | plafond 7h30 (aucune clôture 15m au-dessus de 8 370,5 avant 15h30) ; cassée en six minutes ; tenue par le dessus à 17h34 | **inversée** (support), en test |
+| 8 343-8 351 | support toute la journée ; percé en mèche à 9h02 et 14h47, repris dans la minute | tenu |
+| 8 331-8 338,5 ; 8 314,5-8 320 | non touchées | intactes |
+
+Couloir jusqu'à 15h30, puis escalier montant ; au-dessus de 8 396, plus aucune zone du jour. La même zone de stops (au-dessus
+de 8 377) prise deux fois : sans suite à 10h08, avec suite à 15h43.
+
+### Les trades de la présentée (8 clos, +27 net ; calls 4, +13,5 ; puts 4, +13,5)
+
+- **9h09 (−6)** : vente au premier contact pendant un V encore fort ; stop posé exactement sur le plus haut du matin, que le
+  prix est allé chercher avant de baisser (baisse prise par le put de 9h20).
+- **13h57 (−6)** : rebond parti du milieu du pivot, stop à l'intérieur de la zone au-dessus des creux 8 343 et 8 345 ;
+  sommets 15m descendants, double sommet 8 355, 7 points sous la VWAP, étoile filante, volume 0,5×.
+- **14h48 (−10)** : vente sur la seule clôture 1m sous 8 343 après trois heures de dérive sans volume, 1,5 point au-dessus du
+  plus bas du jour, dans la zone de stops qui venait d'être vidée, double creux déjà formé, cible 3,5 pour un stop de 9 ; même
+  famille que les puts perdants du 07/12 à 8h15 et 14h53.
+- Gagnants lisibles : 9h04 (rebond après balayage), 9h20 (rejet après prise du sommet), 11h02 (compression cédée), 14h57
+  (double creux, 2e creux sans volume ; la cible n'est atteinte qu'avec l'ouverture américaine), 17h49 (rebond du fixing sans
+  volume sous deux trous baissiers, cible touchée, +8).
+
+### Mouvements non pris
+
+| Mouvement | Pourquoi | Lecture |
+|---|---|---|
+| 15h30-17h01 (+57,5 ; +48 depuis la sortie à 8 365) | sortie au 1er bord ; cassure dans l'exclusion 15h30-15h45 ; puts bloqués par l'annonce de 16h00 ; call de 16h36 ignoré (cible 8 400 à 1,5 point) | sortie2 a gardé le call de 14h57 jusqu'à 8 376 (+23 au lieu de +12) ; au-dessus de 8 396, plus de zone du jour |
+| 17h01-17h34 (−37) | prix au-dessus de toute la carte, puis R4 et règle 35 | motif de la règle 66 lisible dès 17h15 ; la fin du mouvement est prise par le put de 17h49 |
+| R1 sur la journée | version minute +46 contre +26,5 pour minute + R1 | R1 a coûté 19,5 points (surtout les puts du matin) ; le 07/12, il en avait évité 21,5 |
+
+### Versions (classement, sans verdict)
+
+zonestops +29 clos (écarte le put de 14h48, comme balayee et extreme) ; lente +43 (cassures lentes de 8h26, 10h25, 13h49 ; son
+stop de 13h49 n'a tenu que de 0,5 point ; le 08/12 elle était parmi les pires) ; creux15 / principeA +13 (écartent le perdant
+de 13h57 mais aussi les gagnants de 14h57 et 17h49, gardent le perdant de 14h48).
+
+Pourquoi principeA/creux15 se trompent : le repère « séance baissière » de 13h57-14h57 est le creux 15m mineur 8 353,5 (11h35),
+13 points au-dessus du vrai bas, cassé en clôture à 12h45 dans un range à VWAP plate ; l'état ne disparaît qu'à la clôture de
+14h45, trois minutes après le call bloqué. La « séance haussière » de 17h49 repose sur le sommet 8 364,5 de 12h00, cassé à
+15h30, en ignorant le sommet 8 413 et le fixing à −37. La définition repose sur un seul repère, un seul côté de la VWAP et
+garde son état trois heures : utile en tendance nette, trompée dans un range et après un retournement. Amélioration possible
+(en mots, ce serait un nouveau test) : n'exiger l'orientation que si le repère cassé est un extrême ou un bord du range, ou si
+la VWAP a une pente nette, et annuler l'état après une bougie 15m opposée à fort volume.
+
+### Comparaison
+
+| | 07/12 (range) | 08/12 (tendance baissière) | 09/12 (range, puis cassure et fixing) |
+|---|---|---|---|
+| 9h00 | double creux, puis +52,5 | −31, puis +32,5 | −22,5, puis +29,5 |
+| Carte | zones tenues | escalier descendant | couloir, puis escalier montant |
+| Ouverture américaine | +34 | −31,5 | +48 |
+| Fixing | creux plat, +44 | creux plat, +21,5 | sommet plat, −37 |
+| Présentée | −14 | −2 (journée) | +27 |
+| Gagne | d'une zone à la suivante | nouveaux tests d'une zone cassée | d'un bord à l'autre, après balayage |
+| Perd | vendre un creux défendu, acheter un sommet refusé | acheter contre la séance | stop sur un plus haut, rebond au milieu, vente après balayage |
+
+Les filtres « sens de la séance » aident en tendance et coûtent dans un range ; zonestops a fait mieux que la présentée les
+trois jours (+24,5, +3,5, +10), sans verdict (règle 71).
+
+### À surveiller (≈ cash = FCE1 − 9)
+
+8 412-8 413 (sommet plat du fixing) ; 8 401-8 403,5 (plancher cassé, trou baissier) ; 8 386,5-8 396 et trous 8 387,5-8 403,5 ;
+8 376-8 379 (creux du fixing) ; 8 365-8 376 et VWAP 8 371 (support en test) ; 8 360,5-8 365 (trou haussier ouvert) ;
+8 343-8 351 et 8 340,5-8 341,5 (pivot, double creux) ; 8 331-8 338,5 et 8 314,5-8 320. Fed à 20h00 sur un FCE1 peu échangé
+(soirs précédents +45 et +34,5) ; le 10/12, risque d'écart à 8h00 et à 9h00 (première réaction du cash à la Fed).
+
+**Constat** : la carte d'hier a servi de couloir jusqu'à 15h30 puis d'escalier montant ; la présentée a gagné sur les
+allers-retours d'un bord à l'autre et perdu sur trois entrées mal placées, tandis que les deux grands mouvements de l'après-midi
+(+57,5 et −37) sont restés hors de la méthode ; une seule séance ne justifie aucune règle sans test.
