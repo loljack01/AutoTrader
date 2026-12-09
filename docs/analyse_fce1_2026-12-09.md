@@ -263,3 +263,10 @@ Calls : présentée 4 trades clos, +7,5 ; puts : 3 clos, +11,5, plus le put ouve
 présentée gagne sur les allers-retours entre le pivot et la résistance et perd sur trois trades : un stop posé sur un plus haut
 (9h09), un rebond sans acheteurs (13h57), une vente juste après un balayage (14h48). Les grands mouvements de l'après-midi ne
 sont pas pris. Correction de la section de 18h08 : zonestops et lente ont 6 trades clos (et non 7), plus le put ouvert.
+
+## 18h19 (suivi)
+
+Un appel TradingView, double contrôle CONCORDE. Dernier 8 376,5 ; bougie 15m de 18h00 : plus bas 8 373 (dans le haut de
+8 365-8 376), clôture 8 376,5 ; 18h15 doji à 0,1× le volume. Le put de 17h49 (8 385) touche sa cible 8 376 à 18h09 : **+8 net**
+(présentée, zonestops et lente). Rebonds sur 8 365-8 376 à 18h12 et 18h15 bloqués par R1. Journée : présentée 8 trades clos,
+**+27 net** ; zonestops 7 trades, +37 ; lente 7 trades, +51 ; principeA (piste) 5 trades, +13. Aucun trade ouvert.
