@@ -168,6 +168,16 @@ PISTES73 = (("extreme", "pas de rebond ni de rejet a 2 points de l'extreme du jo
 # 15m. Une meche seule ne compte pas. S'applique a toutes les entrees (rebond, rejet, cassure). Parametres fixes le 08/12.
 CAND6_START, CR15_BARS = "2026-12-09", 12
 PISTES74 = (("creux15", "pas de call apres un creux 15m casse en cloture, pas de put apres un sommet 15m casse, 3 h, regle 74"),)
+# Regle 75 (decision du 09/12/2026, limite de la regle 29 levee : « Leve la limite pour tester le principe A ») : version
+# d'information principeA, ajoutee a minute + R1 + R4, sans verdict, comptee a partir de la seance du 10/12/2026 (idee tiree
+# des seances du 01 au 08/12 et de la lecture de l'expert du 09/12 : --pistes la montre a part). Trois interdictions,
+# entree, stop et cible inchanges : (1) pas de trade si la premiere cible n'est qu'un niveau « plusieurs mois » (aucune zone
+# du jour devant) ; (2) pas d'achat a A_EXT point ou moins du plus haut du jour, pas de vente a A_EXT point ou moins du plus
+# bas ; (3) sens de la seance : pas de call si la derniere cloture 15m est sous la VWAP ET qu'un creux 15m confirme a ete
+# casse en cloture dans les 3 dernieres heures sans etre repris (creux15_state) ; symetrique pour les puts. Parametres fixes
+# le 09/12.
+CAND7_START, A_EXT = "2026-12-10", 1.0
+PISTES75 = (("principeA", "cible du jour obligatoire, pas d'entree a 1 pt de l'extreme, pas contre la seance (VWAP + creux 15m casse), regle 75"),)
 
 
 def creux15_state(b15):
@@ -751,6 +761,26 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         src = "jour"
         if tgt is None:
             tgt, src = target(side, c, zmulti), "plusieurs mois"
+        if cand == "principeA":
+            why_ = None
+            if src != "jour" or tgt is None:
+                why_ = "cible sur un niveau plusieurs mois (aucune zone du jour devant)"
+            elif side == "call" and max(day_highs) - c <= A_EXT:
+                why_ = f"achat a {max(day_highs) - c:g} pt du plus haut du jour"
+            elif side == "put" and c - min(day_lows) <= A_EXT:
+                why_ = f"vente a {c - min(day_lows):g} pt du plus bas du jour"
+            elif b15:
+                vw_a, last15 = (pv / vv if vv else c), b15[-1][3]
+                st_ = creux15_state(b15)
+                if side == "call" and last15 < vw_a and st_["call"]:
+                    why_ = f"seance baissiere : cloture 15m {last15:g} sous la VWAP {vw_a:.1f} et {st_['call']}"
+                if side == "put" and last15 > vw_a and st_["put"]:
+                    why_ = f"seance haussiere : cloture 15m {last15:g} au-dessus de la VWAP {vw_a:.1f} et {st_['put']}"
+            if why_:
+                if verbose:
+                    print(f"  {tag}{close_hm}  ({why}) {side} BLOQUE : {why_}")
+                events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; bloque : {why_}"))
+                continue
         # regle 72 (versions d'information) : zone de stops de la veille deja balayee ; stop colle au reglement
         if cand == "balayee" and sdir:
             prev_lo, prev_hi = min(day_lows[:-1], default=c), max(day_highs[:-1], default=c)
@@ -924,12 +954,25 @@ def main():
             pistes74.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
         if day >= CAND6_START:
             info += pistes74
-    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73 et 74, sans verdict)")
+    pistes75 = []
+    if day >= CAND7_START or "--pistes" in args:
+        for cd_, lab_ in PISTES75:
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                            cand=cd_)
+            pistes75.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
+        if day >= CAND7_START:
+            info += pistes75
+    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74 et 75, sans verdict)")
     if day >= STOP71_START:
         print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if pistes75 and day < CAND7_START:
+        print(f"PISTES DE LA REGLE 75 DANS L'ECHANTILLON (seance anterieure au {CAND7_START} : non comptees, non enregistrees)")
+        for _, lab, t in pistes75:
+            tot = sum(x["brut"] for x in t)
+            print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes74 and day < CAND6_START:
         print(f"PISTES DE LA REGLE 74 DANS L'ECHANTILLON (seance anterieure au {CAND6_START} : non comptees, non enregistrees)")
         for _, lab, t in pistes74:

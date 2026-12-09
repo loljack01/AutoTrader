@@ -727,3 +727,21 @@
     les calls de 12h55 et 16h01, pas ceux de 8h47 et 10h17, aucun creux 15m n'étant encore cassé), 04/12 −33 contre −39,5,
     mais 03/12 +19,5 contre +34 (écarte un put gagnant) et 07/12 −22,5 contre −13,5 (écarte un call gagnant). Le résultat
     présenté reste minute + R1 + R4 ; aucune stratégie en argent réel (règle 70).
+
+75. **Version d'information « principeA » (décision de l'utilisateur, mercredi 09/12/2026 vers 9h, « Lève la limite pour
+    tester le principe A » ; limite de la règle 29 levée pour cette hypothèse, quatrième levée de décembre, registre
+    ligne 86).** Principe A de l'expert (`docs/analyse_fce1_2026-12-08.md`, « Pertes et gagnants manqués ») et solution de
+    l'audit (`docs/audit_perdants_2026-12-08.md`). Ajoutée à minute + R1 + R4, sans verdict (règle 55), jugée par la règle
+    de promotion (règle 71). Entrée, stop et cible inchangés ; trois interdictions fixées le 09/12 :
+    - **cible du jour obligatoire** : pas de trade si la première cible n'est qu'un niveau « plusieurs mois » ;
+    - **pas d'entrée à l'extrême** : pas d'achat à 1 point ou moins du plus haut du jour, pas de vente à 1 point ou moins
+      du plus bas du jour (extrêmes de la séance depuis 8h00, minute du signal comprise) ;
+    - **pas contre la séance** : pas de call si la dernière clôture 15m est sous la VWAP **et** qu'un creux 15m confirmé a
+      été cassé en clôture dans les 3 dernières heures sans être repris (définition de creux15, règle 74) ; symétrique
+      pour les puts (clôture 15m au-dessus de la VWAP et sommet 15m cassé non repris).
+    **Comptée à partir de la séance du 10/12** (décision prise pendant la séance du 09/12, déjà commencée) ; les séances
+    du 01 au 09/12 sont montrées à part (`--pistes`, non enregistrées). Dans l'échantillon (01-08/12, idée tirée de ces
+    séances, ne prouve rien) : principeA 35 trades, +152 net, contre 47 trades, +50 pour minute + R1 + R4 ; par séance
+    −4 / +88 / +19,5 / −5,5 / +13 / +41 contre −4,5 / +75,5 / +34 / −39,5 / −13,5 / −2. Elle écarte aussi des gagnants
+    (put de 15h24 le 03/12, call de 18h21 le 08/12) et en remplace certains trades par d'autres (puts perdants de 8h49
+    et 8h58 le 01/12). Le résultat présenté reste minute + R1 + R4 ; aucune stratégie en argent réel (règle 70).

@@ -202,6 +202,11 @@ part avec `--pistes`). Les six versions jugées et leurs critères ne changent p
 15m cassé en clôture dans les 3 dernières heures et non repris, symétrique pour les puts), comptée à partir du 09/12 (les
 séances du 01 au 08/12 sont montrées à part avec `--pistes`). Les six versions jugées et leurs critères ne changent pas.
 
+**Règle 75 (09/12/2026, limite levée)** : version d'information `minute_r1_r4_principeA` (cible du jour obligatoire, pas
+d'entrée à 1 point de l'extrême du jour, pas d'entrée contre la séance : VWAP et creux/sommet 15m cassé non repris), comptée
+à partir du 10/12 (les séances du 01 au 09/12 sont montrées à part avec `--pistes`). Les six versions jugées et leurs
+critères ne changent pas.
+
 ## Contrôles à 30 trades atteints le 07/12/2026 (rejeu fait le 08/12 au matin, critères fixés le 29/11)
 
 Méthode identique au contrôle de la version minute du 04/12 : total net des 30 premiers trades clos de la version, contre
