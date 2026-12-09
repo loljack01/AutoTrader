@@ -367,3 +367,55 @@ trois jours (+24,5, +3,5, +10), sans verdict (règle 71).
 **Constat** : la carte d'hier a servi de couloir jusqu'à 15h30 puis d'escalier montant ; la présentée a gagné sur les
 allers-retours d'un bord à l'autre et perdu sur trois entrées mal placées, tandis que les deux grands mouvements de l'après-midi
 (+57,5 et −37) sont restés hors de la méthode ; une seule séance ne justifie aucune règle sans test.
+
+## Tableau critique de la séance : causes, conséquences, règles (demande de 18h45)
+
+*Rejeu causal jusqu'à 18h19, 1 point de frais ; « ouvert » valorisé à 8 376,5. Présentée = minute + R1 + R4 (fait foi) ;
+principeA et suiveuse sont des pistes (comptées à partir du 10/12). Lecture après coup, jamais un signal.*
+
+| Heure | Trade | Cause (ce que montrait le graphique) | Conséquence | Règle en jeu | Présentée | zonestops | lente | principeA | suiveuse |
+|---|---|---|---|---|---|---|---|---|---|
+| 8h26 | PUT 8 362 | cassure lente du bas de la résistance, montée sans volume | cible à l'enchère de 9h00 | détection des cassures (3 pts en 1 min) : non vue | — | — | +10 | — | — |
+| 9h04 | CALL 8 356,5 | stops sous 8 342 pris à l'enchère puis reprise en 1 min | +8,5 en 3 min | rebond après balayage, étiqueté « cassure » | +7,5 | +7,5 | +7,5 | +7,5 | −1 (rend le gain) |
+| 9h09 | PUT 8 363,5 | 1er contact, V encore fort | stop pris sur le plus haut du matin, puis baisse sans lui | stop 2 pts derrière l'extrême, posé sur la liquidité | −6 | −6 | −6 | −6 | — |
+| 9h20 | PUT 8 364,5 | sommet balayé, volume qui sèche | cible sans recul | rejet après balayage | +12,5 | +12,5 | +12,5 | +12,5 | — (déjà en position) |
+| 10h25 | PUT 8 362 | retour sous la zone après la fausse sortie | cible à 12h49 | cassure lente | — | — | +10 | — | — |
+| 11h02 | PUT 8 361 | compression cédée sous des sommets descendants | cible en 1h47 | cassure vers le bas | +9 | +9 | — | +9 | +5,5 (rend 3,5) |
+| 13h49 | CALL 8 355 | reprise lente du pivot | cible à 15h34, stop tenu à 0,5 pt | cassure lente | — | — | +9 | — | — |
+| 13h57 | CALL 8 351,5 | rebond du milieu du pivot, sous la VWAP, sans volume | stop | rebond sans bord ni acheteurs | −6 | −6 | — | bloqué | −6 |
+| 14h48 | PUT 8 342 | vente sur la seule clôture sous 8 343, dans la zone de stops vidée, double creux formé | stop en 5 min | entrée après balayage, cible 3,5 pour un stop de 9 | −10 | bloqué | — | −10 | −10 |
+| 14h57 | CALL 8 352 | double creux, 2e creux sans volume | cible 8 365 à 15h34 ; puis +48 sans nous | rebond après balayage ; sortie au 1er bord | +12 | +12 | — | bloqué | **+48,5** (sortie 17h17) |
+| 17h49 | PUT 8 385 | rebond du fixing sans volume sous la zone cassée | cible 8 376 à 18h09 | rejet par le bas | +8 | +8 | +8 | bloqué | ouvert +7,5 |
+| | **Journée** | | | | **8 trades, +27** | **7, +37** | **7, +51** | **5, +13** | **6, +44,5** |
+
+**Mouvements non pris**
+
+| Mouvement | Cause | Conséquence |
+|---|---|---|
+| 15h30-17h01, 8 355,5 → 8 413 (+57,5) | sortie au 1er bord (8 365), exclusion 15h30-15h45, annonce de 16h00, cible 8 400 à 1,5 pt à 16h36, aucune zone du jour au-dessus de 8 396 | seules suiveuse (+48,5) et sortie2 (+23) l'ont en partie |
+| 17h01-17h34 (−37) | prix au-dessus de la carte, puis R4 et règle 35 | fin prise par le put de 17h49 |
+| puts du matin 8h17-8h31, call de 13h18 | R1 | version minute +46 contre +26,5 : R1 a coûté 19,5 points aujourd'hui |
+
+**Ce qui fonctionne et ce qui ne fonctionne pas (critique, sans verdict officiel : règles 55 et 71)**
+
+| Règle | Aujourd'hui | Depuis le 01/12 | Jugement critique |
+|---|---|---|---|
+| Rebond / rejet **après** un balayage (9h04, 9h20, 14h57) | 3 gagnants, +32 | même motif gagnant le 08/12 | **fonctionne** : le meilleur setup des trois dernières séances, mais il est mal étiqueté et n'est pas une règle à part |
+| Entrer **dans** une zone de stops déjà vidée (14h48 ; 07/12 8h15) | −10 | famille de perdants récurrente | **ne fonctionne pas** ; zonestops l'écarte |
+| zonestops | +37 contre +27 | 27 trades, +122,5 contre +50 (au 08/12) ; mieux que la présentée trois jours de suite | **fonctionne le mieux** ; elle atteint son 30e trade aujourd'hui : contrôle de promotion (règle 71) à faire au rejeu du soir |
+| Sortie au 1er bord | coupe +48 | protège les gains dans les ranges (03/12 : +14,5 deux fois) | **mitigé** : bonne en range, coûteuse en tendance |
+| suiveuse (piste) | +44,5 | +18,5 contre +77 sur le 01-09/12 | **ne fonctionne pas en moyenne** : rend le gain du 1er bord dans les ranges |
+| sortie2 | +30,5 | 11 trades, +29 au 08/12 | prometteuse, peu de trades |
+| R1 | coûte 19,5 | minute +14 contre minute + R1 +37,5 (au 08/12) | **utile en cumul, mais bruitée** : rate les retournements du matin |
+| Règle 35 (15h30-15h45, annonces) | évite 4 puts probablement perdants, mais exclut la cassure de 15h39 | les plus grands mouvements tombent dans ces fenêtres | **mitigé** : protège, mais coupe les vraies impulsions |
+| R4 (fixing) | aucun signal bloqué | idem 07/12, 08/12 | **neutre** : le fixing retourne l'après-midi trois jours de suite, R4 évite d'y entrer à contre-sens |
+| Stop 2 pts derrière l'extrême | 9h09 stoppé sur la liquidité | stopzone (stop plus large) : +48,5 aujourd'hui, −46,5 en cumul | **défaut réel, pas de remède prouvé** |
+| Détection des cassures (3 pts en 1 min) | rate 8h26, 10h25, 13h49 ; étiquette mal 9h04 | lente +78,5 en cumul, mais −28,5 le 08/12 | **défaut de conception** ; lente est irrégulière |
+| principeA / creux15 | −14 contre la présentée | principeA +152 dans l'échantillon (01-08/12), mais trompé dans les ranges | **ne fonctionne pas dans un range** : repère unique (creux 15m mineur), état gardé trois heures |
+| Version présentée elle-même | +27 | 55 trades, +77 net, soit +1,4 par trade ; +6 sans le trade de +71 du 02/12 | **avantage non démontré** |
+
+**Constat critique** : la méthode gagne quand le prix fait des allers-retours entre deux zones et que l'entrée suit un
+balayage ; elle perd quand elle entre avant le balayage (stop sur la liquidité) ou juste après (dans la zone vidée), et elle
+ne prend pas les impulsions de 15h30 et du fixing. La règle qui ressort de façon répétée est zonestops ; sa promotion se joue
+ce soir. Ajouter des versions (cinq levées de la règle 29 en décembre, une trentaine de versions suivies) augmente le risque de
+retenir une version chanceuse : il vaut mieux attendre les contrôles à 30 trades que d'en créer d'autres.
