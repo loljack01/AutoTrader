@@ -532,3 +532,104 @@ minute + R1 + R4 reste celle qui fait foi. « — » = pas de trade, avec la rai
 
 Cumul depuis le 01/12 (`data/suivi_test16_filtres.csv`) : présentée 47 trades +50 ; zonestops 27 trades +122,5 ; lente 57
 trades +78,5. La règle de promotion (règle 71) se juge au 30e trade : zonestops en est à 27.
+
+## Pertes et gagnants manqués du 08/12 (expert, 09/12)
+
+*Lecture après coup (règle 37), jamais un signal ni un ordre ; aucune stratégie en argent réel (règle 70) ; pas de LuxAlgo
+(règle 62) ; rien n'est calculé (règle 29) : aucun total de règle nouvelle, seulement une lecture trade par trade. Chiffres
+vérifiés dans les barres 1m et le rejeu final. L'heure d'un trade est la minute qui suit la bougie du signal ; l'entrée est la
+clôture de cette bougie (8h47 = clôture de 8h46, 8 414). ≈ cash = FCE1 − 9.*
+
+### 1. Les pertes du tableau
+
+| Trade (versions) | Graphique à l'entrée | Au-dessus / au-dessous | Ensuite | Raison de la perte |
+|---|---|---|---|---|
+| 8h47 CALL 8 414 (présentée, lente ; −7,5) | avant le cash ; range 8 409,5-8 420,5, prix à 41 % ; 0,8 sous la VWAP ; 15m de 8h30 en avalement baissier ; sommets 8 420,5 → 8 419,5 → 8 418 ; 16 lots | cible 8 419,5 « plusieurs mois » refusée à 8h09 et 8h26 ; zone de stops 8 405-8 415 déjà vidée ; écart 8 397-8 410,5 ouvert sous le stop | plus haut 8 416,5 (+2,5) ; 8h59 −21 sur 451 lots, stop | achat au milieu d'un petit range qui s'effrite, vers un plafond déjà refusé, avec l'écart vide sous le stop |
+| 9h57 PUT 8 401,5 (les trois ; −5) | centre du range du cash ; borne à 0,7 de la VWAP, 5e passage ; 15m de 9h30 rouge (1,9×) | cible 8 396 touchée à 9h48 puis défendue (creux 8 394,5, 104 et 110 lots) ; stop 4, cible 5,5 | plus bas 8 400,5 ; stop à 9h59, puis 8 415 à 10h12 | vente au centre du range sur une borne collée à la VWAP, vers un support qui venait de tenir, 9 min après un gain sur la même borne |
+| 10h17 CALL 8 413,5 (présentée, lente ; −9,5) | triple sommet 8 413,5 / 8 414,5 / 8 415 ; 10,3 au-dessus de la VWAP ; 6e passage ; 73 lots sans dépasser 8 415 | cible 8 419,5 « plusieurs mois » refusée ; stop 8,5, cible 6 | jamais positif ; stop 10h20 ; avalement baissier 15m de 10h15 puis 8 374,5 | achat sous un plafond plat touché trois fois, sans volume de cassure, vers une cible déjà refusée |
+| 11h42 CALL 8 380,5 (lente ; −18,5) | cinq 15m rouges, trois trous baissiers ; creux 15m 8 394,5 cassé à 10h30 ; 19,3 sous la VWAP ; prix venu du haut de la zone (c'est un rebond) | sommets 8 383-8 385 puis cible 8 386,5 (pivot cassé) ; stop 17,5 pour 6 | palier 8 373-8 383 75 min ; grande rouge 13h00 ; stop 13h31 | retour au-dessus du bord lu comme une cassure, contre la structure, stop trois fois la cible |
+| 12h55 CALL 8 380 (présentée, zonestops ; −18) | même palier ; 8 rebonds bloqués par R1 ; EMA20/SMA50 15m collées ; 17,3 sous la VWAP ; volume 0,3-0,5× | deux sommets refusés (8 383, 8 382,5) sous la cible 8 386,5 ; stop 17 (rapport 0,38) | jamais positif ; ventes 12h59-13h02 (70-97 lots), 8 364,5 à 13h12, stop 13h31 | « cassure » au milieu d'un palier collé au bord, contre la tendance, sous deux sommets refusés |
+| 16h01 CALL 8 353 (les trois ; −13) | 15m de 15h30 avalement baissier (corps 21, 1,9×) puis doji-marteau ; un seul creux en V 8 343 ; sommets descendants ; 31,8 sous la VWAP | trou 5m 8 351,5-8 360,5 puis cible 8 365 (pivot cédé à 15h36) ; 8 343 à 1 point de la zone de stops 8 342 | plus haut 8 359,5 (+6,5), sommets plus bas ; stop 16h40 | achat d'un seul creux en V juste après la plus grosse bougie vendeuse de l'après-midi |
+| 17h00 PUT 8 322 (lente ; −17) | glissade 8 334 → 8 322 ; entrée au plus bas du jour, 59 sous la VWAP, RSI 15m 29 | aucune zone du jour dessous, cible 8 311 « plusieurs mois » ; stop 16, cible 11 | plus bas 8 314,5 (+7,5) ; fixing 1 397 lots à 17h34 ; 8 338,5 à 18h01, stop | vente tardive à l'extrême d'une extension, loin de la VWAP, avant le fixing |
+
+Cinq pertes sur sept ne sont jamais allées à plus de 2,5 points dans le bon sens. Quatre calls sont pris contre la séance
+(sous la VWAP et des sommets descendants, ou sous un triple sommet) ; trois trades visent un niveau « plusieurs mois ».
+Familles : 8h47 F1+F2 ; 9h57 F1+F3+F4 ; 10h17 F1 à F4 ; 11h42 et 12h55 F1+F4 ; 16h01 F4 ; 17h00 F1.
+
+### 2. Les trades gagnants non pris
+
+**a) Signaux bloqués dans la version présentée (ce que le marché a fait ensuite, sans résultat de règle)**
+
+| Heure | Signal | Blocage | Ensuite | Aurait |
+|---|---|---|---|---|
+| 9h02, 9h07 | call, rebond 8 386,5-8 396 (plus bas 8 381), entrée 8 398, stop 8 379, cible 8 402 | R1 | cible à 9h08, 8 413,5 à 9h12 | gagné (un seul mouvement) |
+| 9h13 | call, rebond 8 402-8 412, cible 8 419,5 | R1 | jamais au-dessus de 8 415 | perdu |
+| 9h50 | call, rebond 8 386,5-8 396, entrée 8 398, stop 8 393,5, cible 8 402 | R1 | creux 8 394,5, cible à 9h55, 8 415 à 10h12 | gagné |
+| 10h30, 10h34, 10h43 | calls, rebond 8 386,5-8 396 | R1 | plus haut 8 399, stops | perdus (3) |
+| 11h38 à 12h38 (8 signaux) | calls, rebond 8 365-8 376, cible 8 386,5 | R1 | plus haut 8 383, stops 13h00-13h01 | perdus (8) |
+| 15h06 | call, rebond 8 343-8 351 | R1 | stop 15h07 | perdu |
+| 15h11 | call, rebond 8 343-8 351, entrée 8 352, stop 8 345, cible 8 365 | R1 | cible 15h25, 8 374,5 à 15h34 | gagné |
+| 15h37 | put, rejet 8 365-8 376, entrée 8 364,5, stop 8 376,5, cible 8 351 | règle 35 (15h30-15h45) | cible 15h43, 8 343 à 15h51 | gagné |
+| 15h58 | call, rebond 8 343-8 351 | R1 | stop 16h40 | perdu |
+| 18h00 | put, rejet 8 331-8 336, cible 8 311 « plusieurs mois » | R1 | stop dans la minute | perdu |
+
+R1 a bloqué 19 signaux (18 calls et le put de 18h00) : 4 auraient atteint leur cible (9h02/9h07 pour un seul mouvement,
+9h50, 15h11), 15 leur stop. Le seul signal bloqué par la règle 35 (15h37) aurait gagné. R4 n'a bloqué aucun signal.
+
+**b) Mouvements d'au moins 10 points jamais détectés ou non pris**
+
+| Heure | De → à | Pourquoi |
+|---|---|---|
+| 8h26-8h39 | 8 419,5 → 8 409,5 | au-dessus de la carte, aucune zone pour un rejet |
+| 8h58-9h00 | 8 412 → 8 381 (−31) | deux minutes ; à la clôture de 8h59, cible à 0,5 point (ignorée) ; cause non vérifiée |
+| 9h00-9h12 | 8 381 → 8 413,5 | calls de 9h02/9h07 bloqués par R1 |
+| 9h52-10h12 | 8 394,5 → 8 415 | call de 9h50 bloqué par R1 ; put de 9h57 pris à contre-sens |
+| 10h12-10h23 | 8 415 → 8 400 | prix dans la zone, pas de rejet avant 10h23 ; call de 10h17 à contre-sens |
+| 10h28-11h05 | 8 396 → 8 379 | put de 10h24 sorti au 1er bord (sortie2 l'a gardé jusqu'à 8 386,5) |
+| 11h34-13h41 | 8 376 → 8 357 | put de 10h59 sorti au 1er bord ; chute de 12h58-13h12 pendant le call de 12h55 |
+| 15h07-15h34 | 8 347 → 8 374,5 | call de 15h11 bloqué par R1 (pris par lente à 15h12) |
+| 15h34-15h51 | 8 374,5 → 8 343 | put de 15h37 bloqué par la règle 35 (pris par attente à 15h46) ; ouverture américaine, contenu non vérifié |
+| 15h51-16h04 | 8 343 → 8 359,5 | clôture au-dessus de 8 351 seulement à 15h57, il restait 7 points |
+| 16h09-16h40 | 8 359,5 → 8 340,5 | présentée dans le call de 16h01 |
+| 16h54-17h06 | 8 336 → 8 314,5 | put de 16h50 sorti au 1er bord ; cassure lente non détectée |
+| 17h34-18h01 | 8 317 → 8 338,5 | aucune zone du jour sous le prix ; fenêtre R4 |
+| 19h04-21h31 | 8 343 → 8 365 | call de 18h21 sorti à 8 343 ; celui de 19h48 a pris 8 351,5 → 8 365 |
+
+### 3. Le bon stratagème, en mots (aucun chiffrage, règle 29)
+
+**Principe A : ne pas entrer contre la séance, ni sans zone du jour devant.** Pas de call si la dernière clôture 15m est sous
+la VWAP et qu'un creux 15m confirmé a été cassé en clôture dans les 3 dernières heures sans être repris (symétrique pour les
+puts) ; pas de trade si la première cible n'est qu'un niveau « plusieurs mois » ; pas d'entrée à 1 point ou moins de
+l'extrême du jour. Entrée, stop, cible inchangés. Évite 8h47, 10h17, 11h42, 12h55, 16h01, 17h00. Coûte le call gagnant de
+18h21 (creux 8 343 cassé à 16h45, non repris), le 15h12 de lente et le 15h11 ; 19h48 reste permis. Ne règle pas le 9h57
+(règle candidate 3 ou version deuxieme). Recoupe creux15 (règle 74), candidate 5, points 1 à 3 de l'audit ; la partie « cible
+plusieurs mois » n'est testée par aucune version.
+
+**Principe B : laisser courir dans le sens de la séance.** Si la séance est orientée (principe A) et le trade va dans son
+sens : au 1er bord, stop au prix d'entrée et cible au 2e bord ; sinon sortie au 1er bord. Prend la suite de 10h59 (2e bord
+8 365 à 13h12) et de 16h50 (2e bord 8 331 à 16h57). Coûte le gain de 13h36 (retour à l'entrée à 15h24). Recoupe sortie2
+(règle 73), limitée au sens de la séance.
+
+**Principe C : rebond après un balayage à très fort volume.** Une minute à au moins 5 fois le volume des 30 minutes
+précédentes perce le bas d'une zone du jour ou d'une zone de stops, puis une clôture revient au-dessus du haut de la zone dans
+les 3 minutes ; R1 levé pour ce seul motif ; stop 2 points sous le plus bas ; cible au 1er bord d'une zone du jour. Le 08/12,
+seul 9h00-9h01 répond (1 379 lots, 47 fois) : le call bloqué de 9h02 (rapport cible/stop 0,21). Un seul exemple. Recoupe
+balayage (règle 73, sans condition de volume) et la candidate 6 ; lever R1 serait un test à part entière.
+
+Restent non pris par A, B et C : 9h50 et 15h11 (R1), 15h37 (règle 35), le rebond du fixing et la fin de la glissade.
+
+### 4. Limites
+
+Une séance de tendance puis de reprise sans volume (le 07/12, les rebonds gagnaient) ; seuils choisis en voyant le résultat ;
+le principe C repose sur un exemple ; une vingtaine de versions déjà suivies (un principe écrit après la séance bat facilement
+la version présentée sur cette séance) ; minute de 8h51 manquante ; contrat continu (roulement le 18/12) ; aucune baisse n'a de
+cause vérifiée. Toute mesure de A, B ou C est un nouveau test (règle 29).
+
+**Constat** : les pertes viennent d'achats contre une séance déjà baissière ou vers un niveau « plusieurs mois » ; les gagnants
+manqués sont surtout la suite des puts au-delà du 1er bord, le rebond du balayage de 9h00 et le put bloqué de 15h37 ; lire le
+sens de la séance aurait évité les pertes de l'après-midi au prix de deux gagnants, mais une séance ne justifie aucune règle
+sans test.
+
+Corrections relevées par l'expert : le call de 12h55 (et le 11h42 de lente) arrive « du haut de la zone » : c'est un rebond lu
+comme une cassure (la version origine le reclasse, stop 8 373) ; le « −2 provisoire » du put lente de 17h00 dans la section de
+18h est dépassé (stop à 18h01, −17) ; sur la journée complète, creux15 aurait aussi écarté le call gagnant de 18h21.
