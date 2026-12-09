@@ -57,3 +57,100 @@ SMA50 (8 376), RSI 15m 46 ; volume en baisse depuis 11h (0,5×). Fed à 20h00 : 
 Bloqués par R1 : 9 puts de rejet sur 8 365-8 376 (8h17-8h31, 9h59, 10h36-10h57). principeA ne compte qu'à partir du 10/12.
 Principale 15m : call d'hier 19h00 (8 345, stop 8 324,1, cible 8 383) toujours ouvert. Écart continue : bougie 9h00-9h15
 close 8 366, dans la plage d'achat, sans toucher 8 318,5 (le script du soir fait foi).
+
+## Matinée du 09/12 (expert, 12h)
+
+*Lecture après coup (règle 37), jamais un signal ni un ordre ; aucune stratégie en argent réel (règle 70) ; pas de LuxAlgo
+(règle 62) ; rien n'est calculé (règle 29). Données 1m 8h00-12h02 complètes, double contrôle CONCORDE ; chiffres clés
+revérifiés dans les barres. ≈ cash = FCE1 − 9 (une mesure).*
+
+### Phases
+
+| Heure | De → à | Points | Ce qui change |
+|---|---|---|---|
+| 8h00-8h29 | 8 350,5 → 8 368,5 | +21 | trou de la nuit comblé à 8h08 ; montée dans le bas de la résistance, aucune clôture au-dessus de 8 366,5 |
+| 8h29-8h59 | 8 368,5 → 8 351,5 | −17 | sommets descendants, étoile filante 15m de 8h45, passage sous la VWAP |
+| 9h00-9h02 | 8 355 → 8 363 → 8 340,5 | +8 / −22,5 | enchère du cash (970, 612, 472 lots ; 15m 13,4×) ; 9h01-9h02 cassent le creux de 8h00, le bas du pivot et les stops sous 8 342, sans clôture 1m sous 8 343 |
+| 9h03-9h14 | 8 340,5 → 8 370 | +29,5 | 9h03 +12 en une minute, clôture au-dessus du pivot et de la VWAP ; sommet de 8h29 balayé |
+| 9h14-9h46 | 8 370 → 8 350,5 | −19,5 | grande rouge 15m ; double creux 8 350,5 (9h42, 9h46) sur le haut du pivot |
+| 9h46-10h08 | 8 350,5 → 8 379 | +28,5 | avalement haussier 15m de 9h45 ; huit minutes appuient sur 8 376, 10h08 à 8 379 (84 lots, une seule clôture au-dessus) : stops au-dessus de 8 377 pris sans suite |
+| 10h08-10h27 | 8 379 → 8 360,5 | −18,5 | retour dans la zone à 10h11 ; trous haussiers comblés |
+| 10h27-11h00 | 8 360,5-8 370,5 | 10 | compression sous des sommets descendants, plancher 8 362-8 363 |
+| 11h01-11h37 | 8 366 → 8 353,5 | −12,5 | plancher cédé à 11h01, clôtures 15m sous la VWAP |
+| 11h37-12h02 | 8 353,5 → 8 364,5 | +11 | creux et sommet plus hauts en minute, volume 0,5× |
+
+Range de 38,5 points centré sur une VWAP plate (traversée six fois en clôture 15m) ; EMA20 et SMA50 15m au-dessus de toutes
+les clôtures ; tous les trous de cotation du matin comblés (signature de range, comme le 07/12).
+
+**Trois jours de suite, mouvement fort à 9h00** : 07/12 double creux 8 336 / 8 335,5 sans stops pris puis environ +52,5 ;
+08/12 −31 en deux minutes, stops pris, +32,5 puis journée baissière ; 09/12 −22,5 jusqu'à 9h02, stops pris de 1,5 point,
++29,5 puis range. Point commun : creux ou stops pris à l'ouverture du cash puis rebond de 13 à 33 points en 15 minutes ; la
+suite diffère. Cause non vérifiée ; trois séances ne font pas une régularité.
+
+### La carte du 08/12 : un couloir
+
+| Zone | Contacts | Ce qui s'est passé |
+|---|---|---|
+| 8 386,5-8 396 | 0 | jamais atteinte (plus haut 8 379) |
+| 8 365-8 376 | 5 passages | plafond tenu ; aucune clôture 15m au-dessus de 8 370,5 ; stops pris à 10h02-10h08 sans suite ; le vrai plafond est 8 368,5-8 370,5 puis 8 376-8 379 |
+| 8 343-8 351 | 3 | support tenu ; percé en mèche à 9h02 (stops sous 8 342 pris), repris dès 9h03 ; double creux 8 350,5 |
+| 8 331-8 338,5 et 8 314,5-8 320 | 0 | non touchées |
+
+Le 08/12 la carte avait servi d'escalier descendant ; le 09/12, de couloir : chaque bord balayé une fois puis repris.
+
+### Les trades du rejeu
+
+| Trade | Lecture |
+|---|---|
+| 9h04 CALL 8 356,5 (+7,5) | rebond après balayage, pas une cassure (le prix venait du haut, est passé sous la zone puis l'a reprise) : vendeurs de 9h01-9h02 piégés sous le pivot ; même erreur d'étiquette que le 12h55 du 08/12 ; la version balayage le lit bien |
+| 9h09 PUT 8 363,5 (−6) | perdu à cause du stop, pas de la zone : vente contre un V encore fort (+26 en 6 min), stop de 5 points posé exactement sur le plus haut du matin (8 368,5), dépassé de 0,5 puis 1,5 point avant la baisse ; la version stopzone l'a gardé jusqu'à 8 351 |
+| 9h20 PUT 8 364,5 (+12,5) | rejet après balayage du sommet, stop au-delà des sommets balayés, volume en baisse |
+| 11h02 PUT 8 361 | ouvert (voir ci-dessous) |
+
+Signaux bloqués par R1 : les 4 puts de 8h17-8h31 auraient gagné (cible atteinte avec l'enchère de 9h00) ; celui de 9h59
+aurait perdu (R1 a évité la perte) ; les 4 de 10h36-10h57 seraient à l'équilibre. Mouvements d'au moins 10 points non pris :
+8h00-8h29 (+21), 9h46-10h08 (+28,5), 10h08-10h27 (−18,5).
+
+### Le put ouvert de 11h02 (lecture seulement)
+
+Entrée sur la cassure du plancher 8 362-8 363 sous des sommets descendants ; plus bas 8 353,5 à 11h35 (à 2,5 points de la
+cible 8 351), puis retour à 8 364,5 sur un volume très faible (0,5×). **En danger** si une clôture 15m passe au-dessus de
+8 366,5-8 368 et de l'EMA20 15m : son stop 8 378 est 1 point sous le plus haut du jour (8 379) et la zone de stops au-dessus
+de 8 377 a déjà été vidée, un simple nouveau test du plus haut le toucherait. **Aboutirait** avec un nouveau sommet plus bas
+sous 8 365-8 368, une clôture 15m sous la VWAP (8 360), puis le passage de 8 356 et 8 353,5 (la cible est 0,5 point au-dessus
+du double creux). L'ouverture américaine et l'annonce de 16h00 peuvent faire 30 points (−31,5 le 08/12 de 15h34 à 15h51).
+
+### À surveiller cet après-midi
+
+| FCE1 | ≈ cash | Lecture |
+|---|---|---|
+| 8 386,5-8 396 | 8 377,5-8 387 | résistance moyenne, pas touchée |
+| 8 376-8 379 | 8 367-8 370 | plus haut du jour, fausse sortie, stops déjà pris |
+| 8 365-8 370,5 | 8 356-8 361,5 | plafond réel du matin (EMA20 15m, VWAP du 08/12) |
+| 8 360 | 8 351 | VWAP du jour |
+| 8 353,5 / 8 350,5, pivot 8 343-8 351 | 8 341,5-8 344,5 / 8 334-8 342 | creux de 11h35, double creux, support tenu |
+| 8 340,5 | 8 331,5 | plus bas du jour (balayage de 9h02) |
+| 8 331-8 338,5 ; 8 314,5-8 320 | 8 322-8 329,5 ; 8 305,5-8 311 | supports forts |
+
+15h30 ouverture américaine (exclusion 15h30-15h45) ; 16h00 ventes de logements anciens (exclusion de 15 min) ; fixing
+17h30 (R4 ; marteau 15m puis +44 le 07/12 et +21,5 le 08/12) ; Fed 20h00 sur un FCE1 du soir peu échangé, réaction visible
+après 20h, le cash ne réagira que le 10/12 (risque d'écart à 8h00 et 9h00).
+
+### Principes A, B, C du 08/12 (en mots)
+
+- **A** : n'a rien filtré, ce qui est cohérent (séance non orientée : VWAP plate, creux 15m jamais cassé en clôture) ; ne
+  couvre pas la perte de 9h09, qui vient du stop. Ni confirmé ni contredit.
+- **B** : ne s'appliquait pas ; dans un range le 1er bord était la bonne sortie (sortie2, sans condition, a ramené le gain
+  de 9h04 à 0).
+- **C** : le motif réapparaît (9h02 perce le pivot et ses stops, 9h03 clôture au-dessus du haut de la zone) : deux exemples
+  (08/12, 09/12) plus un voisin (07/12). Limite : à 9h00 presque toute minute dépasse 5 fois le volume, C risque de n'être
+  qu'une règle de l'ouverture du cash. Seuils choisis après coup.
+
+**Constat** : la carte d'hier soir a tenu comme un couloir, chaque bord balayé une fois puis repris ; les gains du rejeu
+viennent des allers-retours entre les deux, la seule perte d'un stop posé sur le plus haut du matin ; une demi-séance ne
+justifie aucune règle sans test.
+
+Précisions : l'exclusion d'annonce à 8h00 du rejeu correspond à la balance commerciale allemande (forte importance, publiée à
+11,9 Md€ contre 16,4 attendus) ; la ligne « 22:00 fin de séance » du rejeu est un artefact des données arrêtées à 12h02 (le
+put de 11h02 est ouvert ; présentée : 3 trades clos, +14 net) ; l'équivalent cash « FCE1 − 6 » de la section de 18h20 du 08/12
+est remplacé par FCE1 − 9 (mesure de la clôture).
