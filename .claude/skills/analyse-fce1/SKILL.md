@@ -85,6 +85,12 @@ depuis le 1m (écart attendu : 0).
 | Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Résultat |
 |---|---|---|---|---|---|---|---|---|---|
 
+- **Colonnes zonestops et lente (demande de l'utilisateur du 09/12/2026)** : sous le tableau, donner aussi le tableau
+  des trades du rejeu (`--detail`) avec trois colonnes de résultat côte à côte : **Présentée** (minute + R1 + R4, fait
+  foi), **zonestops** et **lente** (versions d'information des règles 65 et 63) ; « — » avec la raison quand une
+  version ne prend pas le trade (zone de stops, déjà en position, cassure lente non vue) ; ligne Total pour chacune,
+  puis leur cumul depuis le 01/12 (`data/suivi_test16_filtres.csv`). Affichage seulement, sans verdict (règle 55) : la
+  version présentée reste le résultat.
   Ajouter les occasions ignorées ou non détectées avec la raison (cible trop proche, aucun niveau,
   heure exclue) et ce que le marché a fait ensuite.
 - Équivalent cash (règle 71) : écart FCE1 - cash mesuré **à la même minute** : le soir, barre FCE1 de 17h34 contre
