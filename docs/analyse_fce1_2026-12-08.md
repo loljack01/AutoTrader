@@ -505,3 +505,30 @@ Une source (Les Affaires) écrit « CAC 40 +0,6 % en milieu de séance » : coh�
 puts dans le sens de la baisse ont gagné (5 sur 6), les calls du jour contre elle ont perdu (4 sur 4), les deux calls du soir
 après la reprise du support ont gagné. Les traits de l'audit du soir (`docs/audit_perdants_2026-12-08.md`) se retrouvent :
 les calls de 8h47 et 10h17 visaient un niveau « plusieurs mois ».
+
+## Tableau des puts et calls avec les versions d'information zonestops et lente (demande du 09/12 au matin)
+
+*Versions d'information (règles 63 et 65) : affichées à côté de la version présentée, sans verdict (règle 55) ; la version
+minute + R1 + R4 reste celle qui fait foi. « — » = pas de trade, avec la raison.*
+
+| Heure | Sens | Setup | Présentée | zonestops | lente |
+|---|---|---|---|---|---|
+| 8h47 | CALL 8 414 | rebond 8 402-8 412 | −7,5 | — (entrée dans la zone de stops 8 405-8 415) | −7,5 |
+| 9h19 | PUT 8 401,5 | rejet 8 402-8 412 | +4,5 | +4,5 | +4,5 |
+| 9h57 | PUT 8 401,5 | rejet 8 402-8 412 | −5 | −5 | −5 |
+| 10h17 | CALL 8 413,5 | rebond 8 402-8 412 | −9,5 | — (zone de stops 8 405-8 415) | −9,5 |
+| 10h24 | PUT 8 400 | rejet 8 402-8 412 | +3 | +3 | +3 |
+| 10h59 | PUT 8 385 | rejet 8 386,5-8 396 | +8 | — (zone de stops 8 382-8 392) | +8 |
+| 11h42 | CALL 8 380,5 | cassure lente 8 365-8 376 | — | — | −18,5 |
+| 12h55 | CALL 8 380 | cassure 8 365-8 376 | −18 | −18 | — (déjà en position) |
+| 13h36 | PUT 8 364,5 | rejet 8 365-8 376 | +12,5 | +12,5 | +12,5 |
+| 15h12 | CALL 8 355,5 | cassure lente 8 343-8 351 | — | — | +8,5 |
+| 16h01 | CALL 8 353 | rebond 8 343-8 351 | −13 | −13 | −13 |
+| 16h50 | PUT 8 342,5 | rejet 8 343-8 351 | +5,5 | — (zone de stops 8 342-8 350) | +5,5 |
+| 17h00 | PUT 8 322 | cassure lente 8 331-8 336 | — | — | −17 (stop 8 338 à 18h01) |
+| 18h21 | CALL 8 337 | rebond 8 331-8 336 | +5 | +5 | +5 |
+| 19h48 | CALL 8 351,5 | rebond 8 343-8 351 | +12,5 | +12,5 | +12,5 |
+| **Total** | | | **12 trades, −2** | **8 trades, +1,5** | **14 trades, −11** |
+
+Cumul depuis le 01/12 (`data/suivi_test16_filtres.csv`) : présentée 47 trades +50 ; zonestops 27 trades +122,5 ; lente 57
+trades +78,5. La règle de promotion (règle 71) se juge au 30e trade : zonestops en est à 27.
