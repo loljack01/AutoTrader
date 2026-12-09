@@ -220,3 +220,46 @@ Lecture des versions sur cette séance (constat, sans verdict) : principeA et cr
 13h57-14h57 (creux 15m 8 353,5 cassé, sous la VWAP) alors que la séance était un range ; ils ont bloqué le rebond gagnant de
 14h57 et gardé le put perdant de 14h48, puis bloqué le put de 17h49 (« séance haussière »). zonestops a écarté le put perdant
 de 14h48 (entrée dans la zone de stops 8 342-8 343).
+
+## Récapitulatif de la journée (8h00-18h09)
+
+*Rejeu causal, 1 point de frais ; « ouvert » valorisé à 8 376,5 (18h09). Présentée = minute + R1 + R4 (fait foi) ;
+principeA est une piste (comptée à partir du 10/12) ; creux15 a les mêmes trades que principeA aujourd'hui. ≈ cash = FCE1 − 9.*
+
+| # | Entrée → sortie | Sens, prix | Setup sur la carte | Bougie 15m, indicateurs | Lecture graphique | Présentée | zonestops | lente | principeA / creux15 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 8h26 → 9h00 | PUT 8 362 → 8 351 | cassure lente du bas de 8 365-8 376 | 8h00 grande verte ; sous EMA20/SMA50 | montée sans volume sous la résistance | — | — | **+10** | — |
+| 2 | 9h04 → 9h07 | CALL 8 356,5 → 8 365 | « cassure » 8 343-8 351 | 8h45 étoile filante ; 2,8 au-dessus de la VWAP | rebond après le balayage de 9h00-9h02 (stops sous 8 342), vendeurs piégés | **+7,5** | +7,5 | +7,5 | +7,5 |
+| 3 | 9h09 → 9h10 | PUT 8 363,5 → 8 368,5 | rejet 8 365-8 376 | V de +26 en 6 min | stop posé sur le plus haut du matin, balayé | **−6** | −6 | −6 | −6 |
+| 4 | 9h20 → 9h42 | PUT 8 364,5 → 8 351 | rejet 8 365-8 376 | 9h00 mèche basse 14,5, 13,4× | rejet après balayage du sommet, volume qui sèche | **+12,5** | +12,5 | +12,5 | +12,5 |
+| 5 | 10h25 → 12h49 | PUT 8 362 → 8 351 | cassure lente vers le bas | 10h00 mèche haute 8,5 | retour sous la zone après la fausse sortie de 10h08 | — | — | **+10** | — |
+| 6 | 11h02 → 12h49 | PUT 8 361 → 8 351 | cassure 8 365-8 376 vers le bas | 10h45 avalement baissier | plancher 8 362 cassé sous des sommets descendants | **+9** | +9 | — (en position) | +9 |
+| 7 | 13h49 → 15h34 | CALL 8 355 → 8 365 | cassure lente du pivot par le haut | 13h30 avalement haussier | reprise du pivot | — | — | **+9** | — |
+| 8 | 13h57 → 14h12 | CALL 8 351,5 → 8 346,5 | rebond 8 343-8 351 | 13h45 étoile filante ; 7 sous la VWAP | rebond dans un palier sans acheteurs | **−6** | −6 | — (en position) | bloqué |
+| 9 | 14h48 → 14h53 | PUT 8 342 → 8 351 | rejet 8 343-8 351 (zone de stops 8 342-8 343) | 15,7 sous la VWAP ; cible 3,5 pour un stop de 9 | vente juste après le balayage de 8 341,5 (double creux) | **−10** | bloqué | — (en position) | **−10** |
+| 10 | 14h57 → 15h34 | CALL 8 352 → 8 365 | rebond 8 343-8 351 | 14h45 grande verte | double creux 8 340,5 / 8 341,5, rebond après balayage | **+12** | +12 | — (en position) | bloqué |
+| 11 | 17h49 → ouvert | PUT 8 385 (cible 8 376) | rejet par le bas de 8 386,5-8 396 | fixing 5,9×, mèche basse 9,5 | rebond du fixing sans volume sous la zone cassée | ouvert +7,5 | ouvert +7,5 | ouvert +7,5 | bloqué |
+| | **Clos** | | | | | **7 trades, +19** | **6 trades, +29** | **6 trades, +43** | **5 trades, +13** |
+| | **Avec l'ouvert** | | | | | **+26,5** | **+36,5** | **+50,5** | **+13** |
+
+Calls : présentée 4 trades clos, +7,5 ; puts : 3 clos, +11,5, plus le put ouvert.
+
+**Signaux bloqués ou non pris (version présentée)**
+
+| Heure | Signal | Raison | Ensuite |
+|---|---|---|---|
+| 8h17-8h31 (4) | PUT, rejet 8 365-8 376 | R1 | gagnés (8h17 : +11 dans la version minute) |
+| 9h59 | PUT, rejet | R1 | perdu (−5) : R1 a évité la perte |
+| 10h36-10h57 (4) | PUT, rejet | R1 | 10h36 : +12 dans la version minute (cible à 12h49) ; la présentée a pris le même mouvement à 11h02 (+9) |
+| 12h51 | CALL, rebond 8 343-8 351 | R1 | perdu (−6) : R1 a évité la perte |
+| 13h18 | CALL, rebond (plus bas 8 343) | R1 | gagné (+12,5 à 15h34) |
+| 13h45 | CALL, rebond | R1 | non évalué |
+| 15h51-16h06 (4) | PUT, rejet 8 386,5-8 396 | annonce de 16h00 (règle 35) | auraient perdu (hausse jusqu'à 8 413) |
+| 16h36 | CALL, rebond 8 386,5-8 396 | cible 8 400 à 1,5 point | 8 413 à 17h01 |
+| 15h35-17h01 | hausse 8 365 → 8 413 (+48) | sortie au 1er bord à 15h34, puis signaux bloqués ou cible trop proche | non pris |
+| 17h01-17h34 | baisse 8 413 → 8 376 (−37) | fixing (R4 17h15-17h45), aucun signal avant | non pris |
+
+**Constat** : journée de range (8 340,5-8 379) jusqu'à 15h30, puis hausse de l'ouverture américaine et chute du fixing. La
+présentée gagne sur les allers-retours entre le pivot et la résistance et perd sur trois trades : un stop posé sur un plus haut
+(9h09), un rebond sans acheteurs (13h57), une vente juste après un balayage (14h48). Les grands mouvements de l'après-midi ne
+sont pas pris. Correction de la section de 18h08 : zonestops et lente ont 6 trades clos (et non 7), plus le put ouvert.
