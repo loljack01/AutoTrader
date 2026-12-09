@@ -154,3 +154,32 @@ Précisions : l'exclusion d'annonce à 8h00 du rejeu correspond à la balance co
 11,9 Md€ contre 16,4 attendus) ; la ligne « 22:00 fin de séance » du rejeu est un artefact des données arrêtées à 12h02 (le
 put de 11h02 est ouvert ; présentée : 3 trades clos, +14 net) ; l'équivalent cash « FCE1 − 6 » de la section de 18h20 du 08/12
 est remplacé par FCE1 − 9 (mesure de la clôture).
+
+## Tableau des puts et calls avec l'analyse graphique (matinée, 12h)
+
+*Lecture après coup, jamais un signal ni un ordre. Résultat net (1 point de frais). « Présentée » = minute + R1 + R4 (fait
+foi) ; zonestops, creux15 et principeA (piste, comptée à partir du 10/12) ont les mêmes trades ce matin ; lente diffère.
+Bougie 15m = dernière bougie close à l'entrée. ≈ cash = FCE1 − 9.*
+
+| Heure | Ordre | CALL | PUT | Niveau FCE1 (≈ cash) | Bougie 15m | Indicateurs | Support / résistance, figure | Lecture smart money | Présentée | lente |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 8h26 | ACHAT | | 8 362 | 8 365-8 376 (8 356-8 367) | 8h00 grande verte (corps 16, 1,4×) | RSI 39 ; EMA20 8 389 > SMA50 8 383 au-dessus du prix ; VWAP 8 358 | bas de la résistance, aucune clôture au-dessus de 8 366,5 ; cassure lente vers le bas | montée de 13 à 16 lots/min vers une résistance : pas d'acheteurs | — (cassure lente non vue ; puts de rejet bloqués par R1) | entrée |
+| 9h00 | VENTE | | 8 351 | cible 8 351 | | | | enchère du cash (970 lots) | | **+10** |
+| 9h04 | ACHAT | 8 356,5 | | 8 343-8 351 (8 334-8 342) | 8h45 doji, étoile filante (2,5×) | RSI 34 ; prix sous EMA20 et SMA50 ; 2,8 au-dessus de la VWAP 8 353,7 | pivot percé à 9h02 (8 340,5) puis repris en une minute ; étiqueté « cassure », c'est un **rebond après balayage** | stops sous 8 342 pris (472 lots), clôture au-dessus du haut de la zone à 9h03 : vendeurs piégés | entrée | entrée |
+| 9h07 | VENTE | 8 365 | | cible 8 365 | | | | | **+7,5** | **+7,5** |
+| 9h09 | ACHAT | | 8 363,5 | 8 365-8 376 (8 356-8 367) | 9h00 en formation (V de +26 en 6 min) | 8,7 au-dessus de la VWAP 8 354,8 ; volume 93 à 172 lots/min | 1er contact de la résistance ; stop 8 368,5 posé **sur le plus haut du matin** | impulsion encore forte ; la liquidité au-dessus de 8 368,5 attire le prix | entrée | entrée |
+| 9h10 | VENTE | | 8 368,5 | stop | | | | sommet de 8h29 balayé (8 369, puis 8 370 à 9h14) | **−6** | **−6** |
+| 9h20 | ACHAT | | 8 364,5 | 8 365-8 376 (8 356-8 367) | 9h00 clôture 8 366, mèche basse 14,5, 13,4× | RSI 42 ; EMA20 8 380 et SMA50 8 382 au-dessus ; VWAP 8 356,7 | rejet de la résistance après le balayage du sommet 8 368,5 ; stop 8 372 au-delà des sommets balayés | stops au-dessus du sommet pris, sommets plus bas (8 368, 8 367,5), volume qui sèche (58-89 lots) | entrée | entrée |
+| 9h42 | VENTE | | 8 351 | cible 8 351 | | | double creux 8 350,5 juste dessous (9h42, 9h46) | | **+12,5** | **+12,5** |
+| 10h25 | ACHAT | | 8 362 | 8 365-8 376 | 10h00 mèche haute 8,5 (2,1×), clôture 8 370,5 | RSI 47 ; sous EMA20 8 374 ; VWAP 8 359,6 | retour sous la zone après la fausse sortie de 10h08 (8 379) | stops au-dessus de 8 377 pris sans suite | — | ouvert (−1,5) |
+| 11h02 | ACHAT | | 8 361 | 8 365-8 376 (8 356-8 367) | 10h45 avalement baissier (1,0×) | RSI 45 ; EMA20 8 372 et SMA50 8 378 au-dessus ; 0,7 au-dessus de la VWAP 8 360,3 | plancher 8 362-8 363 cassé sous des sommets descendants 8 370,5 → 8 366,5 ; stop 8 378, 1 point sous le plus haut du jour | compression qui cède à la baisse ; zone de stops au-dessus de 8 377 déjà vidée | ouvert (−3,5 à 8 363,5) | — (déjà en position) |
+| **Clos** | | | | | | | | | **3 trades, +14** | **4 trades, +24** |
+
+**Occasions écartées ou non prises**
+
+| Heure | Sens | Raison | Graphique | Ensuite |
+|---|---|---|---|---|
+| 8h17, 8h22, 8h25, 8h31 | PUT, rejet de 8 365-8 376 | R1 | montée sans volume vers la résistance, avant le cash | gagnés (cible 8 351 avec l'enchère de 9h00) |
+| 9h59 | PUT, rejet | R1 | plein V haussier (avalement 15m de 9h45, trou de cotation 5m) | perdu (8 371 à 10h00) : R1 a évité la perte |
+| 10h36, 10h47, 10h51, 10h57 | PUT, rejet | R1 | compression sous des sommets descendants | à l'équilibre (ni stop ni cible) |
+| 8h00-8h29 (+21), 9h46-10h08 (+28,5), 10h08-10h27 (−18,5) | — | pas de signal sur une borne | montée d'ouverture, V haussier, retour après la fausse sortie | non pris |
