@@ -34,3 +34,7 @@ Double contrôle CONCORDE (8h00-9h02 : ouverture 8382, plus haut 8388.5 à 8h00,
 | 9h02 | 8378 → 8368.5 | -9.5 | reflux dans le bas de la zone |
 
 Rejeu (minute + R1 + R4, partiel à 9h02) : put de 8h17 toujours ouvert, -0.5 brut à 9h02 (stop 8381, cible 8351). Zonestops et lente : même trade. Aucune autre entrée : une seule position à la fois, donc le rebond de 9h00 après le balayage n'est pas pris.
+
+## 9h12 : mise à jour
+
+Double contrôle CONCORDE. Équivalent cash (même appel) : FCE1 8363.5 contre CAC 8359.51, soit FCE1 - 4. Après le pic de 9h01 (8378), retour sous le bas de la zone 8370-8377 : 8365 à 9h04, 8363 à 9h11-9h12, à 1 point du plus bas du jour (8362, 8h59). Bougie 15m de 9h00 en formation : mèche haute de 14 points, clôture provisoire 8363, volume 10 fois la moyenne (ouverture du cash). Rejeu : put de 8h17 ouvert, +6.5 brut à 9h12 (cible 8351, stop 8381) ; zonestops et lente identiques.
