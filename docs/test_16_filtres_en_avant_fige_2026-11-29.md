@@ -215,6 +215,11 @@ d'entrée et plus de cible, puis stop suiveur sous le plus bas de la dernière b
 de chaque zone de stops de la veille, stop 3 points au-delà, sortie à la 1re zone touchée), comptée à partir du 11/12 (les
 séances du 02 au 10/12 sont montrées à part avec `--pistes`). Les six versions jugées et leurs critères ne changent pas.
 
+**Règle 78 (10/12/2026, limite levée)** : version jugée `v2` (zones de stops balayées et reprises, stop au-delà de toute la
+poche, gain au moins égal au risque, taille à risque fixe, moitié à la 1re zone), suivie à partir du 11/12 à côté des six
+versions jugées, jugée à son 30e trade en R contre minute + R1 + R4. Les six versions jugées et leurs critères ne changent
+pas ; minute + R1 + R4 reste le résultat présenté.
+
 ## Contrôles à 30 trades atteints le 07/12/2026 (rejeu fait le 08/12 au matin, critères fixés le 29/11)
 
 Méthode identique au contrôle de la version minute du 04/12 : total net des 30 premiers trades clos de la version, contre

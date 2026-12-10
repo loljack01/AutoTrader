@@ -202,6 +202,21 @@ PISTES75 = (("principeA", "cible du jour obligatoire, pas d'entree a 1 pt de l'e
 # minute (y compris la minute du remplissage) ; ordre annule si une minute autorisee s'ouvre deja au-dela de la zone
 # (zone traversee pendant que l'ordre ne travaillait pas) ; sortie au plus tard a 22h00. Parametres fixes le 10/12.
 CAND9_START, LIM_STOP = "2026-12-11", 3.0
+# Regle 78 (decision du 10/12/2026 vers 12h30, limite de la regle 29 levee : « Met a jour pour que cela n'arrive plus » sur
+# les trois priorites de l'analyste graphique ; choix : nouvelle version jugee, poche = zone fusionnee + egaux, risque fixe
+# et sortie moitie/moitie) : version jugee v2, suivie sans argent a partir du 11/12/2026 a cote de minute + R1 + R4
+# (inchangee), resultats en points ET en R (taille calculee pour risquer le meme montant). Base minute + R1 + R4, plus :
+# (1) pas d'entree dans une zone de stops ecrite la veille tant qu'elle n'a pas ete balayee (prix au-dela de son bord
+# lointain) puis reprise (cloture de retour au-dela de son bord proche) ; zone sans sens lisible : toujours bloquee ;
+# (2) stop MARGIN points au-dela de toute la poche : le plus loin entre l'extreme du retournement (ou la borne cassee), le
+# bord de la zone du jour fusionnee a ses zones de stops (fuse_zones) et les creux (sommets) 15m egaux a V2_EGAL point
+# pres de la seance situes a V2_POCHE points au plus derriere l'extreme ; puis gain au moins egal au risque (1re zone
+# touchee a au moins la distance du stop), sinon pas de trade ; (3) moitie de la position vendue a la 1re zone touchee,
+# stop du reste au prix d'entree, reste vise sur le bord proche de la zone de stops opposee de la veille au-dela de la 1re
+# zone (sinon 22h00). Trade = moyenne des deux moities, 1 point de frais par trade ; R = net / risque initial.
+# Jugee a son 30e trade clos, sur les memes seances, en R : v2 remplace la version presentee si son total net en R est
+# positif et superieur a celui de minute + R1 + R4 (R calcule avec le stop de chaque trade). Parametres fixes le 10/12.
+CAND10_START, V2_POCHE, V2_EGAL = "2026-12-11", 8.0, 1.0
 PISTES77 = (("limitestops", "ordre limite au milieu de la zone de stops de la veille, stop 3 pts au-dela, sortie a la 1re zone touchee, regle 77"),)
 
 
@@ -400,6 +415,9 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     vols, pend = [], None  # regle 66 : volumes 1 minute (volsec) ; signal en attente (attente)
     c67 = {"remed": {"rapport1", "origine", "plafond", "f1minute", "pause"}}.get(cand, {cand})  # regle 67
     pos_zone, stopped = None, {}  # regle 67 (pause) : zone de la position, minute du dernier stop par zone
+    v2_sz = {z: [False, False] for z in sdir} if cand == "v2" else {}  # regle 78 : zone de stops -> [balayee, reprise]
+    v2_fused = fuse_zones(zday, szones) if cand == "v2" else []
+    v2_leg1, v2_stop0 = None, None  # regle 78 : resultat de la 1re moitie ; stop initial
     phase2 = False  # regle 73 (sortie2) : 1er bord deja touche, stop au point d'entree, cible au 2e bord
     won, refused = {}, {}  # regle 73 (deuxieme) : (zone, sens) -> minute du dernier gain / du dernier depassement refuse
     cr15 = {"call": None, "put": None}  # regle 74 (creux15) : raison de blocage par sens, mise a jour a chaque cloture 15m
@@ -426,6 +444,20 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     phase2, hit_t = True, False
                     if verbose:
                         print(f"  {tag}{ts:%H:%M}  1er bord {tgt:g} touche : stop au point d'entree {entry:g}, cible {t2:g}")
+            if cand == "v2" and hit_t and not hit_s and not phase2:
+                # regle 78 : moitie vendue a la 1re zone, stop du reste a l'entree, reste vise sur la zone de stops opposee
+                v2_leg1 = (tgt - entry) if side == "call" else (entry - tgt)
+                if side == "call":
+                    nxt = [a for a, b, dr in sdir if dr == "haut" and a > tgt]
+                    t2 = min(nxt) if nxt else None
+                else:
+                    nxt = [b for a, b, dr in sdir if dr == "bas" and b < tgt]
+                    t2 = max(nxt) if nxt else None
+                pos = (side, entry, entry, t2, t_in)
+                phase2, hit_t = True, False
+                if verbose:
+                    print(f"  {tag}{ts:%H:%M}  1re zone {tgt:g} touchee : moitie sortie ({v2_leg1:+.2f}), stop du reste a "
+                          f"l'entree {entry:g}, cible {'22h' if t2 is None else f'{t2:g}'}")
             if cand == "suiveuse" and hit_t and not hit_s and not phase2:
                 # regle 76 : 1er bord touche -> stop au prix d'entree, plus de cible ; le stop suit ensuite les bougies 15m
                 pos = (side, entry, entry, None, t_in)
@@ -436,6 +468,11 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 px = stop if hit_s else tgt
                 pts = (px - entry) if side == "call" else (entry - px)
                 lab_s = "suiveur" if (cand == "suiveuse" and phase2 and hit_s) else ("stop" if hit_s else "cible")
+                if cand == "v2":
+                    if phase2:
+                        lab_s = "1re zone + " + ("stop entree" if hit_s else "cible 2")
+                        pts = 0.5 * v2_leg1 + 0.5 * pts
+                    stop = v2_stop0
                 trades.append(dict(entree=t_in, sortie=f"{ts:%H:%M}", sens=side, prix_entree=entry, stop=stop,
                                    cible=tgt, prix_sortie=px, raison=lab_s, brut=pts))
                 if verbose:
@@ -458,6 +495,13 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         day_highs.append(r.High)
         day_lows.append(r.Low)
         win = (win + [r])[-15:]
+        for (a_, b_, dr_), st_v2 in v2_sz.items():  # regle 78 : balayage puis reprise des zones de stops de la veille
+            if dr_ == "bas":
+                st_v2[0] = st_v2[0] or r.Low < a_
+                st_v2[1] = st_v2[1] or (st_v2[0] and r.Close > b_)
+            else:
+                st_v2[0] = st_v2[0] or r.High > b_
+                st_v2[1] = st_v2[1] or (st_v2[0] and r.Close < a_)
         if cand == "balayage" and len(day_lows) > 1:
             # regle 73 : balayage = depassement d'au plus BAL_MAX points d'un extreme de la seance deja installe (forme il y a
             # plus de 15 minutes) ou d'une zone de stops de la veille ; un depassement plus grand annule le balayage
@@ -690,6 +734,15 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     continue
                 kept.append(cd)
             cands = kept
+        if cand == "v2" and cands and szones:
+            inz = [(a, b) for a, b in szones if a <= c <= b]
+            bad = [z for z in inz if not any(k[:2] == z and v[0] and v[1] for k, v in v2_sz.items())]
+            if bad:
+                for cd in cands:
+                    if verbose:
+                        print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : zone de stops {bad[0][0]:g}-{bad[0][1]:g} non balayee et reprise")
+                    events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; zone de stops non balayee et reprise"))
+                cands = []
         if cand in ("zonestops", "milieu") and cands:
             kept = []
             for cd in cands:
@@ -797,10 +850,29 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             # regle 66 : stop 2 points au-dela de toute la zone (et de l'extreme de la fenetre s'il est plus loin)
             lo_, hi_ = sig[4]
             stop = min(stop, lo_ - MARGIN) if side == "call" else max(stop, hi_ + MARGIN)
+        if cand == "v2":
+            # regle 78 : stop MARGIN points au-dela de toute la poche (extreme, zone fusionnee, creux/sommets 15m egaux)
+            ref = stop + MARGIN if side == "call" else stop - MARGIN
+            lo_, hi_ = sig[4]
+            fz = [z for z in v2_fused if z[0] <= lo_ and z[1] >= hi_]
+            pts15 = [x[2] for x in b15] if side == "call" else [x[1] for x in b15]
+            eq = [v for i_, v in enumerate(pts15) if any(abs(v - w) <= V2_EGAL for j_, w in enumerate(pts15) if j_ != i_)]
+            if side == "call":
+                poche = min([ref] + [z[0] for z in fz] + [v for v in eq if ref - V2_POCHE <= v <= ref])
+                stop = min(stop, poche - MARGIN)
+            else:
+                poche = max([ref] + [z[1] for z in fz] + [v for v in eq if ref <= v <= ref + V2_POCHE])
+                stop = max(stop, poche + MARGIN)
         tgt = target(side, c, zuse)
         src = "jour"
         if tgt is None:
             tgt, src = target(side, c, zmulti), "plusieurs mois"
+        if cand == "v2" and (tgt is None or abs(tgt - c) < abs(c - stop)):
+            if verbose:
+                print(f"  {tag}{close_hm}  ({why}) {side} IGNORE : gain {'-' if tgt is None else f'{abs(tgt - c):g}'} pts "
+                      f"inferieur au risque {abs(c - stop):g} pts (stop {stop:g} au-dela de la poche)")
+            events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; gain inferieur au risque"))
+            continue
         if cand == "principeA":
             why_ = None
             if src != "jour" or tgt is None:
@@ -847,6 +919,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; cible {tgt:g} a {abs(tgt - c):.1f} pt"))
             continue
         pos = (side, c, stop, tgt, close_hm)
+        v2_stop0, v2_leg1 = stop, None
         pos_zone = sig[4]
         phase2 = False
         # D4 (regle 64) : affichage de ce qui est lisible a l'entree ; aucune decision n'en depend
@@ -879,8 +952,13 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         side, entry, stop, tgt, t_in = pos
         px = d.Close.iloc[-1]
         pts = (px - entry) if side == "call" else (entry - px)
+        lab_f = "fin 22h"
+        if cand == "v2":
+            if phase2:
+                pts, lab_f = 0.5 * v2_leg1 + 0.5 * pts, "1re zone + fin 22h"
+            stop = v2_stop0
         trades.append(dict(entree=t_in, sortie="22:00", sens=side, prix_entree=entry, stop=stop, cible=tgt,
-                           prix_sortie=px, raison="fin 22h", brut=pts))
+                           prix_sortie=px, raison=lab_f, brut=pts))
         if verbose:
             print(f"  {tag}22:00  VENTE {side.upper()} a {px:g} (fin de seance) : {pts:+.2f} brut, {pts - COST:+.2f} net")
         events.append(dict(t=f"{d.index[-1]:%H:%M}", kind="sortie", side=side, px=px, why="fin 22h", net=round(pts - COST, 2)))
@@ -1019,6 +1097,16 @@ def main():
     for lab, t in (("Base", tb), ("Filtree", tf), ("Minute", tm), ("Minute+R1", tr1), ("Minute+R1+R4", tr4), ("Minute+R1+R7c", tr7)):
         tot = sum(x["brut"] for x in t)
         print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    tv2 = []
+    if day >= CAND10_START or "--pistes" in args:
+        print("VERSION V2 (regle 78, jugee a partir du " + CAND10_START + " : zones de stops balayees et reprises, stop au-dela de la poche, "
+              "gain >= risque, moitie a la 1re zone)" + ("" if day >= CAND10_START else " -- seance de l'echantillon, non comptee"))
+        tv2, _ = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True, r4=True, cand="v2",
+                          szones=stop_zones_for(day), sdir=stop_zones_for(day, with_dir=True))
+        for lab, t in (("Minute+R1+R4", tr4), ("V2", tv2)):
+            tot = sum(x["brut"] for x in t)
+            rr = sum((x["brut"] - COST) / abs(x["prix_entree"] - x["stop"]) for x in t if x["prix_entree"] != x["stop"])
+            print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets, {rr:+.2f} R nets")
     info = []
     for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
         if day >= STOP71_START and f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}" in STOPPED71:
@@ -1178,7 +1266,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + tuple((k, t) for k, _, t in info):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + tuple((k, t) for k, _, t in info):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),

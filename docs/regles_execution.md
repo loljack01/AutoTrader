@@ -782,3 +782,28 @@
     l'ordre sans le dépasser (dans la réalité, pas toujours servis) ; les zones de stops sont lues dans le texte du
     soir (« sous 8372 (creux 8373) » donne la zone 8372-8373). Le résultat présenté reste minute + R1 + R4 ; aucune
     stratégie en argent réel (règle 70).
+
+78. **Version jugée « v2 » : les trois priorités de l'analyste graphique (décision de l'utilisateur, jeudi 10/12/2026 vers
+    12h30, « Met à jour pour que cela n'arrive plus » ; choix : nouvelle version jugée, poche = zone fusionnée + égaux,
+    risque fixe et sortie moitié/moitié ; limite de la règle 29 levée pour cette hypothèse, septième levée de décembre,
+    registre ligne 89).** Suivie sans argent à partir de la séance du **11/12** à côté de minute + R1 + R4, qui reste le
+    résultat présenté et n'est pas modifiée (le test 16 continue). Base minute + R1 + R4, plus :
+    1. **Zones de stops** : pas d'entrée dans une zone de stops écrite la veille tant qu'elle n'a pas été balayée (prix
+       au-delà de son bord lointain) puis reprise (clôture de retour au-delà de son bord proche) ; zone sans sens lisible :
+       toujours bloquée.
+    2. **Stop au-delà de toute la poche** : 2 points au-delà du plus loin entre l'extrême du retournement (ou la borne
+       cassée), le bord de la zone du jour fusionnée à ses zones de stops de la veille, et les creux (sommets) 15m égaux à
+       1 point près de la séance situés à 8 points au plus derrière l'extrême. Taille calculée pour risquer le même montant
+       (résultats en R : net / risque initial). **Gain au moins égal au risque** (1re zone touchée à une distance au moins
+       égale au stop), sinon pas de trade.
+    3. **Sortie moitié/moitié** : moitié à la 1re zone touchée, stop du reste au prix d'entrée, reste visé sur le bord
+       proche de la zone de stops opposée de la veille au-delà de la 1re zone (sinon 22h00) ; trade = moyenne des deux
+       moitiés, 1 point de frais par trade.
+    **Jugement** à son 30e trade clos, sur les mêmes séances, en R : v2 remplace la version présentée si son total net en R
+    est positif et supérieur à celui de minute + R1 + R4 ; sinon elle reste une information. Paramètres fixés le 10/12.
+    Dans l'échantillon (01-10/12, le 10/12 jusqu'à 11h59 ; règles tirées de ces séances, ne prouve rien) : v2 13 trades,
+    9 gagnants, +74,75 points nets, +5,75 R nets (+0,44 R par trade), contre 63 trades, +89,5 points, +4,66 R (+0,07 R par
+    trade) pour minute + R1 + R4 ; par séance (R) −1,26 / +1,73 / +0,87 / 0 / −1,07 / +1,98 / +1,50 / +2,00 contre −0,71 /
+    +4,29 / +2,58 / −3,76 / −1,31 / +0,39 / +2,49 / +0,69. Elle prend 5 fois moins de trades : un seul mauvais trade pèse
+    lourd. Exemple : le call de 13h57 le 09/12, stoppé à 8346,5 dans la version présentée, tient avec le stop v2 à 8340
+    (creux 8341,5 à 14h47) et gagne +17,25. Aucune stratégie en argent réel (règle 70).
