@@ -439,3 +439,25 @@ Un appel TradingView, double contrôle CONCORDE (VWAP 8 371,6). ≈ cash = FCE1 
 | 19h16 → 20h00 | PUT 8 383,5 (cassure vers le bas de 8 386,5-8 396, stop 8 398) → 8 376 | **+6,5** | +6,5 | +6,5 | +6,5 | ouvert +27 à 8 355,5 |
 | 20h06 | PUT, cassure de 8 365-8 376 vers le bas | bloqué (annonce, règle 35) | bloqué | bloqué | bloqué | (en position) |
 | **Journée** | | **9 trades, +33,5** | **8, +43,5** | **8, +57,5** | **6, +19,5** | **7, +63 (dont +27 ouvert)** |
+
+## Relecture du 10/12 : entrée et sortie de chaque trade contre le creux ou le sommet exact
+
+Relecture des 13 trades de la version présentée (minute + R1 + R4), sans nouvelle règle (règle 29). « Extrême avant » : plus bas (call) ou plus haut (put) entre la sortie du trade précédent (au plus 45 min avant) et l'entrée. « Extrême dans l'heure » : meilleur prix atteint dans les 60 minutes après l'entrée (connu seulement après coup).
+
+| Entrée | Sens | Prix | Extrême avant | Retard | Sortie | Net | Extrême dans l'heure | Mouvement disponible |
+|---|---|---|---|---|---|---|---|---|
+| 09:04 | call | 8356.5 | 8340.5 (09:02) | 16 | 09:07 cible 8365 | +7.5 | 8376.5 (10:03) | 20 |
+| 09:09 | put | 8363.5 | 8366.5 (09:07) | 3 | 09:10 stop 8368.5 | -6 | 8350.5 (09:42) | 13 |
+| 09:20 | put | 8364.5 | 8370 (09:14) | 5.5 | 09:42 cible 8351 | +12.5 | 8350.5 (09:42) | 14 |
+| 11:02 | put | 8361 | 8372.5 (10:18) | 11.5 | 12:49 cible 8351 | +9 | 8353.5 (11:35) | 7.5 |
+| 13:57 | call | 8351.5 | 8344.5 (13:12) | 7 | 14:12 stop 8346.5 | -6 | 8355 (14:00) | 3.5 |
+| 14:48 | put | 8342 | 8350 (14:12) | 8 | 14:53 stop 8351 | -10 | 8343.5 (14:49) | -1.5 |
+| 14:57 | call | 8352 | 8349 (14:54) | 3 | 15:34 cible 8365 | +12 | 8388.5 (15:49) | 36.5 |
+| 17:49 | put | 8385 | 8411 (17:04) | 26 | 18:09 cible 8376 | +8 | 8373 (18:10) | 12 |
+| 19:16 | put | 8383.5 | 8393.5 (18:44) | 10 | 20:00 cible 8376 | +6.5 | 8350.5 (20:15) | 33 |
+| 20:33 | call | 8356.5 | 8344 (20:18) | 12.5 | 20:36 stop 8341 | -16.5 | 8375 (20:56) | 18.5 |
+| 20:38 | call | 8360 | 8340.5 (20:36) | 19.5 | 20:39 cible 8365 | +4 | 8375 (20:56) | 15 |
+| 20:58 | put | 8363 | 8375 (20:56) | 12 | 21:18 cible 8351 | +11 | 8326.5 (21:21) | 36.5 |
+| 21:21 | put | 8335.5 | 8353.5 (21:18) | 18 | 21:21 cible 8331 | +3.5 | 8330 (21:28) | 5.5 |
+
+Constat : retard moyen à l'entrée 11.7 points ; les 9 gagnants prennent 83 points bruts sur 180 disponibles dans l'heure (46 %), dont trois sorties au 1er bord sur des mouvements de 33 à 36.5 points (14:57, 19:16, 20:58) ; trois perdants sur quatre sont entrés avant que l'extrême réel soit fait (09:09 : sommet 8370 à 09:14 ; 13:57 : creux 8341.5 à 14:47 ; 20:33 : creux 8340.5 à 20:36), et le 4e (14:48) a vendu à 0.5 point du plus bas de l'après-midi avec une cible à 3.5 points pour un stop de 9.
