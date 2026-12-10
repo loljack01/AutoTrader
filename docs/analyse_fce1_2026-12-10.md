@@ -81,3 +81,7 @@ Double contrôle CONCORDE (8h00-18h02 : plus haut 8388.5 à 8h00, plus bas 8260 
 | 17h36-18h02 | 8260 → 8281 | +21 | rebond après le fixing |
 
 Rejeu (minute + R1 + R4, jusqu'à 18h02) : 8 trades, -46.5 net (-4.26 R) : put 8h17 +17.5 ; put 11h29 -10 ; call 12h10 -10 ; call 13h16 -10.5 ; put 13h32 -15.5 ; put 15h06 -11 ; call 15h26 -17.5 ; put 16h11 +10.5 (cible 8311). V2 : 2 trades, +31 net (+2.47 R) : put 8h17 +23 ; call 12h10, moitié à 8370 à 14h30 (+18), reste au prix d'entrée à 14h31 : +8. Elle refuse les puts de 11h29, 13h32 (en position), 14h50, 15h06, 15h59 (gain inférieur au risque), le call de 15h26 (gain 15 < risque 24) et le put de 16h11 (zone de stops 8320-8325 non balayée). Zonestops : 4 trades, -20.5. Lente : 10 trades, -68.5. Limitestops (information) : 2 trades, -12. Perdants de 13h32, 15h06 et 15h26 ajoutés au journal.
+
+## 18h13 : capture
+
+Double contrôle CONCORDE (plus bas 8260 à 17h36, dernier 8261.5 à 18h13, minute en formation ; la capture affiche 8263.5). Sa ligne « Haut 8373 » est le sommet de 14h30 visible à l'écran, pas le plus haut du jour (8388.5 à 8h00). Après le fixing : creux 8260 touché à 17h34, 17h36, 17h37, rebond limité à 8283 (18h0x), retour à 8261 à 18h13 (bougie 15m de 18h00 rouge, corps 13). Aucune zone du jour sous 8326.5 : aucun trade du rejeu depuis 16h23 (présentée -46.5, V2 +31).
