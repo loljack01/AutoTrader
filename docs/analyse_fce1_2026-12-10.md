@@ -67,3 +67,17 @@ Double contrôle CONCORDE (8h00-13h33 : plus haut 8388.5 à 8h00, plus bas 8334 
 | Total à 13h33 | | 3 perdants clos, -12.5 avec l'ouvert (-1.77 R) | +6.5 avec l'ouvert (+1.03 R) | -3 | -37 |
 
 Limitestops (information, non comptée avant le 11/12) : call 8338.5 à 11h12, stoppé à 8334 à 11h14 (-5.5). Perdants de 11h29, 12h10 et 13h16 ajoutés au journal.
+
+## 18h02 : la séance jusqu'à 18h (rejeu avec V2)
+
+Double contrôle CONCORDE (8h00-18h02 : plus haut 8388.5 à 8h00, plus bas 8260 à 17h36, dernier 8280, VWAP 8329.9). Équivalent cash : FCE1 8265 à 17h34 contre clôture du CAC 8260.81, soit FCE1 - 4. CAC cash -1.37 % sur la journée.
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 13h33-14h29 | 8335.5 → 8364 | +28.5 | remontée avant l'inflation américaine |
+| 14h30-14h55 | 8373 → 8333 | -40 | CPI à 14h30 (3.7 % sur un an, sous-jacente 2.9 %, conformes ; vérifiée), pic puis rejet |
+| 15h28-15h31 | 8361.5 → 8368.5 | | dernier sommet avant l'ouverture américaine |
+| 15h31-17h36 | 8368.5 → 8260 | -108.5 | baisse continue : 8326.5-8334 cassé à 16h00-16h15, bougies 15m rouges de 21 et 24 pts (16h15, 16h45, 17h15), fixing à 8265 ; Wall Street en baisse (Dow -1.1 %, titre seulement) |
+| 17h36-18h02 | 8260 → 8281 | +21 | rebond après le fixing |
+
+Rejeu (minute + R1 + R4, jusqu'à 18h02) : 8 trades, -46.5 net (-4.26 R) : put 8h17 +17.5 ; put 11h29 -10 ; call 12h10 -10 ; call 13h16 -10.5 ; put 13h32 -15.5 ; put 15h06 -11 ; call 15h26 -17.5 ; put 16h11 +10.5 (cible 8311). V2 : 2 trades, +31 net (+2.47 R) : put 8h17 +23 ; call 12h10, moitié à 8370 à 14h30 (+18), reste au prix d'entrée à 14h31 : +8. Elle refuse les puts de 11h29, 13h32 (en position), 14h50, 15h06, 15h59 (gain inférieur au risque), le call de 15h26 (gain 15 < risque 24) et le put de 16h11 (zone de stops 8320-8325 non balayée). Zonestops : 4 trades, -20.5. Lente : 10 trades, -68.5. Limitestops (information) : 2 trades, -12. Perdants de 13h32, 15h06 et 15h26 ajoutés au journal.
