@@ -187,6 +187,22 @@ CAND7_START, A_EXT = "2026-12-10", 1.0
 CAND8_START, SUIV_MARGE = "2026-12-10", 2.0
 PISTES76 = (("suiveuse", "au 1er bord stop a l'entree puis stop suiveur sous le plus bas de la derniere bougie 15m - 2 pts, sans cible, regle 76"),)
 PISTES75 = (("principeA", "cible du jour obligatoire, pas d'entree a 1 pt de l'extreme, pas contre la seance (VWAP + creux 15m casse), regle 75"),)
+# Regle 77 (decision du 10/12/2026 vers 9h40, limite de la regle 29 levee : « Leve la limite pour tester l'ordre limite en
+# zone de stops », choix : milieu de zone, stop 3 pts au-dela, sortie a la 1re zone touchee, passe + suivi) : version
+# d'information limitestops, independante des signaux, sans verdict, comptee a partir de la seance du 11/12/2026
+# (--pistes montre les seances d'avant a part). Pour chaque zone de stops ecrite la veille avec un sens lisible
+# (stop_zones_for, with_dir) : un ordre limite d'achat (zone « bas », stops des acheteurs) ou de vente (zone « haut »,
+# stops des vendeurs) au milieu de la zone, arme des qu'une minute cloture du bon cote de la zone (au-dessus pour un
+# achat, au-dessous pour une vente), rempli quand le prix atteint le milieu (a l'ouverture de la minute si elle s'ouvre
+# deja au-dela) ; stop LIM_STOP points au-dela de la zone ; cible = 1re zone touchee, la zone de stops etant fusionnee a
+# la zone du jour qu'elle touche (fuse_zones, regle 67 ; sinon la cible serait a 1 ou 2 points) : depuis l'interieur de
+# la zone fusionnee, son bord oppose ; cibles de plusieurs mois en secours ; pas d'ordre si la cible est a MIN_TGT points
+# ou moins. Remplissage seulement de 8h15 a 21h30, hors exclusions de la regle 35 et hors fixing 17h15-17h45 (R4) ; une
+# position a la fois ; un seul remplissage par zone et par seance ; stop prioritaire si stop et cible tombent dans la meme
+# minute (y compris la minute du remplissage) ; ordre annule si une minute autorisee s'ouvre deja au-dela de la zone
+# (zone traversee pendant que l'ordre ne travaillait pas) ; sortie au plus tard a 22h00. Parametres fixes le 10/12.
+CAND9_START, LIM_STOP = "2026-12-11", 3.0
+PISTES77 = (("limitestops", "ordre limite au milieu de la zone de stops de la veille, stop 3 pts au-dela, sortie a la 1re zone touchee, regle 77"),)
 
 
 def creux15_state(b15):
@@ -871,6 +887,94 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     return trades, events
 
 
+def simulate_limite(d, zday, zmulti, sdir, annonces, verbose):
+    """Regle 77 (limitestops) : ordres limites au milieu des zones de stops de la veille (voir CAND9_START)."""
+    tag = "[limitestops] "
+    fused = fuse_zones(zday, [(a, b) for a, b, _ in sdir])
+    orders = []
+    for lo, hi, dir_ in sdir:
+        side = "call" if dir_ == "bas" else "put"
+        mid = (lo + hi) / 2
+        stop = lo - LIM_STOP if side == "call" else hi + LIM_STOP
+        tgt = target(side, mid, fused)
+        if tgt is None:
+            tgt = target(side, mid, zmulti)
+        if tgt is None or abs(tgt - mid) <= MIN_TGT:
+            if verbose:
+                print(f"  {tag}zone {lo:g}-{hi:g} ({dir_}) : pas d'ordre, cible {'aucune' if tgt is None else f'{tgt:g}'} trop proche")
+            continue
+        orders.append(dict(zone=(lo, hi), side=side, px=mid, stop=stop, tgt=tgt, armed=False, used=False))
+    if verbose:
+        for o in orders:
+            print(f"  {tag}ordre {'ACHAT CALL' if o['side'] == 'call' else 'ACHAT PUT'} limite {o['px']:g} (zone de stops "
+                  f"{o['zone'][0]:g}-{o['zone'][1]:g}), stop {o['stop']:g}, cible {o['tgt']:g}")
+    pos, trades = None, []
+    for ts, r in d.iterrows():
+        hm = f"{ts:%H:%M}"
+        if pos is None:
+            ok = "08:15" <= hm <= "21:30" and not ("17:15" <= hm <= "17:45")
+            if ok and D3:
+                cm = ts.hour * 60 + ts.minute
+                if "15:30" <= hm <= "15:45" or "17:30" <= hm <= "17:35" or any(
+                        abs(cm - (int(a[:2]) * 60 + int(a[3:]))) <= D3_MIN for a in annonces):
+                    ok = False
+            if ok:
+                for o in orders:
+                    if o["used"] or not o["armed"]:
+                        continue
+                    if (o["side"] == "call" and r.Open < o["zone"][0]) or (o["side"] == "put" and r.Open > o["zone"][1]):
+                        # la zone a ete traversee pendant que l'ordre ne travaillait pas (avant 8h15, exclusion, fixing) :
+                        # ordre annule pour la seance
+                        o["used"] = True
+                        if verbose:
+                            print(f"  {tag}{hm}  ordre {o['px']:g} annule : ouverture {r.Open:g} deja au-dela de la zone")
+                        continue
+                    if o["side"] == "call" and r.Low <= o["px"]:
+                        entry = min(r.Open, o["px"])
+                    elif o["side"] == "put" and r.High >= o["px"]:
+                        entry = max(r.Open, o["px"])
+                    else:
+                        continue
+                    o["used"] = True
+                    pos = (o["side"], entry, o["stop"], o["tgt"], hm)
+                    if verbose:
+                        print(f"  {tag}{hm}  ACHAT {o['side'].upper()} a {entry:g} (ordre limite, zone de stops "
+                              f"{o['zone'][0]:g}-{o['zone'][1]:g}), stop {o['stop']:g}, cible {o['tgt']:g}")
+                    break
+        if pos:
+            side, entry, stop, tgt, t_in = pos
+            hit_s = r.Low <= stop if side == "call" else r.High >= stop
+            hit_t = r.High >= tgt if side == "call" else r.Low <= tgt
+            if hit_t and t_in == hm and not hit_s:
+                # minute du remplissage : la cible ne compte que si la minute cloture deja au-dela (ordre inconnu)
+                hit_t = r.Close >= tgt if side == "call" else r.Close <= tgt
+            if hit_s or hit_t:
+                px = stop if hit_s else tgt
+                pts = (px - entry) if side == "call" else (entry - px)
+                lab = "stop" if hit_s else "cible"
+                trades.append(dict(entree=t_in, sortie=hm, sens=side, prix_entree=entry, stop=stop, cible=tgt,
+                                   prix_sortie=px, raison=lab, brut=pts))
+                if verbose:
+                    print(f"  {tag}{hm}  VENTE {side.upper()} a {px:g} ({lab}) : {pts:+.2f} brut, {pts - COST:+.2f} net")
+                pos = None
+        for o in orders:  # armement a la cloture de la minute, pour les minutes suivantes
+            if not o["used"]:
+                lo, hi = o["zone"]
+                if o["side"] == "call":
+                    o["armed"] = o["armed"] or r.Close > hi
+                else:
+                    o["armed"] = o["armed"] or r.Close < lo
+    if pos:
+        side, entry, stop, tgt, t_in = pos
+        px = d.Close.iloc[-1]
+        pts = (px - entry) if side == "call" else (entry - px)
+        trades.append(dict(entree=t_in, sortie="22:00", sens=side, prix_entree=entry, stop=stop, cible=tgt,
+                           prix_sortie=px, raison="fin 22h", brut=pts))
+        if verbose:
+            print(f"  {tag}22:00  VENTE {side.upper()} a {px:g} (fin de seance) : {pts:+.2f} brut, {pts - COST:+.2f} net")
+    return trades
+
+
 def main():
     args = sys.argv[1:]
     day = args[0] if args and not args[0].startswith("--") else "2026-11-27"
@@ -994,12 +1098,25 @@ def main():
             pistes76.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
         if day >= CAND8_START:
             info += pistes76
-    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75 et 76, sans verdict)")
+    pistes77 = []
+    if day >= CAND9_START or "--pistes" in args:
+        sdir = stop_zones_for(day, with_dir=True)
+        for cd_, lab_ in PISTES77:
+            t = simulate_limite(d, zday, zmulti, sdir, annonces, "--detail" in args)
+            pistes77.append((cd_, f"Limitestops ({lab_})", t))
+        if day >= CAND9_START:
+            info += pistes77
+    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75, 76 et 77, sans verdict)")
     if day >= STOP71_START:
         print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if pistes77 and day < CAND9_START:
+        print(f"PISTES DE LA REGLE 77 DANS L'ECHANTILLON (seance anterieure au {CAND9_START} : non comptees, non enregistrees)")
+        for _, lab, t in pistes77:
+            tot = sum(x["brut"] for x in t)
+            print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes76 and day < CAND8_START:
         print(f"PISTES DE LA REGLE 76 DANS L'ECHANTILLON (seance anterieure au {CAND8_START} : non comptees, non enregistrees)")
         for _, lab, t in pistes76:

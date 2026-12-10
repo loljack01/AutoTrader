@@ -760,3 +760,25 @@
     rend souvent le gain du 1er bord (stop ramené à l'entrée, retour du prix : puts de 12h00 et 15h36 le 03/12 sortis à +1
     au lieu de +14,5) et reste en position pendant d'autres signaux. Le résultat présenté reste minute + R1 + R4 ; aucune
     stratégie en argent réel (règle 70).
+
+77. **Version d'information « limitestops » : ordre limite en zone de stops (décision de l'utilisateur, jeudi 10/12/2026
+    vers 9h40, « Lève la limite pour tester l'ordre limite en zone de stops » ; choix : milieu de zone, stop 3 points
+    au-delà, sortie à la 1re zone touchée, passé + suivi ; limite de la règle 29 levée pour cette hypothèse, sixième levée
+    de décembre, registre ligne 88).** Indépendante des signaux de minute + R1 + R4, sans verdict (règle 55), jugée par la
+    règle de promotion (règle 71). Pour chaque zone de stops écrite la veille avec un sens lisible (« stops des acheteurs »
+    sous un support, « stops des vendeurs » au-dessus d'une résistance) : un ordre limite d'achat (call) ou de vente (put)
+    au milieu de la zone, armé dès qu'une minute clôture du bon côté de la zone, rempli quand le prix atteint le milieu (à
+    l'ouverture de la minute si elle s'ouvre déjà au-delà) ; stop 3 points au-delà de la zone ; cible = 1re zone touchée,
+    la zone de stops étant fusionnée à la zone du jour qu'elle touche (sinon la cible serait à 1 ou 2 points ; depuis
+    l'intérieur, bord opposé de la zone fusionnée) ; pas d'ordre si la cible est à 3 points ou moins. Remplissage de 8h15 à
+    21h30 seulement, hors exclusions de la règle 35 et hors 17h15-17h45 ; une position à la fois ; un seul remplissage par
+    zone et par séance ; ordre annulé si une minute autorisée s'ouvre déjà au-delà de la zone ; stop prioritaire dans la
+    même minute ; sortie au plus tard à 22h00. Paramètres fixés le 10/12.
+    **Comptée à partir de la séance du 11/12** (la séance du 10/12 était commencée) ; les séances du 02 au 10/12 sont
+    montrées à part (`--pistes`, non enregistrées). Dans l'échantillon (02-09/12, ne prouve rien) : limitestops 15 trades,
+    9 gagnants, +39,75 net (+2,65 par trade), contre 54 trades, 32 gagnants, +90 (+1,67 par trade) pour minute + R1 + R4 ;
+    par séance −14,5 / +8,75 / +2 / +9 / +14 / +20,5 contre +75,5 / +34 / −39,5 / −13,5 / −2 / +35,5. Le 10/12 (jusqu'à
+    9h35) : aucun trade (ordre de 8372,5 annulé à 8h15). Limites : 5 des 15 remplissages ont seulement touché le prix de
+    l'ordre sans le dépasser (dans la réalité, pas toujours servis) ; les zones de stops sont lues dans le texte du
+    soir (« sous 8372 (creux 8373) » donne la zone 8372-8373). Le résultat présenté reste minute + R1 + R4 ; aucune
+    stratégie en argent réel (règle 70).
