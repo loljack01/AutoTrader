@@ -38,3 +38,16 @@ Rejeu (minute + R1 + R4, partiel à 9h02) : put de 8h17 toujours ouvert, -0.5 br
 ## 9h12 : mise à jour
 
 Double contrôle CONCORDE. Équivalent cash (même appel) : FCE1 8363.5 contre CAC 8359.51, soit FCE1 - 4. Après le pic de 9h01 (8378), retour sous le bas de la zone 8370-8377 : 8365 à 9h04, 8363 à 9h11-9h12, à 1 point du plus bas du jour (8362, 8h59). Bougie 15m de 9h00 en formation : mèche haute de 14 points, clôture provisoire 8363, volume 10 fois la moyenne (ouverture du cash). Rejeu : put de 8h17 ouvert, +6.5 brut à 9h12 (cible 8351, stop 8381) ; zonestops et lente identiques.
+
+## 11h51 : matinée (capture)
+
+Double contrôle CONCORDE (8h00-11h59 : plus haut 8388.5 à 8h00, plus bas 8334 à 11h14, VWAP 8359.1). La capture concorde (8342.5, clôture de la minute de 11h50) ; ses lignes « Haut 8392 » et « Bas 8326.5 » sont celles de la soirée du 09/12 (21h59 et 21h21), pas du 10/12. Équivalent cash (même appel) : FCE1 8346 contre CAC 8340.41, soit FCE1 - 5.5.
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 9h01-9h44 | 8378 → 8340 | -38 | ventes à l'ouverture du cash (CAC -0.40 % à 9h38 selon ABC Bourse, titre seulement) ; trou baissier 5m 8348-8351 |
+| 9h44-10h28 | 8340 → 8364.5 | +24.5 | rebond sur 8340.5-8351 (avalement haussier 15m de 9h45), sommets descendants 8360 (10h01), 8364.5 (10h28), 8363.5 (10h50) |
+| 10h50-11h14 | 8363.5 → 8334 | -29.5 | bougie 15m de 11h00 rouge (corps 17), creux 8340 de 9h44 cassé, zone de stops 8337-8340 balayée jusqu'au haut du support fort 8326.5-8334 |
+| 11h14-11h59 | 8334-8347.5 | range | retour dans le bas de 8340.5-8351 ; prix sous la VWAP, moyenne 20 sous la moyenne 50 |
+
+Rejeu (minute + R1 + R4, partiel à 11h59) : put de 8h17 sorti à la cible 8351 à 9h27 (+17.5 net) ; put de 11h29 à 8340 (rejet de 8340.5-8351, stop 9 pts pour une cible à 6 pts, dans la zone de stops 8337-8340), ouvert, -6.5 brut à 11h59. Zonestops : +17.5 (le put de 11h29 est bloqué, zone de stops). Lente : -14.5 (call de 9h31 en cassure lente, stoppé à 11h12, -24.5). Limitestops (règle 77, non comptée avant le 11/12) : call à 8338.5 à 11h12, stoppé à 8334 à 11h14 (-5.5), au plus bas exact de la matinée.
