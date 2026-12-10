@@ -85,3 +85,13 @@ Rejeu (minute + R1 + R4, jusqu'à 18h02) : 8 trades, -46.5 net (-4.26 R) : put 8
 ## 18h13 : capture
 
 Double contrôle CONCORDE (plus bas 8260 à 17h36, dernier 8261.5 à 18h13, minute en formation ; la capture affiche 8263.5). Sa ligne « Haut 8373 » est le sommet de 14h30 visible à l'écran, pas le plus haut du jour (8388.5 à 8h00). Après le fixing : creux 8260 touché à 17h34, 17h36, 17h37, rebond limité à 8283 (18h0x), retour à 8261 à 18h13 (bougie 15m de 18h00 rouge, corps 13). Aucune zone du jour sous 8326.5 : aucun trade du rejeu depuis 16h23 (présentée -46.5, V2 +31).
+
+## Synthèse de la séance 8h00-18h16 (demande de l'utilisateur, 18h16)
+
+Règlement 09/12 : 8383. Ouverture 8382. Plus haut 8388.5 (8h00), plus bas 8260 (17h34-17h37, trois touches). Dernier 8261.5 (18h13). CAC cash clôture 8260.81 (-1.37 %) ; écart FCE1 - 4 (17h34). Double contrôle CONCORDE.
+
+Quatre phases : (1) 8h00-11h14 baisse en escalier 8388.5 → 8334 (sommets descendants 8378, 8364.5, 8363.5) ; (2) 11h14-15h31 range 8333-8373 autour du pivot 8340.5-8351, traversé six fois, CPI à 14h30 (pic 8373 puis 8333) ; (3) 15h31-17h36 impulsion baissière -108.5 (support fort 8326.5-8334 cassé à 16h00, bougies 15m rouges de 21 à 24 pts, fixing à 8265) ; (4) 17h36-18h16 triple creux 8260, rebond limité à 8283.
+
+Bornes : 8370-8377 rejet à 8h17 (une fois) ; 8340.5-8351 testé 6 fois ; 8326.5-8334 a tenu à 11h14 et 14h55 puis a cédé ; zones de stops 8337-8340 et 8320-8325 balayées. Faille de la stratégie du jour : aucune zone fixée sous 8326.5, donc aucune entrée possible pendant les 85 derniers points de la baisse.
+
+Limite de la V2 vue ce jour : la règle « zone de stops balayée puis reprise » bloque aussi une cassure qui part dans le sens du balayage (put de 16h11 dans 8320-8325, gagnant de 10.5 dans la présentée).
