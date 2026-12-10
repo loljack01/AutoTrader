@@ -51,3 +51,19 @@ Double contrôle CONCORDE (8h00-11h59 : plus haut 8388.5 à 8h00, plus bas 8334 
 | 11h14-11h59 | 8334-8347.5 | range | retour dans le bas de 8340.5-8351 ; prix sous la VWAP, moyenne 20 sous la moyenne 50 |
 
 Rejeu (minute + R1 + R4, partiel à 11h59) : put de 8h17 sorti à la cible 8351 à 9h27 (+17.5 net) ; put de 11h29 à 8340 (rejet de 8340.5-8351, stop 9 pts pour une cible à 6 pts, dans la zone de stops 8337-8340), ouvert, -6.5 brut à 11h59. Zonestops : +17.5 (le put de 11h29 est bloqué, zone de stops). Lente : -14.5 (call de 9h31 en cassure lente, stoppé à 11h12, -24.5). Limitestops (règle 77, non comptée avant le 11/12) : call à 8338.5 à 11h12, stoppé à 8334 à 11h14 (-5.5), au plus bas exact de la matinée.
+
+## 13h33 : rejeu avec les nouveautés (V2 règle 78, limitestops règle 77)
+
+Double contrôle CONCORDE (8h00-13h33 : plus haut 8388.5 à 8h00, plus bas 8334 à 11h14, dernier 8336.5, VWAP 8357.4). Équivalent cash (même appel) : FCE1 8338 contre CAC 8332.35, soit FCE1 - 5.5. Depuis 11h14 : range 8334-8355.5 (sommet 8355.5 à 12h23, creux 8341 à 12h30-12h43, sortie par le bas à 13h30, 8336.5), volume faible (0.2 à 0.7 fois la moyenne).
+
+| Heure | Sens | Présentée | V2 (points, R) | zonestops | lente |
+|---|---|---|---|---|---|
+| 8h17 | put 8369.5 | +17.5 (cible 8351) | +23, +2.00 R (moitié à 8351, reste à 8340) | +17.5 | +17.5 |
+| 9h31 | call 8362 (cassure lente) | — | — | — | -24.5 |
+| 11h29 | put 8340 | -10 (stop 8349) | — (gain 6 pts < risque 13 pts) | — (zone de stops) | -10 |
+| 12h10 | call 8352 | -10 (stop 8343) | ouvert, stop 8335 (poche 8337-8351) : -16.5 à 13h33 (-0.97 R) | -10 | -10 |
+| 13h16 | call 8351.5 | -10.5 (stop 8342) | — (déjà en position) | -10.5 | -10.5 |
+| 13h32 | put 8338 | ouvert, +0.5 | — | — (zone de stops) | ouvert, +0.5 |
+| Total à 13h33 | | 3 perdants clos, -12.5 avec l'ouvert (-1.77 R) | +6.5 avec l'ouvert (+1.03 R) | -3 | -37 |
+
+Limitestops (information, non comptée avant le 11/12) : call 8338.5 à 11h12, stoppé à 8334 à 11h14 (-5.5). Perdants de 11h29, 12h10 et 13h16 ajoutés au journal.
