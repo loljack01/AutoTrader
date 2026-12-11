@@ -54,3 +54,21 @@ Rejeu causal (fait foi) :
 - Limitestops (information) : call 8144.5 rempli à 09:00, stoppé à 8139 (-6.5).
 - Occasion non détectée : de 09:01 à 10:06, -57 pts sans aucun niveau du jour sous 8148.5 (la carte de la veille
   s'arrêtait à 8148.5-8175) ; aucune entrée possible.
+
+## 11h57 : mise à jour (/analyse-fce1)
+
+Données : 1 appel get-ohlcv 1m jusqu'à 11:57 (ingéré). Double contrôle : CONCORDE (plus haut 8190 à 08:00, plus bas
+8089 à 10:06, VWAP 8128.2). Dernier 8152 (≈ 8148 cash, écart du 10/12). Cause du rebond non vérifiée (aucune
+actualité datée du jour trouvée).
+
+| Heure | De -> à | Points | Fait |
+|---|---|---|---|
+| 10:06-10:45 | 8089 -> 8111.5 -> 8091 -> 8092.5 | 0 | triple creux 8089 / 8091 / 8092.5, étoiles filantes 15m sous le trou 8106-8117.5 |
+| 10:45-11:26 | 8092.5 -> 8147.5 | +55 | trois bougies 15m vertes, trous haussiers 8109.5-8121 et 8124-8136.5, retour au-dessus de la VWAP vers 11:00 |
+| 11:26-11:30 | 8147.5 -> 8137 | -10.5 | rejet sous 8148.5 (bas de la zone 8148.5-8175) |
+| 11:30-11:50 | 8137 -> 8162 | +25 | reprise de 8148.5 à 11:34 (zone de stops 8142-8147 balayée à 09:00 puis reprise), trou baissier 8151.5-8162.5 de 08:45 comblé jusqu'à 8162 |
+| 11:50-11:57 | 8162 -> 8152 | -10 | étoile filante 15m de 11:45 au bord haut du trou comblé |
+
+Rejeu causal : inchangé depuis 10h24 (présentée : put 09:00 +4 ; V2 : 0 ; zonestops : 0 ; lente : -27.5 ;
+limitestops : -6.5). Le retour dans 8148.5-8175 par le bas à 11:34 n'est ni un rebond ni une cassure pour le rejeu
+(pas d'entrée). Occasion non prise : rebond de +73 pts depuis 8089, sans niveau du jour sous 8148.5.
