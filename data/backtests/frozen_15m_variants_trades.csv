@@ -8,13 +8,16 @@ principale,CAC 40,put,01/12 19:00,8228.5,8253.29,8123.0,stop,-1.04
 principale,CAC 40,put,04/12 16:30,8387.0,8410.21,8352.5,take,1.443
 principale,CAC 40,put,08/12 08:45,8387.0,8424.5,8334.5,take,1.373
 principale,CAC 40,put,09/12 12:45,8348.5,8378.0,8123.0,stop,-1.034
-principale,CAC 40,put,09/12 20:30,8361.0,8395.5,8123.0,open,
+principale,CAC 40,put,09/12 20:30,8361.0,8395.5,8123.0,take,6.87
+principale,CAC 40,put,11/12 21:00,8201.0,8219.0,7974.0,open,
 principale,CAC 40,call,06/11 15:45,8112.5,7996.5,8387.0,take,2.358
 principale,CAC 40,call,08/12 19:00,8345.0,8324.14,8383.0,take,1.774
 principale,CAC 40,call,09/12 21:45,8390.5,8332.5,8521.0,stop,-1.017
+principale,CAC 40,call,11/12 17:00,8208.5,8146.0,8521.0,open,
 principale,DAX,put,24/11 18:15,25202.0,25347.71,25000.0,take,1.364
 principale,DAX,call,17/11 06:15,26573.0,26508.08,26953.0,stop,-1.05
 principale,DAX,call,04/12 10:15,25886.0,25683.08,26953.0,stop,-1.016
+principale,DAX,call,11/12 17:15,25278.0,25116.08,25917.0,open,
 principale,Euro Stoxx 50,put,06/11 14:15,6157.0,6206.4,6071.0,stop,-1.016
 principale,Euro Stoxx 50,put,10/11 13:30,6365.0,6389.4,6145.0,stop,-1.033
 principale,Euro Stoxx 50,put,11/11 08:00,6371.0,6397.4,6145.0,stop,-1.03
@@ -33,6 +36,7 @@ principale,Euro Stoxx 50,call,06/11 16:00,6171.0,6128.6,6385.0,take,5.028
 principale,Euro Stoxx 50,call,11/11 09:15,6394.0,6362.6,6495.0,stop,-1.025
 principale,Euro Stoxx 50,call,11/11 16:45,6389.0,6353.6,6495.0,stop,-1.023
 principale,Euro Stoxx 50,call,07/12 07:45,6182.0,6157.6,6322.0,stop,-1.033
+principale,Euro Stoxx 50,call,11/12 17:00,6056.0,6008.6,6322.0,open,
 principale,S&P 500,put,09/11 09:30,7429.25,7455.36,7385.75,stop,-1.038
 principale,S&P 500,put,10/11 08:15,7588.5,7601.79,7568.75,take,1.413
 principale,S&P 500,put,19/11 10:30,7418.25,7438.89,7380.5,stop,-1.047
@@ -55,6 +59,7 @@ principale,Nasdaq 100,put,04/12 03:00,27540.25,27744.35,26870.25,take,3.264
 principale,Nasdaq 100,put,08/12 09:15,26653.75,26722.14,26411.75,stop,-1.055
 principale,Nasdaq 100,put,08/12 11:00,26628.5,26771.85,26411.75,stop,-1.026
 principale,Nasdaq 100,put,09/12 17:45,26732.75,26934.89,26409.25,take,1.582
+principale,Nasdaq 100,put,11/12 15:45,25991.0,26228.85,25027.5,stop,-1.016
 principale,Nasdaq 100,call,02/12 09:15,27342.5,27230.65,27536.25,take,1.699
 principale,Nasdaq 100,call,02/12 18:15,27452.75,27247.5,28607.75,stop,-1.018
 principale,FTSE 100,put,16/11 16:00,10960.5,10991.4,10892.5,take,2.157
@@ -66,13 +71,17 @@ principale,FTSE 100,put,04/12 17:15,11001.0,11033.86,10922.0,stop,-1.041
 principale,FTSE 100,put,09/12 02:15,10991.0,11009.4,10922.0,stop,-1.074
 principale,FTSE 100,put,09/12 08:30,11000.5,11019.9,10922.0,stop,-1.07
 principale,FTSE 100,put,09/12 12:15,10999.0,11028.9,10922.0,stop,-1.046
+principale,FTSE 100,put,10/12 15:00,10960.5,10986.71,10922.0,stop,-1.052
+principale,FTSE 100,put,11/12 15:45,10738.5,10803.9,10634.0,open,
 principale,FTSE 100,call,10/11 13:30,10858.5,10832.1,10948.5,stop,-1.052
 principale,FTSE 100,call,11/11 09:15,10854.5,10815.1,10948.5,stop,-1.035
 principale,FTSE 100,call,11/11 14:45,10831.0,10800.6,10948.5,stop,-1.045
 principale,SMI,put,16/11 16:15,15227.0,15260.29,15096.0,take,3.882
+principale,SMI,put,11/12 21:00,14834.0,14869.4,14623.0,open,
 principale,SMI,call,18/11 09:15,14975.0,14927.6,15047.0,stop,-1.038
 principale,SMI,call,04/12 17:30,15163.0,15116.86,15236.0,stop,-1.039
-principale,SMI,call,09/12 21:45,15114.0,15053.71,15203.0,open,
+principale,SMI,call,09/12 21:45,15114.0,15053.71,15203.0,stop,-1.03
+principale,SMI,call,10/12 14:00,15037.0,14986.6,15203.0,stop,-1.036
 principale,Dow Jones,put,10/11 10:15,52685.0,52810.14,52476.0,take,1.617
 principale,Dow Jones,put,11/11 17:15,52343.0,52528.36,52056.0,stop,-1.036
 principale,Dow Jones,put,12/11 14:45,52549.0,52804.36,52056.0,stop,-1.026
@@ -80,10 +89,12 @@ principale,Dow Jones,put,12/11 19:30,52634.0,52829.36,52056.0,take,2.925
 principale,Dow Jones,put,20/11 15:00,49141.0,49309.14,48897.0,stop,-1.04
 principale,Dow Jones,put,27/11 12:30,50833.0,50935.71,48865.0,stop,-1.065
 principale,Dow Jones,put,30/11 12:45,50879.0,51117.36,48865.0,stop,-1.028
-principale,Dow Jones,put,02/12 21:45,51321.0,51512.36,48865.0,open,
+principale,Dow Jones,put,02/12 21:45,51321.0,51512.36,48865.0,take,12.8
 principale,Dow Jones,call,12/11 17:00,52813.0,52455.64,53913.0,stop,-1.019
 principale,Dow Jones,call,03/12 03:00,51132.0,51005.64,51545.0,stop,-1.053
 principale,Dow Jones,call,03/12 14:45,50921.0,50763.0,51545.0,stop,-1.042
+principale,Dow Jones,call,10/12 00:00,50806.0,50346.86,51545.0,stop,-1.015
+principale,Dow Jones,call,11/12 11:00,49050.0,48809.64,51545.0,open,
 principale,Russell 2000,put,09/11 08:15,2777.4,2787.14,2728.1,stop,-1.038
 principale,Russell 2000,put,12/11 14:00,2832.3,2860.74,2728.1,take,3.651
 principale,Russell 2000,put,19/11 05:00,2731.7,2739.11,2719.7,stop,-1.05
@@ -95,6 +106,7 @@ principale,Russell 2000,put,27/11 12:15,2745.1,2750.27,2737.3,take,1.437
 principale,Russell 2000,put,30/11 09:45,2766.0,2774.34,2719.4,stop,-1.044
 principale,Russell 2000,put,02/12 22:00,2782.3,2795.44,2762.9,take,1.448
 principale,Russell 2000,put,09/12 21:00,2720.4,2737.09,2697.7,stop,-1.022
+principale,Russell 2000,put,11/12 16:00,2650.9,2662.59,2633.3,stop,-1.031
 principale,Russell 2000,call,11/11 09:30,2843.2,2834.66,2862.2,stop,-1.043
 principale,Russell 2000,call,02/12 08:45,2766.6,2761.66,2775.3,take,1.686
 principale,Russell 2000,call,07/12 07:45,2763.8,2755.46,2859.0,stop,-1.044
@@ -115,13 +127,16 @@ A sortie le jour meme,CAC 40,put,04/12 16:30,8387.0,8410.21,8352.5,take,1.443
 A sortie le jour meme,CAC 40,put,08/12 08:45,8387.0,8424.5,8334.5,take,1.373
 A sortie le jour meme,CAC 40,put,09/12 12:45,8348.5,8378.0,8123.0,stop,-1.034
 A sortie le jour meme,CAC 40,put,09/12 20:30,8361.0,8395.5,8123.0,eod,-0.884
+A sortie le jour meme,CAC 40,put,11/12 21:00,8201.0,8219.0,7974.0,eod,-0.278
 A sortie le jour meme,CAC 40,call,06/11 15:45,8112.5,7996.5,8387.0,eod,0.056
 A sortie le jour meme,CAC 40,call,08/12 19:00,8345.0,8324.14,8383.0,eod,0.839
+A sortie le jour meme,CAC 40,call,11/12 17:00,8208.5,8146.0,8521.0,eod,-0.072
 A sortie le jour meme,DAX,put,09/11 07:30,25874.0,25949.92,25748.0,stop,-1.043
 A sortie le jour meme,DAX,put,24/11 18:15,25202.0,25347.71,25000.0,eod,-0.139
 A sortie le jour meme,DAX,call,17/11 06:15,26573.0,26508.08,26953.0,stop,-1.05
 A sortie le jour meme,DAX,call,04/12 10:15,25886.0,25683.08,26953.0,eod,-0.06
 A sortie le jour meme,DAX,call,10/12 01:15,26019.0,25792.08,26953.0,stop,-1.014
+A sortie le jour meme,DAX,call,11/12 17:15,25278.0,25116.08,25917.0,eod,-0.063
 A sortie le jour meme,Euro Stoxx 50,put,06/11 14:15,6157.0,6206.4,6071.0,eod,0.146
 A sortie le jour meme,Euro Stoxx 50,put,10/11 13:30,6365.0,6389.4,6145.0,eod,-0.197
 A sortie le jour meme,Euro Stoxx 50,put,11/11 08:00,6371.0,6397.4,6145.0,stop,-1.03
@@ -150,6 +165,7 @@ A sortie le jour meme,Euro Stoxx 50,call,07/12 07:45,6182.0,6157.6,6322.0,eod,1.
 A sortie le jour meme,Euro Stoxx 50,call,08/12 03:00,6234.0,6210.6,6322.0,stop,-1.034
 A sortie le jour meme,Euro Stoxx 50,call,08/12 18:45,6198.0,6175.29,6322.0,eod,0.713
 A sortie le jour meme,Euro Stoxx 50,call,09/12 06:45,6197.0,6180.6,6322.0,stop,-1.049
+A sortie le jour meme,Euro Stoxx 50,call,11/12 17:00,6056.0,6008.6,6322.0,eod,0.194
 A sortie le jour meme,S&P 500,put,09/11 09:30,7429.25,7455.36,7385.75,stop,-1.038
 A sortie le jour meme,S&P 500,put,10/11 08:15,7588.5,7601.79,7568.75,take,1.413
 A sortie le jour meme,S&P 500,put,19/11 10:30,7418.25,7438.89,7380.5,stop,-1.047
@@ -172,6 +188,7 @@ A sortie le jour meme,Nasdaq 100,put,04/12 03:00,27540.25,27744.35,26870.25,take
 A sortie le jour meme,Nasdaq 100,put,08/12 09:15,26653.75,26722.14,26411.75,stop,-1.055
 A sortie le jour meme,Nasdaq 100,put,08/12 11:00,26628.5,26771.85,26411.75,stop,-1.026
 A sortie le jour meme,Nasdaq 100,put,09/12 17:45,26732.75,26934.89,26409.25,take,1.582
+A sortie le jour meme,Nasdaq 100,put,11/12 15:45,25991.0,26228.85,25027.5,stop,-1.016
 A sortie le jour meme,Nasdaq 100,call,02/12 09:15,27342.5,27230.65,27536.25,take,1.699
 A sortie le jour meme,Nasdaq 100,call,02/12 18:15,27452.75,27247.5,28607.75,eod,-0.387
 A sortie le jour meme,FTSE 100,put,11/11 09:15,10854.5,10874.14,10820.0,take,1.687
@@ -187,13 +204,17 @@ A sortie le jour meme,FTSE 100,put,04/12 17:15,11001.0,11033.86,10922.0,eod,0.62
 A sortie le jour meme,FTSE 100,put,09/12 02:15,10991.0,11009.4,10922.0,stop,-1.074
 A sortie le jour meme,FTSE 100,put,09/12 08:30,11000.5,11019.9,10922.0,stop,-1.07
 A sortie le jour meme,FTSE 100,put,09/12 12:15,10999.0,11028.9,10922.0,stop,-1.046
+A sortie le jour meme,FTSE 100,put,10/12 15:00,10960.5,10986.71,10922.0,stop,-1.052
+A sortie le jour meme,FTSE 100,put,11/12 15:45,10738.5,10803.9,10634.0,eod,-0.38
 A sortie le jour meme,FTSE 100,call,10/11 13:30,10858.5,10832.1,10948.5,stop,-1.052
 A sortie le jour meme,FTSE 100,call,11/11 09:15,10854.5,10815.1,10948.5,stop,-1.035
 A sortie le jour meme,FTSE 100,call,11/11 14:45,10831.0,10800.6,10948.5,stop,-1.045
 A sortie le jour meme,SMI,put,16/11 16:15,15227.0,15260.29,15096.0,eod,1.839
+A sortie le jour meme,SMI,put,11/12 21:00,14834.0,14869.4,14623.0,eod,-0.164
 A sortie le jour meme,SMI,call,18/11 09:15,14975.0,14927.6,15047.0,stop,-1.038
 A sortie le jour meme,SMI,call,04/12 17:30,15163.0,15116.86,15236.0,eod,-0.191
 A sortie le jour meme,SMI,call,07/12 17:15,15149.0,15112.14,15207.0,eod,1.036
+A sortie le jour meme,SMI,call,10/12 14:00,15037.0,14986.6,15203.0,stop,-1.036
 A sortie le jour meme,Dow Jones,put,10/11 10:15,52685.0,52810.14,52476.0,take,1.617
 A sortie le jour meme,Dow Jones,put,11/11 17:15,52343.0,52528.36,52056.0,stop,-1.036
 A sortie le jour meme,Dow Jones,put,12/11 14:45,52549.0,52804.36,52056.0,stop,-1.026
@@ -206,10 +227,14 @@ A sortie le jour meme,Dow Jones,put,01/12 20:30,50979.0,51164.36,48865.0,eod,-0.
 A sortie le jour meme,Dow Jones,put,02/12 21:45,51321.0,51512.36,48865.0,eod,0.624
 A sortie le jour meme,Dow Jones,put,07/12 13:15,50825.0,51041.36,48865.0,eod,1.531
 A sortie le jour meme,Dow Jones,put,08/12 16:30,50332.0,50681.36,48865.0,stop,-1.019
-A sortie le jour meme,Dow Jones,put,09/12 20:00,50332.0,51012.36,48865.0,eod,-0.671
+A sortie le jour meme,Dow Jones,put,09/12 20:00,50332.0,51012.36,48865.0,eod,-0.77
+A sortie le jour meme,Dow Jones,put,10/12 06:00,50437.0,50597.36,50185.0,stop,-1.042
+A sortie le jour meme,Dow Jones,put,10/12 14:30,50195.0,50514.36,48865.0,stop,-1.021
 A sortie le jour meme,Dow Jones,call,12/11 17:00,52813.0,52455.64,53913.0,stop,-1.019
 A sortie le jour meme,Dow Jones,call,03/12 03:00,51132.0,51005.64,51545.0,stop,-1.053
 A sortie le jour meme,Dow Jones,call,03/12 14:45,50921.0,50763.0,51545.0,eod,1.762
+A sortie le jour meme,Dow Jones,call,10/12 00:00,50806.0,50346.86,51545.0,stop,-1.015
+A sortie le jour meme,Dow Jones,call,11/12 11:00,49050.0,48809.64,51545.0,eod,0.114
 A sortie le jour meme,Russell 2000,put,09/11 08:15,2777.4,2787.14,2728.1,stop,-1.038
 A sortie le jour meme,Russell 2000,put,12/11 14:00,2832.3,2860.74,2728.1,eod,0.792
 A sortie le jour meme,Russell 2000,put,13/11 15:45,2790.2,2823.24,2728.1,eod,-0.041
@@ -225,6 +250,7 @@ A sortie le jour meme,Russell 2000,put,01/12 13:00,2770.1,2776.06,2760.3,take,1.
 A sortie le jour meme,Russell 2000,put,01/12 16:15,2754.6,2768.74,2719.4,stop,-1.026
 A sortie le jour meme,Russell 2000,put,02/12 22:00,2782.3,2795.44,2762.9,eod,0.01
 A sortie le jour meme,Russell 2000,put,09/12 21:00,2720.4,2737.09,2697.7,stop,-1.022
+A sortie le jour meme,Russell 2000,put,11/12 16:00,2650.9,2662.59,2633.3,stop,-1.031
 A sortie le jour meme,Russell 2000,call,11/11 09:30,2843.2,2834.66,2862.2,eod,1.315
 A sortie le jour meme,Russell 2000,call,02/12 08:45,2766.6,2761.66,2775.3,take,1.686
 A sortie le jour meme,Russell 2000,call,07/12 07:45,2763.8,2755.46,2859.0,stop,-1.044
@@ -245,13 +271,16 @@ B entrees 8h-22h,CAC 40,put,01/12 19:00,8228.5,8253.29,8123.0,stop,-1.04
 B entrees 8h-22h,CAC 40,put,04/12 16:30,8387.0,8410.21,8352.5,take,1.443
 B entrees 8h-22h,CAC 40,put,08/12 08:45,8387.0,8424.5,8334.5,take,1.373
 B entrees 8h-22h,CAC 40,put,09/12 12:45,8348.5,8378.0,8123.0,stop,-1.034
-B entrees 8h-22h,CAC 40,put,09/12 20:30,8361.0,8395.5,8123.0,open,
+B entrees 8h-22h,CAC 40,put,09/12 20:30,8361.0,8395.5,8123.0,take,6.87
+B entrees 8h-22h,CAC 40,put,11/12 21:00,8201.0,8219.0,7974.0,open,
 B entrees 8h-22h,CAC 40,call,06/11 15:45,8112.5,7996.5,8387.0,take,2.358
 B entrees 8h-22h,CAC 40,call,08/12 19:00,8345.0,8324.14,8383.0,take,1.774
 B entrees 8h-22h,CAC 40,call,09/12 21:45,8390.5,8332.5,8521.0,stop,-1.017
+B entrees 8h-22h,CAC 40,call,11/12 17:00,8208.5,8146.0,8521.0,open,
 B entrees 8h-22h,DAX,put,24/11 18:15,25202.0,25347.71,25000.0,take,1.364
 B entrees 8h-22h,DAX,call,17/11 08:00,26505.0,26462.57,26953.0,stop,-1.076
 B entrees 8h-22h,DAX,call,04/12 10:15,25886.0,25683.08,26953.0,stop,-1.016
+B entrees 8h-22h,DAX,call,11/12 17:15,25278.0,25116.08,25917.0,open,
 B entrees 8h-22h,Euro Stoxx 50,put,06/11 14:15,6157.0,6206.4,6071.0,stop,-1.016
 B entrees 8h-22h,Euro Stoxx 50,put,10/11 13:30,6365.0,6389.4,6145.0,stop,-1.033
 B entrees 8h-22h,Euro Stoxx 50,put,11/11 08:00,6371.0,6397.4,6145.0,stop,-1.03
@@ -268,6 +297,7 @@ B entrees 8h-22h,Euro Stoxx 50,call,06/11 16:00,6171.0,6128.6,6385.0,take,5.028
 B entrees 8h-22h,Euro Stoxx 50,call,11/11 09:15,6394.0,6362.6,6495.0,stop,-1.025
 B entrees 8h-22h,Euro Stoxx 50,call,11/11 16:45,6389.0,6353.6,6495.0,stop,-1.023
 B entrees 8h-22h,Euro Stoxx 50,call,07/12 08:00,6184.0,6157.6,6322.0,stop,-1.03
+B entrees 8h-22h,Euro Stoxx 50,call,11/12 17:00,6056.0,6008.6,6322.0,open,
 B entrees 8h-22h,S&P 500,put,09/11 09:30,7429.25,7455.36,7385.75,stop,-1.038
 B entrees 8h-22h,S&P 500,put,10/11 08:15,7588.5,7601.79,7568.75,take,1.413
 B entrees 8h-22h,S&P 500,put,19/11 10:30,7418.25,7438.89,7380.5,stop,-1.047
@@ -286,6 +316,7 @@ B entrees 8h-22h,Nasdaq 100,put,04/12 15:00,27158.0,27329.85,26870.25,take,1.653
 B entrees 8h-22h,Nasdaq 100,put,08/12 09:15,26653.75,26722.14,26411.75,stop,-1.055
 B entrees 8h-22h,Nasdaq 100,put,08/12 11:00,26628.5,26771.85,26411.75,stop,-1.026
 B entrees 8h-22h,Nasdaq 100,put,09/12 17:45,26732.75,26934.89,26409.25,take,1.582
+B entrees 8h-22h,Nasdaq 100,put,11/12 15:45,25991.0,26228.85,25027.5,stop,-1.016
 B entrees 8h-22h,Nasdaq 100,call,02/12 09:15,27342.5,27230.65,27536.25,take,1.699
 B entrees 8h-22h,Nasdaq 100,call,02/12 18:15,27452.75,27247.5,28607.75,stop,-1.018
 B entrees 8h-22h,FTSE 100,put,16/11 16:00,10960.5,10991.4,10892.5,take,2.157
@@ -295,13 +326,17 @@ B entrees 8h-22h,FTSE 100,put,04/12 08:00,10964.0,10980.9,10922.0,stop,-1.081
 B entrees 8h-22h,FTSE 100,put,04/12 17:15,11001.0,11033.86,10922.0,stop,-1.041
 B entrees 8h-22h,FTSE 100,put,09/12 08:30,11000.5,11019.9,10922.0,stop,-1.07
 B entrees 8h-22h,FTSE 100,put,09/12 12:15,10999.0,11028.9,10922.0,stop,-1.046
+B entrees 8h-22h,FTSE 100,put,10/12 15:00,10960.5,10986.71,10922.0,stop,-1.052
+B entrees 8h-22h,FTSE 100,put,11/12 15:45,10738.5,10803.9,10634.0,open,
 B entrees 8h-22h,FTSE 100,call,10/11 13:30,10858.5,10832.1,10948.5,stop,-1.052
 B entrees 8h-22h,FTSE 100,call,11/11 09:15,10854.5,10815.1,10948.5,stop,-1.035
 B entrees 8h-22h,FTSE 100,call,11/11 14:45,10831.0,10800.6,10948.5,stop,-1.045
 B entrees 8h-22h,SMI,put,16/11 16:15,15227.0,15260.29,15096.0,take,3.882
+B entrees 8h-22h,SMI,put,11/12 21:00,14834.0,14869.4,14623.0,open,
 B entrees 8h-22h,SMI,call,18/11 09:15,14975.0,14927.6,15047.0,stop,-1.038
 B entrees 8h-22h,SMI,call,04/12 17:30,15163.0,15116.86,15236.0,stop,-1.039
-B entrees 8h-22h,SMI,call,09/12 21:45,15114.0,15053.71,15203.0,open,
+B entrees 8h-22h,SMI,call,09/12 21:45,15114.0,15053.71,15203.0,stop,-1.03
+B entrees 8h-22h,SMI,call,10/12 14:00,15037.0,14986.6,15203.0,stop,-1.036
 B entrees 8h-22h,Dow Jones,put,10/11 10:15,52685.0,52810.14,52476.0,take,1.617
 B entrees 8h-22h,Dow Jones,put,11/11 17:15,52343.0,52528.36,52056.0,stop,-1.036
 B entrees 8h-22h,Dow Jones,put,12/11 14:45,52549.0,52804.36,52056.0,stop,-1.026
@@ -309,9 +344,10 @@ B entrees 8h-22h,Dow Jones,put,12/11 19:30,52634.0,52829.36,52056.0,take,2.925
 B entrees 8h-22h,Dow Jones,put,20/11 15:00,49141.0,49309.14,48897.0,stop,-1.04
 B entrees 8h-22h,Dow Jones,put,27/11 12:30,50833.0,50935.71,48865.0,stop,-1.065
 B entrees 8h-22h,Dow Jones,put,30/11 12:45,50879.0,51117.36,48865.0,stop,-1.028
-B entrees 8h-22h,Dow Jones,put,02/12 21:45,51321.0,51512.36,48865.0,open,
+B entrees 8h-22h,Dow Jones,put,02/12 21:45,51321.0,51512.36,48865.0,take,12.8
 B entrees 8h-22h,Dow Jones,call,12/11 17:00,52813.0,52455.64,53913.0,stop,-1.019
 B entrees 8h-22h,Dow Jones,call,03/12 14:45,50921.0,50763.0,51545.0,stop,-1.042
+B entrees 8h-22h,Dow Jones,call,11/12 11:00,49050.0,48809.64,51545.0,open,
 B entrees 8h-22h,Russell 2000,put,09/11 08:15,2777.4,2787.14,2728.1,stop,-1.038
 B entrees 8h-22h,Russell 2000,put,12/11 14:00,2832.3,2860.74,2728.1,take,3.651
 B entrees 8h-22h,Russell 2000,put,20/11 15:45,2671.3,2685.49,2645.9,take,1.765
@@ -320,6 +356,7 @@ B entrees 8h-22h,Russell 2000,put,25/11 10:45,2664.8,2682.94,2634.4,take,1.655
 B entrees 8h-22h,Russell 2000,put,27/11 12:15,2745.1,2750.27,2737.3,take,1.437
 B entrees 8h-22h,Russell 2000,put,30/11 09:45,2766.0,2774.34,2719.4,stop,-1.044
 B entrees 8h-22h,Russell 2000,put,09/12 21:00,2720.4,2737.09,2697.7,stop,-1.022
+B entrees 8h-22h,Russell 2000,put,11/12 16:00,2650.9,2662.59,2633.3,stop,-1.031
 B entrees 8h-22h,Russell 2000,call,11/11 09:30,2843.2,2834.66,2862.2,stop,-1.043
 B entrees 8h-22h,Russell 2000,call,02/12 08:45,2766.6,2761.66,2775.3,take,1.686
 B entrees 8h-22h,Russell 2000,call,07/12 08:00,2765.0,2755.46,2859.0,stop,-1.039
@@ -339,7 +376,8 @@ C puts seulement,CAC 40,put,01/12 19:00,8228.5,8253.29,8123.0,stop,-1.04
 C puts seulement,CAC 40,put,04/12 16:30,8387.0,8410.21,8352.5,take,1.443
 C puts seulement,CAC 40,put,08/12 08:45,8387.0,8424.5,8334.5,take,1.373
 C puts seulement,CAC 40,put,09/12 12:45,8348.5,8378.0,8123.0,stop,-1.034
-C puts seulement,CAC 40,put,09/12 20:30,8361.0,8395.5,8123.0,open,
+C puts seulement,CAC 40,put,09/12 20:30,8361.0,8395.5,8123.0,take,6.87
+C puts seulement,CAC 40,put,11/12 21:00,8201.0,8219.0,7974.0,open,
 C puts seulement,DAX,put,24/11 18:15,25202.0,25347.71,25000.0,take,1.364
 C puts seulement,Euro Stoxx 50,put,06/11 14:15,6157.0,6206.4,6071.0,stop,-1.016
 C puts seulement,Euro Stoxx 50,put,10/11 13:30,6365.0,6389.4,6145.0,stop,-1.033
@@ -375,6 +413,7 @@ C puts seulement,Nasdaq 100,put,04/12 03:00,27540.25,27744.35,26870.25,take,3.26
 C puts seulement,Nasdaq 100,put,08/12 09:15,26653.75,26722.14,26411.75,stop,-1.055
 C puts seulement,Nasdaq 100,put,08/12 11:00,26628.5,26771.85,26411.75,stop,-1.026
 C puts seulement,Nasdaq 100,put,09/12 17:45,26732.75,26934.89,26409.25,take,1.582
+C puts seulement,Nasdaq 100,put,11/12 15:45,25991.0,26228.85,25027.5,stop,-1.016
 C puts seulement,FTSE 100,put,16/11 16:00,10960.5,10991.4,10892.5,take,2.157
 C puts seulement,FTSE 100,put,17/11 10:30,10817.5,10856.4,10534.0,take,7.254
 C puts seulement,FTSE 100,put,26/11 06:30,10597.0,10620.9,10562.5,take,1.387
@@ -384,7 +423,10 @@ C puts seulement,FTSE 100,put,04/12 17:15,11001.0,11033.86,10922.0,stop,-1.041
 C puts seulement,FTSE 100,put,09/12 02:15,10991.0,11009.4,10922.0,stop,-1.074
 C puts seulement,FTSE 100,put,09/12 08:30,11000.5,11019.9,10922.0,stop,-1.07
 C puts seulement,FTSE 100,put,09/12 12:15,10999.0,11028.9,10922.0,stop,-1.046
+C puts seulement,FTSE 100,put,10/12 15:00,10960.5,10986.71,10922.0,stop,-1.052
+C puts seulement,FTSE 100,put,11/12 15:45,10738.5,10803.9,10634.0,open,
 C puts seulement,SMI,put,16/11 16:15,15227.0,15260.29,15096.0,take,3.882
+C puts seulement,SMI,put,11/12 21:00,14834.0,14869.4,14623.0,open,
 C puts seulement,Dow Jones,put,10/11 10:15,52685.0,52810.14,52476.0,take,1.617
 C puts seulement,Dow Jones,put,11/11 17:15,52343.0,52528.36,52056.0,stop,-1.036
 C puts seulement,Dow Jones,put,12/11 14:45,52549.0,52804.36,52056.0,stop,-1.026
@@ -392,7 +434,7 @@ C puts seulement,Dow Jones,put,12/11 19:30,52634.0,52829.36,52056.0,take,2.925
 C puts seulement,Dow Jones,put,20/11 15:00,49141.0,49309.14,48897.0,stop,-1.04
 C puts seulement,Dow Jones,put,27/11 12:30,50833.0,50935.71,48865.0,stop,-1.065
 C puts seulement,Dow Jones,put,30/11 12:45,50879.0,51117.36,48865.0,stop,-1.028
-C puts seulement,Dow Jones,put,02/12 21:45,51321.0,51512.36,48865.0,open,
+C puts seulement,Dow Jones,put,02/12 21:45,51321.0,51512.36,48865.0,take,12.8
 C puts seulement,Russell 2000,put,09/11 08:15,2777.4,2787.14,2728.1,stop,-1.038
 C puts seulement,Russell 2000,put,12/11 14:00,2832.3,2860.74,2728.1,take,3.651
 C puts seulement,Russell 2000,put,19/11 05:00,2731.7,2739.11,2719.7,stop,-1.05
@@ -404,6 +446,7 @@ C puts seulement,Russell 2000,put,27/11 12:15,2745.1,2750.27,2737.3,take,1.437
 C puts seulement,Russell 2000,put,30/11 09:45,2766.0,2774.34,2719.4,stop,-1.044
 C puts seulement,Russell 2000,put,02/12 22:00,2782.3,2795.44,2762.9,take,1.448
 C puts seulement,Russell 2000,put,09/12 21:00,2720.4,2737.09,2697.7,stop,-1.022
+C puts seulement,Russell 2000,put,11/12 16:00,2650.9,2662.59,2633.3,stop,-1.031
 C puts seulement,FTSE MIB,put,11/11 15:45,51235.0,51422.68,50510.0,stop,-1.035
 C puts seulement,FTSE MIB,put,12/11 19:30,51355.0,51507.68,50510.0,take,5.491
 C puts seulement,FTSE MIB,put,18/11 12:45,50330.0,50539.29,48915.0,take,6.73
@@ -419,11 +462,14 @@ D executable turbo,CAC 40,put,04/12 16:30,8387.0,8410.21,8352.5,take,1.443
 D executable turbo,CAC 40,put,08/12 08:45,8387.0,8424.5,8334.5,take,1.373
 D executable turbo,CAC 40,put,09/12 12:45,8348.5,8378.0,8123.0,stop,-1.034
 D executable turbo,CAC 40,put,09/12 20:30,8361.0,8395.5,8123.0,eod,-0.217
+D executable turbo,CAC 40,put,11/12 21:00,8201.0,8219.0,7974.0,eod,-0.583
 D executable turbo,CAC 40,call,06/11 15:45,8112.5,7996.5,8387.0,eod,0.082
 D executable turbo,CAC 40,call,08/12 19:00,8345.0,8324.14,8383.0,eod,0.887
+D executable turbo,CAC 40,call,11/12 17:00,8208.5,8146.0,8521.0,eod,0.016
 D executable turbo,DAX,put,24/11 18:15,25202.0,25347.71,25000.0,eod,-0.098
 D executable turbo,DAX,call,17/11 08:00,26505.0,26462.57,26953.0,stop,-1.076
 D executable turbo,DAX,call,04/12 10:15,25886.0,25683.08,26953.0,eod,-0.159
+D executable turbo,DAX,call,11/12 17:15,25278.0,25116.08,25917.0,eod,-0.02
 D executable turbo,Euro Stoxx 50,put,06/11 14:15,6157.0,6206.4,6071.0,eod,0.186
 D executable turbo,Euro Stoxx 50,put,10/11 13:30,6365.0,6389.4,6145.0,eod,-0.033
 D executable turbo,Euro Stoxx 50,put,11/11 08:00,6371.0,6397.4,6145.0,stop,-1.03
@@ -448,6 +494,7 @@ D executable turbo,Euro Stoxx 50,call,13/11 08:00,6399.0,6380.6,6495.0,stop,-1.0
 D executable turbo,Euro Stoxx 50,call,07/12 08:00,6184.0,6157.6,6322.0,eod,1.485
 D executable turbo,Euro Stoxx 50,call,08/12 18:45,6198.0,6175.29,6322.0,eod,0.801
 D executable turbo,Euro Stoxx 50,call,09/12 08:00,6204.0,6180.6,6322.0,stop,-1.034
+D executable turbo,Euro Stoxx 50,call,11/12 17:00,6056.0,6008.6,6322.0,eod,0.152
 D executable turbo,S&P 500,put,09/11 09:30,7429.25,7455.36,7385.75,stop,-1.038
 D executable turbo,S&P 500,put,10/11 08:15,7588.5,7601.79,7568.75,take,1.413
 D executable turbo,S&P 500,put,19/11 10:30,7418.25,7438.89,7380.5,stop,-1.047
@@ -465,6 +512,7 @@ D executable turbo,Nasdaq 100,put,04/12 15:00,27158.0,27329.85,26870.25,take,1.6
 D executable turbo,Nasdaq 100,put,08/12 09:15,26653.75,26722.14,26411.75,stop,-1.055
 D executable turbo,Nasdaq 100,put,08/12 11:00,26628.5,26771.85,26411.75,stop,-1.026
 D executable turbo,Nasdaq 100,put,09/12 17:45,26732.75,26934.89,26409.25,take,1.582
+D executable turbo,Nasdaq 100,put,11/12 15:45,25991.0,26228.85,25027.5,stop,-1.016
 D executable turbo,Nasdaq 100,call,02/12 09:15,27342.5,27230.65,27536.25,take,1.699
 D executable turbo,Nasdaq 100,call,02/12 18:15,27452.75,27247.5,28607.75,eod,0.172
 D executable turbo,FTSE 100,put,11/11 09:15,10854.5,10874.14,10820.0,take,1.687
@@ -477,13 +525,17 @@ D executable turbo,FTSE 100,put,04/12 08:00,10964.0,10980.9,10922.0,stop,-1.081
 D executable turbo,FTSE 100,put,04/12 17:15,11001.0,11033.86,10922.0,eod,0.476
 D executable turbo,FTSE 100,put,09/12 08:30,11000.5,11019.9,10922.0,stop,-1.07
 D executable turbo,FTSE 100,put,09/12 12:15,10999.0,11028.9,10922.0,stop,-1.046
+D executable turbo,FTSE 100,put,10/12 15:00,10960.5,10986.71,10922.0,stop,-1.052
+D executable turbo,FTSE 100,put,11/12 15:45,10738.5,10803.9,10634.0,eod,-0.533
 D executable turbo,FTSE 100,call,10/11 13:30,10858.5,10832.1,10948.5,stop,-1.052
 D executable turbo,FTSE 100,call,11/11 09:15,10854.5,10815.1,10948.5,stop,-1.035
 D executable turbo,FTSE 100,call,11/11 14:45,10831.0,10800.6,10948.5,stop,-1.045
 D executable turbo,SMI,put,16/11 16:15,15227.0,15260.29,15096.0,eod,2.199
+D executable turbo,SMI,put,11/12 21:00,14834.0,14869.4,14623.0,eod,-0.333
 D executable turbo,SMI,call,18/11 09:15,14975.0,14927.6,15047.0,stop,-1.038
 D executable turbo,SMI,call,04/12 17:30,15163.0,15116.86,15236.0,eod,-0.191
 D executable turbo,SMI,call,07/12 17:15,15149.0,15112.14,15207.0,eod,1.118
+D executable turbo,SMI,call,10/12 14:00,15037.0,14986.6,15203.0,stop,-1.036
 D executable turbo,Dow Jones,put,10/11 10:15,52685.0,52810.14,52476.0,take,1.617
 D executable turbo,Dow Jones,put,11/11 17:15,52343.0,52528.36,52056.0,stop,-1.036
 D executable turbo,Dow Jones,put,12/11 14:45,52549.0,52804.36,52056.0,stop,-1.026
@@ -496,8 +548,11 @@ D executable turbo,Dow Jones,put,01/12 20:30,50979.0,51164.36,48865.0,eod,-0.23
 D executable turbo,Dow Jones,put,07/12 13:15,50825.0,51041.36,48865.0,eod,1.619
 D executable turbo,Dow Jones,put,08/12 16:30,50332.0,50681.36,48865.0,stop,-1.019
 D executable turbo,Dow Jones,put,09/12 20:00,50332.0,51012.36,48865.0,eod,-0.352
+D executable turbo,Dow Jones,put,10/12 08:00,50569.0,50673.14,50185.0,take,3.623
+D executable turbo,Dow Jones,put,10/12 14:30,50195.0,50514.36,48865.0,stop,-1.021
 D executable turbo,Dow Jones,call,12/11 17:00,52813.0,52455.64,53913.0,stop,-1.019
 D executable turbo,Dow Jones,call,03/12 14:45,50921.0,50763.0,51545.0,eod,1.774
+D executable turbo,Dow Jones,call,11/12 11:00,49050.0,48809.64,51545.0,eod,0.526
 D executable turbo,Russell 2000,put,09/11 08:15,2777.4,2787.14,2728.1,stop,-1.038
 D executable turbo,Russell 2000,put,12/11 14:00,2832.3,2860.74,2728.1,eod,0.799
 D executable turbo,Russell 2000,put,13/11 15:45,2790.2,2823.24,2728.1,eod,-0.093
@@ -510,6 +565,7 @@ D executable turbo,Russell 2000,put,30/11 09:45,2766.0,2774.34,2719.4,eod,0.375
 D executable turbo,Russell 2000,put,01/12 13:00,2770.1,2776.06,2760.3,take,1.583
 D executable turbo,Russell 2000,put,01/12 16:15,2754.6,2768.74,2719.4,stop,-1.026
 D executable turbo,Russell 2000,put,09/12 21:00,2720.4,2737.09,2697.7,eod,-0.124
+D executable turbo,Russell 2000,put,11/12 16:00,2650.9,2662.59,2633.3,stop,-1.031
 D executable turbo,Russell 2000,call,11/11 09:30,2843.2,2834.66,2862.2,eod,1.174
 D executable turbo,Russell 2000,call,02/12 08:45,2766.6,2761.66,2775.3,take,1.686
 D executable turbo,Russell 2000,call,07/12 08:00,2765.0,2755.46,2859.0,stop,-1.039
