@@ -79,3 +79,12 @@ Les scénarios de l'expert en analyse graphique (lecture discrétionnaire sans l
 `data/journal_expert_fce1.csv` : heure de lecture, données utilisées, scénario, sens (call, put, range),
 privilégié ou non, probabilité subjective, déclencheur, entrée, invalidation, objectifs. C'est un constat :
 aucun résultat n'est calculé. Mesurer ces scénarios serait un nouveau test (règle 29, décision un dimanche).
+
+## 16h48 : puts et calls du jour avec leurs indicateurs (demande de l'utilisateur)
+
+Rejeu causal jusqu'à 16:48 (cache ingéré, double contrôle CONCORDE : plus haut 8197.5 à 16:41, plus bas 8089 à 10:06,
+VWAP 8145.2). Version présentée : put 09:00 +4 (+0.17R) ; call 12:51 à 8176.5 stoppé à 8157 à 16:06 (-20.5, -1.05R,
+ajouté au journal des perdants) ; call 16:31 à 8181.5 (cassure de 8148.5-8175, stop 8146.5, cible 8200) OUVERT à
+8192.5 à 16:48 (+10 latent). V2 : 0 trade (put 09:00 bloqué, calls 12:51, 15:27, 15:48 et 16:31 ignorés : gain
+inférieur au risque, stop 8140 au-delà de la poche). Zonestops : 2 trades (-20.5 et +10 latent). Lente : 4 trades
+(-32.5, +5, -20.5, +10 latent). Limitestops : -6.5.
