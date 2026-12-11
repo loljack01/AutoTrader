@@ -72,3 +72,10 @@ actualité datée du jour trouvée).
 Rejeu causal : inchangé depuis 10h24 (présentée : put 09:00 +4 ; V2 : 0 ; zonestops : 0 ; lente : -27.5 ;
 limitestops : -6.5). Le retour dans 8148.5-8175 par le bas à 11:34 n'est ni un rebond ni une cassure pour le rejeu
 (pas d'entrée). Occasion non prise : rebond de +73 pts depuis 8089, sans niveau du jour sous 8148.5.
+
+## Journal de l'expert (décision de l'utilisateur du 11/12/2026)
+
+Les scénarios de l'expert en analyse graphique (lecture discrétionnaire sans les règles du projet) sont notés dans
+`data/journal_expert_fce1.csv` : heure de lecture, données utilisées, scénario, sens (call, put, range),
+privilégié ou non, probabilité subjective, déclencheur, entrée, invalidation, objectifs. C'est un constat :
+aucun résultat n'est calculé. Mesurer ces scénarios serait un nouveau test (règle 29, décision un dimanche).
