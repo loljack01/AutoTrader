@@ -26,3 +26,31 @@ Données : 1 appel get-ohlcv 1m (2000 barres jusqu'à 08:13), 1 appel get-news. 
 Aucune entrée possible avant la clôture de 8h15 : 0 trade pour toutes les versions, V2 comprise.
 Ordres limites de la règle 77 (information) : call 8197 annulé de fait (le prix est sous la zone 8195-8199),
 call 8144.5 (zone de stops 8142-8147, stop 8139, cible 8175) en attente ; puts 8269.5 et 8244.5 loin du prix.
+
+## 10h24 : mise à jour (/analyse-fce1)
+
+Données : 1 appel get-ohlcv 1m jusqu'à 10:24 (ingéré dans le cache). Double contrôle : CONCORDE (plus haut 8190
+à 08:00, plus bas 8089 à 10:06, VWAP 8131.2). Dernier 8100.5 (≈ 8096.5 cash avec l'écart du 10/12).
+Actualité : CAC cash vers 8130 (-1.5 %) à 09h11 (finanzen.at, vérifiée) ; repli attribué à la Fed et aux craintes
+sur l'IA (titres de la veille).
+
+| Heure | De -> à | Points | Fait |
+|---|---|---|---|
+| 08:00-08:14 | 8190 -> 8166 | -24 | trou d'ouverture prolongé, entrée dans 8148.5-8175 |
+| 08:20-09:01 | 8179.5 -> 8126.5 | -53 | sommets descendants, cassure de 8148.5 et de la zone de stops 8142-8147 à l'ouverture du cash (891 lots à 09:00) |
+| 09:05-09:26 | 8144 -> 8111.5 | -32.5 | retest raté sous 8142-8147 (sommets 8143.5 et 8144), trou 5m 8128.5-8131.5 |
+| 09:38-10:06 | 8135 -> 8089 | -46 | sommet descendant, trous 5m et 15m baissiers 8106-8117.5 |
+| 10:06-10:19 | 8089 -> 8111.5 | +22.5 | rebond sous le trou 8106-8117.5, puis retour à 8100.5 |
+
+Structure : sommets 15m descendants (8179.5, 8151.5, 8144, 8135, 8111.5), RSI 15m 11 à 14, marteau de 09:00
+(mèche basse 14 pts, 4363 lots, 11.7x) aussitôt effacé. Zone de stops 8142-8147 balayée à 09:00, jamais reprise.
+
+Rejeu causal (fait foi) :
+- Présentée minute + R1 + R4 : 1 trade, put 09:00 à 8146 (rejet de 8148.5-8175, stop 8169.5, cible 8141 à 5 pts,
+  rapport 0.21), sortie à 8141 la même minute : +4 net (+0.17R). Calls 08:18 et 08:24 bloqués par R1 (le marché
+  est ensuite descendu de 53 pts).
+- V2 : 0 trade (put de 09:00 bloqué : zone de stops 8142-8147 non balayée et reprise).
+- Zonestops : 0 trade ; lente : call 08:27 à 8178 stoppé à 8146.5 (-32.5), put 09:01 à 8134.5 (+5) : -27.5.
+- Limitestops (information) : call 8144.5 rempli à 09:00, stoppé à 8139 (-6.5).
+- Occasion non détectée : de 09:01 à 10:06, -57 pts sans aucun niveau du jour sous 8148.5 (la carte de la veille
+  s'arrêtait à 8148.5-8175) ; aucune entrée possible.
