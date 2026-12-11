@@ -88,3 +88,21 @@ ajouté au journal des perdants) ; call 16:31 à 8181.5 (cassure de 8148.5-8175,
 8192.5 à 16:48 (+10 latent). V2 : 0 trade (put 09:00 bloqué, calls 12:51, 15:27, 15:48 et 16:31 ignorés : gain
 inférieur au risque, stop 8140 au-delà de la poche). Zonestops : 2 trades (-20.5 et +10 latent). Lente : 4 trades
 (-32.5, +5, -20.5, +10 latent). Limitestops : -6.5.
+
+## 17h00 : puts et calls de l'expert et comparaison avec nos versions (demande de l'utilisateur)
+
+Lecture après coup de l'expert (sans les règles du projet), vérifiée dans les barres 1m :
+- Seul ordre conforme à sa lecture en direct de 09:02 : PUT à 8135 à 09:38 (déclencheur : clôture 5m de 09:20
+  à 8118, sous 8122 ; entrée à la borne basse de sa zone 8135-8142, touchée une seule fois à 09:38, exécution
+  incertaine ; stop dur 8152, jamais menacé, plus haut 8135 jusqu'à 10:01) ; 8118 touché à 09:44, 8100 à 10:01 :
+  +35 pts théoriques.
+- Vus seulement après coup : call 11:00 vers 8107, put 14:20 vers 8176, call 16:30 vers 8172.
+- Ses scénarios privilégiés de 12:04, 12:24 et 13:47 (put) étaient faux ; il n'a pris aucun des trois plus grands
+  mouvements.
+
+Comparaison : expert +35 (1 trade, après coup pour l'exécution) ; présentée -6.5 net (put 09:00 +4, call 12:51
+-20.5, call 16:31 +10 latent) ; V2 0 trade. Causes des écarts données par l'expert : niveaux de la veille
+seulement (aucun niveau entre 8141 et 8090, zone 8148.5-8175 de 26.5 pts), entrée à la clôture de la minute à
+09:00 au lieu d'attendre un rebond à vendre, stop 2 pts derrière l'extrême dans le bruit du range de midi, stop V2
+au-delà de toute la poche donc gain inférieur au risque, une position à la fois de 12:51 à 16:06, biais d'après
+coup. Aucune règle proposée (règle 29).
