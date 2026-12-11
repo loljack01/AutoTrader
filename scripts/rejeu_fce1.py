@@ -217,7 +217,16 @@ CAND9_START, LIM_STOP = "2026-12-11", 3.0
 # Jugee a son 30e trade clos, sur les memes seances, en R : v2 remplace la version presentee si son total net en R est
 # positif et superieur a celui de minute + R1 + R4 (R calcule avec le stop de chaque trade). Parametres fixes le 10/12.
 CAND10_START, V2_POCHE, V2_EGAL = "2026-12-11", 8.0, 1.0
-PISTES77 = (("limitestops", "ordre limite au milieu de la zone de stops de la veille, stop 3 pts au-dela, sortie a la 1re zone touchee, regle 77"),)
+# Regle 79 (decision de l'utilisateur du 11/12/2026 vers 17h05, limite de la regle 29 levee explicitement, 8e levee de
+# decembre ; « Il faut absolument recuperer les niveaux support et resistances ») : version d'information niveauxjour =
+# minute + R1 + R4 avec, en plus des zones de la veille, les sommets et creux formes pendant la seance : un sommet (creux)
+# devient un niveau des que le prix s'en est eloigne de ZZ_SEUIL points (zigzag 1m, meme methode que
+# lecture_fce1_jour.py), a la cloture de la minute qui le confirme ; zone de ZZ_ZONE points de chaque cote du niveau.
+# Ces zones servent aux entrees (rebond, rejet, cassure) et aux cibles. Echantillon 01-11/12 (connu), suivi en avant a
+# partir du 14/12/2026, sans verdict (regle 55), promotion possible selon la regle 71. Parametres fixes le 11/12.
+CAND11_START, ZZ_SEUIL, ZZ_ZONE = "2026-12-14", 12.0, 2.0
+PISTES79 = (("niveauxjour", "sommets et creux du jour (zigzag 12 pts) comme niveaux d'entree, zone de 2 pts, regle 79"),)
+PISTES77 = (("limitestops","ordre limite au milieu de la zone de stops de la veille, stop 3 pts au-dela, sortie a la 1re zone touchee, regle 77"),)
 
 
 def creux15_state(b15):
@@ -418,6 +427,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     v2_sz = {z: [False, False] for z in sdir} if cand == "v2" else {}  # regle 78 : zone de stops -> [balayee, reprise]
     v2_fused = fuse_zones(zday, szones) if cand == "v2" else []
     v2_leg1, v2_stop0 = None, None  # regle 78 : resultat de la 1re moitie ; stop initial
+    zz = {"mode": None, "hi": None, "lo": None, "lv": []}  # regle 79 : zigzag de la seance, niveaux confirmes
     phase2 = False  # regle 73 (sortie2) : 1er bord deja touche, stop au point d'entree, cible au 2e bord
     won, refused = {}, {}  # regle 73 (deuxieme) : (zone, sens) -> minute du dernier gain / du dernier depassement refuse
     cr15 = {"call": None, "put": None}  # regle 74 (creux15) : raison de blocage par sens, mise a jour a chaque cloture 15m
@@ -494,6 +504,25 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         vv += r.Volume
         day_highs.append(r.High)
         day_lows.append(r.Low)
+        if cand == "niveauxjour":
+            # regle 79 : zigzag causal (seuil ZZ_SEUIL) ; un extreme ne se confirme que par une minute posterieure
+            i_z = len(day_lows) - 1
+            if zz["hi"] is None:
+                zz["hi"], zz["lo"] = (r.High, i_z), (r.Low, i_z)
+            if r.High > zz["hi"][0]:
+                zz["hi"] = (r.High, i_z)
+            if r.Low < zz["lo"][0]:
+                zz["lo"] = (r.Low, i_z)
+            if zz["mode"] in (None, "up") and zz["hi"][0] - r.Low >= ZZ_SEUIL and zz["hi"][1] < i_z:
+                zz["lv"].append(zz["hi"][0])
+                zz["mode"], zz["lo"] = "down", (r.Low, i_z)
+                if verbose:
+                    print(f"  {tag}{ts:%H:%M}  nouveau niveau du jour : sommet {zz['lv'][-1]:g}")
+            elif zz["mode"] in (None, "down") and r.High - zz["lo"][0] >= ZZ_SEUIL and zz["lo"][1] < i_z:
+                zz["lv"].append(zz["lo"][0])
+                zz["mode"], zz["hi"] = "up", (r.High, i_z)
+                if verbose:
+                    print(f"  {tag}{ts:%H:%M}  nouveau niveau du jour : creux {zz['lv'][-1]:g}")
         win = (win + [r])[-15:]
         for (a_, b_, dr_), st_v2 in v2_sz.items():  # regle 78 : balayage puis reprise des zones de stops de la veille
             if dr_ == "bas":
@@ -577,6 +606,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             zuse = sorted(set(zday) | set(day_bornes(b15)))
         if cand == "plusieursmois":
             zuse = sorted(set(zday) | set(zmulti))  # regle 66 : zones de plusieurs mois aussi niveaux d'entree
+        if cand == "niveauxjour":
+            zuse = sorted(set(zday) | {(v - ZZ_ZONE, v + ZZ_ZONE) for v in zz["lv"]})  # regle 79
         for lo, hi in zuse:
             if h >= lo and c < lo and (not minute or (pc is not None and pc >= lo)) and (not D1 or o_ <= hi):
                 cands.append(("put", h + MARGIN, f"rejet de {lo:g}-{hi:g} (plus haut {h:g})", "ret", (lo, hi)))
@@ -1194,12 +1225,25 @@ def main():
             pistes77.append((cd_, f"Limitestops ({lab_})", t))
         if day >= CAND9_START:
             info += pistes77
-    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75, 76 et 77, sans verdict)")
+    pistes79 = []
+    if day >= CAND11_START or "--pistes" in args:
+        for cd_, lab_ in PISTES79:
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                            cand=cd_)
+            pistes79.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
+        if day >= CAND11_START:
+            info += pistes79
+    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75, 76, 77 et 79, sans verdict)")
     if day >= STOP71_START:
         print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if pistes79 and day < CAND11_START:
+        print(f"PISTES DE LA REGLE 79 DANS L'ECHANTILLON (seance anterieure au {CAND11_START} : non comptees, non enregistrees)")
+        for _, lab, t in pistes79:
+            tot = sum(x["brut"] for x in t)
+            print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes77 and day < CAND9_START:
         print(f"PISTES DE LA REGLE 77 DANS L'ECHANTILLON (seance anterieure au {CAND9_START} : non comptees, non enregistrees)")
         for _, lab, t in pistes77:

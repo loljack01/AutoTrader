@@ -220,6 +220,10 @@ poche, gain au moins égal au risque, taille à risque fixe, moitié à la 1re z
 versions jugées, jugée à son 30e trade en R contre minute + R1 + R4. Les six versions jugées et leurs critères ne changent
 pas ; minute + R1 + R4 reste le résultat présenté.
 
+**Règle 79 (11/12/2026, limite levée)** : version d'information `niveauxjour` (sommets et creux de la séance, confirmés
+par un écart de 12 points, ajoutés aux niveaux d'entrée et aux cibles, zone de 2 points), comptée à partir du 14/12 (les
+séances du 01 au 11/12 sont montrées à part avec `--pistes`). Les versions jugées et leurs critères ne changent pas.
+
 ## Contrôles à 30 trades atteints le 07/12/2026 (rejeu fait le 08/12 au matin, critères fixés le 29/11)
 
 Méthode identique au contrôle de la version minute du 04/12 : total net des 30 premiers trades clos de la version, contre

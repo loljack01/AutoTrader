@@ -807,3 +807,19 @@
     +4,29 / +2,58 / −3,76 / −1,31 / +0,39 / +2,49 / +0,69. Elle prend 5 fois moins de trades : un seul mauvais trade pèse
     lourd. Exemple : le call de 13h57 le 09/12, stoppé à 8346,5 dans la version présentée, tient avec le stop v2 à 8340
     (creux 8341,5 à 14h47) et gagne +17,25. Aucune stratégie en argent réel (règle 70).
+
+79. **Version d'information « niveauxjour » : supports et résistances formés pendant la séance (décision de
+    l'utilisateur, vendredi 11/12/2026 vers 17h05, « Il faut absolument récupérer les niveaux support et résistances » ;
+    choix : niveaux du jour en séance, sommets et creux à 12 points, version d'information, échantillon + suivi sur la
+    version présentée ; limite de la règle 29 levée explicitement pour ce test, huitième levée de décembre, registre ligne
+    90).** Base minute + R1 + R4 (inchangée, toujours le résultat présenté), plus : chaque sommet (creux) de la séance
+    devient un niveau d'entrée dès que le prix s'en est éloigné de 12 points (zigzag 1 minute, même méthode que
+    `scripts/lecture_fce1_jour.py`), à la clôture de la minute qui le confirme (aucun regard vers l'avenir) ; zone de 2 points
+    de chaque côté du niveau. Ces zones s'ajoutent aux zones de la veille pour les entrées (rebond, rejet, cassure, mêmes
+    règles) et pour les cibles. Suivie sans argent à partir du **14/12/2026**, sans verdict (règle 55) ; promotion possible
+    selon la règle 71. Paramètres fixés le 11/12. Dans l'échantillon (01-11/12, le 11/12 jusqu'à 16h48 avec le call de
+    16h31 compté à 8192,5 ; idée tirée de la séance du 11/12, ne prouve rien) : niveauxjour 99 trades, 58 gagnants, +48
+    points nets, −5,28 R nets, contre 71 trades, 38 gagnants, +32,5 points, +0,31 R pour minute + R1 + R4 ; par séance
+    (points nets) −28 / +59,5 / −17,5 / −25 / −25,5 / +15 / +22,5 / +24 / +23 contre −4,5 / +75,5 / +34 / −39,5 / −13,5 /
+    −2 / +35,5 / −46,5 / −6,5. Plus de points mais un résultat négatif en R : les stops derrière des niveaux serrés sont
+    courts, et les pertes pèsent plus en R. Aucune stratégie en argent réel (règle 70).
