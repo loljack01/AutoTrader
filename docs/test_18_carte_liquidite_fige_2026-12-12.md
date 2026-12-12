@@ -1,11 +1,14 @@
-# Test 18 (projet) : zones de stops et niveaux calculés automatiquement, mesure principale zonestops, AVANT tout calcul
+# Test 18 (figé le 12/12/2026) : zones de stops et niveaux calculés automatiquement, mesure principale zonestops, AVANT tout calcul
 
 Rédigé le samedi 12/12/2026 à la demande de l'utilisateur (« Maintenant »), puis **refondu le même jour** (« Oui pour
 maintenant ») avec l'amélioration n°1 de l'analyste graphique (zones de stops calculées par une règle fixe) et les
 10 corrections de l'audit (`docs/audit_quatre_strategies_2026-12-12.md`, section 4).
-**Statut : projet, non figé et non calculé.** Il ne devient le test figé qu'après validation écrite de l'utilisateur
-un dimanche (règle 29 ; le prochain est le 13/12). Le calcul n'a lieu qu'après le commit qui fige cette fiche et le
-script. Le test 17 (triangle et retour sur le bord) reste un projet distinct.
+**Statut : FIGÉ le samedi 12/12/2026** (décision de l'utilisateur : « Exécute sur les 4 dernières semaines », puis
+« Oui, le test 18 » et « Figer puis calculer » ; limite de la règle 29 levée, **18e levée de décembre**). Les 5 points
+à valider sont acceptés tels que proposés ci-dessous. Ce commit fige la fiche avant toute ligne de code et tout
+calcul. **Premier calcul : les 4 dernières semaines (séances du 16/11 au 11/12)** ; le verdict défini plus bas porte sur
+toute la période prévue (environ 61 séances, 18/09-11/12) et sera calculé ensuite, sans rien changer à la règle.
+Le test 17 (triangle et retour sur le bord) reste un projet distinct.
 
 ## Pourquoi
 
@@ -79,7 +82,7 @@ annonces n'est pas appliquée et c'est noté.
 - Les améliorations 2 (ne bloquer que les retournements), 3 (gain au moins égal au risque) et 4 (pas d'entrée
   12h00-15h30) de l'analyste ne sont **pas** dans ce test : elles n'auraient d'objet que si celui-ci tient.
 
-## Points à valider par l'utilisateur (dimanche)
+## Points validés le 12/12/2026 (acceptés tels que proposés)
 
 1. 2 séances passées (J−1, J−2) pour la carte ?
 2. Zones de stops de 0,5 à 5 points au-delà des sommets et creux, ± 2 points autour des multiples de 100 ? (Attention :
