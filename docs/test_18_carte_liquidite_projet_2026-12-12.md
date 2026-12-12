@@ -1,78 +1,90 @@
-# Test 18 (projet) : carte de liquidité automatique, AVANT tout calcul
+# Test 18 (projet) : zones de stops et niveaux calculés automatiquement, mesure principale zonestops, AVANT tout calcul
 
-Rédigé le samedi 12/12/2026 à la demande de l'utilisateur (« Maintenant »), après l'explication de l'algorithme
-« comme les gros intervenants » (carte de liquidité, balayage, absorption, reprise, gestion, garde-fous).
-**Statut : projet, non figé et non calculé.** Il ne devient le test figé qu'après validation écrite de
-l'utilisateur un dimanche (règle 29 ; le prochain est le 13/12). Le calcul n'a lieu qu'après le commit qui fige
-cette fiche et le script. Le test 17 (triangle et retour sur le bord) reste un projet distinct.
+Rédigé le samedi 12/12/2026 à la demande de l'utilisateur (« Maintenant »), puis **refondu le même jour** (« Oui pour
+maintenant ») avec l'amélioration n°1 de l'analyste graphique (zones de stops calculées par une règle fixe) et les
+10 corrections de l'audit (`docs/audit_quatre_strategies_2026-12-12.md`, section 4).
+**Statut : projet, non figé et non calculé.** Il ne devient le test figé qu'après validation écrite de l'utilisateur
+un dimanche (règle 29 ; le prochain est le 13/12). Le calcul n'a lieu qu'après le commit qui fige cette fiche et le
+script. Le test 17 (triangle et retour sur le bord) reste un projet distinct.
 
 ## Pourquoi
 
-Les niveaux de la veille et leurs zones de stops sont aujourd'hui fixés à la main chaque soir
-(`data/niveaux_cles.csv`, règle 59). Conséquences :
-- seules 17 séances sont rejouables (17/11-11/12), alors que le cache 1 minute en contient 63 (16/09-11/12) ;
-- les zones de stops n'existent que depuis le 30/11 : la V2 et zonestops ne sont mesurables que sur 10 séances ;
-- le choix à la main est une source de jugement, donc de biais, impossible à rejouer à l'identique.
+- zonestops (règle 82) est la version la mieux placée (+126 sur 46 trades en avant contre +26 pour la présentée), mais
+  l'audit montre que son avantage tient à **deux épisodes** (autour de 8340 : −68 évités ; 8400-8414 : −50,5 évités ;
+  ailleurs, les trades évités gagnaient +14,5), **une seule semaine de range**, et des **zones de stops écrites à la
+  main**, de largeur irrégulière (1 à 10 points), non reproductibles.
+- Les niveaux et zones manuels n'existent que depuis le 17/11 (zones de stops depuis le 30/11) : 10 séances mesurables.
+- Une carte mécanique, calculée seulement avec les séances passées, rend environ **61 séances** rejouables
+  (18/09-11/12), avec des phases de tendance, et rend le résultat reproductible. Si l'avantage disparaît avec des zones
+  automatiques, c'est qu'il venait du jugement de celui qui écrit les zones : c'est en soi une réponse.
+- La zonestops actuelle **n'est pas modifiée** : son suivi en avant continue jusqu'à son verdict à 100 trades.
 
-Une carte mécanique, calculée seulement avec les séances passées, rend toutes les séances rejouables et
-reproductibles. C'est le module A de l'algorithme ; les modules B, D, E et F existent déjà dans la V2 (règle 78)
-et ne sont pas modifiés.
-
-## La règle (à figer dans `scripts/carte_liquidite.py`)
+## La carte (à figer dans `scripts/carte_liquidite.py`)
 
 | N° | Élément | Règle |
 |---|---|---|
-| 1 | Données | bougies 15m du FCE1! des **3 séances précédentes** (8h00-22h00), tirées du cache 15m (depuis le 22/05) ; rien de la séance jugée |
-| 2 | Sommets et creux | sommet 15m = plus haut supérieur ou égal aux 2 bougies de chaque côté ; creux symétrique |
-| 3 | Regroupement | sommets (creux) à 3 points ou moins les uns des autres = un même niveau ; niveau = moyenne ; zone = du plus bas au plus haut du groupe, élargie de 1 point de chaque côté |
-| 4 | Niveaux ajoutés | plus haut et plus bas de la veille ; multiples de 50 points à 1,5 % ou moins du dernier cours de la veille |
-| 5 | Note d'importance | +1 par sommet ou creux du groupe ; +2 si c'est le plus haut ou le plus bas de la veille ; +1 si un multiple de 50 est dans la zone ; +1 si le niveau a été touché dans 2 des 3 séances |
-| 6 | Sélection | les **5 niveaux de meilleure note** dans ±2 % du dernier cours, avec au moins 1 niveau au-dessus et 1 au-dessous (sinon le meilleur de chaque côté remplace le 5e) ; égalité : le plus proche du dernier cours |
-| 7 | Rôle | au-dessus du dernier cours : résistance ; au-dessous : support ; importance « forte » si note ≥ 4, sinon « moyenne » |
-| 8 | Zone de stops | résistance : du bord haut de la zone + 1 à + 4 points (stops des vendeurs) ; support : du bord bas − 1 à − 4 points (stops des acheteurs) |
-| 9 | Heure | carte calculée après 22h00 la veille ; jamais modifiée pendant la séance |
+| 1 | Données | bougies 1 minute du FCE1! des **2 séances précédentes** (J−1, J−2), 8h00-22h00, regroupées en 15 minutes ; rien de la séance jugée |
+| 2 | Extrêmes | plus haut et plus bas de J−1 et de J−2 |
+| 3 | Sommets et creux égaux | sommet 15m confirmé (plus haut ≥ celui des 2 bougies 15m de chaque côté, toutes finies) ; deux sommets (creux) ou plus à **2 points ou moins** l'un de l'autre, sur J−1 et J−2, forment un niveau ; niveau = moyenne |
+| 4 | Chiffres ronds | multiples de 100 compris entre le plus bas de J−2/J−1 − 1 % et le plus haut + 1 % |
+| 5 | Fusion | niveaux à 3 points ou moins fusionnés (zone = de l'un à l'autre) |
+| 6 | Zone du niveau | extrême seul : niveau ± 1 point ; groupe de sommets ou creux : du plus bas au plus haut du groupe ± 1 point ; chiffre rond : ± 1 point |
+| 7 | Rôle | au-dessus de la dernière cotation de J−1 : résistance ; au-dessous : support ; tous les niveaux à ±1,5 % de la dernière cotation sont gardés (pas de note, pas de choix) |
+| 8 | **Zone de stops** | résistance (sommet) : **de + 0,5 à + 5 points** au-dessus du bord haut (stops des vendeurs) ; support (creux) : **de − 0,5 à − 5 points** sous le bord bas (stops des acheteurs) ; chiffre rond : **± 2 points** autour du multiple de 100, sens selon sa position par rapport à la dernière cotation |
+| 9 | Pivots (pas d'entrée au milieu) | aucun : la carte automatique n'en produit pas |
+| 10 | Cibles de secours (au-delà des niveaux du jour) | plus haut et plus bas des 20 séances précédentes, zone ± 1 point (remplace les zones « plusieurs mois » écrites à la main) |
+| 11 | Heure | carte calculée après 22h00 la veille ; jamais modifiée pendant la séance |
 
-## Ce qui est rejoué avec la carte automatique (outil `scripts/rejeu_fce1.py` inchangé, seule la source des niveaux change)
+Largeurs fixées d'avance, sans réglage après calcul.
+
+## Ce qui est rejoué (outil `scripts/rejeu_fce1.py` inchangé, seule la source des niveaux et des zones change)
 
 | Version | Rôle dans le test |
 |---|---|
-| **V2 (règle 78)** | **mesure principale** : la stratégie « comme les gros intervenants » (balayage puis reprise d'une zone de stops, stop au-delà, gain ≥ risque, moitié à la 1re zone) |
-| Minute + R1 + R4 (présentée) | comparaison |
-| zonestops (règle 82) | information |
+| **zonestops (règle 82) avec la carte automatique** | **mesure principale** |
+| Minute + R1 + R4 (présentée) avec la carte automatique | comparaison du verdict |
+| V2 (règle 78) avec la carte automatique | information |
+| zonestops et présentée avec la carte manuelle (17 séances communes) | information |
 
-Période : les 63 séances du cache 1 minute, moins les 3 premières (il faut 3 séances passées) : environ 60 séances
-du 21/09 au 11/12/2026. Annonces : fournies du 01 au 11/12 ; avant, l'exclusion autour des annonces n'est pas
-appliquée et c'est noté. 1 point de frais.
+Période : les séances du cache 1 minute qui ont 2 séances complètes avant elles, soit environ 61 séances du 18/09 au
+11/12/2026. 1 point de frais. Annonces : heures fournies du 01 au 11/12 seulement ; avant, l'exclusion autour des
+annonces n'est pas appliquée et c'est noté.
 
 ## Critère (fixé avant tout calcul)
 
-- Moins de 30 trades de la V2 : **non concluant** (la carte continue en avant, à côté de la carte manuelle).
-- V2 avec carte automatique : total net > 0, **meilleur que la présentée avec la même carte**, et t ≥ 3,42
-  (seuil de Bonferroni du registre) : **retenue** pour un suivi en avant sans argent, la carte automatique
-  calculée chaque soir à côté de la carte manuelle ; total > 0, meilleure que la présentée et 2 ≤ t < 3,42 :
-  **prometteuse**, décision de l'utilisateur un dimanche ; sinon **rejetée**.
-- Informations sans effet sur le verdict : accord avec la carte manuelle sur les 17 séances où elle existe
-  (part des niveaux manuels à 5 points ou moins d'un niveau automatique), résultats sur ces 17 séances avec chaque
-  carte, calls et puts séparés, avant frais, sans les 3 meilleures séances, pire écart, résultat avant et après
-  le 17/11.
+- t calculé **par trade** (net de chaque trade), comme pour le verdict du suivi.
+- Moins de 30 trades de zonestops : **non concluant**.
+- zonestops avec la carte automatique : total net > 0, **meilleur que la présentée avec la même carte**, et t ≥ seuil
+  de Bonferroni du registre au figement (**3,42** au 12/12, à recalculer) : **retenue**, la carte automatique est alors
+  calculée chaque soir à côté de la carte manuelle pour un suivi en avant sans argent ; total > 0, meilleure que la
+  présentée et 2 ≤ t < seuil : **prometteuse**, décision de l'utilisateur un dimanche ; sinon **rejetée**.
+- Informations sans effet sur le verdict :
+  - résultat **sans les entrées avant 9h00**, et avec **2 points de frais avant 9h00** ;
+  - septembre-novembre contre décembre ; calls et puts ; avant frais ; sans les 3 meilleures séances ; pire écart ;
+  - trades évités par zonestops, regroupés par zone (l'avantage tient-il à quelques endroits ?) ;
+  - accord avec la carte manuelle sur les 17 séances communes (part des niveaux manuels à 5 points ou moins d'un
+    niveau automatique) ;
+  - cartes construites **à cheval sur une échéance** (18/09, 16/10, 20/11 : J−1 ou J−2 sur l'ancien contrat) signalées,
+    résultat avec et sans ces séances.
 
 ## Garde-fous
 
 - Vérification du script sur des barres fictives seulement avant le figement (pas de données de marché).
-- Aucun réglage après calcul (nombre de séances, regroupement, note, nombre de niveaux, zone de stops) : tout
+- Aucun réglage après calcul (séances, égalité à 2 points, largeurs 0,5-5 et ± 2, ±1,5 %, cibles de secours) : tout
   changement serait un nouveau test.
-- La carte manuelle reste celle qui fait foi pour l'analyse de séance (skill `analyse-fce1`) tant qu'aucune
-  décision écrite ne la remplace.
-- Quel que soit le verdict : **aucun argent réel** (règle 70) et aucune règle figée n'est modifiée sans décision
-  écrite de l'utilisateur dans `docs/regles_execution.md`.
-- Risque connu : la V2 prend peu de trades (16 en 10 séances) ; sur environ 60 séances, 30 trades sont probables
-  mais non garantis.
+- La carte manuelle reste celle qui fait foi pour l'analyse de séance (skill `analyse-fce1`) et la zonestops en suivi,
+  tant qu'aucune décision écrite ne la remplace.
+- Quel que soit le verdict : **aucun argent réel** (règle 70) et aucune règle figée n'est modifiée sans décision écrite
+  de l'utilisateur dans `docs/regles_execution.md`.
+- Les améliorations 2 (ne bloquer que les retournements), 3 (gain au moins égal au risque) et 4 (pas d'entrée
+  12h00-15h30) de l'analyste ne sont **pas** dans ce test : elles n'auraient d'objet que si celui-ci tient.
 
 ## Points à valider par l'utilisateur (dimanche)
 
-1. 3 séances passées pour la carte ?
-2. 5 niveaux au plus, à ±2 % du dernier cours ?
-3. Zone de stops de 1 à 4 points au-delà de la zone ?
-4. V2 comme mesure principale, la présentée comme comparaison ?
-5. Compte dans la limite de quel mois : décembre (16e levée) ou test de janvier ? Et ordre entre les tests 17 et 18
-   s'il n'y en a qu'un en janvier (ma recommandation : le 18, qui débloque les rejeus sur trois mois).
+1. 2 séances passées (J−1, J−2) pour la carte ?
+2. Zones de stops de 0,5 à 5 points au-delà des sommets et creux, ± 2 points autour des multiples de 100 ? (Attention :
+   ± 2 points autour d'un multiple de 100 bloque aussi les rebonds pris exactement sur ce chiffre rond.)
+3. Tous les niveaux à ±1,5 % gardés, sans note ni sélection ?
+4. zonestops comme mesure principale, la présentée comme comparaison, la V2 en information ?
+5. Compte dans la limite de quel mois : décembre (18e levée) ou test de janvier ? S'il n'y a qu'un test en janvier,
+   ma recommandation est ce test 18 plutôt que le 17.
