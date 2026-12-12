@@ -866,3 +866,15 @@
     −19,5, call 07/12 19h30 −4,5 à 22h, put 09/12 13h00 −19, put 10/12 16h15 +29 ; le triangle du 10/12 à 21h15 reste
     refusé par le RSI et le MACD). La règle 81 reste à 1,5 fois ; aucune variante n'est suivie tant que l'utilisateur n'en
     a pas choisi une. Aucune stratégie en argent réel (règle 70).
+
+82. **Promotion de la version « zonestops » au rang de version jugée (application de la règle 71, contrôle fait le
+    samedi 12/12/2026 à la demande de l'utilisateur ; relecture des trades enregistrés, pas un nouveau test).** zonestops
+    (règle 65 : minute + R1 + R4 sans entrée dans une zone de stops écrite la veille) a fermé son 30e trade le 09/12 à 9h42.
+    À ce moment, sur les mêmes séances (02/12 au 09/12 9h42) : (1) zonestops +136,5 points nets contre +68,5 pour
+    minute + R1 + R4, soit +68 points d'écart (seuil : plus de 30) ; (2) elle garde 20 des 25 gagnants de la version
+    présentée (80 %, seuil : 8 sur 10 ; appariement même date, même sens, entrée à 10 minutes près). Les deux conditions
+    sont remplies : **zonestops est promue version jugée du test 16 à compter du 09/12**. Son contrôle à 30 trades est
+    passé (+136,5 > 0 et supérieur à la base, +107 sur les mêmes séances) ; verdict à 100 trades clos (total > 0, meilleur
+    que la base sur les mêmes séances, t ≥ 2). Au 11/12 : 46 trades, 28 gagnants, +126 points nets, contre +26 pour
+    minute + R1 + R4 et +82,5 pour la base sur les mêmes séances. Le résultat présenté reste minute + R1 + R4 : le
+    remplacer demandera une décision écrite. Aucune stratégie en argent réel (règle 70).

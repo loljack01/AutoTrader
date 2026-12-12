@@ -250,3 +250,7 @@ présentée, r1annonce +14, r1lente +22,5, plusieursmois −4,5, R7b et R7c avec
 Le critère prévoit l'arrêt du suivi des versions rejetées ; le script les enregistre encore tant que l'utilisateur n'a
 pas confirmé l'arrêt.
 
+**Règle 82 (12/12/2026, application de la règle 71)** : la version `zonestops` (règle 65) a rempli les deux conditions de
+promotion à son 30e trade (09/12 9h42 : +136,5 contre +68,5 pour minute + R1 + R4, 20 gagnants gardés sur 25). Elle devient
+version jugée (contrôle à 30 trades passé ; verdict à 100 trades : total > 0, meilleur que la base, t ≥ 2). Le résultat
+présenté reste minute + R1 + R4.
