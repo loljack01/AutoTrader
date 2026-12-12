@@ -32,7 +32,7 @@ les frais (1 point depuis la règle 41, au lieu de 3). Probabilité de succès j
 | 8 | Ordre des événements | avec le 1 minute : ordre réel ; sans le 1 minute (avant le 16/09), si la bougie d'exécution touche aussi le stop, c'est un stop ; stop et objectif dans la même bougie : stop d'abord |
 | 9 | Heures et frais | cassures sur les clôtures de 8h15 à 21h30 ; pas de cassure ni d'entrée pendant 17h15-17h45 (R4) et aux exclusions de la règle 35 (heures d'annonces quand elles sont connues) ; ordre annulé à 21h45 ; sortie au plus tard à 22h00 ; **1 point de frais** ; une position à la fois |
 | 10 | Comparaison | sur les mêmes triangles : entrée à la clôture de cassure (règle 81 sans filtre, objectif 1 hauteur) |
-| 11 | Critère | moins de 30 trades : **non concluant** (suivi en avant sans argent jusqu'à 30 trades) ; total net > 0, meilleur que la comparaison du point 10 et t ≥ 3,31 (seuil de Bonferroni, registre) : **retenu** pour un suivi en avant sans argent ; total > 0, meilleur que la comparaison et 2 ≤ t < 3,31 : **prometteur**, décision de l'utilisateur un dimanche ; sinon **rejeté** |
+| 11 | Critère | moins de 30 trades : **non concluant** (suivi en avant sans argent jusqu'à 30 trades) ; total net > 0, meilleur que la comparaison du point 10 et t ≥ 3,42 (seuil de Bonferroni, registre) : **retenu** pour un suivi en avant sans argent ; total > 0, meilleur que la comparaison et 2 ≤ t < 3,42 : **prometteur**, décision de l'utilisateur un dimanche ; sinon **rejeté** |
 
 Informations sans effet sur le verdict : part des triangles qui reviennent sur le bord, ce qu'ont fait ceux qui
 ne reviennent pas, calls et puts séparés, résultat avant frais, sans les 3 meilleurs trades, pire écart, motifs

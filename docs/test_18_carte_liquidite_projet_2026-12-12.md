@@ -47,9 +47,9 @@ appliquée et c'est noté. 1 point de frais.
 ## Critère (fixé avant tout calcul)
 
 - Moins de 30 trades de la V2 : **non concluant** (la carte continue en avant, à côté de la carte manuelle).
-- V2 avec carte automatique : total net > 0, **meilleur que la présentée avec la même carte**, et t ≥ 3,31
+- V2 avec carte automatique : total net > 0, **meilleur que la présentée avec la même carte**, et t ≥ 3,42
   (seuil de Bonferroni du registre) : **retenue** pour un suivi en avant sans argent, la carte automatique
-  calculée chaque soir à côté de la carte manuelle ; total > 0, meilleure que la présentée et 2 ≤ t < 3,31 :
+  calculée chaque soir à côté de la carte manuelle ; total > 0, meilleure que la présentée et 2 ≤ t < 3,42 :
   **prometteuse**, décision de l'utilisateur un dimanche ; sinon **rejetée**.
 - Informations sans effet sur le verdict : accord avec la carte manuelle sur les 17 séances où elle existe
   (part des niveaux manuels à 5 points ou moins d'un niveau automatique), résultats sur ces 17 séances avec chaque
