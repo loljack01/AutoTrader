@@ -102,3 +102,51 @@ Le calculer maintenant brûlerait le test : relecture seulement. Défauts à cor
 | zonestops | Meilleure que la présentée sur les mêmes séances ; tient à 3 points de frais | **Tout le gain vient de 8h00-9h15**, créneau où les frais réels sont sans doute plus élevés ; zones de stops de largeur irrégulière | Continuer ; ajouter au suivi un résultat « sans 8h00-9h15 » (information) serait un nouveau test |
 | Filtre open interest | — | Résultat instable selon seuil et date | Abandonner |
 | Test 18 | Débloque les rejeus sur trois mois | 10 points flous ou manquants dans la fiche | Corriger la fiche avant le figement |
+
+## 5. Audit complet et critique de zonestops (relecture des trades déjà calculés, pas un nouveau test)
+
+Demande de l'utilisateur : « Fais un audit complet et sois critique sur cette stratégie ». Relecture des 46 trades
+enregistrés (02/12-11/12) et des trades de la présentée sur les mêmes séances ; aucune variante calculée.
+
+### Contrôles de données
+- **Enregistré = recalculé** : les 46 trades du suivi (`data/suivi_test16_filtres.csv`) sont identiques à ceux que
+  donne l'outil actuel (dates, heures, sens, nets) : les modifications de l'outil depuis le 02/12 n'ont rien changé.
+- **Pas de regard vers l'avenir** : les zones de stops utilisées ont été écrites la veille (22h22 à 22h40, samedi 05/12
+  7h16 pour le 07/12) ; les lignes écrites après 8h00 (02/12 20h09, 03/12 9h16 et 9h20) sont bien ignorées.
+
+### Ce que fait réellement zonestops
+- zonestops ne crée **aucun trade** : c'est la présentée **moins 19 trades** (7 gagnants, **−104** au total ; moyenne
+  −5,5, t −2,56 sur ces 19). Tout son avantage (+126 contre +26) vient de ces 19 trades évités.
+- Ce sont surtout des **retournements** (15 rebonds ou rejets, 3 cassures) dont le prix d'entrée est dans la poche de
+  stops : par exemple un call à 8414 le 08/12 dans la zone de stops des vendeurs 8405-8415, ou des puts à 8338-8342 le
+  10/12 dans la zone des acheteurs 8337-8340. C'est cohérent avec l'idée : ne pas acheter (vendre) au moment où les stops
+  sont chassés.
+
+### Critiques
+1. **Deux endroits font tout** : autour de 8340 (7 trades évités, −68) et de 8400-8414 (7 trades évités, −50,5). Le
+   reste des trades évités fait +14,5. L'échantillon réel est de 2 ou 3 « épisodes », pas de 46 trades indépendants.
+2. **Un seul type de marché** : du 03 au 10/12, le FCE1 évolue en range entre environ 8330 et 8420. Bloquer les entrées
+   dans les poches de stops aux bords d'un range est favorable ; dans une semaine de tendance, cela peut faire manquer
+   les vrais départs (le put de cassure du 10/12 à 16h11, +10,5, est bloqué).
+3. **Biais de sélection** : zonestops a été promue parmi une trentaine de versions d'information. Même avec une règle de
+   promotion fixée à l'avance, la meilleure de 30 profite en partie de la chance.
+4. **Le verdict risque d'échouer même si rien ne change** : t par trade = 1,21 à 46 trades ; au même rythme et avec la
+   même dispersion, t ≈ 1,21 × √(100/46) ≈ **1,78 à 100 trades, sous le seuil de 2**. Il faudrait que la suite soit
+   meilleure que le début.
+5. **Zones écrites à la main** : largeur de 1 à 10 points selon les soirs, lues dans du texte libre ; depuis le 02/12,
+   je les écris en sachant que zonestops existe (biais possible, impossible à mesurer). Le résultat n'est pas
+   reproductible par quelqu'un d'autre.
+6. **Le seuil t ≥ 2 du verdict est indulgent** au regard des 161 décisions du registre (seuil corrigé 3,42).
+7. **Faiblesse héritée** : 12h00-15h30 perd (−36,5), comme dans la présentée.
+
+### Correction de la section 2 (créneau 8h00-9h15)
+- Sur les 8 trades de 8h00-9h15, **6 sont entrés entre 9h01 et 9h09**, après l'ouverture du CAC cash ; seuls 2 sont
+  avant 9h00 (08h17 put +17,5 ; 08h33 call +17). Sans eux : +91,5. Le risque de frais plus élevés avant 9h00 porte
+  donc sur 34,5 points, pas sur tout le gain.
+- Ces 8 trades sont **les mêmes que ceux de la présentée** : la dépendance au début de séance est celle de la
+  présentée. L'avantage propre de zonestops (les 19 trades évités) est réparti sur toute la journée.
+
+### Conclusion
+L'idée est cohérente et les données sont propres, mais la preuve est mince : 2 ou 3 épisodes, une seule semaine de
+range, et un t qui, au rythme actuel, n'atteindra pas 2 à 100 trades. Ne pas la modifier ; laisser le suivi trancher ;
+préparer des zones de stops écrites selon une règle fixe (test 18 ou procédure) pour la rendre reproductible.
