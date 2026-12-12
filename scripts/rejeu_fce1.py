@@ -283,7 +283,7 @@ CAND13_START, ARB_EGAL, ARB_MONTE, ARB_VOL, ARB_FEN = "2026-12-14", 3.0, 3.0, 1.
 PISTES81 = (("arbre", "cassure de triangle confirmee par volume >= 1,5x, RSI 50-70 (30-50) et MACD, objectif hauteur du triangle, regle 81"),)
 
 
-def simulate_arbre(m, day, annonces, verbose):
+def simulate_arbre(m, day, annonces, verbose, vol_min=None):
     """Regle 81 (arbre) : cassures de triangles 15m confirmees par volume, RSI et MACD (voir CAND13_START)."""
     tag = "[arbre] "
     s = m[(m.index.hour >= 8) & (m.index.hour < 22) & (m.index.date <= pd.Timestamp(day).date())]
@@ -325,7 +325,7 @@ def simulate_arbre(m, day, annonces, verbose):
         side, edge, last, why = sig_
         vr = b.Volume.iloc[k] / vavg.iloc[k] if vavg.iloc[k] else 0
         r_, mc, sg, hs, hp = rsi.iloc[k], macd.iloc[k], sig.iloc[k], hist_.iloc[k], hist_.iloc[k - 1]
-        okv = vr >= ARB_VOL
+        okv = vr >= (ARB_VOL if vol_min is None else vol_min)
         okr = 50 <= r_ <= 70 if side == "call" else 30 <= r_ <= 50
         okm = (mc > sg and hs > hp) if side == "call" else (mc < sg and hs < hp)
         lisible = (f"volume {vr:.1f}x, RSI {r_:.0f}, MACD {mc:+.1f} / signal {sg:+.1f}, histogramme {hp:+.1f} -> {hs:+.1f}")

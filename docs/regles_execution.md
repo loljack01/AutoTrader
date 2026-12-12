@@ -857,3 +857,12 @@
     tous pour volume insuffisant (01/12 14h15, 07/12 19h30, 09/12 13h00, 10/12 21h15) ; aucun triangle le 11/12 (le
     plafond 8162-8164,5 de midi n'est pas formé de sommets 15m confirmés). Signal très rare : il faudra beaucoup de séances
     pour juger. Aucune stratégie en argent réel (règle 70).
+
+    **Complément du 12/12/2026 (règle 81, seuil de volume ; « Diminue le volume pour les triangles et rejoue le test » ;
+    limite de la règle 29 levée explicitement pour ce test, onzième levée de décembre, registre ligne 93).** Trois seuils
+    comparés à la règle 81 (1,5 fois) sur l'échantillon 01-11/12, tout le reste inchangé : 1,2 fois et 1,0 fois donnent
+    exactement le même résultat que 1,5 fois (1 trade, +29 points, +0,67 R), car les quatre triangles refusés avaient 0,2 à
+    0,6 fois le volume moyen ; sans critère de volume : 4 trades, 1 gagnant, −14 points nets, −1,65 R (put 01/12 14h15
+    −19,5, call 07/12 19h30 −4,5 à 22h, put 09/12 13h00 −19, put 10/12 16h15 +29 ; le triangle du 10/12 à 21h15 reste
+    refusé par le RSI et le MACD). La règle 81 reste à 1,5 fois ; aucune variante n'est suivie tant que l'utilisateur n'en
+    a pas choisi une. Aucune stratégie en argent réel (règle 70).
