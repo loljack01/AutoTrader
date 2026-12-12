@@ -106,3 +106,13 @@ seulement (aucun niveau entre 8141 et 8090, zone 8148.5-8175 de 26.5 pts), entr�
 09:00 au lieu d'attendre un rebond à vendre, stop 2 pts derrière l'extrême dans le bruit du range de midi, stop V2
 au-delà de toute la poche donc gain inférieur au risque, une position à la fois de 12:51 à 16:06, biais d'après
 coup. Aucune règle proposée (règle 29).
+
+## 12/12 : rejeu du 11/12 avec les chandeliers japonais (règle 80, limite levée)
+
+Séance complète (838 minutes). Version bougies : 2 trades, +9,5 nets (+0,63 R) : call 11:10 à 8116,5 (cassure de
+8109,5-8113,5 sur une grande bougie verte, stop 8099 derrière la mèche, cible 8124,5 touchée à 11:15, +7) ; call 18:54 à
+8221 (rebond sur 8200-8219,5, étoile du matin et grande bougie verte, stop 8210, cible 8224,5 touchée à 19:43, +2,5).
+Comparaison sur la journée : présentée 4 trades −17,5 (−1,14 R) ; V2 1 trade −6,5 (−0,30 R) ; zonestops 3 trades −21,5 ;
+lente 6 trades −74,5 ; niveauxjour 13 trades +7,5. Bloqués par l'absence de figure : put 09:00 (grande bougie rouge,
+pas de figure de rejet ; la présentée gagne +4), call 12:51 (grande verte, pas de marteau ; la présentée perd −20,5), call
+13:10 (étoile filante ; niveauxjour perd −8), cassure 18:05 non confirmée (la présentée perd −18,5).

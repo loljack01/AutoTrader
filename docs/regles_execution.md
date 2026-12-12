@@ -823,3 +823,20 @@
     (points nets) −28 / +59,5 / −17,5 / −25 / −25,5 / +15 / +22,5 / +24 / +23 contre −4,5 / +75,5 / +34 / −39,5 / −13,5 /
     −2 / +35,5 / −46,5 / −6,5. Plus de points mais un résultat négatif en R : les stops derrière des niveaux serrés sont
     courts, et les pertes pèsent plus en R. Aucune stratégie en argent réel (règle 70).
+
+80. **Version d'information « bougies » : confirmation par les chandeliers japonais (décision de l'utilisateur, samedi
+    12/12/2026, après la lecture d'un article sur les chandeliers ; « Exécute la journée d'hier avec ces éléments
+    complémentaires » ; choix : confirmation sur nos niveaux, bougies de 15 minutes, niveaux de la veille + niveaux du jour ;
+    limite de la règle 29 levée explicitement pour ce test, neuvième levée de décembre, registre ligne 91).** Base
+    « niveauxjour » (règle 79 : minute + R1 + R4, zones de la veille + sommets et creux du jour à 12 points), plus une
+    confirmation par la bougie glissante de 15 minutes qui juge le signal : un rebond (call) n'est pris que sur un marteau,
+    un avalement haussier (contre les 15 minutes précédentes) ou une étoile du matin (45 dernières minutes) ; un rejet
+    (put) que sur une étoile filante, un avalement baissier ou une étoile du soir ; une cassure que sur une grande bougie
+    dans son sens (corps d'au moins 70 % de l'amplitude), avec un stop 2 points derrière la mèche de cette bougie. Figures
+    définies comme dans `scripts/lecture_fce1_jour.py`. Suivie sans argent à partir du **14/12/2026**, sans verdict (règle
+    55) ; promotion possible selon la règle 71. Paramètres fixés le 12/12. Dans l'échantillon (01-11/12 ; idée examinée sur
+    ces séances, ne prouve rien) : bougies 39 trades, 28 gagnants, +129 points nets, +3,51 R nets, contre 72 trades, 38
+    gagnants, +21,5 points, −0,23 R pour minute + R1 + R4 et 101 trades, +32,5 points, −5,74 R pour niveauxjour ; par séance
+    (points nets) +4 / +77,5 / +10,5 / −11 / +1 / +23,5 / +5 / +9 / +9,5. Le 11/12 : call 11h10 (cassure de 8109,5-8113,5
+    sur une grande bougie verte) +7, call 18h54 (rebond sur 8200-8219,5, étoile du matin) +2,5, soit +9,5 contre −17,5 pour
+    la version présentée. Aucune stratégie en argent réel (règle 70).

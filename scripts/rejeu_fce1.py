@@ -226,6 +226,46 @@ CAND10_START, V2_POCHE, V2_EGAL = "2026-12-11", 8.0, 1.0
 # partir du 14/12/2026, sans verdict (regle 55), promotion possible selon la regle 71. Parametres fixes le 11/12.
 CAND11_START, ZZ_SEUIL, ZZ_ZONE = "2026-12-14", 12.0, 2.0
 PISTES79 = (("niveauxjour", "sommets et creux du jour (zigzag 12 pts) comme niveaux d'entree, zone de 2 pts, regle 79"),)
+# Regle 80 (decision de l'utilisateur du 12/12/2026, limite de la regle 29 levee explicitement, 9e levee de decembre ;
+# article sur les chandeliers japonais ; choix : confirmation sur nos niveaux, bougies de 15 minutes, niveaux de la veille
+# + niveaux du jour) : version d'information bougies = niveauxjour (regle 79) avec confirmation par la bougie glissante de
+# 15 minutes W (la meme que celle qui juge le signal) : un rebond (call) exige un marteau, un avalement haussier (W contre
+# les 15 minutes precedentes P) ou une etoile du matin (E, P, W sur 45 minutes) ; un rejet (put) exige une etoile filante,
+# un avalement baissier ou une etoile du soir ; une cassure exige une grande bougie dans son sens (corps >= 70 % de
+# l'amplitude) et son stop passe 2 points derriere la meche de W. Definitions des figures : celles de
+# lecture_fce1_jour.py. Echantillon 01-11/12, suivi en avant a partir du 14/12/2026, sans verdict (regle 55).
+CAND12_START = "2026-12-14"
+PISTES80 = (("bougies", "niveaux du jour + confirmation par figure de bougie 15m (marteau, etoile, avalement, grande bougie), regle 80"),)
+
+
+def bougie_fig(o, h, l, c, p=None, e=None):
+    """Regle 80 : figures d'une bougie (o, h, l, c), avec la precedente p et l'avant-precedente e (tuples o, h, l, c)."""
+    rng, body = h - l, abs(c - o)
+    uw, lw = h - max(o, c), min(o, c) - l
+    f = set()
+    if rng and lw >= 2 * body and lw >= 0.5 * rng:
+        f.add("marteau")
+    if rng and uw >= 2 * body and uw >= 0.5 * rng:
+        f.add("etoile filante")
+    if rng and body / rng >= 0.7:
+        f.add("grande verte" if c > o else "grande rouge")
+    if p:
+        po, ph, pl, pc = p
+        if c > o and pc < po and c >= po and o <= pc:
+            f.add("avalement haussier")
+        if c < o and pc > po and c <= po and o >= pc:
+            f.add("avalement baissier")
+        if e:
+            eo, eh, el, ec = e
+            eb, erng, pb = abs(ec - eo), eh - el, abs(pc - po)
+            if erng and eb / erng >= 0.5 and pb <= 0.5 * eb:
+                if ec < eo and c > o and c >= (eo + ec) / 2:
+                    f.add("etoile du matin")
+                if ec > eo and c < o and c <= (eo + ec) / 2:
+                    f.add("etoile du soir")
+    return f
+
+
 PISTES77 = (("limitestops","ordre limite au milieu de la zone de stops de la veille, stop 3 pts au-dela, sortie a la 1re zone touchee, regle 77"),)
 
 
@@ -428,6 +468,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     v2_fused = fuse_zones(zday, szones) if cand == "v2" else []
     v2_leg1, v2_stop0 = None, None  # regle 78 : resultat de la 1re moitie ; stop initial
     zz = {"mode": None, "hi": None, "lo": None, "lv": []}  # regle 79 : zigzag de la seance, niveaux confirmes
+    hist = []  # regle 80 : toutes les minutes de la seance (bougies glissantes precedentes)
     phase2 = False  # regle 73 (sortie2) : 1er bord deja touche, stop au point d'entree, cible au 2e bord
     won, refused = {}, {}  # regle 73 (deuxieme) : (zone, sens) -> minute du dernier gain / du dernier depassement refuse
     cr15 = {"call": None, "put": None}  # regle 74 (creux15) : raison de blocage par sens, mise a jour a chaque cloture 15m
@@ -504,7 +545,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         vv += r.Volume
         day_highs.append(r.High)
         day_lows.append(r.Low)
-        if cand == "niveauxjour":
+        hist.append(r)
+        if cand in ("niveauxjour", "bougies"):
             # regle 79 : zigzag causal (seuil ZZ_SEUIL) ; un extreme ne se confirme que par une minute posterieure
             i_z = len(day_lows) - 1
             if zz["hi"] is None:
@@ -606,8 +648,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             zuse = sorted(set(zday) | set(day_bornes(b15)))
         if cand == "plusieursmois":
             zuse = sorted(set(zday) | set(zmulti))  # regle 66 : zones de plusieurs mois aussi niveaux d'entree
-        if cand == "niveauxjour":
-            zuse = sorted(set(zday) | {(v - ZZ_ZONE, v + ZZ_ZONE) for v in zz["lv"]})  # regle 79
+        if cand in ("niveauxjour", "bougies"):
+            zuse = sorted(set(zday) | {(v - ZZ_ZONE, v + ZZ_ZONE) for v in zz["lv"]})  # regles 79 et 80
         for lo, hi in zuse:
             if h >= lo and c < lo and (not minute or (pc is not None and pc >= lo)) and (not D1 or o_ <= hi):
                 cands.append(("put", h + MARGIN, f"rejet de {lo:g}-{hi:g} (plus haut {h:g})", "ret", (lo, hi)))
@@ -733,6 +775,33 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : R4 fixing 17h15-17h45")
             events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque par R4 (fixing 17h15-17h45)"))
             continue
+        if cand == "bougies" and cands:
+            # regle 80 : confirmation par la figure de la bougie glissante de 15 minutes W (P et E : les 15 et 30 minutes d'avant)
+            def bar15_(xs):
+                return (xs[0].Open, max(x.High for x in xs), min(x.Low for x in xs), xs[-1].Close)
+            P_ = bar15_(hist[-30:-15]) if len(hist) >= 30 else None
+            E_ = bar15_(hist[-45:-30]) if len(hist) >= 45 else None
+            figs = bougie_fig(o_, h, l, c, P_, E_)
+            kept = []
+            for cd in cands:
+                if cd[3] == "cas":
+                    ok_ = ("grande verte" if cd[0] == "call" else "grande rouge") in figs
+                    if ok_:
+                        cd = (cd[0], l - MARGIN if cd[0] == "call" else h + MARGIN, cd[2], cd[3], cd[4])
+                else:
+                    want = {"marteau", "avalement haussier", "etoile du matin"} if cd[0] == "call" else \
+                           {"etoile filante", "avalement baissier", "etoile du soir"}
+                    ok_ = bool(figs & want)
+                if not ok_:
+                    if verbose:
+                        print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : pas de figure de bougie dans le sens "
+                              f"(bougie 15m : {', '.join(sorted(figs)) or 'aucune figure'})")
+                    events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; pas de figure de bougie"))
+                    continue
+                if verbose:
+                    print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} confirme par : {', '.join(sorted(figs))}")
+                kept.append(cd)
+            cands = kept
         if cand in ("extreme", "deuxieme") and cands:
             kept = []
             vw_ = pv / vv if vv else c
@@ -1233,12 +1302,25 @@ def main():
             pistes79.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
         if day >= CAND11_START:
             info += pistes79
-    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75, 76, 77 et 79, sans verdict)")
+    pistes80 = []
+    if day >= CAND12_START or "--pistes" in args:
+        for cd_, lab_ in PISTES80:
+            t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                            cand=cd_)
+            pistes80.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
+        if day >= CAND12_START:
+            info += pistes80
+    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75, 76, 77, 79 et 80, sans verdict)")
     if day >= STOP71_START:
         print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if pistes80 and day < CAND12_START:
+        print(f"PISTES DE LA REGLE 80 DANS L'ECHANTILLON (seance anterieure au {CAND12_START} : non comptees, non enregistrees)")
+        for _, lab, t in pistes80:
+            tot = sum(x["brut"] for x in t)
+            print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes79 and day < CAND11_START:
         print(f"PISTES DE LA REGLE 79 DANS L'ECHANTILLON (seance anterieure au {CAND11_START} : non comptees, non enregistrees)")
         for _, lab, t in pistes79:
