@@ -266,6 +266,112 @@ def bougie_fig(o, h, l, c, p=None, e=None):
     return f
 
 
+# Regle 81 (decision de l'utilisateur du 12/12/2026, limite de la regle 29 levee explicitement, 10e levee de decembre ;
+# arbre de decision « cassure de triangle ascendant confirmee par le volume, le RSI et le MACD » ; choix : triangles seuls
+# dans les deux sens, seuils standard, sortie a la hauteur du triangle) : version d'information arbre, independante des
+# niveaux. Bougies 15m de la seance (8h-22h), indicateurs sur la serie 15m continue (jours precedents compris). Triangle
+# ascendant a la cloture de la bougie k : les deux derniers sommets 15m confirmes (2 bougies de chaque cote, finies avant k)
+# des 4 dernieres heures de la seance sont egaux a ARB_EGAL points pres (plafond = le plus haut des deux), les deux
+# derniers creux confirmes montent d'au moins ARB_MONTE points, le dernier creux est posterieur au premier sommet ; call
+# a la premiere cloture 15m au-dessus du plafond si volume >= ARB_VOL x moyenne des 20 bougies precedentes, RSI(14) entre
+# 50 et 70 et MACD(12, 26, 9) au-dessus de sa ligne de signal avec un histogramme en hausse. Triangle descendant :
+# symetrique (put, RSI entre 30 et 50, MACD sous le signal, histogramme en baisse). Stop 2 points au-dela du dernier creux
+# (sommet) ; objectif = hauteur (plafond - dernier creux) reportee au-dela du plafond ; sortie a 22h au plus tard ; pas de
+# trade si l'objectif est a 3 points ou moins de l'entree ; entrees 8h15-21h30 hors regle 35 et 17h15-17h45 ; une position
+# a la fois ; 1 point de frais. Echantillon 01-11/12, suivi en avant a partir du 14/12/2026, sans verdict (regle 55).
+CAND13_START, ARB_EGAL, ARB_MONTE, ARB_VOL, ARB_FEN = "2026-12-14", 3.0, 3.0, 1.5, 16
+PISTES81 = (("arbre", "cassure de triangle confirmee par volume >= 1,5x, RSI 50-70 (30-50) et MACD, objectif hauteur du triangle, regle 81"),)
+
+
+def simulate_arbre(m, day, annonces, verbose):
+    """Regle 81 (arbre) : cassures de triangles 15m confirmees par volume, RSI et MACD (voir CAND13_START)."""
+    tag = "[arbre] "
+    s = m[(m.index.hour >= 8) & (m.index.hour < 22) & (m.index.date <= pd.Timestamp(day).date())]
+    b = s.resample("15min").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}).dropna()
+    dl = b.Close.diff()
+    up = dl.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
+    dn = (-dl.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
+    rsi = 100 - 100 / (1 + up / dn)
+    macd = b.Close.ewm(span=12, adjust=False).mean() - b.Close.ewm(span=26, adjust=False).mean()
+    sig = macd.ewm(span=9, adjust=False).mean()
+    hist_ = macd - sig
+    vavg = b.Volume.rolling(20).mean().shift()
+    idx = [i for i, t in enumerate(b.index) if t.date() == pd.Timestamp(day).date()]
+    if not idx:
+        return []
+    i0 = idx[0]
+    H, L, C = b.High.to_numpy(), b.Low.to_numpy(), b.Close.to_numpy()
+    d1 = s[s.index.date == pd.Timestamp(day).date()]
+    trades, busy_until = [], None
+    for k in idx:
+        close_t = b.index[k] + pd.Timedelta(minutes=15)
+        hm = f"{close_t:%H:%M}"
+        if busy_until is not None and close_t <= busy_until:
+            continue
+        lo_w = max(i0, k - ARB_FEN + 1)
+        sh = [j for j in range(lo_w + 2, k - 1) if j - 2 >= i0 and H[j] >= max(H[j - 1], H[j - 2]) and H[j] >= max(H[j + 1], H[j + 2])]
+        sl = [j for j in range(lo_w + 2, k - 1) if j - 2 >= i0 and L[j] <= min(L[j - 1], L[j - 2]) and L[j] <= min(L[j + 1], L[j + 2])]
+        sig_ = None
+        if len(sh) >= 2 and len(sl) >= 2:
+            h1, h2, l1, l2 = sh[-2], sh[-1], sl[-2], sl[-1]
+            top = max(H[h1], H[h2])
+            if abs(H[h2] - H[h1]) <= ARB_EGAL and L[l2] - L[l1] >= ARB_MONTE and l2 > h1 and C[k] > top and C[k - 1] <= top:
+                sig_ = ("call", top, L[l2], f"triangle ascendant (sommets {H[h1]:g}/{H[h2]:g}, creux {L[l1]:g}/{L[l2]:g})")
+            bot = min(L[l1], L[l2])
+            if abs(L[l2] - L[l1]) <= ARB_EGAL and H[h1] - H[h2] >= ARB_MONTE and h2 > l1 and C[k] < bot and C[k - 1] >= bot:
+                sig_ = ("put", bot, H[h2], f"triangle descendant (creux {L[l1]:g}/{L[l2]:g}, sommets {H[h1]:g}/{H[h2]:g})")
+        if sig_ is None:
+            continue
+        side, edge, last, why = sig_
+        vr = b.Volume.iloc[k] / vavg.iloc[k] if vavg.iloc[k] else 0
+        r_, mc, sg, hs, hp = rsi.iloc[k], macd.iloc[k], sig.iloc[k], hist_.iloc[k], hist_.iloc[k - 1]
+        okv = vr >= ARB_VOL
+        okr = 50 <= r_ <= 70 if side == "call" else 30 <= r_ <= 50
+        okm = (mc > sg and hs > hp) if side == "call" else (mc < sg and hs < hp)
+        lisible = (f"volume {vr:.1f}x, RSI {r_:.0f}, MACD {mc:+.1f} / signal {sg:+.1f}, histogramme {hp:+.1f} -> {hs:+.1f}")
+        excl = None
+        cm = close_t.hour * 60 + close_t.minute
+        if not ("08:15" <= hm <= "21:30"):
+            excl = "hors 8h15-21h30"
+        elif "17:15" <= hm <= "17:45":
+            excl = "R4 fixing 17h15-17h45"
+        elif D3 and ("15:30" <= hm <= "15:45" or "17:30" <= hm <= "17:35" or any(
+                abs(cm - (int(a[:2]) * 60 + int(a[3:]))) <= D3_MIN for a in annonces)):
+            excl = "regle 35"
+        if not (okv and okr and okm) or excl:
+            if verbose:
+                miss = [n for n, ok in (("volume", okv), ("RSI", okr), ("MACD", okm)) if not ok]
+                print(f"  {tag}{hm}  ({why}) {side} NON PRIS : {excl or 'arbre non valide (' + ', '.join(miss) + ')'} ; {lisible}")
+            continue
+        entry = C[k]
+        stop = last - MARGIN if side == "call" else last + MARGIN
+        ht = edge - last if side == "call" else last - edge
+        tgt = edge + ht if side == "call" else edge - ht
+        if abs(tgt - entry) <= MIN_TGT or (side == "call" and tgt <= entry) or (side == "put" and tgt >= entry):
+            if verbose:
+                print(f"  {tag}{hm}  ({why}) {side} IGNORE : objectif {tgt:g} trop proche de l'entree {entry:g}")
+            continue
+        if verbose:
+            print(f"  {tag}{hm}  ACHAT {side.upper()} a {entry:g}, stop {stop:g}, cible {tgt:g} -- {why}")
+            print(f"  {' ' * len(tag)}      arbre : {lisible}")
+        px, lab, t_out = None, None, None
+        for ts, r in d1[d1.index >= close_t].iterrows():
+            hit_s = r.Low <= stop if side == "call" else r.High >= stop
+            hit_t = r.High >= tgt if side == "call" else r.Low <= tgt
+            if hit_s or hit_t:
+                px, lab, t_out = (stop, "stop", ts) if hit_s else (tgt, "cible", ts)
+                break
+        if px is None:
+            px, lab, t_out = d1.Close.iloc[-1], "fin de seance", d1.index[-1]
+        pts = (px - entry) if side == "call" else (entry - px)
+        trades.append(dict(entree=hm, sortie=f"{t_out:%H:%M}", sens=side, prix_entree=entry, stop=stop, cible=tgt,
+                           prix_sortie=px, raison=lab, brut=pts))
+        if verbose:
+            print(f"  {tag}{t_out:%H:%M}  VENTE {side.upper()} a {px:g} ({lab}) : {pts:+.2f} brut, {pts - COST:+.2f} net")
+        busy_until = t_out
+    return trades
+
+
 PISTES77 = (("limitestops","ordre limite au milieu de la zone de stops de la veille, stop 3 pts au-dela, sortie a la 1re zone touchee, regle 77"),)
 
 
@@ -1310,12 +1416,24 @@ def main():
             pistes80.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
         if day >= CAND12_START:
             info += pistes80
-    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75, 76, 77, 79 et 80, sans verdict)")
+    pistes81 = []
+    if day >= CAND13_START or "--pistes" in args:
+        for cd_, lab_ in PISTES81:
+            t = simulate_arbre(m, day, annonces, "--detail" in args)
+            pistes81.append((f"minute_r1_r4_{cd_}", f"Arbre ({lab_})", t))
+        if day >= CAND13_START:
+            info += pistes81
+    print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75, 76, 77, 79, 80 et 81, sans verdict)")
     if day >= STOP71_START:
         print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
     for _, lab, t in info:
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
+    if pistes81 and day < CAND13_START:
+        print(f"PISTES DE LA REGLE 81 DANS L'ECHANTILLON (seance anterieure au {CAND13_START} : non comptees, non enregistrees)")
+        for _, lab, t in pistes81:
+            tot = sum(x["brut"] for x in t)
+            print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes80 and day < CAND12_START:
         print(f"PISTES DE LA REGLE 80 DANS L'ECHANTILLON (seance anterieure au {CAND12_START} : non comptees, non enregistrees)")
         for _, lab, t in pistes80:

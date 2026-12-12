@@ -116,3 +116,11 @@ Comparaison sur la journée : présentée 4 trades −17,5 (−1,14 R) ; V2 1 tr
 lente 6 trades −74,5 ; niveauxjour 13 trades +7,5. Bloqués par l'absence de figure : put 09:00 (grande bougie rouge,
 pas de figure de rejet ; la présentée gagne +4), call 12:51 (grande verte, pas de marteau ; la présentée perd −20,5), call
 13:10 (étoile filante ; niveauxjour perd −8), cassure 18:05 non confirmée (la présentée perd −18,5).
+
+## 12/12 : rejeu du 11/12 avec l'arbre triangle + volume + RSI + MACD (règle 81, limite levée)
+
+Aucun triangle 15m valide le 11/12, donc aucun trade. Les sommets 15m confirmés de la séance (8194 à 12h45, 8176 à
+14h15, 8184 à 15h30, 8235 à 17h30, 8225,5 à 19h30 et 19h45) ne forment pas deux sommets égaux suivis d'un creux montant ;
+le plafond 8162-8164,5 de midi est fait de sommets 1m, pas de sommets 15m confirmés. Cassure de 12h45 : RSI 57, volume
+0,6x (l'arbre aurait refusé pour le volume). Plancher 8208,5 (18h15 et 20h15) cassé à 21h00 sur 0,1x de volume : refusé
+aussi. Échantillon 01-11/12 : 1 trade (+29, le 10/12) et 4 triangles refusés pour le volume.

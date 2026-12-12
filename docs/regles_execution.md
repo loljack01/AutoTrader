@@ -840,3 +840,20 @@
     (points nets) +4 / +77,5 / +10,5 / −11 / +1 / +23,5 / +5 / +9 / +9,5. Le 11/12 : call 11h10 (cassure de 8109,5-8113,5
     sur une grande bougie verte) +7, call 18h54 (rebond sur 8200-8219,5, étoile du matin) +2,5, soit +9,5 contre −17,5 pour
     la version présentée. Aucune stratégie en argent réel (règle 70).
+
+81. **Version d'information « arbre » : cassure de triangle confirmée par le volume, le RSI et le MACD (décision de
+    l'utilisateur, samedi 12/12/2026, « Exécute la journée d'hier avec cet arbre » ; choix : triangles seuls dans les deux
+    sens, seuils standard, sortie à la hauteur du triangle ; limite de la règle 29 levée explicitement pour ce test,
+    dixième levée de décembre, registre ligne 92).** Indépendante des niveaux. Bougies 15m de la séance ; triangle
+    ascendant à la clôture d'une bougie : les deux derniers sommets 15m confirmés (2 bougies de chaque côté) des 4 dernières
+    heures de la séance égaux à 3 points près, les deux derniers creux confirmés en hausse d'au moins 3 points, le dernier
+    creux après le premier sommet ; call à la première clôture 15m au-dessus du plafond si le volume atteint 1,5 fois la
+    moyenne des 20 bougies précédentes, si le RSI(14) est entre 50 et 70 et si le MACD(12, 26, 9) est au-dessus de sa ligne
+    de signal avec un histogramme en hausse. Triangle descendant symétrique (put, RSI entre 30 et 50). Stop 2 points au-delà
+    du dernier creux (sommet), objectif = hauteur du triangle reportée au-delà du plafond (plancher), sortie à 22h au plus
+    tard, entrées 8h15-21h30 hors règle 35 et 17h15-17h45, une position à la fois, 1 point de frais. Suivie sans argent à
+    partir du **14/12/2026**, sans verdict (règle 55). Paramètres fixés le 12/12. Dans l'échantillon (01-11/12) : 1 seul
+    trade (put du 10/12 à 16h15, triangle descendant 8333-8335,5, +29 points nets, +0,67 R) ; 4 autres triangles refusés,
+    tous pour volume insuffisant (01/12 14h15, 07/12 19h30, 09/12 13h00, 10/12 21h15) ; aucun triangle le 11/12 (le
+    plafond 8162-8164,5 de midi n'est pas formé de sommets 15m confirmés). Signal très rare : il faudra beaucoup de séances
+    pour juger. Aucune stratégie en argent réel (règle 70).
