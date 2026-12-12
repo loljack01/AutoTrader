@@ -100,5 +100,5 @@ Trades repris par l'assouplissement : 16/09 call +4 (pendant le fixing) ; 21/09 
 +3,5 ; 17/11 put +5,5 ; 01/12 put −19,5 ; 07/12 call −4,5 (fin de séance) ; 09/12 put −19 ; 10/12 21h15 put +14,5.
 
 Constat : les gagnants sont petits (objectif = hauteur du triangle, souvent 4 à 7 points) et les perdants vont au
-stop entier (15 à 37 points). Les filtres de la règle 81 évitent 4 des 5 stops repris, mais aussi des gagnants.
+stop entier (15 à 37 points). Les filtres de la règle 81 évitent les 5 stops repris (−115) et 2 petites pertes en fin de séance (−6,5), mais aussi 7 gagnants (+74).
 L'assouplissement perd ; la règle 81 n'est pas modifiée.
