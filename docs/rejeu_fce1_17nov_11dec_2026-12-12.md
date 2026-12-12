@@ -121,3 +121,32 @@ Changements par rapport à l'objectif 1 hauteur : 16/09 +4 → −32 (stop à 20
 
 Constat : les perdants ne viennent pas d'un objectif trop proche ; un objectif plus loin transforme des petits
 gains en stops. Rien n'est changé.
+
+## Complément : open interest de la veille comme filtre de sens (17 séances)
+
+Demande de l'utilisateur (« Ok test avec l'open interest de la veille »), limite levée une 16e fois (registre
+ligne 98). Open interest journalier TradingView `EURONEXT:FCE1!_OI` (`data/backtests/fce1_open_interest_1d.csv`),
+prix = dernière cotation 8h-22h du cache 1 minute. Lecture de la **veille** seulement (connue avant la séance) :
+
+| Lecture de la veille | Condition |
+|---|---|
+| acheteurs ouvrent | prix en hausse, open interest +1 000 ou plus |
+| vendeurs ouvrent | prix en baisse, open interest +1 000 ou plus |
+| vendeurs rachètent / acheteurs sortent | open interest −1 000 ou moins, prix en hausse / en baisse |
+| stable | variation de moins de 1 000 |
+| échéance | variation de plus de 20 000 : pas de filtre (20 et 23/11) |
+
+Forme A : bloquer le sens contraire (pas de put après « acheteurs ouvrent », pas de call après « vendeurs
+ouvrent »). Forme B : seulement le même sens ces jours-là, aucun trade les jours de rachats, sorties ou stables.
+
+| Version | Sans filtre | Forme A | Forme B |
+|---|---|---|---|
+| Présentée | 147 / +83 (+1,92R) | 112 / +88,5 (+2,78R) | 62 / +58 (+4,53R) |
+| V2 | 46 / +128,2 (+7,82R) | 33 / +91,2 (+5,35R) | 17 / +19,8 (+3,94R) |
+| zonestops | 124 / +214 (+14,14R) | 98 / +171 (+10,40R) | 58 / +109,5 (+8,87R) |
+
+(zonestops est identique à la présentée avant le 30/11, faute de zones de stops enregistrées.)
+
+Constat : le filtre retire autant de gagnants que de perdants. Seule la forme A sur la présentée fait à peine mieux
+(+5,5 points, t 0,66 par jour), loin de tout seuil. Pour la V2 et zonestops, les deux formes font moins bien.
+L'open interest de la veille n'apporte pas d'avantage mesurable sur ces 17 séances ; rien n'est changé.
