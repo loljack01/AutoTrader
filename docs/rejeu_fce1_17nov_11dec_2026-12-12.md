@@ -102,3 +102,22 @@ Trades repris par l'assouplissement : 16/09 call +4 (pendant le fixing) ; 21/09 
 Constat : les gagnants sont petits (objectif = hauteur du triangle, souvent 4 à 7 points) et les perdants vont au
 stop entier (15 à 37 points). Les filtres de la règle 81 évitent les 5 stops repris (−115) et 2 petites pertes en fin de séance (−6,5), mais aussi 7 gagnants (+74).
 L'assouplissement perd ; la règle 81 n'est pas modifiée.
+
+## Complément : arbre assoupli avec objectif à 2 fois la hauteur du triangle
+
+Demande de l'utilisateur (« Ajuste les perdants », choix « Objectif plus loin »), limite levée une 15e fois
+(registre ligne 97). L'objectif à la 1re zone de la veille n'est pas calculable avant le 17/11 (pas de niveaux).
+Résultat flatteur par construction s'il avait gagné, puisque réglé sur les mêmes trades.
+
+| Version (63 séances) | Trades | Gagnants | Net | R |
+|---|---|---|---|---|
+| Règle 81 | 2 | 1 | +3,5 | −0,37 |
+| Assouplie, objectif 1 hauteur | 16 | 8 | −44 | −2,58 |
+| Assouplie, objectif 2 hauteurs | 16 | 5 | **−106** | **−6,03** (t −1,06) |
+
+Changements par rapport à l'objectif 1 hauteur : 16/09 +4 → −32 (stop à 20h57) ; 22/10 +15,5 → −23,5 (stop) ;
+21/10 +25 → +3,5 (22h) ; 17/11 +5,5 → −10 (22h) ; gains : 30/09 +6 → +10, 05/11 +3,5 → +18, 10/12 16h15
++29 → +64,5, 10/12 21h15 +14,5 → +10,5. Les 7 trades allés au stop restent au stop.
+
+Constat : les perdants ne viennent pas d'un objectif trop proche ; un objectif plus loin transforme des petits
+gains en stops. Rien n'est changé.
