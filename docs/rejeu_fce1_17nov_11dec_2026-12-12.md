@@ -83,3 +83,22 @@ MACD, objectif hauteur du triangle). Annonces fournies seulement du 01 au 11/12.
 - Constat : la règle est trop rare pour être jugée ; sur trois mois, elle ne montre ni avantage ni perte nette.
   Sans le critère de volume, l'échantillon de 01-11/12 perdait déjà (registre ligne 93). Rien n'est changé ;
   suivi en avant à partir du 14/12.
+
+## Complément : arbre assoupli (tous les triangles pris), 63 séances
+
+Demande de l'utilisateur (« Assouplis les 14 rejets », choix « Tout, R4 compris »), limite levée une 14e fois
+(registre ligne 96). Sans critère de volume, RSI, MACD ni R4 ; détection, stop, objectif, règle 35 et
+8h15-21h30 inchangés.
+
+| Version | Trades | Gagnants | Net | R |
+|---|---|---|---|---|
+| Règle 81 (actuelle) | 2 | 1 | +3,5 | −0,37 |
+| Assouplie | 16 | 8 | **−44** | **−2,58** (t −0,57) |
+
+Trades repris par l'assouplissement : 16/09 call +4 (pendant le fixing) ; 21/09 call −15 ; 29/09 call −24,5 ;
+30/09 put +6 ; 01/10 call −37 ; 09/10 call −2 (fin de séance) ; 21/10 call +25 ; 22/10 call +15,5 ; 05/11 call
++3,5 ; 17/11 put +5,5 ; 01/12 put −19,5 ; 07/12 call −4,5 (fin de séance) ; 09/12 put −19 ; 10/12 21h15 put +14,5.
+
+Constat : les gagnants sont petits (objectif = hauteur du triangle, souvent 4 à 7 points) et les perdants vont au
+stop entier (15 à 37 points). Les filtres de la règle 81 évitent 4 des 5 stops repris, mais aussi des gagnants.
+L'assouplissement perd ; la règle 81 n'est pas modifiée.
