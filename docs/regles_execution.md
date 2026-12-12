@@ -878,3 +878,10 @@
     que la base sur les mêmes séances, t ≥ 2). Au 11/12 : 46 trades, 28 gagnants, +126 points nets, contre +26 pour
     minute + R1 + R4 et +82,5 pour la base sur les mêmes séances. Le résultat présenté reste minute + R1 + R4 : le
     remplacer demandera une décision écrite. Aucune stratégie en argent réel (règle 70).
+83. **Test 18 figé : zones de stops et niveaux calculés automatiquement, mesure principale zonestops (décision de
+    l'utilisateur, samedi 12/12/2026 vers 17h, « Exécute sur les 4 dernières semaines », « Oui, le test 18 », « Figer puis
+    calculer » ; limite de la règle 29 levée, 18e levée de décembre)** : fiche `docs/test_18_carte_liquidite_fige_2026-12-12.md`
+    (figée au commit cc8c572 avant tout code), script `scripts/test_18_carte_liquidite.py` (vérifié sur barres fictives,
+    commit 7dcb665 avant calcul). Premier calcul sur les 20 séances du 16/11 au 11/12 (résultat dans la fiche) ; le
+    verdict porte sur toute la période prévue (environ 61 séances, 18/09-11/12), à calculer sans rien changer. La carte
+    manuelle, la zonestops en suivi (règle 82) et le résultat présenté ne changent pas. Aucun argent réel (règle 70).

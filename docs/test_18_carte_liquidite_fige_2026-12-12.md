@@ -91,3 +91,37 @@ annonces n'est pas appliquée et c'est noté.
 4. zonestops comme mesure principale, la présentée comme comparaison, la V2 en information ?
 5. Compte dans la limite de quel mois : décembre (18e levée) ou test de janvier ? S'il n'y a qu'un test en janvier,
    ma recommandation est ce test 18 plutôt que le 17.
+
+## Premier calcul : 20 séances du 16/11 au 11/12/2026 (12/12/2026, après le figement)
+
+`python3 -W ignore scripts/test_18_carte_liquidite.py 2026-11-16 2026-12-11 --annonces …` (annonces du 01 au 11/12) ;
+trades dans `data/backtests/test18_carte_auto_16nov_11dec.json`. Cartes à cheval sur l'échéance du 20/11 : 23 et 24/11.
+La carte automatique compte 9,2 niveaux par séance en moyenne (contre 4 à 5 à la main) ; 69 des 120 niveaux manuels
+sont à 5 points ou moins d'un niveau automatique.
+
+| Version (carte automatique) | Trades | Gagnants | Net | R | t par trade | Sans les 2 séances d'échéance |
+|---|---|---|---|---|---|---|
+| **zonestops (mesure principale)** | 87 | 39 | **+15,5** | −6,45 | **0,12** | 77 / +25,5 |
+| Présentée (comparaison) | 202 | 91 | **−258,5** | −42,21 | −1,66 | 186 / −125,5 |
+| V2 (information) | 54 | 21 | +133,5 | +8,99 | 0,75 | 44 / +192,5 |
+
+Informations : zonestops sans les entrées avant 9h00 +11 ; avec 2 points de frais avant 9h00 +8,5 ; novembre +58,5,
+décembre −43 ; calls −157, puts +172,5 ; sans ses 3 meilleures séances −129 ; pire baisse −103,5. zonestops évite 118
+trades de la présentée (−225,5 au total), répartis sur une vingtaine d'endroits (plus seulement deux) ; 9 trades nouveaux
+(+36). V2 : novembre +131,5, décembre +2 ; sans ses 3 meilleures séances −78.
+
+Sur les 17 séances communes avec la carte manuelle :
+
+| Version | Carte automatique | Carte manuelle |
+|---|---|---|
+| zonestops | 67 / +23 | 124 / +214 (identique à la présentée avant le 30/11) |
+| Présentée | 165 / −152 | 147 / +83 |
+| V2 | 38 / +128,5 | 46 / +128,2 |
+
+Lecture (provisoire, le verdict porte sur environ 61 séances) :
+- **Avec la carte automatique, la présentée s'effondre** (−258,5) : la carte manuelle apporte beaucoup à la présentée.
+- **zonestops protège toujours** : elle évite 118 trades perdants en moyenne, cette fois répartis sur tout le range,
+  pas seulement deux endroits. Mais son résultat propre est presque nul (+15,5, t 0,12) : sur ces 4 semaines, elle
+  serait « rejetée » (t < 2), bien qu'elle batte la présentée.
+- **La V2 ne dépend pas de la carte** : +128,5 avec la carte automatique contre +128,2 avec la manuelle sur les mêmes
+  séances ; mais presque tout vient de novembre, et elle perd sans ses 3 meilleures séances.
