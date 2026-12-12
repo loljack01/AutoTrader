@@ -228,6 +228,10 @@ séances du 01 au 11/12 sont montrées à part avec `--pistes`). Les versions ju
 la bougie glissante de 15 minutes : marteau, étoile, avalement, grande bougie), comptée à partir du 14/12 (les séances du 01
 au 11/12 sont montrées à part avec `--pistes`). Les versions jugées et leurs critères ne changent pas.
 
+**Règle 81 (12/12/2026, limite levée)** : version d'information `arbre` (cassure de triangle 15m confirmée par le volume,
+le RSI et le MACD, objectif à la hauteur du triangle), indépendante des niveaux, comptée à partir du 14/12. Les versions
+jugées et leurs critères ne changent pas.
+
 ## Contrôles à 30 trades atteints le 07/12/2026 (rejeu fait le 08/12 au matin, critères fixés le 29/11)
 
 Méthode identique au contrôle de la version minute du 04/12 : total net des 30 premiers trades clos de la version, contre
