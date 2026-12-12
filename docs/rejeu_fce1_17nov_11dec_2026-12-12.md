@@ -68,3 +68,18 @@ Note : la présentée du 17 au 27/11 diffère du rejeu du 29/11 (`docs/rejeu_fce
 - **Arbre (règle 81)** : 1 trade en 17 séances, trop rare pour en dire quoi que ce soit.
 - **zonestops** : rien de nouveau, faute de zones de stops enregistrées avant le 30/11.
 - Aucune règle n'est changée ; le suivi en avant (test 16, V2, zonestops, versions d'information) continue tel quel.
+
+## Complément : arbre (règle 81) sur les 63 séances du cache (16/09-11/12)
+
+Demande de l'utilisateur (« Oui »), limite levée une 13e fois (registre ligne 95). L'arbre n'utilise pas les
+niveaux de la veille : toutes les séances en cache sont rejouables. Règle inchangée (volume ≥ 1,5x, RSI,
+MACD, objectif hauteur du triangle). Annonces fournies seulement du 01 au 11/12.
+
+- **16 triangles détectés en 63 séances** (environ 1 tous les 4 jours).
+- **2 trades** : 28/10 11h15 put à 7891,5, stop 7916 touché à 13h32 (−25,5 net, −1,04R) ; 10/12 16h15 put à
+  8327,5, cible 8297,5 à 16h31 (+29 net, +0,67R). Total **+3,5 points, −0,37R**.
+- 14 refusés : 13 par l'arbre, **le volume manquant dans les 13 cas** (souvent 0,2x à 0,7x), avec RSI ou MACD
+  aussi contraires dans 6 cas ; 1 par R4 (16/09 17h15).
+- Constat : la règle est trop rare pour être jugée ; sur trois mois, elle ne montre ni avantage ni perte nette.
+  Sans le critère de volume, l'échantillon de 01-11/12 perdait déjà (registre ligne 93). Rien n'est changé ;
+  suivi en avant à partir du 14/12.
