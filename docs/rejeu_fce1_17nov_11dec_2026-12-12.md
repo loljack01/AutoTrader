@@ -117,7 +117,7 @@ Résultat flatteur par construction s'il avait gagné, puisque réglé sur les m
 
 Changements par rapport à l'objectif 1 hauteur : 16/09 +4 → −32 (stop à 20h57) ; 22/10 +15,5 → −23,5 (stop) ;
 21/10 +25 → +3,5 (22h) ; 17/11 +5,5 → −10 (22h) ; gains : 30/09 +6 → +10, 05/11 +3,5 → +18, 10/12 16h15
-+29 → +64,5, 10/12 21h15 +14,5 → +10,5. Les 7 trades allés au stop restent au stop.
++29 → +64,5, 10/12 21h15 +14,5 → +10,5. Les 6 trades allés au stop restent au stop ; 07/12 et 09/10 restent de petites pertes à 22h.
 
 Constat : les perdants ne viennent pas d'un objectif trop proche ; un objectif plus loin transforme des petits
 gains en stops. Rien n'est changé.
