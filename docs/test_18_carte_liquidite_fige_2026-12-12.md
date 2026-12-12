@@ -125,3 +125,36 @@ Lecture (provisoire, le verdict porte sur environ 61 séances) :
   serait « rejetée » (t < 2), bien qu'elle batte la présentée.
 - **La V2 ne dépend pas de la carte** : +128,5 avec la carte automatique contre +128,2 avec la manuelle sur les mêmes
   séances ; mais presque tout vient de novembre, et elle perd sans ses 3 meilleures séances.
+
+## Calcul complet et VERDICT : 61 séances du 18/09 au 11/12/2026 (12/12/2026)
+
+Même script, même règle, sans aucun changement (`… 2026-09-18 2026-12-11`) ; trades dans
+`data/backtests/test18_carte_auto_18sep_11dec.json`. Cartes à cheval sur une échéance : 21-22/09, 19-20/10, 23-24/11.
+9,8 niveaux automatiques par séance en moyenne.
+
+| Version (carte automatique) | Trades | Gagnants | Net | R | t par trade | Sans les 6 séances d'échéance |
+|---|---|---|---|---|---|---|
+| **zonestops (mesure principale)** | 320 | 130 | **−299,5** | −33,00 | **−1,22** | 284 / −190 |
+| Présentée (comparaison) | 638 | 267 | **−923,5** | −113,50 | −3,05 | 584 / −620 |
+| V2 (information) | 198 | 71 | −18,2 | −6,47 | −0,06 | 174 / +114,5 |
+
+Par mois (net) : zonestops septembre +4, octobre **−366,5**, novembre +106, décembre −43 ; présentée −49,5 / −644,5 /
+−84,5 / −145 ; V2 −88 / −88,5 / +156,2 / +2.
+Informations zonestops : sans les entrées avant 9h00 −255,5 ; 2 points de frais avant 9h00 −323,5 ; calls −275, puts
+−24,5 ; sans ses 3 meilleures séances −550,5 ; pire baisse −423. zonestops évite 343 trades de la présentée (−572,5) et
+en ajoute 38 (+84,5).
+
+**VERDICT (critère figé) : REJETÉE.** zonestops avec la carte automatique a plus de 30 trades, bat la présentée avec la
+même carte (−299,5 contre −923,5), mais son total est négatif (condition « total net > 0 » non remplie) et t = −1,22.
+
+Lecture :
+- Le filtre « pas d'entrée dans une zone de stops » est utile de façon générale : il évite 343 trades qui perdent
+  −572,5 au total, sur trois mois et plusieurs régimes. Mais il ne suffit pas à rendre gagnante une méthode d'entrée
+  sur des niveaux mécaniques.
+- La présentée avec des niveaux mécaniques perd fortement (−923,5, t −3,05), surtout en octobre : le résultat positif de
+  la présentée et de zonestops en suivi dépend du choix des niveaux fait à la main chaque soir, qui ne peut pas être
+  rejoué sur le passé.
+- La V2 est à l'équilibre sur trois mois (−18,2 ; +114,5 sans les séances d'échéance) : elle ne perd pas avec des
+  niveaux mécaniques, mais ne montre pas d'avantage hors de novembre.
+- Conséquences : la carte automatique n'est pas mise en suivi ; la zonestops manuelle (règle 82) continue son suivi en
+  avant jusqu'à son verdict à 100 trades, sans changement ; aucune règle n'est modifiée ; aucun argent réel.

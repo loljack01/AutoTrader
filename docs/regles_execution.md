@@ -885,3 +885,6 @@
     commit 7dcb665 avant calcul). Premier calcul sur les 20 séances du 16/11 au 11/12 (résultat dans la fiche) ; le
     verdict porte sur toute la période prévue (environ 61 séances, 18/09-11/12), à calculer sans rien changer. La carte
     manuelle, la zonestops en suivi (règle 82) et le résultat présenté ne changent pas. Aucun argent réel (règle 70).
+    **Verdict (calcul complet, 61 séances, 12/12/2026) : REJETÉE** : zonestops avec la carte automatique −299,5 sur 320
+    trades (t −1,22), meilleure que la présentée avec la même carte (−923,5) mais négative. La carte automatique n'est
+    pas mise en suivi ; le suivi de la zonestops manuelle continue sans changement.
