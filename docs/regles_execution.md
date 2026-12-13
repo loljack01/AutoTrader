@@ -888,3 +888,10 @@
     **Verdict (calcul complet, 61 séances, 12/12/2026) : REJETÉE** : zonestops avec la carte automatique −299,5 sur 320
     trades (t −1,22), meilleure que la présentée avec la même carte (−923,5) mais négative. La carte automatique n'est
     pas mise en suivi ; le suivi de la zonestops manuelle continue sans changement.
+84. **Test 19 figé : recherche automatique encadrée (décision de l'utilisateur, dimanche 13/12/2026, « Les 5 points », puis
+    « Lance la phase » ; test de janvier 2027 calculé en décembre, 19e levée de la limite de décembre)** : fiche
+    `docs/test_19_recherche_automatique_fige_2026-12-13.md`, script `scripts/test_19_recherche.py` (vérifié sur données
+    fabriquées). Régression logistique, 8 configurations, validation glissante août-décembre, test de White.
+    **Verdict : REJETÉ dès la phase de recherche** : les 8 configurations perdent (meilleure −354,4 sur 399 trades,
+    t −1,01, p de White 0,985) ; 7 sur 8 perdent même avant frais. Pas de phase en avant, aucune tâche programmée.
+    Le test de janvier 2027 est donc déjà fait. Aucun argent réel (règle 70).

@@ -115,3 +115,37 @@ le 30/06, FESX1! le 01/07, ES1! et NQ1! le 02/08). Précisions d'exécution, san
 Vérification sur données fabriquées (`--verifier`) : sur une série au hasard, la phase de recherche est rejetée
 (p de White 0,963) ; sur une série où le FCE suit le DAX de la bougie précédente, elle réussit (p 0,000) et les 4
 configurations avec marchés voisins battent les 4 sans voisins.
+
+## Phase de recherche : résultat et VERDICT (dimanche 13/12/2026)
+
+Lancée sur décision de l'utilisateur (« Lance la phase »), après les commits 60affe8 (fiche) et 9586c32 (script et
+amendement) ; calculée en décembre, elle compte comme **19e levée de la limite de décembre**. Commande :
+`python3 -W ignore scripts/test_19_recherche.py --recherche` ; résultats dans `data/backtests/test19_recherche_phase1.json`.
+91 séances prédites (août au 11/12). Les configurations avec marchés voisins n'ont de trades qu'à partir d'octobre
+(apprentissage de 1 000 lignes atteint seulement alors, voir l'amendement).
+
+| H | S | Voisins | Trades | Gagnants | Net (frais compris) | t | Avant frais | Mois positifs |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 0,55 | non | 929 | 403 | −1 369,7 | −3,11 | −359,7 | 1/5 (décembre) |
+| 4 | 0,55 | oui | 599 | 251 | −850,1 | −2,10 | −199,1 | 0/3 |
+| 4 | 0,60 | non | 461 | 187 | −625,7 | −1,95 | −118,7 | 0/5 |
+| **4** | **0,60** | **oui** | **399** | **168** | **−354,4** | **−1,01** | **+82,6** | **0/3** |
+| 8 | 0,55 | non | 641 | 235 | −1 381,9 | −2,87 | −655,9 | 1/5 |
+| 8 | 0,55 | oui | 415 | 152 | −912,7 | −2,12 | −445,7 | 1/3 |
+| 8 | 0,60 | non | 399 | 149 | −855,7 | −2,25 | −397,7 | 1/5 |
+| 8 | 0,60 | oui | 317 | 113 | −673,5 | −1,74 | −310,5 | 0/3 |
+
+Meilleure configuration : H = 4, S = 0,60, avec marchés voisins : −354,4 sur 399 trades, t −1,01, aucun mois positif.
+Test de White : p = **0,985**.
+
+**VERDICT (critère figé) : REJETÉ dès la phase de recherche** (total négatif, t < 2, p ≥ 0,05, moins de 3 mois positifs).
+Pas de phase en avant ; aucune tâche programmée n'est créée.
+
+Lecture :
+- Les 8 configurations perdent, frais compris, et 7 sur 8 perdent même **avant frais** : les variables retenues (heure,
+  mouvements récents, écart de la nuit, position dans le range et par rapport à la veille, prix moyen pondéré,
+  volatilité, volume, RSI, MACD, marchés voisins) ne prévoient pas le sens du FCE1 à 1 ou 2 heures mieux que le hasard.
+- Seule la meilleure configuration est légèrement positive avant frais (+82,6 sur 399 trades, environ +0,2 point par
+  trade) : très loin de payer 1 point de frais.
+- Le seuil de Bonferroni du registre passe à 3,44 avec ces 8 hypothèses.
+- Aucune 9e configuration ni autre variable ne sera essayée sur ces données : ce serait un nouveau test.
