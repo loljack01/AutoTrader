@@ -219,6 +219,7 @@ CAND9_START, LIM_STOP = "2026-12-11", 3.0
 CAND10_START, V2_POCHE, V2_EGAL = "2026-12-11", 8.0, 1.0
 CAND14_START = "2026-12-14"
 CAND15_START = "2026-12-14"
+CAND17_START, M1_ATR, I1_STOP, I1_CIBLE, I2_ECART = "2026-12-14", 0.04, 0.25, 0.5, 1.0  # regle 91 (test 25)
 CAND16_START, CAP_VOL, CAP_MECHE, CAP_ZONE, CAP_FEN = "2026-12-14", 3.0, 0.5, 3.0, 15  # regle 90 (test 24) : capitulation  # regle 89 (test 23) : zonestops + tendance de la principale, jugee en avant  # regle 86 (test 21) : union zonestops + V2, jugee en avant a partir de cette seance
 # Regle 79 (decision de l'utilisateur du 11/12/2026 vers 17h05, limite de la regle 29 levee explicitement, 8e levee de
 # decembre ; « Il faut absolument recuperer les niveaux support et resistances ») : version d'information niveauxjour =
@@ -567,11 +568,58 @@ def swings(b15):
     return lows, highs
 
 
+def journalier_fce1(day):
+    """Seances journalieres du FCE1! anterieures a `day` (High, Low, Close) : cache 1D, complete par les seances du cache
+    15m (8h00-22h00) absentes du 1D (cache 1D non mis a jour un soir). Outillage, regles 89 et 91."""
+    dd = cache.load("FCE1!", "1D")
+    dd = dd.assign(jour=pd.to_datetime(dd.index, utc=True).date).groupby("jour")[["High", "Low", "Close"]].last()
+    b = cache.load("FCE1!", "15m")
+    b.index = b.index.tz_convert(TZ)
+    b = b[(b.index.hour >= 8) & (b.index.hour < 22)]
+    g = b.groupby(b.index.date).agg(High=("High", "max"), Low=("Low", "min"), Close=("Close", "last"))
+    out = pd.concat([dd, g[~g.index.isin(dd.index)]]).sort_index()
+    return out[out.index < pd.Timestamp(day).date()]
+
+
+def atr15_serie():
+    """Regle 91 (test 25) : ATR 14 des bougies 15 minutes du FCE1! (moyenne du vrai range), indexee par l'heure de
+    CLOTURE de la bougie (heure de Paris) : a la minute t, seule une bougie close a t ou avant est utilisee."""
+    b = cache.load("FCE1!", "15m")
+    b.index = b.index.tz_convert(TZ)
+    pc = b.Close.shift()
+    tr = pd.concat([b.High - b.Low, (b.High - pc).abs(), (b.Low - pc).abs()], axis=1).max(axis=1)
+    a = tr.rolling(14).mean()
+    a.index = a.index + pd.Timedelta(minutes=15)
+    return a.dropna()
+
+
+def zones_stops_m1(day, zday):
+    """Regle 91 (test 25, M1) : zones de stops calculees sur les niveaux manuels de la veille. Niveau au-dessus de la
+    derniere cloture de la veille : [haut + 0,5 ; haut + M1_ATR x ATR14 journalier] (stops des vendeurs) ; au-dessous :
+    [bas - M1_ATR x ATR14 ; bas - 0,5] (stops des acheteurs) ; plus +/- 2 points autour des multiples de 50 compris dans
+    le niveau. ATR14 journalier (vrai range) et cloture de la veille pris dans le cache 1D, seances anterieures seulement."""
+    dd = journalier_fce1(day)
+    if len(dd) < 15:
+        return [], []
+    pc = dd.Close.shift()
+    tr = pd.concat([dd.High - dd.Low, (dd.High - pc).abs(), (dd.Low - pc).abs()], axis=1).max(axis=1)
+    atr, last = float(tr.iloc[-14:].mean()), float(dd.Close.iloc[-1])
+    w = M1_ATR * atr
+    out = []
+    for lo, hi in zday:
+        if (lo + hi) / 2 > last:
+            out.append((round(hi + 0.5, 2), round(hi + max(w, 0.5), 2), "haut"))
+        else:
+            out.append((round(lo - max(w, 0.5), 2), round(lo - 0.5, 2), "bas"))
+        for n in range(int(-(-lo // 50)) * 50, int(hi) + 1, 50):
+            out.append((n - 2.0, n + 2.0, "haut" if n > last else "bas"))
+    return [(a, b) for a, b, _ in out], out
+
+
 def tendance_haussiere(day):
     """Regle 89 (test 23) : cloture journaliere de la veille du FCE1! au-dessus de sa moyenne 20 jours (filtre de la
     principale, ma_grid_test.trend_up) ; False si l'historique manque."""
-    daily = cache.load("FCE1!", "1D")
-    c = daily.Close[pd.to_datetime(daily.index, utc=True).date < pd.Timestamp(day).date()]
+    c = journalier_fce1(day).Close
     return bool(len(c) >= 20 and c.iloc[-1] > c.iloc[-20:].mean())
 
 
@@ -583,6 +631,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     pos_zone, stopped = None, {}  # regle 67 (pause) : zone de la position, minute du dernier stop par zone
     v2_sz = {z: [False, False] for z in sdir} if cand in ("v2", "union") else {}  # regle 78 : zone de stops -> [balayee, reprise]
     v2_fused = fuse_zones(zday, szones) if cand in ("v2", "union") else []
+    a15 = atr15_serie() if cand in ("zsatr", "zsvwap") else None
     zs_up = tendance_haussiere(f"{d.index[0]:%Y-%m-%d}") if (cand == "zstendance" and len(d)) else True
     umode, u_force = None, False  # regle 86 (union) : gestion du trade en cours ("v2" ou "pres") ; signal dans une zone balayee
     v2_leg1, v2_stop0 = None, None  # regle 78 : resultat de la 1re moitie ; stop initial
@@ -986,6 +1035,26 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                         print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : zone de stops {bad[0][0]:g}-{bad[0][1]:g} non balayee et reprise")
                     events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; zone de stops non balayee et reprise"))
                 cands = []
+        atr_now = None
+        if a15 is not None:
+            prev_a = a15[a15.index <= ts]
+            atr_now = float(prev_a.iloc[-1]) if len(prev_a) else None
+        if cand == "zsvwap" and cands:
+            # regle 91 (I2) : retournement seulement si le prix est etire (|prix - VWAP| >= I2_ECART x ATR 15m, du bon
+            # cote) ; cassure seulement dans le sens de l'ecart a la VWAP de seance
+            vw_ = pv / vv if vv else c
+            e_ = (c - vw_) / atr_now if atr_now else 0.0
+            kept = []
+            for cd in cands:
+                ok_ = (cd[3] == "ret" and ((cd[0] == "call" and e_ <= -I2_ECART) or (cd[0] == "put" and e_ >= I2_ECART))) or \
+                      (cd[3] == "cas" and ((cd[0] == "call" and e_ > 0) or (cd[0] == "put" and e_ < 0)))
+                if not ok_:
+                    if verbose:
+                        print(f"  {tag}{close_hm}  ({cd[2]}) {cd[0]} BLOQUE : ecart a la VWAP {e_:+.2f} ATR")
+                    events.append(dict(t=close_hm, kind="ignore", side=cd[0], px=c, why=f"{cd[2]} ; bloque : ecart VWAP"))
+                    continue
+                kept.append(cd)
+            cands = kept
         if cand == "zstendance" and cands and not zs_up:
             # regle 89 : calls seulement si la cloture de la veille est au-dessus de sa moyenne 20 jours ; puts toujours
             for cd in [x for x in cands if x[0] == "call"]:
@@ -993,12 +1062,12 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     print(f"  {tag}{close_hm}  ({cd[2]}) call BLOQUE : cloture de la veille sous sa moyenne 20 jours")
                 events.append(dict(t=close_hm, kind="ignore", side="call", px=c, why=f"{cd[2]} ; bloque : tendance journaliere"))
             cands = [x for x in cands if x[0] != "call"]
-        if cand in ("zonestops", "milieu", "zstendance") and cands:
+        if cand in ("zonestops", "milieu", "zstendance", "zsatr", "zsvwap") and cands:
             kept = []
             for cd in cands:
                 lo_, hi_ = cd[4]
                 why_ = None
-                if cand in ("zonestops", "zstendance") and any(a <= c <= b for a, b in szones):
+                if cand in ("zonestops", "zstendance", "zsatr", "zsvwap") and any(a <= c <= b for a, b in szones):
                     why_ = "entree dans une zone de stops ecrite la veille"
                 if cand == "milieu" and len(day_highs) > 1:
                     H, L = max(day_highs[:-1]), min(day_lows[:-1])
@@ -1092,6 +1161,10 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 continue
             sig = ok[-1]
         side, stop, why, kind, _ = sig
+        if cand == "zsatr" and atr_now:
+            # regle 91 (I1) : marge du stop = max(2 points ; I1_STOP x ATR 15m) au-dela du point de reference
+            extra = max(MARGIN, I1_STOP * atr_now) - MARGIN
+            stop = stop - extra if side == "call" else stop + extra
         if "plafond" in c67 and kind == "ret":
             # regle 67 : stop 2 points au-dela de la zone fusionnee (zone de stops comprise)
             lo_, hi_ = sig[4]
@@ -1129,6 +1202,11 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     print(f"  {tag}{close_hm}  ({why}) {side} BLOQUE : zone de stops balayee mais gain inferieur au risque")
                 events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; zone de stops, gain inferieur au risque"))
                 continue
+        if cand == "zsatr" and atr_now and tgt is not None and abs(tgt - c) < I1_CIBLE * atr_now:
+            if verbose:
+                print(f"  {tag}{close_hm}  ({why}) {side} IGNORE : cible a {abs(tgt - c):g} pts, moins de 0,5 ATR 15m ({atr_now:.1f})")
+            events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; cible < 0,5 ATR"))
+            continue
         if cand == "v2" and (tgt is None or abs(tgt - c) < abs(c - stop)):
             if verbose:
                 print(f"  {tag}{close_hm}  ({why}) {side} IGNORE : gain {'-' if tgt is None else f'{abs(tgt - c):g}'} pts "
@@ -1397,6 +1475,19 @@ def main():
         tot = sum(x["brut"] for x in tcap)
         print(f"VERSION CAPITULATION (regle 90, test 24, jugee a partir du {CAND16_START} : R1 leve apres une bougie 1 minute "
               f"de capitulation sur la zone) : {len(tcap)} trades, {tot:+.2f} points bruts, {tot - COST * len(tcap):+.2f} nets")
+    tm1, tat, tvw = [], [], []
+    if day >= CAND17_START or "--pistes" in args:
+        sz_m1, _ = zones_stops_m1(day, zday)
+        tm1, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                          cand="zonestops", szones=sz_m1)
+        tat, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                          cand="zsatr", szones=stop_zones_for(day))
+        tvw, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                          cand="zsvwap", szones=stop_zones_for(day))
+        for lab_, t_ in (("M1 zones de stops calculees", tm1), ("I1 stop et cible ATR", tat), ("I2 ecart VWAP", tvw)):
+            tot = sum(x["brut"] for x in t_)
+            print(f"VERSION {lab_} (regle 91, test 25, jugee a partir du {CAND17_START}) : {len(t_)} trades, "
+                  f"{tot:+.2f} points bruts, {tot - COST * len(t_):+.2f} nets")
     info = []
     for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
         if day >= STOP71_START and f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}" in STOPPED71:
@@ -1594,7 +1685,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + tuple((k, t) for k, _, t in info):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + ((("minute_r1_r4_zsm1", tm1), ("minute_r1_r4_zsatr", tat), ("minute_r1_r4_zsvwap", tvw)) if day >= CAND17_START else ()) + tuple((k, t) for k, _, t in info):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),

@@ -53,3 +53,10 @@ Lecture :
   loin d'une preuve. Le filtre de tendance a été conçu sur l'historique de mai à octobre, qui recoupe en partie ces 61
   séances.
 - Le verdict reste celui de la fiche : uniquement en avant à partir du 14/12, à 100 trades, meilleure que zonestops et t ≥ 3,44.
+
+## Correction de données (13/12/2026, avant le premier jour en avant)
+
+Le cache journalier du FCE1 s'arrêtait au 09/12 (bilan du soir incomplet les 10 et 11/12). La clôture de la veille et la
+moyenne 20 jours sont désormais prises dans le cache 1D complété par les séances du cache 15 minutes manquantes
+(`journalier_fce1`). La règle ne change pas ; l'information sur le passé des 10 et 11/12 pouvait s'appuyer sur la clôture
+du 09/12 (impact limité à ces deux séances).
