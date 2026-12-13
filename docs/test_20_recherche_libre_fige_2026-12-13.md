@@ -77,7 +77,8 @@ Lecture critique (avant tout jugement en avant) :
 - Les 10 meilleures configurations sont **toutes « calls seulement »** et utilisent les marchés voisins, donc ne tradent
   que d'octobre à décembre (apprentissage suffisant seulement alors). Or le FCE1 est passé d'environ 7 833 (01/10) à 8 205
   (11/12) : une partie du gain vient probablement de la **hausse du marché** sur la période, pas d'une capacité à prévoir.
-- 5 % de configurations positives, c'est ce que le hasard donne dans une recherche de cette taille.
+- 5 % de configurations positives, avec un meilleur t de 0,9 : rien qui se distingue de ce qu'une recherche de cette
+  taille produit sans avantage réel.
 - Le jugement en avant à partir du 14/12 est la seule mesure qui comptera.
 
 Application en avant : `python3 -W ignore scripts/test_20_recherche_libre.py --avant AAAA-MM-JJ`, chaque soir après le
