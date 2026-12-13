@@ -218,7 +218,8 @@ CAND9_START, LIM_STOP = "2026-12-11", 3.0
 # positif et superieur a celui de minute + R1 + R4 (R calcule avec le stop de chaque trade). Parametres fixes le 10/12.
 CAND10_START, V2_POCHE, V2_EGAL = "2026-12-11", 8.0, 1.0
 CAND14_START = "2026-12-14"
-CAND15_START = "2026-12-14"  # regle 89 (test 23) : zonestops + tendance de la principale, jugee en avant  # regle 86 (test 21) : union zonestops + V2, jugee en avant a partir de cette seance
+CAND15_START = "2026-12-14"
+CAND16_START, CAP_VOL, CAP_MECHE, CAP_ZONE, CAP_FEN = "2026-12-14", 3.0, 0.5, 3.0, 15  # regle 90 (test 24) : capitulation  # regle 89 (test 23) : zonestops + tendance de la principale, jugee en avant  # regle 86 (test 21) : union zonestops + V2, jugee en avant a partir de cette seance
 # Regle 79 (decision de l'utilisateur du 11/12/2026 vers 17h05, limite de la regle 29 levee explicitement, 8e levee de
 # decembre ; « Il faut absolument recuperer les niveaux support et resistances ») : version d'information niveauxjour =
 # minute + R1 + R4 avec, en plus des zones de la veille, les sommets et creux formes pendant la seance : un sommet (creux)
@@ -880,7 +881,27 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 lo_, hi_ = cd[4]
                 n0 = len(day_highs) - len(win)
                 return not any(day_highs[k] >= lo_ and day_lows[k] <= hi_ for k in range(max(0, n0)))
-            kept = [cd for cd in cands if premier_(cd) or not ((cd[3] == "ret" or (cand == "r1lente" and cd[2].startswith("cassure lente")))
+            def capit_(cd):  # regle 90 (test 24) : R1 leve apres une bougie 1 minute de capitulation sur la zone
+                if cand != "capitulation" or cd[3] != "ret":
+                    return False
+                lo_, hi_ = cd[4]
+                for j in range(max(0, len(hist) - CAP_FEN), len(hist)):
+                    bj = hist[j]
+                    hmj = f"{bj.name:%H:%M}"
+                    if "09:00" <= hmj <= "09:05" or "15:30" <= hmj <= "15:45" or j < CAP_FEN:
+                        continue
+                    ref_v = vols[max(0, j - 60):j]
+                    rng_ = bj.High - bj.Low
+                    if rng_ <= 0 or not ref_v or bj.Volume < CAP_VOL * (sum(ref_v) / len(ref_v)):
+                        continue
+                    if cd[0] == "call" and min(bj.Open, bj.Close) - bj.Low >= CAP_MECHE * rng_ \
+                            and lo_ - CAP_ZONE <= bj.Low <= hi_ + CAP_ZONE and c > bj.Low:
+                        return True
+                    if cd[0] == "put" and bj.High - max(bj.Open, bj.Close) >= CAP_MECHE * rng_ \
+                            and lo_ - CAP_ZONE <= bj.High <= hi_ + CAP_ZONE and c < bj.High:
+                        return True
+                return False
+            kept = [cd for cd in cands if premier_(cd) or capit_(cd) or not ((cd[3] == "ret" or (cand == "r1lente" and cd[2].startswith("cassure lente")))
                                                and (1 if cd[0] == "call" else -1) * (c - ref) < 0)]
             if not kept:
                 cd = cands[-1]
@@ -1369,6 +1390,13 @@ def main():
         print(f"VERSION ZONESTOPS + TENDANCE (regle 89, test 23, jugee a partir du {CAND15_START} ; tendance journaliere "
               f"{'haussiere' if tendance_haussiere(day) else 'non haussiere : calls bloques'}) : {len(tzt)} trades, "
               f"{tot:+.2f} points bruts, {tot - COST * len(tzt):+.2f} nets")
+    tcap = []
+    if day >= CAND16_START or "--pistes" in args:
+        tcap, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                           cand="capitulation")
+        tot = sum(x["brut"] for x in tcap)
+        print(f"VERSION CAPITULATION (regle 90, test 24, jugee a partir du {CAND16_START} : R1 leve apres une bougie 1 minute "
+              f"de capitulation sur la zone) : {len(tcap)} trades, {tot:+.2f} points bruts, {tot - COST * len(tcap):+.2f} nets")
     info = []
     for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
         if day >= STOP71_START and f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}" in STOPPED71:
@@ -1566,7 +1594,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + tuple((k, t) for k, _, t in info):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + tuple((k, t) for k, _, t in info):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),
