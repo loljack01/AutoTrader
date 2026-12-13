@@ -1,0 +1,97 @@
+# Test 19 (projet) : recherche automatique encadrée sur le FCE1, AVANT tout calcul
+
+Rédigé le dimanche 13/12/2026 à la demande de l'utilisateur (« Oui, rédige la fiche du test 19 »), après la question :
+« Tu peux t'entraîner seul en ajustant et combinant les variables que nous avons utilisées ou non ? ».
+**Statut : projet, non figé et non calculé.** Proposé comme **test de janvier 2027** (règle 29 : décembre compte déjà
+18 levées). Il ne devient figé qu'après validation écrite de l'utilisateur (aujourd'hui, dimanche) ; le calcul n'a lieu
+qu'après le commit qui fige cette fiche et le script. C'est le **seul test du mois** s'il est retenu.
+
+## Idée
+
+Au lieu d'inventer une règle à la main puis de la corriger trade par trade (ce qui a produit les règles 72 à 81 et le
+test 18 rejeté), laisser un programme combiner **un ensemble de variables fixé d'avance**, avec une **validation
+glissante** et une **période de réserve jamais regardée**, pour savoir s'il existe un avantage qui survit aux frais et à
+la recherche multiple. Résultat attendu le plus probable : aucun. C'est aussi une réponse utile.
+
+## 1. Données
+
+| Élément | Choix |
+|---|---|
+| Marché tradé | FCE1! (contrat à terme CAC 40), bougies **15 minutes**, séance 8h00-22h00 |
+| Période de recherche | cache 15m du **22/05 au 11/12/2026** (environ 140 séances) |
+| Marchés voisins | FDAX1!, FESX1!, ES1!, NQ1! en 15m (cache existant), alignés sur l'heure de clôture de la bougie |
+| **Réserve** | **toutes les séances à partir du 14/12/2026**, jamais utilisées pour chercher ; jugées en avant, une seule fois |
+| Exclusions | jours d'échéance (troisième vendredi) ; séances incomplètes (moins de 50 bougies) |
+
+## 2. Variables (liste fermée, toutes calculées à la clôture d'une bougie, avec le passé seulement)
+
+| Famille | Variables |
+|---|---|
+| Heure et calendrier | minutes depuis 8h00 (sinus et cosinus) ; avant 9h00 (0/1) ; 15h30-16h00 (0/1) ; jour de la semaine ; semaine d'échéance (0/1) |
+| Mouvement | rendement des 1, 4 et 16 dernières bougies ; écart de la nuit (ouverture du jour contre dernière cotation de la veille) |
+| Position du prix | place dans le range du jour (0 à 1) ; écart au prix moyen pondéré depuis 8h00 ; écarts au plus haut, au plus bas et à la clôture de la veille |
+| Volatilité | amplitude moyenne des 14 dernières bougies, rapportée à sa moyenne des 20 dernières séances ; range de la veille rapporté à sa moyenne |
+| Volume | volume de la bougie rapporté à la moyenne des 20 bougies précédentes |
+| Indicateurs | RSI 14 ; histogramme MACD 12/26/9 |
+| Marchés voisins | rendement des 1 et 4 dernières bougies de FDAX1!, FESX1!, ES1!, NQ1! ; écart FCE1 contre FESX1 sur 4 bougies |
+
+Les écarts de prix sont exprimés en multiples de l'amplitude moyenne des 14 dernières bougies (pour être comparables
+dans le temps). Pas d'open interest ni de delta (déjà rejetés), pas de niveaux écrits à la main (non rejouables).
+
+## 3. Modèle et trades (fixés d'avance)
+
+| Élément | Choix |
+|---|---|
+| Modèle | **régression logistique** avec pénalité L2 fixe (C = 1), variables centrées-réduites sur l'apprentissage seulement ; programmée en numpy (pas de nouvelle bibliothèque) ; choisie parce qu'elle est simple et se sur-ajuste peu |
+| Cible | le prix sera-t-il plus haut dans H bougies (après 1 point de frais) ? |
+| Entrée | à l'ouverture de la bougie suivante : call si la probabilité ≥ S, put si elle ≤ 1 − S |
+| Sortie | après H bougies, ou stop à 1,5 fois l'amplitude moyenne des 14 bougies ; stop et sortie dans la même bougie : stop |
+| Garde-fous | une position à la fois ; pas d'entrée 15h30-15h45 ni 17h15-17h45 (R4) ; sortie au plus tard à 22h00 ; **1 point de frais, 2 points avant 9h00** |
+
+## 4. Recherche (espace fermé : 8 configurations, comptées au registre)
+
+| Réglage | Valeurs |
+|---|---|
+| Horizon H | 4 bougies (1 heure) ; 8 bougies (2 heures) |
+| Seuil S | 0,55 ; 0,60 |
+| Variables | toutes sauf les marchés voisins ; toutes |
+
+## 5. Validation glissante (sur la période de recherche)
+
+- Apprentissage du 22/05 à la fin du mois M−1, prédiction du mois M, pour M = août, septembre, octobre, novembre, décembre
+  (jusqu'au 11/12) ; le modèle est réappris chaque mois. Seuls les trades de ces mois prédits comptent.
+- Contrôle de la recherche multiple : **test de White (« reality check »)** par rééchantillonnage par blocs de séances,
+  1 000 tirages, sur les 8 configurations.
+
+## 6. Critère (fixé avant tout calcul)
+
+1. **Phase de recherche** : la meilleure des 8 configurations (net total sur août-décembre) doit avoir **au moins 100
+   trades**, un **total net > 0**, un **t par trade ≥ 2**, une **p du test de White < 0,05**, et être positive sur **au moins
+   3 des 5 mois**. Sinon : **rejeté**, fin du test.
+2. **Phase en avant** (seulement si 1 réussit) : le modèle est réappris une dernière fois jusqu'au 11/12, puis **figé** et
+   appliqué chaque soir aux séances à partir du 14/12, sans argent. Verdict à **100 trades** ou au **31/03/2027** :
+   total net > 0 et t ≥ seuil de Bonferroni du registre (environ 3,44 avec ces 8 hypothèses) : **retenu** ;
+   total > 0 et 2 ≤ t < seuil : **prometteur**, décision de l'utilisateur un dimanche ; sinon **rejeté**.
+
+Informations sans effet sur le verdict : résultat par mois, calls et puts, avant 9h00 et après, avant frais, variables qui
+pèsent le plus, comparaison à des entrées au hasard aux mêmes heures.
+
+## 7. Garde-fous
+
+- Script `scripts/test_19_recherche.py`, vérifié sur des données fictives avant le figement (une série fabriquée avec
+  un effet connu doit être retrouvée ; une série au hasard ne doit pas l'être).
+- **Aucun regard vers l'avenir** : variables avec les seules bougies closes ; centrage-réduction et apprentissage sur
+  le passé du mois prédit uniquement ; données de la veille prises après sa clôture.
+- **Aucun réglage après calcul** : pas de 9e configuration, pas d'autre variable, pas d'autre seuil. Toute idée née des
+  résultats serait un nouveau test.
+- Quel que soit le verdict : **aucun argent réel** (règle 70), aucune règle figée modifiée sans décision écrite.
+- Limites connues : 15 minutes seulement (le 1 minute ne couvre que 3 mois) ; 7 mois de données ; les grands fonds
+  exploitent déjà ces variables avec moins de frais.
+
+## Points à valider par l'utilisateur (aujourd'hui, dimanche 13/12)
+
+1. Test de janvier 2027 (et seul test du mois) ?
+2. Réserve = toutes les séances à partir du 14/12, jugées seulement en avant ?
+3. Régression logistique et 8 configurations (H, S, avec ou sans marchés voisins) ?
+4. Frais : 1 point, 2 points avant 9h00 ?
+5. Critère en deux phases (recherche avec test de White, puis en avant jusqu'à 100 trades ou au 31/03/2027) ?
