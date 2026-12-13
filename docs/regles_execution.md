@@ -902,3 +902,11 @@
     résultat flatteur par construction) ; 3 candidates figées (`data/test20_candidates.json`, toutes « calls seulement »),
     appliquées chaque soir à partir du 14/12 sans argent (`data/suivi_test20.csv`). Verdict par candidate à 100 trades ou
     au 31/03/2027 : total > 0 et t ≥ 3,44 retenue ; 2 ≤ t < 3,44 prometteuse ; sinon rejetée. Aucun argent réel (règle 70).
+86. **Test 21 figé : union de zonestops et de la V2, une position à la fois (décision de l'utilisateur, dimanche
+    13/12/2026, « Combine zonestops et la V2 et teste », « Oui, je lève la limite », « Union, une position », « Passé en
+    info + jugement en avant » ; 21e levée de décembre)** : fiche `docs/test_21_union_zonestops_v2_fige_2026-12-13.md`,
+    version `union` de `scripts/rejeu_fce1.py` (versions existantes vérifiées identiques). Information sur le passé :
+    union +51,2 (carte manuelle, 30/11-11/12) contre +136 pour zonestops et +67,8 pour la V2 ; −174,2 (carte automatique,
+    61 séances) contre −18,2 pour la V2 : jamais meilleure que ses composantes ; sa partie « V2 » est positive partout,
+    sa partie « présentée » nulle ou perdante. Verdict uniquement en avant à partir du 14/12 (label minute_r1_r4_union),
+    à 100 trades. Aucun argent réel (règle 70).

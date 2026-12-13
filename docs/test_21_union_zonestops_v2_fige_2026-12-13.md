@@ -40,3 +40,22 @@ trades qu'avant l'ajout sur les 17 séances rejouables.
 - Aucun argent réel (règle 70) ; aucune règle figée modifiée sans décision écrite ; zonestops et la V2 continuent leur
   propre suivi sans changement.
 - Le résultat sur le passé est donné pour information : la V2 et zonestops sont nées en partie de ces séances.
+
+## Information sur le passé (13/12/2026, après le figement ; sans verdict)
+
+Trades dans `data/backtests/test21_union_passe.json`. Net à 1 point de frais.
+
+| Échantillon | Présentée | zonestops | V2 | **Union** | dont trades en V2 | dont trades « présentée » |
+|---|---|---|---|---|---|---|
+| Carte manuelle, 30/11-11/12 (10 séances avec zones de stops) | 74 / +5 | 51 / **+136** | 16 / +67,8 | 48 / **+51,2** (t 0,64) | 15 / +74,2 | 33 / −23 |
+| Carte manuelle, 17 séances | 147 / +83 | 124 / **+214** | 46 / +128,2 | 108 / **+138,5** (t 0,86) | 41 / +134,5 | 67 / +4 |
+| Carte automatique, 61 séances | 638 / −923,5 | 320 / −299,5 | 198 / **−18,2** | 331 / **−174,2** (t −0,58) | 189 / +33,2 | 142 / −207,5 |
+
+Lecture :
+- **L'union ne fait mieux que ses deux composantes sur aucun échantillon** : avec la carte manuelle, zonestops seule fait
+  mieux ; avec la carte automatique, la V2 seule fait mieux.
+- La partie « en V2 » de l'union est positive sur les trois échantillons (+74,2 ; +134,5 ; +33,2) ; la partie « présentée »
+  est nulle ou perdante (−23 ; +4 ; −207,5). C'est la gestion de la V2 (stop au-delà de la poche, gain au moins égal au
+  risque, moitié à la 1re zone) qui porte le résultat ; ajouter les trades « présentée » hors zones de stops le dilue.
+- Le verdict reste celui de la fiche : uniquement en avant, à partir du 14/12, à 100 trades (meilleure que zonestops et
+  que la V2 sur les mêmes séances, t ≥ 3,44). Vu le passé, un rejet est probable.
