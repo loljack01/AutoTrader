@@ -570,8 +570,9 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     vols, pend = [], None  # regle 66 : volumes 1 minute (volsec) ; signal en attente (attente)
     c67 = {"remed": {"rapport1", "origine", "plafond", "f1minute", "pause"}}.get(cand, {cand})  # regle 67
     pos_zone, stopped = None, {}  # regle 67 (pause) : zone de la position, minute du dernier stop par zone
-    v2_sz = {z: [False, False] for z in sdir} if cand == "v2" else {}  # regle 78 : zone de stops -> [balayee, reprise]
-    v2_fused = fuse_zones(zday, szones) if cand == "v2" else []
+    v2_sz = {z: [False, False] for z in sdir} if cand in ("v2", "union") else {}  # regle 78 : zone de stops -> [balayee, reprise]
+    v2_fused = fuse_zones(zday, szones) if cand in ("v2", "union") else []
+    umode, u_force = None, False  # regle 86 (union) : gestion du trade en cours ("v2" ou "pres") ; signal dans une zone balayee
     v2_leg1, v2_stop0 = None, None  # regle 78 : resultat de la 1re moitie ; stop initial
     zz = {"mode": None, "hi": None, "lo": None, "lv": []}  # regle 79 : zigzag de la seance, niveaux confirmes
     hist = []  # regle 80 : toutes les minutes de la seance (bougies glissantes precedentes)
@@ -601,7 +602,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     phase2, hit_t = True, False
                     if verbose:
                         print(f"  {tag}{ts:%H:%M}  1er bord {tgt:g} touche : stop au point d'entree {entry:g}, cible {t2:g}")
-            if cand == "v2" and hit_t and not hit_s and not phase2:
+            if (cand == "v2" or umode == "v2") and hit_t and not hit_s and not phase2:
                 # regle 78 : moitie vendue a la 1re zone, stop du reste a l'entree, reste vise sur la zone de stops opposee
                 v2_leg1 = (tgt - entry) if side == "call" else (entry - tgt)
                 if side == "call":
@@ -625,13 +626,15 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 px = stop if hit_s else tgt
                 pts = (px - entry) if side == "call" else (entry - px)
                 lab_s = "suiveur" if (cand == "suiveuse" and phase2 and hit_s) else ("stop" if hit_s else "cible")
-                if cand == "v2":
+                if cand == "v2" or umode == "v2":
                     if phase2:
                         lab_s = "1re zone + " + ("stop entree" if hit_s else "cible 2")
                         pts = 0.5 * v2_leg1 + 0.5 * pts
                     stop = v2_stop0
                 trades.append(dict(entree=t_in, sortie=f"{ts:%H:%M}", sens=side, prix_entree=entry, stop=stop,
                                    cible=tgt, prix_sortie=px, raison=lab_s, brut=pts))
+                if cand == "union":
+                    trades[-1]["mode"] = umode
                 if verbose:
                     print(f"  {tag}{ts:%H:%M}  VENTE {side.upper()} a {px:g} ({lab_s}) : "
                           f"{pts:+.2f} brut, {pts - COST:+.2f} net")
@@ -940,8 +943,10 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     continue
                 kept.append(cd)
             cands = kept
-        if cand == "v2" and cands and szones:
+        u_force = False
+        if cand in ("v2", "union") and cands and szones:
             inz = [(a, b) for a, b in szones if a <= c <= b]
+            u_force = bool(inz)  # regle 86 : entree dans une zone de stops -> seulement en V2 (balayee et reprise)
             bad = [z for z in inz if not any(k[:2] == z and v[0] and v[1] for k, v in v2_sz.items())]
             if bad:
                 for cd in cands:
@@ -1056,7 +1061,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             # regle 66 : stop 2 points au-dela de toute la zone (et de l'extreme de la fenetre s'il est plus loin)
             lo_, hi_ = sig[4]
             stop = min(stop, lo_ - MARGIN) if side == "call" else max(stop, hi_ + MARGIN)
-        if cand == "v2":
+        stop_p = stop  # regle 86 (union) : stop de la version presentee
+        if cand in ("v2", "union"):
             # regle 78 : stop MARGIN points au-dela de toute la poche (extreme, zone fusionnee, creux/sommets 15m egaux)
             ref = stop + MARGIN if side == "call" else stop - MARGIN
             lo_, hi_ = sig[4]
@@ -1073,6 +1079,17 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         src = "jour"
         if tgt is None:
             tgt, src = target(side, c, zmulti), "plusieurs mois"
+        if cand == "union":
+            # regle 86 : V2 si le gain couvre le risque (stop au-dela de la poche) ; sinon presentee hors zone de stops
+            if tgt is not None and abs(tgt - c) >= abs(c - stop):
+                umode = "v2"
+            elif not u_force:
+                umode, stop = "pres", stop_p
+            else:
+                if verbose:
+                    print(f"  {tag}{close_hm}  ({why}) {side} BLOQUE : zone de stops balayee mais gain inferieur au risque")
+                events.append(dict(t=close_hm, kind="ignore", side=side, px=c, why=f"{why} ; zone de stops, gain inferieur au risque"))
+                continue
         if cand == "v2" and (tgt is None or abs(tgt - c) < abs(c - stop)):
             if verbose:
                 print(f"  {tag}{close_hm}  ({why}) {side} IGNORE : gain {'-' if tgt is None else f'{abs(tgt - c):g}'} pts "
@@ -1159,12 +1176,14 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         px = d.Close.iloc[-1]
         pts = (px - entry) if side == "call" else (entry - px)
         lab_f = "fin 22h"
-        if cand == "v2":
+        if cand == "v2" or umode == "v2":
             if phase2:
                 pts, lab_f = 0.5 * v2_leg1 + 0.5 * pts, "1re zone + fin 22h"
             stop = v2_stop0
         trades.append(dict(entree=t_in, sortie="22:00", sens=side, prix_entree=entry, stop=stop, cible=tgt,
                            prix_sortie=px, raison=lab_f, brut=pts))
+        if cand == "union":
+            trades[-1]["mode"] = umode
         if verbose:
             print(f"  {tag}22:00  VENTE {side.upper()} a {px:g} (fin de seance) : {pts:+.2f} brut, {pts - COST:+.2f} net")
         events.append(dict(t=f"{d.index[-1]:%H:%M}", kind="sortie", side=side, px=px, why="fin 22h", net=round(pts - COST, 2)))
