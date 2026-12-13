@@ -97,3 +97,21 @@ pèsent le plus, comparaison à des entrées au hasard aux mêmes heures.
 3. Régression logistique et 8 configurations (H, S, avec ou sans marchés voisins) ?
 4. Frais : 1 point, 2 points avant 9h00 ?
 5. Critère en deux phases (recherche avec test de White, puis en avant jusqu'à 100 trades ou au 31/03/2027) ?
+
+## Amendement technique avant tout calcul (13/12/2026, en écrivant le script)
+
+Constaté en lisant les dates du cache, avant tout calcul : les marchés voisins commencent plus tard que le FCE1 (FDAX1!
+le 30/06, FESX1! le 01/07, ES1! et NQ1! le 02/08). Précisions d'exécution, sans changer la règle ni les 8 configurations :
+- une ligne dont une variable manque n'est ni apprise ni prédite (pas de remplissage artificiel) ; pour les
+  configurations « toutes variables », l'apprentissage commence donc en août ;
+- un mois n'est prédit que si l'apprentissage compte **au moins 1 000 lignes** ; sinon cette configuration n'a pas de
+  trade ce mois-là (cela touche au moins août pour les configurations avec marchés voisins) ;
+- la cible « plus haut après 1 point de frais » est codée : 1 si le mouvement (ouverture de la bougie suivante → clôture
+  H bougies plus loin, même séance) dépasse +1 point, 0 s'il est sous −1 point ; les mouvements entre −1 et +1 ne
+  servent pas à l'apprentissage ;
+- une ligne n'entre dans l'apprentissage d'un mois que si sa cible est connue avant le début de ce mois ;
+- semaine d'échéance = la semaine (lundi-vendredi) qui contient le troisième vendredi.
+
+Vérification sur données fabriquées (`--verifier`) : sur une série au hasard, la phase de recherche est rejetée
+(p de White 0,963) ; sur une série où le FCE suit le DAX de la bougie précédente, elle réussit (p 0,000) et les 4
+configurations avec marchés voisins battent les 4 sans voisins.
