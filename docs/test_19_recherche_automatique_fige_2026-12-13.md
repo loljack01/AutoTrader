@@ -1,10 +1,12 @@
-# Test 19 (projet) : recherche automatique encadrée sur le FCE1, AVANT tout calcul
+# Test 19 (figé le 13/12/2026) : recherche automatique encadrée sur le FCE1, AVANT tout calcul
 
 Rédigé le dimanche 13/12/2026 à la demande de l'utilisateur (« Oui, rédige la fiche du test 19 »), après la question :
 « Tu peux t'entraîner seul en ajustant et combinant les variables que nous avons utilisées ou non ? ».
-**Statut : projet, non figé et non calculé.** Proposé comme **test de janvier 2027** (règle 29 : décembre compte déjà
-18 levées). Il ne devient figé qu'après validation écrite de l'utilisateur (aujourd'hui, dimanche) ; le calcul n'a lieu
-qu'après le commit qui fige cette fiche et le script. C'est le **seul test du mois** s'il est retenu.
+**Statut : FIGÉ le dimanche 13/12/2026** (décision de l'utilisateur : « Le 1 et 3 », précisé « Les 5 points » : les cinq
+points ci-dessous sont validés tels quels). **Test de janvier 2027** (règle 29) et seul test de ce mois. La question
+« modèle figé ou réappris chaque mois » est restée sans réponse : la fiche garde ce qu'elle prévoyait, **modèle figé**
+pendant la phase en avant. Ce commit fige la fiche avant toute ligne de code ; le calcul n'a lieu qu'après le commit
+qui fige le script, vérifié sur données fabriquées.
 
 ## Idée
 
@@ -88,7 +90,7 @@ pèsent le plus, comparaison à des entrées au hasard aux mêmes heures.
 - Limites connues : 15 minutes seulement (le 1 minute ne couvre que 3 mois) ; 7 mois de données ; les grands fonds
   exploitent déjà ces variables avec moins de frais.
 
-## Points à valider par l'utilisateur (aujourd'hui, dimanche 13/12)
+## Points validés le 13/12/2026 (tels quels)
 
 1. Test de janvier 2027 (et seul test du mois) ?
 2. Réserve = toutes les séances à partir du 14/12, jugées seulement en avant ?
