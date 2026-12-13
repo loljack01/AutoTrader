@@ -915,3 +915,11 @@
     28/10 » ; 22e levée de décembre)** : `docs/test_22_principale_puts_dow_2026-12-13.md`. Puts du Dow avant le 27/10 :
     17 trades, 5 gagnants, −2,81 R (t −0,47), −4,49 R à 3 points ; 2e plus mauvais des 10 marchés. Le +9,02 R du suivi en
     avant n'est pas confirmé. Rien n'est changé ; aucun argent réel (règle 70).
+88. **Recentrage de tout le travail sur le FCE1 (décision de l'utilisateur, dimanche 13/12/2026, « Recentre tout le travail
+    sur le FCE1 », puis « Continuer en silence » et « Plan : Nasdaq, pétrole, biotechs » + « Garder les données
+    voisines »)** : les analyses, tests et comptes rendus portent sur le FCE1 (CAC 40). Les suivis des autres marchés
+    (principale et variantes sur 10 marchés, écart continue, swing, pétrole) continuent **sans aucun changement de règle
+    ni de données**, mais ne sont plus cités qu'en une ligne chacun. Le plan de 8h38 ne traite plus le Nasdaq, le pétrole
+    ni les biotechs (Genfit, Inventiva) ; il garde la nuit, le risque France, les annonces et les actualités comme
+    contexte du FCE1. Les marchés voisins (DAX, Euro Stoxx, S&P 500, Nasdaq) restent récupérés en 15 minutes par le
+    bilan de 22h15 (test 20). Le briefing hebdomadaire du Nasdaq n'est pas modifié. Aucun argent réel (règle 70).

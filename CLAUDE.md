@@ -24,5 +24,8 @@ Actualités (règle 68) : chaque analyse contient une partie « Actualités qui 
 Reuters, Dow Jones, Trump, Fed, BCE, OPEP+), avec source, heure de Paris et « vérifiée » ou « titre seulement » ;
 WebSearch « extended » (sans coût TradingView) et au plus 1 appel get-news ; jamais un signal, un ordre ni un filtre.
 
+Recentrage (règle 88, 13/12/2026) : tout le travail porte sur le FCE1 ; les suivis des autres marchés continuent sans
+changement mais ne sont cités qu'en une ligne chacun.
+
 Aucune stratégie n'est jouée en argent réel depuis le 06/12/2026 : le swing est suivi sans argent (règle 70). Aucune règle de stratégie figée n'est modifiée sans décision écrite
 de l'utilisateur dans `docs/regles_execution.md`.
