@@ -910,3 +910,8 @@
     61 séances) contre −18,2 pour la V2 : jamais meilleure que ses composantes ; sa partie « V2 » est positive partout,
     sa partie « présentée » nulle ou perdante. Verdict uniquement en avant à partir du 14/12 (label minute_r1_r4_union),
     à 100 trades. Aucun argent réel (règle 70).
+87. **Test 22 : principale, puts seulement, Dow Jones, sur l'historique avant le 27/10 (décision de l'utilisateur, dimanche
+    13/12/2026, « Teste la principale en puts seulement sur le Dow », « Oui, je lève la limite », « Historique avant le
+    28/10 » ; 22e levée de décembre)** : `docs/test_22_principale_puts_dow_2026-12-13.md`. Puts du Dow avant le 27/10 :
+    17 trades, 5 gagnants, −2,81 R (t −0,47), −4,49 R à 3 points ; 2e plus mauvais des 10 marchés. Le +9,02 R du suivi en
+    avant n'est pas confirmé. Rien n'est changé ; aucun argent réel (règle 70).
