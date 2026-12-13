@@ -26,3 +26,30 @@ les mêmes trades qu'avant l'ajout sur les 17 séances rejouables.
 
 Aucun argent réel (règle 70) ; aucune règle figée modifiée sans décision écrite ; zonestops et la principale continuent
 leur propre suivi sans changement. Le passé est donné pour information seulement.
+
+## Information sur le passé (13/12/2026, après le figement ; sans verdict)
+
+Trades dans `data/backtests/test23_zstendance_passe.json`. Net à 1 point de frais. Séances à tendance haussière (calls
+permis) : 10 sur 17 (carte manuelle), 27 sur 61 (carte automatique).
+
+| Échantillon | Présentée | zonestops | **zonestops + tendance** |
+|---|---|---|---|
+| Carte manuelle, 30/11-11/12 | 74 / +5 | 51 / **+136** (t 1,26) | 51 / +106,5 (t 0,99) |
+| Carte manuelle, 17 séances | 147 / +83 | 124 / **+214** (t 1,20) | 92 / +92 (t 0,63) |
+| Carte automatique, 61 séances | 638 / −923,5 | 320 / −299,5 (t −1,22) | 232 / **+55,5** (t 0,22) |
+
+Par sens :
+
+| Échantillon | zonestops calls | zonestops puts | + tendance calls | + tendance puts |
+|---|---|---|---|---|
+| Carte manuelle, 17 séances | 67 / +125 | 57 / +89 | 30 / +26 | 62 / +66 |
+| Carte automatique, 61 séances | 159 / −275 | 161 / −24,5 | 67 / −5,5 | 165 / +61 |
+
+Lecture :
+- **Résultat contradictoire.** Avec la carte manuelle (17 séances, peu de tendance baissière), le filtre coûte : il
+  bloque des calls gagnants (+125 → +26). Avec la carte automatique (61 séances, dont septembre-octobre en baisse), il
+  transforme −299,5 en **+55,5** : les calls pris contre la tendance journalière y perdaient −275, le filtre les ramène à −5,5.
+- C'est la première fois qu'une version reste positive avec la carte automatique sur 61 séances, mais t = 0,22 : très
+  loin d'une preuve. Le filtre de tendance a été conçu sur l'historique de mai à octobre, qui recoupe en partie ces 61
+  séances.
+- Le verdict reste celui de la fiche : uniquement en avant à partir du 14/12, à 100 trades, meilleure que zonestops et t ≥ 3,44.

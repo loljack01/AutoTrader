@@ -923,3 +923,10 @@
     ni les biotechs (Genfit, Inventiva) ; il garde la nuit, le risque France, les annonces et les actualités comme
     contexte du FCE1. Les marchés voisins (DAX, Euro Stoxx, S&P 500, Nasdaq) restent récupérés en 15 minutes par le
     bilan de 22h15 (test 20). Le briefing hebdomadaire du Nasdaq n'est pas modifié. Aucun argent réel (règle 70).
+89. **Test 23 figé : zonestops + filtre de tendance de la principale sur le FCE1 (décision de l'utilisateur, dimanche
+    13/12/2026, « Combine zonestops et la principale sur le FCE1 », « Oui, je lève la limite », « zonestops + tendance » ;
+    23e levée de décembre)** : fiche `docs/test_23_zonestops_tendance_fige_2026-12-13.md`, version `zstendance` de
+    `scripts/rejeu_fce1.py` (calls seulement si la clôture journalière de la veille est au-dessus de sa moyenne 20 jours ;
+    puts toujours). Information sur le passé : carte manuelle 17 séances +92 contre +214 pour zonestops ; carte automatique
+    61 séances +55,5 contre −299,5 pour zonestops (t 0,22). Verdict uniquement en avant à partir du 14/12 (label
+    minute_r1_r4_zstendance), à 100 trades. Aucun argent réel (règle 70).
