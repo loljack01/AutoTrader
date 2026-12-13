@@ -936,3 +936,11 @@
     `scripts/rejeu_fce1.py`. Information sur le passé : exception rare (2 cas en 17 séances, 20 en 61 séances) et neutre
     (trades ajoutés −1,5 et +1,5) ; présentée +83 contre +81,5 (carte manuelle). Verdict en avant à partir du 14/12
     (label minute_r1_r4_capitulation), à 100 trades. R1 inchangé partout ailleurs. Aucun argent réel (règle 70).
+91. **Test 25 figé : trois améliorations de zonestops proposées par l'analyste (décision de l'utilisateur, dimanche
+    13/12/2026, « Demande-lui de tester ses améliorations », « Oui, je lève la limite », « M1, I1, I2 », « Passé en info +
+    en avant » ; 25e levée de décembre)** : fiche `docs/test_25_ameliorations_zonestops_fige_2026-12-13.md`. M1 zones de
+    stops calculées (0,04 × ATR14 journalier), I1 stop au moins 0,25 × ATR 15 minutes et cible au moins 0,5 × ATR,
+    I2 filtre d'écart à la VWAP (1 ATR). Information sur 17 séances (carte manuelle) : zonestops +214 ; M1 +155 ; **I1
+    +320,4 (t 1,80), meilleure que zonestops en novembre et en décembre** ; I2 +145. Verdict de chacune uniquement en avant
+    à partir du 14/12, à 100 trades (meilleure que zonestops, t ≥ 3,45). zonestops inchangée. Outillage : clôtures
+    journalières manquantes complétées par le cache 15 minutes (`journalier_fce1`). Aucun argent réel (règle 70).

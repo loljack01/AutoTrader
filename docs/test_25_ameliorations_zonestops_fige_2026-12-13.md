@@ -29,3 +29,26 @@ Hors test (affichage seulement, proposé par l'analyste, sans effet sur les entr
 ## Garde-fous
 
 Aucun argent réel (règle 70) ; aucune règle figée modifiée ; aucun réglage pendant le suivi.
+
+## Information sur le passé (13/12/2026, après le figement ; sans verdict)
+
+Carte manuelle ; trades dans `data/backtests/test25_ameliorations_passe.json` ; net à 1 point ; R = net / risque initial.
+
+| Version | 17 séances | t | R | 30/11-11/12 (zones écrites) | 17-27/11 (aucune zone écrite) |
+|---|---|---|---|---|---|
+| Présentée | 147 / +83 | 0,45 | +1,92 | 74 / +5 | 73 / +78 |
+| zonestops | 124 / +214 | 1,20 | +14,14 | 51 / +136 | 73 / +78 (= présentée) |
+| **M1** zones de stops calculées | 80 / +155 | 1,04 | +7,83 | 46 / +122,5 | 34 / +32,5 |
+| **I1** stop et cible ATR | 96 / **+320,4** | **1,80** | **+19,95** | 44 / **+149,8** | 52 / **+170,5** |
+| **I2** écart à la VWAP | 65 / +145 | 1,04 | +3,94 | 23 / +120,5 | 42 / +24,5 |
+
+Lecture :
+- **I1 est la seule amélioration qui fait mieux que zonestops sur les deux périodes** (+149,8 contre +136 en décembre ;
+  +170,5 contre +78 en novembre), en points comme en R, et dans les deux sens (calls +163,5, puts +156,9). Son stop plus
+  large (au moins 0,25 ATR 15 minutes) et le refus des cibles trop proches (moins de 0,5 ATR) vont dans le sens de
+  plafond et de la V2, déjà positives.
+- **M1 fait moins bien que zonestops** : les zones calculées (environ 4 à 5 points) bloquent moins bien que les zones
+  écrites en décembre, et en novembre elles retirent des trades gagnants (+32,5 contre +78). L'avantage de zonestops tient
+  donc aussi à la façon dont j'écris les zones, pas seulement à la règle.
+- **I2 est mitigée** : bonne en décembre sur peu de trades (23), faible en novembre, puts presque nuls.
+- Prudence : 17 séances, déjà vues ; le seuil du verdict est 3,45 ; I1 a t = 1,80. Seul le suivi en avant compte.
