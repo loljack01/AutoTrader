@@ -217,6 +217,7 @@ CAND9_START, LIM_STOP = "2026-12-11", 3.0
 # Jugee a son 30e trade clos, sur les memes seances, en R : v2 remplace la version presentee si son total net en R est
 # positif et superieur a celui de minute + R1 + R4 (R calcule avec le stop de chaque trade). Parametres fixes le 10/12.
 CAND10_START, V2_POCHE, V2_EGAL = "2026-12-11", 8.0, 1.0
+CAND14_START = "2026-12-14"  # regle 86 (test 21) : union zonestops + V2, jugee en avant a partir de cette seance
 # Regle 79 (decision de l'utilisateur du 11/12/2026 vers 17h05, limite de la regle 29 levee explicitement, 8e levee de
 # decembre ; « Il faut absolument recuperer les niveaux support et resistances ») : version d'information niveauxjour =
 # minute + R1 + R4 avec, en plus des zones de la veille, les sommets et creux formes pendant la seance : un sommet (creux)
@@ -1332,6 +1333,17 @@ def main():
             tot = sum(x["brut"] for x in t)
             rr = sum((x["brut"] - COST) / abs(x["prix_entree"] - x["stop"]) for x in t if x["prix_entree"] != x["stop"])
             print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets, {rr:+.2f} R nets")
+    tun = []
+    if day >= CAND14_START or "--pistes" in args:
+        print("VERSION UNION (regle 86, test 21, jugee a partir du " + CAND14_START + " : V2 si le gain couvre le risque, sinon "
+              "presentee hors des zones de stops ; zone de stops seulement balayee et reprise, en V2)"
+              + ("" if day >= CAND14_START else " -- seance anterieure, information"))
+        tun, _ = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True, r4=True, cand="union",
+                          szones=stop_zones_for(day), sdir=stop_zones_for(day, with_dir=True))
+        tot = sum(x["brut"] for x in tun)
+        rr = sum((x["brut"] - COST) / abs(x["prix_entree"] - x["stop"]) for x in tun if x["prix_entree"] != x["stop"])
+        print(f"Union : {len(tun)} trades ({sum(1 for x in tun if x.get('mode') == 'v2')} en V2), {tot:+.2f} points bruts, "
+              f"{tot - COST * len(tun):+.2f} nets, {rr:+.2f} R nets")
     info = []
     for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
         if day >= STOP71_START and f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}" in STOPPED71:
@@ -1529,7 +1541,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + tuple((k, t) for k, _, t in info):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + tuple((k, t) for k, _, t in info):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),
