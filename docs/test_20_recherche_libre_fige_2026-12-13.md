@@ -57,3 +57,29 @@ Chaque candidate est ensuite **réapprise une dernière fois** sur toutes les do
 - Aucun argent réel (règle 70) ; aucune règle figée modifiée sans décision écrite.
 - Le résultat de la recherche sur le passé sera **flatteur par construction** (meilleur de 3 888) : il ne sera cité
   qu'avec cette mention.
+
+## Résultat de la recherche et candidates figées (13/12/2026)
+
+Commits avant calcul : 031fe41 (fiche), 8dab0cf (script). Toutes les configurations : `data/backtests/test20_recherche_toutes.json` ;
+candidates figées (poids, moyennes, écarts-types) : `data/test20_candidates.json`.
+
+- 3 888 configurations ; 2 374 avec au moins 100 trades ; **127 positives (5 %)**. Médiane −426 ; meilleure +265.
+- Le meilleur indice de fiabilité de toute la recherche est **t ≈ 0,9** : même le meilleur des 3 888 essais est très loin
+  d'une preuve. Ce résultat est **flatteur par construction**.
+
+| Candidate | Réglages | Trades | Net (recherche) | t | Par mois |
+|---|---|---|---|---|---|
+| 1 | horizon 16 bougies (4 h), toutes variables, seuil 0,55, stop 2,5, **calls seulement**, pas avant 9h | 141 | +265,0 | 0,86 | oct +156,8 ; nov +85,4 ; déc +22,8 |
+| 2 | horizon 8 bougies (2 h), toutes variables, seuil 0,55, stop 1,5, **calls seulement**, pas avant 9h | 167 | +236,4 | 0,85 | oct −4,6 ; nov +126,4 ; déc +114,6 |
+| 3 | horizon 4 bougies (1 h), marchés voisins + heure, seuil 0,55, stop 2,5, **calls seulement**, pas avant 9h | 159 | +195,9 | 0,89 | oct +95,0 ; nov +33,1 ; déc +67,8 |
+
+Lecture critique (avant tout jugement en avant) :
+- Les 10 meilleures configurations sont **toutes « calls seulement »** et utilisent les marchés voisins, donc ne tradent
+  que d'octobre à décembre (apprentissage suffisant seulement alors). Or le FCE1 est passé d'environ 7 833 (01/10) à 8 205
+  (11/12) : une partie du gain vient probablement de la **hausse du marché** sur la période, pas d'une capacité à prévoir.
+- 5 % de configurations positives, c'est ce que le hasard donne dans une recherche de cette taille.
+- Le jugement en avant à partir du 14/12 est la seule mesure qui comptera.
+
+Application en avant : `python3 -W ignore scripts/test_20_recherche_libre.py --avant AAAA-MM-JJ`, chaque soir après le
+bilan de 22h15 (bougies 15 minutes des 5 marchés déjà mises à jour, aucun appel TradingView de plus), trades dans
+`data/suivi_test20.csv`. Contrôle de fonctionnement sur le 11/12 (dans l'échantillon, sans valeur de preuve) : 15 trades.

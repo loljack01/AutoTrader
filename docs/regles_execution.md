@@ -895,3 +895,10 @@
     **Verdict : REJETÉ dès la phase de recherche** : les 8 configurations perdent (meilleure −354,4 sur 399 trades,
     t −1,01, p de White 0,985) ; 7 sur 8 perdent même avant frais. Pas de phase en avant, aucune tâche programmée.
     Le test de janvier 2027 est donc déjà fait. Aucun argent réel (règle 70).
+85. **Test 20 figé : recherche libre sur le passé, jugement uniquement en avant (décision de l'utilisateur, dimanche
+    13/12/2026, « Apprends de toutes ces données et réajuste jusqu'à être positif », puis « Je lève la limite, lance la
+    recherche maintenant » ; 20e levée de décembre)** : fiche `docs/test_20_recherche_libre_fige_2026-12-13.md`, script
+    `scripts/test_20_recherche_libre.py`. 3 888 configurations essayées sur le passé (127 positives, meilleur t ≈ 0,9,
+    résultat flatteur par construction) ; 3 candidates figées (`data/test20_candidates.json`, toutes « calls seulement »),
+    appliquées chaque soir à partir du 14/12 sans argent (`data/suivi_test20.csv`). Verdict par candidate à 100 trades ou
+    au 31/03/2027 : total > 0 et t ≥ 3,44 retenue ; 2 ≤ t < 3,44 prometteuse ; sinon rejetée. Aucun argent réel (règle 70).

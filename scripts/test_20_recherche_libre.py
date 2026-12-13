@@ -137,7 +137,7 @@ def figer(f, X, V, choix):
 
 
 def avant(jour):
-    """Applique les candidates figees a une seance en avant, avec le cache 1 minute regroupe en 15 minutes."""
+    """Applique les candidates figees a une seance en avant (cache 15m du bilan de 22h15, complete par le 1 minute)."""
     from data import cache
     cand = json.load(open(CANDIDATES))["candidates"]
     data = {}
@@ -147,8 +147,11 @@ def avant(jour):
         m = m[m.index.date <= pd.Timestamp(jour).date()]
         b15 = cache.load(s, "15m")
         b15.index = b15.index.tz_convert(T.TZ)
-        r = m.resample("15min").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}).dropna()
-        data[s] = pd.concat([b15[b15.index < r.index.min()], r]) if len(r) else b15
+        b15 = b15[b15.index.date <= pd.Timestamp(jour).date()]
+        # cache 15m (mis a jour chaque soir par le bilan de 22h15) ; le 1 minute ne sert qu'a completer apres sa fin
+        r = m[m.index > b15.index.max() + pd.Timedelta(minutes=14)]
+        r = r.resample("15min").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}).dropna()
+        data[s] = pd.concat([b15, r]) if len(r) else b15
     f, X, V, atr = T.variables(data["FCE1!"], {s: data[s] for s in T.VOISINS})
     lignes = []
     for i, c in enumerate(cand, 1):
