@@ -33,3 +33,20 @@ fabriquée : le call est pris avec la bougie de capitulation (volume 5 fois la m
 
 Aucun argent réel (règle 70) ; R1 reste inchangé dans toutes les autres versions ; aucun réglage pendant le suivi.
 Note : r1premier (R1 levé au premier contact d'une zone forte) n'est plus suivie depuis le 07/12 (règle 71, STOPPED71).
+
+## Information sur le passé (13/12/2026, après le figement ; sans verdict)
+
+Trades dans `data/backtests/test24_capitulation_passe.json`. Net à 1 point.
+
+| Échantillon | Présentée | Capitulation | Trades ajoutés par l'exception | Trades retirés (place prise) |
+|---|---|---|---|---|
+| Carte manuelle, 30/11-11/12 | 74 / +5 | 76 / +3,5 | 2 / −1,5 | 0 |
+| Carte manuelle, 17 séances | 147 / +83 | 149 / +81,5 | 2 / −1,5 (07/12 19h26 put −5 ; 19h29 put +3,5) | 0 |
+| Carte automatique, 61 séances | 638 / −923,5 | 654 / −889 | 20 / +1,5 (10 gagnants, gains de 2,5 à 15 points ; 7 stops de 4,5 à 15,5) | 4 / −30 |
+
+Lecture : l'exception est **rare** (2 cas en 17 séances avec la carte manuelle, 20 en 61 séances avec la carte
+automatique, soit environ 1 tous les 3 jours) et **neutre** : les trades ajoutés font +1,5 au total sur la carte
+automatique et −1,5 sur la carte manuelle. Le léger mieux de la carte automatique (+34,5) vient surtout de 4 trades
+perdants que la présentée prenait et que l'exception a remplacés (effet de place). Cela confirme l'avis de l'analyste :
+R1 n'est pas trop restrictif, et la capitulation n'apporte rien de visible. À 1 cas tous les 3 jours environ, le suivi en
+avant mettra des mois à distinguer la version de la présentée.

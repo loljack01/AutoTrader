@@ -930,3 +930,9 @@
     puts toujours). Information sur le passé : carte manuelle 17 séances +92 contre +214 pour zonestops ; carte automatique
     61 séances +55,5 contre −299,5 pour zonestops (t 0,22). Verdict uniquement en avant à partir du 14/12 (label
     minute_r1_r4_zstendance), à 100 trades. Aucun argent réel (règle 70).
+90. **Test 24 figé : R1 levé après une capitulation (décision de l'utilisateur, dimanche 13/12/2026, « Teste
+    l'assouplissement capitulation sur le FCE1 », « Oui, je lève la limite », « Passé en info + en avant » ; 24e levée de
+    décembre)** : fiche `docs/test_24_capitulation_r1_fige_2026-12-13.md`, version `capitulation` de
+    `scripts/rejeu_fce1.py`. Information sur le passé : exception rare (2 cas en 17 séances, 20 en 61 séances) et neutre
+    (trades ajoutés −1,5 et +1,5) ; présentée +83 contre +81,5 (carte manuelle). Verdict en avant à partir du 14/12
+    (label minute_r1_r4_capitulation), à 100 trades. R1 inchangé partout ailleurs. Aucun argent réel (règle 70).
