@@ -569,14 +569,18 @@ def swings(b15):
 
 
 def journalier_fce1(day):
-    """Seances journalieres du FCE1! anterieures a `day` (High, Low, Close) : cache 1D, complete par les seances du cache
-    15m (8h00-22h00) absentes du 1D (cache 1D non mis a jour un soir). Outillage, regles 89 et 91."""
+    """Seances journalieres du FCE1! anterieures a `day` (High, Low, Close = reglement) : cache 1D, complete par les seances
+    du cache 15m (8h00-22h00) absentes du 1D (cache 1D non mis a jour un soir), cloture prise a 17h30 comme le reglement.
+    Outillage, regles 89 et 91."""
     dd = cache.load("FCE1!", "1D")
     dd = dd.assign(jour=pd.to_datetime(dd.index, utc=True).date).groupby("jour")[["High", "Low", "Close"]].last()
     b = cache.load("FCE1!", "15m")
     b.index = b.index.tz_convert(TZ)
     b = b[(b.index.hour >= 8) & (b.index.hour < 22)]
     g = b.groupby(b.index.date).agg(High=("High", "max"), Low=("Low", "min"), Close=("Close", "last"))
+    # le cache 1D donne le reglement (vers 17h30) : pour une seance absente du 1D, cloture de la bougie 15m de 17h15
+    b17 = b[(b.index.hour == 17) & (b.index.minute == 15)]
+    g.loc[g.index.isin(b17.index.date), "Close"] = b17.groupby(b17.index.date).Close.last()
     out = pd.concat([dd, g[~g.index.isin(dd.index)]]).sort_index()
     return out[out.index < pd.Timestamp(day).date()]
 

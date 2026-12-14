@@ -31,3 +31,13 @@ affirmées par l'Iran, démenties par le Centcom), Brent +1,24 % ; Nikkei +1,94 
   heure monte : 8205 → 8223). Seule la version minute (sans R1, comparaison) a pris le put de 8h17 à 8222,5 (stop 8231,
   cible 8208,5), ouvert.
 - Aucun trade pour les versions jugées à 8h27.
+
+## 08h37 (38 minutes, double contrôle CONCORDE) et correction du règlement
+
+- Plus haut 8229 (8h07, retouché vers 8h36 : double sommet), plus bas 8211,5, dernier 8225,5. Bougie 15m de 8h30 :
+  avalement haussier, volume 0,2x. Versions jugées : 0 trade (rejets de 8h17, 8h23 et 8h27 bloqués par R1). Version minute
+  sans R1 (comparaison) : put de 8h17 à 8222,5, ouvert à −3 brut.
+- **Correction** : le règlement officiel du 11/12 est **8234** (TradingView 1D, visible sur la capture de 8h36), celui du
+  10/12 **8267**. J'avais pris la dernière cotation de 22h00 (8205) comme référence. Le cache 1D (arrêté au 09/12) est
+  complété ; la moyenne 20 jours des règlements est **8207,0** : tendance journalière haussière de 27 points (et non 1,6).
+  Les séances absentes du cache 1D prennent désormais la clôture de 17h30 (comme le règlement), et non celle de 22h00.
