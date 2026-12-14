@@ -944,3 +944,11 @@
     +320,4 (t 1,80), meilleure que zonestops en novembre et en décembre** ; I2 +145. Verdict de chacune uniquement en avant
     à partir du 14/12, à 100 trades (meilleure que zonestops, t ≥ 3,45). zonestops inchangée. Outillage : clôtures
     journalières manquantes complétées par le cache 15 minutes (`journalier_fce1`). Aucun argent réel (règle 70).
+
+92. **Test 26 figé : cible avant le premier obstacle (remède A de l'analyste) sur zonestops (décision de l'utilisateur,
+    lundi 14/12/2026, « Demande à l'expert analyste pour remédier à ce défaut », « Oui je lève la limite, seuil 2 » ; 26e
+    levée de décembre)** : fiche `docs/test_26_cible_obstacle_fige_2026-12-14.md`. Version zscible = zonestops dont la
+    cible est ramenée au bord proche du premier obstacle moins 1 point (zone du jour, zone de stops de la veille, trou de
+    cotation 15m d'au moins 2 points encore ouvert), pas de trade si la cible est à 3 points ou moins. Suivi en avant
+    seulement à partir du 15/12, verdict à 100 trades : total positif, meilleur que zonestops, t de la différence
+    journalière ≥ 2 (seuil choisi par l'utilisateur). zonestops inchangée. Aucun argent réel (règle 70).
