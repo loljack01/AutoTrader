@@ -41,3 +41,27 @@ affirmées par l'Iran, démenties par le Centcom), Brent +1,24 % ; Nikkei +1,94 
   10/12 **8267**. J'avais pris la dernière cotation de 22h00 (8205) comme référence. Le cache 1D (arrêté au 09/12) est
   complété ; la moyenne 20 jours des règlements est **8207,0** : tendance journalière haussière de 27 points (et non 1,6).
   Les séances absentes du cache 1D prennent désormais la clôture de 17h30 (comme le règlement), et non celle de 22h00.
+
+## 11h45 : point de séance (données 1 minute, double contrôle CONCORDE)
+
+- Ouverture 8213,5 ; plus haut **8281,5 à 10h18** ; plus bas 8211,5 à 8h00 ; dernier 8244,5 ; VWAP 8253,3.
+- Équivalent cash : écart du 11/12 (+0,7) ; la cotation FCE1 de l'appel groupé de 11h45 était retardée (plus haut 8269),
+  donc pas de mesure à la même minute aujourd'hui.
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---|---|
+| 8h00-8h59 | 8211,5 ↔ 8232,5 | 21 | range sous et dans 8224-8235, 3 rejets bloqués par R1 |
+| 9h00-9h04 | 8226 → 8269 | +43 | ouverture du cash, 834 lots la 1re minute (bougie 15m : 15,3x) ; cassure de 8224-8235 et arrivée au haut de 8253-8267,5 |
+| 9h04-9h31 | 8269 → 8236,5 | −32,5 | retour sur la zone de stops 8236-8239, qui tient |
+| 9h31-10h18 | 8236,5 → 8281,5 | +45 | sommets 8268,5 (9h53), creux 8251,5 (10h02), passage au-dessus des stops 8268-8271 |
+| 10h18-11h29 | 8281,5 → 8231 | −50,5 | faux passage : retour sous 8268 ; étoile filante 11h00, grande bougie rouge 11h15 (1,8x) ; trou haussier de 9h00 (8232,5-8237,5) comblé |
+| 11h29-11h45 | 8231 → 8244,5 | +13,5 | rebond depuis 8224-8235 |
+
+Causes : Reuters 9h28 « L'Europe ouvre en hausse prudente avant la réunion de la BCE, Puma souffre » (titre seulement) ;
+AFP 9h56 « La Bourse de Paris prudente à l'entame d'une semaine chargée » (titre seulement). Aucune cause vérifiée pour la
+chute de 10h18-11h29.
+
+Rejeu causal (fait foi) : présentée 5 trades, +1,0 net, call de 11h31 à 8238 ouvert (stop 8222, cible 8253).
+V2 1 trade −18 (−1,06 R) ; zonestops 3 trades +2,5 ; union −17,5 (−1,00 R) ; zstendance +2,5 ; capitulation +1,0 ;
+M1 +8,0 ; I1 +2,5 ; I2 +6,5 ; lente −16,5. Perdants 9h19 (put, cible manquée de 1,5 pt) et 10h36 (call dans la zone de
+stops 8268-8271) ajoutés au journal (règle 60).
