@@ -21,3 +21,13 @@ affirmées par l'Iran, démenties par le Centcom), Brent +1,24 % ; Nikkei +1,94 
 - Bougie 15m de 8h00 close à 8225,5 : dans la résistance 8224-8235, sans la casser (cassure à 8238 ou plus) ni la
   rejeter (clôture au-dessus de son bas). Volume 0,9x. Bougie de 8h15 qui commence : 30 lots, quasi immobile.
 - Rejeu causal (toutes les versions jugées, dont les six nouvelles) : 0 trade à 8h15.
+
+## 08h27 (28 minutes de séance, double contrôle CONCORDE)
+
+- Plus haut 8229 à 8h07, plus bas 8211,5 à 8h00, dernier 8223. Bougie 15m de 8h15 (en cours) : doji, 8221-8226,5,
+  volume 0,3x.
+- Trois rejets de la résistance 8224-8235 (8h17 plus haut 8229, 8h23 plus haut 8228,5, 8h27 plus haut 8226,5) : sommets
+  descendants sous la zone. Tous BLOQUÉS par R1 dans la présentée, la V2, zonestops et les nouvelles versions (la dernière
+  heure monte : 8205 → 8223). Seule la version minute (sans R1, comparaison) a pris le put de 8h17 à 8222,5 (stop 8231,
+  cible 8208,5), ouvert.
+- Aucun trade pour les versions jugées à 8h27.
