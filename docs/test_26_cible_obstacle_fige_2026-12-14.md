@@ -42,3 +42,22 @@ avec une seule différence, la cible :
   **2 ≤ t < 3,45 : PROMETTEUR** (suivi prolongé, pas de changement de règle) ; sinon REJETÉ.
 - Enregistrement chaque soir par le rejeu de 22h20 (`--suivi`, version `minute_r1_r4_zscible`). zonestops n'est pas
   modifiée. Aucun argent réel (règle 70).
+
+## Information : séance du 14/12 jusqu'à 19h29 (exclue du verdict)
+
+Demande de l'utilisateur du 14/12 au soir (« fais le test sur le fce1 d'aujourd'hui »). Séance qui a inspiré l'idée :
+résultat d'information seulement, jamais compté dans le verdict.
+
+| Trade | zonestops | zscible |
+|---|---|---|
+| 9h02 call 8245,5 | +6,5 | +6,5 (aucun obstacle) |
+| 9h19 put 8250 | −20,5 (stop) | +9,0 (cible 8240 avant la zone de stops 8236-8239, touchée 9h29) |
+| 11h18 put 8252,5 | +16,5 | +11,5 (cible 8240, touchée 11h26) |
+| 13h03 put 8249,5 | +13,5 (cible 8235 à 15h40) | — : reste de trou 15m 8248,5-8249 juste sous l'entrée, cible 8250 à 0,5 pt |
+| 13h46 put 8252,5 | — (déjà en position) | +11,5 (cible 8240, touchée 14h02) |
+| 19h11 put 8198,5 | −8,5 (stop) | — : zone de stops 8195-8198 juste sous l'entrée |
+| 19h30 call 8210 (ouvert) | −1,0 à 8210 | −1,0 à 8210 (cible 8220,5 avant le trou 8221,5-8231) |
+| **Total à 19h29** | **6 trades, +6,5** | **5 trades, +37,5** |
+
+Point faible vu ce jour : un reste de trou de 0,5 point suffit à bloquer un trade (13h03, gagnant pour zonestops). La règle
+est figée et n'est pas modifiée (règle 92).
