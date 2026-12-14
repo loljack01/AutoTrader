@@ -14,3 +14,10 @@ Données : 1 minute TradingView (EURONEXT:FCE1!), double contrôle CONCORDE. Der
 Actualités (Reuters, 14/12 7h52, article lu en entier, « vérifiée ») : CAC attendu à −0,03 % ; BCE, BoE et BoJ attendues
 à +25 pb dans les prochains jours ; motions de censure sur le budget 2027 aujourd'hui (heure non donnée) ; Ormuz (mines
 affirmées par l'Iran, démenties par le Centcom), Brent +1,24 % ; Nikkei +1,94 % ; aucun indicateur à l'agenda.
+
+## 08h15 (16 minutes de séance, double contrôle CONCORDE)
+
+- Plus haut 8229 à 8h07, plus bas 8211,5 à 8h00, dernier 8224,5.
+- Bougie 15m de 8h00 close à 8225,5 : dans la résistance 8224-8235, sans la casser (cassure à 8238 ou plus) ni la
+  rejeter (clôture au-dessus de son bas). Volume 0,9x. Bougie de 8h15 qui commence : 30 lots, quasi immobile.
+- Rejeu causal (toutes les versions jugées, dont les six nouvelles) : 0 trade à 8h15.
