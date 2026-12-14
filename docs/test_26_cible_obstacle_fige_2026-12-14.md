@@ -35,9 +35,10 @@ avec une seule différence, la cible :
 
 - zscible contre zonestops, mêmes séances, suivi **en avant seulement** à partir du **15/12/2026** (la séance du 14/12,
   qui a inspiré l'idée, est exclue). Aucun rejeu du passé n'est présenté comme preuve.
-- Seuil choisi par l'utilisateur : **t ≥ 2** (et non le seuil de Bonferroni en vigueur, 3,45, inscrit pour mémoire au
-  registre).
-- Verdict à **100 trades** de zscible : RÉUSSI si son total net est positif, meilleur que zonestops sur les mêmes séances,
-  et si le t de la différence journalière (zscible − zonestops) est au moins 2. Sinon REJETÉ.
+- Seuil (décision de l'utilisateur du 14/12, d'abord « seuil 2 », puis « Et à 3.45 ? » → « Deux paliers », avant toute
+  donnée collectée) : deux paliers, comme les tests 21 à 25.
+- Verdict à **100 trades** de zscible, avec total net positif et meilleur que zonestops sur les mêmes séances, selon le
+  t de la différence journalière (zscible − zonestops) : **t ≥ 3,45 (Bonferroni) : RÉUSSI (retenu)** ;
+  **2 ≤ t < 3,45 : PROMETTEUR** (suivi prolongé, pas de changement de règle) ; sinon REJETÉ.
 - Enregistrement chaque soir par le rejeu de 22h20 (`--suivi`, version `minute_r1_r4_zscible`). zonestops n'est pas
   modifiée. Aucun argent réel (règle 70).

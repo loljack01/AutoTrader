@@ -951,4 +951,5 @@
     cible est ramenée au bord proche du premier obstacle moins 1 point (zone du jour, zone de stops de la veille, trou de
     cotation 15m d'au moins 2 points encore ouvert), pas de trade si la cible est à 3 points ou moins. Suivi en avant
     seulement à partir du 15/12, verdict à 100 trades : total positif, meilleur que zonestops, t de la différence
-    journalière ≥ 2 (seuil choisi par l'utilisateur). zonestops inchangée. Aucun argent réel (règle 70).
+    journalière ≥ 3,45 : réussi ; 2 ≤ t < 3,45 : prometteur ; sinon rejeté (deux paliers, choisis par
+    l'utilisateur le 14/12 avant toute donnée, après un premier « seuil 2 »). zonestops inchangée. Aucun argent réel (règle 70).
