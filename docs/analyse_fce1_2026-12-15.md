@@ -43,3 +43,17 @@
   à 8176,5). V2 −35,5 (−2,12 R) ; union idem ; zonestops −28 (put de 11h28 bloqué, zone de stops) ; M1 −28 ; I1 −28,9 ;
   I2 −19 ; capitulation −33 ; zscible −9 (call 10h14 à cible ramenée 8205,5 : +10) ; lente −9.
 - Perdant de 10h14 ajouté au journal.
+
+## 18h34 : toute la séance (données 1 minute, double contrôle CONCORDE ; rejeu avec annonces 11:00 et 14:30)
+
+- Plus haut 8237,5 (8h28), plus bas 8103 (18h22), dernier 8107,5 ; VWAP 8163,7. CAC cash clôture 8124,02 (−1,12 %,
+  Zonebourse, une source) ; FCE1 à 17h34 : 8128, écart +4,0.
+- 14h30 PPI américain : global −0,1 % sur un mois, sous-jacent +0,4 % contre +0,2 % attendu (Bloomberg, titres) ; bougie
+  15m de 14h30 grande rouge jusqu'à 8150,5.
+- 14h37-15h59 : range 8145,5-8165,5 sur le support 8150-8159 (4 passages) ; 16h00 : cassure, grande rouge 15m à 1,7x
+  jusqu'à 8123 ; 17h00 plus bas 8104,5 puis avalement haussier ; fixing 17h30 à 4,4x (1171 lots à 17h34), avalement
+  baissier ; 18h22 plus bas du jour 8103.
+- Rejeu, présentée : 6 trades, −50,5 net (8h46 −19 ; 10h14 −9 ; 11h28 put +25 à 14h32 ; 15h06 put −14 ; 15h49 put −16,5 ;
+  15h55 call −17). V2 et union −53,5 (−2,42 R) ; zonestops −75,5 ; zstendance −75,5 ; M1 −46 ; I1 −77,8 ; I2 −41,5 ;
+  capitulation −63 ; zscible −27 ; lente −39 ; base 15 min +27.
+- Perdants de 15h06, 15h49 et 15h55 ajoutés au journal.
