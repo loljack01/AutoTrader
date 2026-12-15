@@ -32,3 +32,14 @@
   de la zone de stops acheteurs 8181-8185 ; bougie de 9h15 calme (0,6x), 8191,5.
 - Le rebond de 9h12 bloqué par R1 aurait été stoppé à 9h14 dans la version minute (−8,5) : R1 a protégé.
 - Rejeu inchangé : présentée −19 (1 trade).
+
+## 11h58 : de 8h00 à maintenant (données 1 minute, double contrôle CONCORDE ; rejeu avec annonces 11:00 et 14:30)
+
+- Plus haut 8237,5 (8h28), plus bas 8166 (11h52), dernier 8176,5 ; VWAP 8197.
+- 9h14-10h50 : range 8184,5-8211,5 sur le support 8186-8193,5 (triple creux 8185 à 9h20, 8184,5 à 9h52, 8187 à 10h22).
+- 11h00 : ZEW allemand 24,0 contre 31 attendu (vérifié) ; grande bougie rouge 15m, cassure du support 8186, poche
+  8181-8185 balayée, plus bas 8166 à 11h52 ; bougie de 11h45 en marteau (mèche basse 9,5).
+- Rejeu, présentée : 3 trades, −20,5 net : call 8h46 −19 ; call 10h14 −9 (stop 11h14) ; put 11h28 à 8185 ouvert (+7,5
+  à 8176,5). V2 −35,5 (−2,12 R) ; union idem ; zonestops −28 (put de 11h28 bloqué, zone de stops) ; M1 −28 ; I1 −28,9 ;
+  I2 −19 ; capitulation −33 ; zscible −9 (call 10h14 à cible ramenée 8205,5 : +10) ; lente −9.
+- Perdant de 10h14 ajouté au journal.
