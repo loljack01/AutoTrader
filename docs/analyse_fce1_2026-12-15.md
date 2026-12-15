@@ -13,3 +13,15 @@
 - Actualités : Reuters (Boursorama 7h54 et 7h59) « L'Europe vue en baisse, l'IA refroidit à nouveau l'ambiance », CAC
   vu −0,21 % (titre seulement ; la dépêche citait le contrat à 8191, cotation de 22h00) ; Trump reçoit le G20 et les
   patrons de la tech à Mar-a-Lago (AFP, titre seulement) ; BCE jeudi 17/12.
+
+## 09h13 : tableau des puts et calls (données 1 minute, double contrôle CONCORDE)
+
+- Plus haut 8237,5 (8h28), plus bas 8188 (9h12), dernier 8188,5 ; VWAP 8208,8. Bougie 15m de 9h00 : grande rouge
+  8213 → 8188,5 à 14,9 fois le volume moyen (ouverture du cash).
+- Rejeu (fait foi) : call de 8h46 en cassure de 8214,5-8225 à 8230,5, stop 8212,5 touché à 8h59 : −19 net, dans toutes
+  les versions jugées (présentée, V2 −1,06 R, zonestops, union, M1, I1 −19,46, I2, zstendance, zscible). Lente : call 8h21
+  −17,5 puis put 9h01 en cassure lente +16,5 (−1,0). Capitulation −26,5 (2 trades).
+- Put en cassure vers le bas de 8214,5 non détecté par la règle de base : la minute qui franchit le bord (8h59)
+  clôture 8213,5, à 1 point seulement sous 8214,5 (il en faut 3), et la minute suivante part déjà de dessous.
+- Rebond de 9h12 sur 8186-8193,5 bloqué par R1 (contre la dernière heure).
+- Perdant de 8h46 ajouté au journal (fausse cassure).
