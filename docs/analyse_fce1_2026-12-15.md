@@ -25,3 +25,10 @@
   clôture 8213,5, à 1 point seulement sous 8214,5 (il en faut 3), et la minute suivante part déjà de dessous.
 - Rebond de 9h12 sur 8186-8193,5 bloqué par R1 (contre la dernière heure).
 - Perdant de 8h46 ajouté au journal (fausse cassure).
+
+## 09h16 : mise à jour
+
+- Bougie 15m de 9h00 close à 8189 (grande rouge, 15,3x) ; plus bas 8187 à 9h14, dans le support 8186-8193,5 et au-dessus
+  de la zone de stops acheteurs 8181-8185 ; bougie de 9h15 calme (0,6x), 8191,5.
+- Le rebond de 9h12 bloqué par R1 aurait été stoppé à 9h14 dans la version minute (−8,5) : R1 a protégé.
+- Rejeu inchangé : présentée −19 (1 trade).
