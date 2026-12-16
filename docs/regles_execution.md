@@ -963,3 +963,10 @@
     retard des données ; aucune stratégie n'est jouée en argent réel (règle 70 maintenue) ; Claude ne passe aucun ordre
     (IBKR exclu) et ne dit jamais « achetez » ; c'est l'utilisateur seul qui décide. Les règles de stratégie (R1, R4,
     exclusions horaires) ne changent pas par cette décision.
+
+94. **Test 27 figé : présentée sans exclusions horaires (décision de l'utilisateur, mercredi 16/12/2026, « Exclusions
+    horaires », « Nouvelle version suivie » ; 27e levée de décembre)** : fiche `docs/test_27_sans_exclusions_fige_2026-12-16.md`.
+    Version sansexcl = minute + R1 sans exclusions de la règle 35 (annonces, 15h30-15h45, 17h30-17h35) ni R4 ; suivie en
+    avant à partir du 17/12, verdict à 100 trades : total positif, meilleure que la présentée, t de la différence
+    journalière ≥ 3,46 : réussi ; 2 ≤ t < 3,46 : prometteur ; sinon rejeté. Présentée et test 16 inchangés. Aucun argent
+    réel (règle 70).
