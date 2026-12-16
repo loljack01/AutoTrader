@@ -35,3 +35,14 @@ du 17/12). Non-régression : les autres versions sont identiques sur les 11, 14,
 Le 16/12 jusqu'à 12h34 : lentetv 6 trades, −8,5 net (présentée −18,5). Le call lent de 8h18 est écarté (tendance
 baissière) ; le put lent de 9h02 est pris et perd −17 (limite annoncée) ; le put lent de 10h29 est pris, +27 ; les autres
 trades sont ceux de la présentée.
+
+## Avis de l'analyste (16/12, vérifié, sans modification du test)
+
+Attente : rejeté le plus probable, prometteur possible seulement si la période reste en tendance, réussi très peu
+probable (environ 12 différences journalières souvent nulles). Vérifications : 100 trades vers le 6-8/01 (environ 9
+trades par séance, Euronext fermé les 25/12, 26/12 et 01/01), pas « mi-janvier » ; t ≈ 2,35 si 4 jours sur 12 font
++20 et les autres 0, t ≈ 1,5 avec en plus un jour à −17 (recalculés) ; contrairement à son avis, début décembre la veille
+était 100 à 178 pts au-dessus de la SMA20 (pas « collée ») ; elle en était proche le 30/11 (−19), le 01/12 (+45), le
+11/12 (+27) et le 14/12 (+20), puis −68 le 15/12 (bascule baissière pour la séance du 16/12). Indicateurs à suivre en
+lecture : cassures lentes filtrées par la tendance et par la VWAP, résultat des seules cassures ajoutées, trades de la
+présentée empêchés, entrées à moins de 2 pts de la VWAP, entrées 9h00-9h15, écart de la veille à la SMA20.
