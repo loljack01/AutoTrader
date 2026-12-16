@@ -221,6 +221,7 @@ CAND14_START = "2026-12-14"
 CAND15_START = "2026-12-14"
 CAND17_START, M1_ATR, I1_STOP, I1_CIBLE, I2_ECART = "2026-12-14", 0.04, 0.25, 0.5, 1.0  # regle 91 (test 25)
 CAND18_START, ZC_TROU, ZC_MARGE = "2026-12-15", 2.0, 1.0  # regle 92 (test 26) : cible avant le premier obstacle
+CAND19_START = "2026-12-17"  # regle 94 (test 27) : sansexcl, minute + R1 sans exclusions horaires ni R4
 CAND16_START, CAP_VOL, CAP_MECHE, CAP_ZONE, CAP_FEN = "2026-12-14", 3.0, 0.5, 3.0, 15  # regle 90 (test 24) : capitulation  # regle 89 (test 23) : zonestops + tendance de la principale, jugee en avant  # regle 86 (test 21) : union zonestops + V2, jugee en avant a partir de cette seance
 # Regle 79 (decision de l'utilisateur du 11/12/2026 vers 17h05, limite de la regle 29 levee explicitement, 8e levee de
 # decembre ; « Il faut absolument recuperer les niveaux support et resistances ») : version d'information niveauxjour =
@@ -686,7 +687,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     # Regle 71 (outillage, affichage seulement, aucune decision) : zones de stops ecrites la veille et structure 3h
     disp_sz = stop_zones_for(f"{d.index[0]:%Y-%m-%d}") if len(d) else []
     day_highs, day_lows = [], []
-    tag = f"[minute+R1+R4+{cand}] " if cand else f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
+    tag = f"[minute+R1{'+R4' if r4 else ''}+{cand}] " if cand else f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
     for ts, r in d.iterrows():
         exited = False
         if pos:
@@ -841,7 +842,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             continue
         cands = []
         excl = None
-        if D3:
+        if D3 and cand != "sansexcl":  # regle 94 (test 27) : sansexcl n'applique pas la regle 35
             cm3 = int(close_hm[:2]) * 60 + int(close_hm[3:])
             if "15:30" <= close_hm <= "15:45":
                 excl = "regle 35 (ouverture americaine 15h30-15h45)"
@@ -1540,6 +1541,13 @@ def main():
         tot = sum(x["brut"] for x in tzc)
         print(f"VERSION ZSCIBLE cible avant le premier obstacle (regle 92, test 26, jugee a partir du {CAND18_START}) : "
               f"{len(tzc)} trades, {tot:+.2f} points bruts, {tot - COST * len(tzc):+.2f} nets")
+    tse = []
+    if day >= CAND19_START or "--pistes" in args:
+        tse, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=False,
+                          cand="sansexcl")
+        tot = sum(x["brut"] for x in tse)
+        print(f"VERSION SANSEXCL minute + R1 sans exclusions horaires ni R4 (regle 94, test 27, jugee a partir du "
+              f"{CAND19_START}) : {len(tse)} trades, {tot:+.2f} points bruts, {tot - COST * len(tse):+.2f} nets")
     info = []
     for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
         if day >= STOP71_START and f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}" in STOPPED71:
@@ -1737,7 +1745,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + ((("minute_r1_r4_zsm1", tm1), ("minute_r1_r4_zsatr", tat), ("minute_r1_r4_zsvwap", tvw)) if day >= CAND17_START else ()) + ((("minute_r1_r4_zscible", tzc),) if day >= CAND18_START else ()) + tuple((k, t) for k, _, t in info):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + ((("minute_r1_r4_zsm1", tm1), ("minute_r1_r4_zsatr", tat), ("minute_r1_r4_zsvwap", tvw)) if day >= CAND17_START else ()) + ((("minute_r1_r4_zscible", tzc),) if day >= CAND18_START else ()) + ((("minute_r1_sansexcl", tse),) if day >= CAND19_START else ()) + tuple((k, t) for k, _, t in info):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),
