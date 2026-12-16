@@ -953,3 +953,13 @@
     seulement à partir du 15/12, verdict à 100 trades : total positif, meilleur que zonestops, t de la différence
     journalière ≥ 3,45 : réussi ; 2 ≤ t < 3,45 : prometteur ; sinon rejeté (deux paliers, choisis par
     l'utilisateur le 14/12 avant toute donnée, après un premier « seuil 2 »). zonestops inchangée. Aucun argent réel (règle 70).
+
+93. **Signalement en direct sur demande (décision de l'utilisateur, mercredi 16/12/2026 : « Enlève l'interdiction des
+    règles », choix « Signaler en direct »)** : pendant la séance, quand l'utilisateur le demande, Claude récupère les
+    dernières données 1 minute du FCE1 et donne, à partir du rejeu causal (`scripts/rejeu_fce1.py`), les entrées que
+    déclenchent les versions suivies (présentée minute + R1 + R4 en premier, puis zonestops, zscible et les autres versions
+    jugées) : heure, sens (call ou put), entrée, stop, cible, et les signaux bloqués avec leur raison. Ce n'est plus
+    seulement une lecture après coup. Limites inchangées : le signal est la sortie mécanique des règles figées, avec le
+    retard des données ; aucune stratégie n'est jouée en argent réel (règle 70 maintenue) ; Claude ne passe aucun ordre
+    (IBKR exclu) et ne dit jamais « achetez » ; c'est l'utilisateur seul qui décide. Les règles de stratégie (R1, R4,
+    exclusions horaires) ne changent pas par cette décision.

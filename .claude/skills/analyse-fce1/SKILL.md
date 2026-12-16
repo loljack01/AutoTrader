@@ -10,7 +10,9 @@ Tout se fait en français, avec des niveaux FCE1 ET leur équivalent CAC 40 cash
 
 ## 0. Garde-fous (avant tout)
 
-- C'est une **lecture après coup** : pas un signal, pas un ordre, pas un test (règle 29). Ne jamais
+- C'est une **lecture après coup** : pas un ordre, pas un test (règle 29). Exception (règle 93, 16/12/2026) : sur demande
+  pendant la séance, donner les entrées que déclenchent les versions suivies (rejeu causal sur les dernières données :
+  heure, sens, entrée, stop, cible, signaux bloqués), comme sortie mécanique des règles, jamais comme conseil d'achat. Ne jamais
   calculer une règle nouvelle sur l'historique : ce serait un test (un par mois, décidé un dimanche).
 - **Aucune stratégie en argent réel** depuis le 06/12 (règle 70 : le swing est suivi sans argent). Aucun ordre sur capture ni hors alerte.
 - **Budget TradingView** (règle 34, environ 50 appels par jour) : l'analyse coûte 1 appel, 2 au plus.
