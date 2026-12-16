@@ -37,3 +37,11 @@
   Le put de la vraie cassure (base 10h30 +24,5) n'est pas pris par la présentée : sortie de zone en deux temps
   (10h27 clôture 8063,5, 1,5 pt sous le bord ; 10h28 clôture 8061 mais la minute précédente n'était plus dans la
   zone). C'est une cassure lente : la version lente la prend à 10h29 (8061 → 8033, +27). Perdants ajoutés au journal.
+- Avis de l'analyste sur la cassure manquée (vérifié) : la cause est la règle de cassure, qui ne voit pas une
+  sortie par petites marches (10h17 2,5 pts ; 10h27 1,5 pt ; puis minutes déjà hors zone), et non les 3 pertes
+  précédentes. Lisible à 10h28 : call de 10h06 raté, sommet plus bas (8068,5 contre 8078,5 à 10h03), clôtures au
+  niveau de la VWAP, tendance baissière ; la bougie 15m avalante et le volume (1,7x puis 2,1x) n'étaient connus
+  qu'après. Corrections : les plus hauts de 10h22-10h27 dépassent la VWAP de 1 à 1,5 pt (pas « sous ») ; le stop
+  de la version lente est au-delà du bord opposé (8073), pas à 2 pts du bord cassé ; sa piste A (tendance + VWAP)
+  aurait laissé passer le put lent de 9h02 (dans le sens de la tendance et sous la VWAP, −17). Pistes non calculées
+  (règle 29), au plus tôt en février.
