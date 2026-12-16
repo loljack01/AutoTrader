@@ -45,3 +45,7 @@
   de la version lente est au-delà du bord opposé (8073), pas à 2 pts du bord cassé ; sa piste A (tendance + VWAP)
   aurait laissé passer le put lent de 9h02 (dans le sens de la tendance et sous la VWAP, −17). Pistes non calculées
   (règle 29), au plus tôt en février.
+- Régime 30 min (règle 96, lecture seule, efficacité ≥ 0,30 = tendance) : tendance haussière à 8h45 (0,39), puis
+  range à toutes les clôtures 15m de 9h00 à 12h30 (0,00 à 0,30). Les 4 trades de la présentée sont entrés en range
+  (0,06 à 0,14). Constat : la descente 10h30-11h45 (−52 pts) reste étiquetée range (0,15 à 0,27), car les minutes font
+  des allers-retours ; le seuil 0,30 sur des minutes ne voit que les mouvements très directs.

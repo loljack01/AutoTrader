@@ -977,3 +977,12 @@
     dans le sens de la tendance journalière (règle 89) et du côté de la VWAP de séance ; suivie en avant à partir du 17/12,
     verdict à 100 trades : total positif, meilleure que la présentée, t de la différence journalière ≥ 3,46 : réussi ;
     2 ≤ t < 3,46 : prometteur ; sinon rejeté. Présentée et test 16 inchangés. Aucun argent réel (règle 70).
+
+96. **Régime intraday range / tendance, lecture seule (décision de l'utilisateur, mercredi 16/12/2026 : « Tu dois définir
+    quand on est en range ou en tendance dans l'intraday », choix « Lecture seule », fenêtre 30 minutes, « Efficacité du
+    mouvement »)** : à chaque minute close, sur les 30 dernières minutes de la séance (31 clôtures, depuis 8h00),
+    efficacité = |clôture − clôture d'il y a 30 min| / somme des |variations minute|. Efficacité ≥ 0,30 : **tendance**
+    (haussière si la clôture a monté, baissière sinon) ; < 0,30 : **range** ; moins de 30 minutes de séance :
+    « indéterminé ». Affichée dans la ligne « lisible à l'entrée » du rejeu et dans la lecture du jour
+    (`scripts/lecture_fce1_jour.py`, à chaque clôture 15m). **Aucune décision n'en dépend** : ce n'est ni un filtre ni un
+    signal ; s'en servir pour bloquer ou prendre un trade serait un nouveau test (règle 29). Aucun argent réel (règle 70).

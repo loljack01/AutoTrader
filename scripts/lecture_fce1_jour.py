@@ -151,6 +151,22 @@ def main():
         vw = vwap[:ts + pd.Timedelta(minutes=14)].iloc[-1]
         print(f"{ts:%H:%M} O{r.o:.1f} H{r.h:.1f} B{r.l:.1f} C{r.c:.1f} v{int(r.v)} ({r.v / r.vavg:.1f}x) "
               f"RSI {r.rsi:.0f} EMA20 {r.ema20:.1f} SMA50 {r.sma50:.1f} VWAP {vw:.1f} | {candle(r, prev.loc[ts])}")
+    # regle 96 (lecture seule) : regime 30 minutes par efficacite du mouvement, a chaque cloture 15m
+    reg = []
+    for ts in q.index:
+        cl = t.c[:ts + pd.Timedelta(minutes=14)].tolist()
+        if len(cl) < 31:
+            reg.append(f"{ts + pd.Timedelta(minutes=15):%H:%M} indetermine")
+            continue
+        w = cl[-31:]
+        path = sum(abs(y - xx) for xx, y in zip(w, w[1:]))
+        er = abs(w[-1] - w[0]) / path if path else 0.0
+        lab = ("tendance " + ("hausse" if w[-1] > w[0] else "baisse")) if er >= 0.30 else "range"
+        fin = ts + pd.Timedelta(minutes=15)
+        reg.append(f"{fin:%H:%M} {lab} {er:.2f}" if fin <= t.index[-1] + pd.Timedelta(minutes=1)
+                   else f"{t.index[-1]:%H:%M} (en cours) {lab} {er:.2f}")
+    print("\nRegime 30 min a chaque cloture 15m (regle 96, efficacite >= 0,30 = tendance ; lecture seule) :")
+    print("  " + " ; ".join(reg))
     print("\nSommets et creux 1m (zigzag 12 points) :")
     print("  " + " ; ".join(f"{k} {v} {ts:%H:%M}" for k, v, ts in zigzag(t, 12)))
     qq = q.reset_index()

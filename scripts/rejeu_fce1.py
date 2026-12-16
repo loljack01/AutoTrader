@@ -222,6 +222,7 @@ CAND15_START = "2026-12-14"
 CAND17_START, M1_ATR, I1_STOP, I1_CIBLE, I2_ECART = "2026-12-14", 0.04, 0.25, 0.5, 1.0  # regle 91 (test 25)
 CAND18_START, ZC_TROU, ZC_MARGE = "2026-12-15", 2.0, 1.0  # regle 92 (test 26) : cible avant le premier obstacle
 CAND19_START = "2026-12-17"  # regle 94 (test 27) : sansexcl, minute + R1 sans exclusions horaires ni R4
+REG_FEN, REG_SEUIL = 30, 0.30  # regle 96 : regime intraday en lecture seule
 CAND20_START = "2026-12-17"  # regle 95 (test 28) : lentetv, presentee + cassure lente dans le sens tendance et VWAP
 CAND16_START, CAP_VOL, CAP_MECHE, CAP_ZONE, CAP_FEN = "2026-12-14", 3.0, 0.5, 3.0, 15  # regle 90 (test 24) : capitulation  # regle 89 (test 23) : zonestops + tendance de la principale, jugee en avant  # regle 86 (test 21) : union zonestops + V2, jugee en avant a partir de cette seance
 # Regle 79 (decision de l'utilisateur du 11/12/2026 vers 17h05, limite de la regle 29 levee explicitement, 8e levee de
@@ -621,6 +622,20 @@ def zones_stops_m1(day, zday):
         for n in range(int(-(-lo // 50)) * 50, int(hi) + 1, 50):
             out.append((n - 2.0, n + 2.0, "haut" if n > last else "bas"))
     return [(a, b) for a, b, _ in out], out
+
+
+def regime_30(closes, n=REG_FEN, seuil=REG_SEUIL):
+    """Regle 96 (lecture seule) : efficacite du mouvement sur les n dernieres minutes de la seance.
+    |c[-1] - c[-1-n]| / somme des |variations minute| ; >= seuil : tendance, sinon range."""
+    if len(closes) < n + 1:
+        return "indetermine (moins de 30 min de seance)"
+    w = closes[-1 - n:]
+    path = sum(abs(y - x) for x, y in zip(w, w[1:]))
+    net = w[-1] - w[0]
+    er = abs(net) / path if path else 0.0
+    if er >= seuil:
+        return f"tendance {'haussiere' if net > 0 else 'baissiere'} (efficacite {er:.2f}, {net:+g} pts)"
+    return f"range (efficacite {er:.2f}, {net:+g} pts)"
 
 
 def tendance_haussiere(day):
@@ -1338,6 +1353,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
         else:
             st_ = "moins de 3h de seance"
         lisible += f" ; zone de stops de la veille : {', '.join(in_sz) if in_sz else 'non'} ; structure 3h (par heure) : {st_}"
+        lisible += f" ; regime 30 min : {regime_30(closes)}"  # regle 96 : lecture seule, aucune decision
         if verbose:
             print(f"  {tag}{close_hm}  ACHAT {side.upper()} a {c:g}, stop {stop:g}, cible "
                   f"{'aucune (sortie 22h)' if tgt is None else f'{tgt:g} ({src})'} -- {why}")
