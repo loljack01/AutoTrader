@@ -222,6 +222,7 @@ CAND15_START = "2026-12-14"
 CAND17_START, M1_ATR, I1_STOP, I1_CIBLE, I2_ECART = "2026-12-14", 0.04, 0.25, 0.5, 1.0  # regle 91 (test 25)
 CAND18_START, ZC_TROU, ZC_MARGE = "2026-12-15", 2.0, 1.0  # regle 92 (test 26) : cible avant le premier obstacle
 CAND19_START = "2026-12-17"  # regle 94 (test 27) : sansexcl, minute + R1 sans exclusions horaires ni R4
+CAND20_START = "2026-12-17"  # regle 95 (test 28) : lentetv, presentee + cassure lente dans le sens tendance et VWAP
 CAND16_START, CAP_VOL, CAP_MECHE, CAP_ZONE, CAP_FEN = "2026-12-14", 3.0, 0.5, 3.0, 15  # regle 90 (test 24) : capitulation  # regle 89 (test 23) : zonestops + tendance de la principale, jugee en avant  # regle 86 (test 21) : union zonestops + V2, jugee en avant a partir de cette seance
 # Regle 79 (decision de l'utilisateur du 11/12/2026 vers 17h05, limite de la regle 29 levee explicitement, 8e levee de
 # decembre ; « Il faut absolument recuperer les niveaux support et resistances ») : version d'information niveauxjour =
@@ -673,6 +674,10 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     v2_fused = fuse_zones(zday, szones) if cand in ("v2", "union") else []
     a15 = atr15_serie() if cand in ("zsatr", "zsvwap") else None
     zs_up = tendance_haussiere(f"{d.index[0]:%Y-%m-%d}") if (cand == "zstendance" and len(d)) else True
+    lt_up = None  # regle 95 (test 28) : tendance journaliere de la veille (None si moins de 20 jours d'historique)
+    if cand == "lentetv" and len(d):
+        cj_ = journalier_fce1(f"{d.index[0]:%Y-%m-%d}").Close
+        lt_up = bool(cj_.iloc[-1] > cj_.iloc[-20:].mean()) if len(cj_) >= 20 else None
     umode, u_force = None, False  # regle 86 (union) : gestion du trade en cours ("v2" ou "pres") ; signal dans une zone balayee
     v2_leg1, v2_stop0 = None, None  # regle 78 : resultat de la 1re moitie ; stop initial
     zz = {"mode": None, "hi": None, "lo": None, "lv": []}  # regle 79 : zigzag de la seance, niveaux confirmes
@@ -877,17 +882,21 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                     cands.append(("call", rl - MARGIN, f"rebond sur meche {lo:g}-{hi:g} (plus bas {rl:g})", "ret", (lo, hi)))
                 if rh >= lo and c < lo and pc < lo and c < pc and (not D1 or o_ <= hi):
                     cands.append(("put", rh + MARGIN, f"rejet sur meche {lo:g}-{hi:g} (plus haut {rh:g})", "ret", (lo, hi)))
-            if cand in ("lente", "r1lente") and minute and len(closes) > 1:
+            if cand in ("lente", "r1lente", "lentetv") and minute and len(closes) > 1:
+                # regle 95 (test 28) : lentetv, cassure lente seulement dans le sens de la tendance et de la VWAP
+                vw_lt = pv / vv if vv else c
+                lt_call = cand != "lentetv" or (lt_up is True and c > vw_lt)
+                lt_put = cand != "lentetv" or (lt_up is False and c < vw_lt)
                 # regle 63, D2 : la cloture passe de <= bord a >= bord + 3 en au plus LENTE_MIN minutes, premier
                 # passage a bord + 3 depuis la derniere cloture <= bord
                 prev = closes[-1 - LENTE_MIN:-1]
                 if c >= hi + BREAK and not (pc is not None and pc <= hi):
                     idx = [k for k, x in enumerate(prev) if x <= hi]
-                    if idx and all(x < hi + BREAK for x in prev[idx[-1] + 1:]):
+                    if idx and all(x < hi + BREAK for x in prev[idx[-1] + 1:]) and lt_call:
                         cands.append(("call", lo - MARGIN, f"cassure lente de {lo:g}-{hi:g}", "cas", (lo, hi)))
                 if c <= lo - BREAK and not (pc is not None and pc >= lo):
                     idx = [k for k, x in enumerate(prev) if x >= lo]
-                    if idx and all(x > lo - BREAK for x in prev[idx[-1] + 1:]):
+                    if idx and all(x > lo - BREAK for x in prev[idx[-1] + 1:]) and lt_put:
                         cands.append(("put", hi + MARGIN, f"cassure lente de {lo:g}-{hi:g} vers le bas", "cas", (lo, hi)))
         if cand == "balayage" and minute and pc is not None:
             # regle 73 : retour de l'autre cote de la reference apres un balayage de BAL_MAX points au plus ; stop 2 points
@@ -1548,6 +1557,13 @@ def main():
         tot = sum(x["brut"] for x in tse)
         print(f"VERSION SANSEXCL minute + R1 sans exclusions horaires ni R4 (regle 94, test 27, jugee a partir du "
               f"{CAND19_START}) : {len(tse)} trades, {tot:+.2f} points bruts, {tot - COST * len(tse):+.2f} nets")
+    tlt = []
+    if day >= CAND20_START or "--pistes" in args:
+        tlt, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                          cand="lentetv")
+        tot = sum(x["brut"] for x in tlt)
+        print(f"VERSION LENTETV presentee + cassure lente dans le sens tendance et VWAP (regle 95, test 28, jugee a partir "
+              f"du {CAND20_START}) : {len(tlt)} trades, {tot:+.2f} points bruts, {tot - COST * len(tlt):+.2f} nets")
     info = []
     for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
         if day >= STOP71_START and f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}" in STOPPED71:
@@ -1745,7 +1761,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + ((("minute_r1_r4_zsm1", tm1), ("minute_r1_r4_zsatr", tat), ("minute_r1_r4_zsvwap", tvw)) if day >= CAND17_START else ()) + ((("minute_r1_r4_zscible", tzc),) if day >= CAND18_START else ()) + ((("minute_r1_sansexcl", tse),) if day >= CAND19_START else ()) + tuple((k, t) for k, _, t in info):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + ((("minute_r1_r4_zsm1", tm1), ("minute_r1_r4_zsatr", tat), ("minute_r1_r4_zsvwap", tvw)) if day >= CAND17_START else ()) + ((("minute_r1_r4_zscible", tzc),) if day >= CAND18_START else ()) + ((("minute_r1_sansexcl", tse),) if day >= CAND19_START else ()) + ((("minute_r1_r4_lentetv", tlt),) if day >= CAND20_START else ()) + tuple((k, t) for k, _, t in info):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),

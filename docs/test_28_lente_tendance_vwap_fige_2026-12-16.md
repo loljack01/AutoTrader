@@ -27,3 +27,11 @@ présentée. Les autres signaux de la présentée sont inchangés.
 - Limite connue avant tout calcul : le 16/12, le put lent de 9h02 (−17 dans la version lente) allait dans le sens de la
   tendance et sous la VWAP ; ce filtre ne l'aurait pas écarté.
 - La présentée n'est pas modifiée ; le test 16 et la version lente d'information continuent. Aucun argent réel (règle 70).
+
+## Information (16/12, rejeu de 12h34, hors verdict)
+
+Code ajouté après la fiche (`scripts/rejeu_fce1.py`, cand « lentetv », enregistré sous « minute_r1_r4_lentetv » à partir
+du 17/12). Non-régression : les autres versions sont identiques sur les 11, 14, 15 et 16/12.
+Le 16/12 jusqu'à 12h34 : lentetv 6 trades, −8,5 net (présentée −18,5). Le call lent de 8h18 est écarté (tendance
+baissière) ; le put lent de 9h02 est pris et perd −17 (limite annoncée) ; le put lent de 10h29 est pris, +27 ; les autres
+trades sont ceux de la présentée.
