@@ -17,3 +17,23 @@
 - Rejeu : rebond de 8h16 sur 8065-8071 bloqué par R1 dans la présentée et toutes les versions jugées (0 trade). Version
   minute sans R1 : call 8h16 à 8073 (stop 8066,5, cible 8091), ouvert. Lente : call 8h18 à 8074 (cassure lente), ouvert.
   Base 15 min : put 8h15 à 8068,5 (rejet de 8091-8105), ouvert.
+
+## Point de 12h34 (analyse en profondeur, données 1m 8h00-12h34, double contrôle CONCORDE)
+
+- Règlement 15/12 : 8127,5. Ouverture 8091,5 ; plus haut 8095,5 (8h00) ; plus bas 8026,5 (11h45) ; dernier 8051,5.
+  Capture 12h33 : 8051,0 et Bas 8026,5, concordent (écart de 0,5 sur la barre en formation).
+- Grands mouvements : 8095,5 → 8068,5 (8h00-8h14, −27) ; 8088 → 8046,5 (8h40-9h03, −41,5, volume 7,5x sur la
+  bougie 9h00, ouverture du cash) ; 8046,5 → 8078,5 (9h03-10h03, +32, la zone 8060-8072 sert de pivot, 8 passages) ;
+  8078,5 → 8026,5 (10h03-11h45, −52, cassure réelle à 10h30, trous baissiers 10h15 et 11h15) ; 8026,5 → 8053,5
+  (11h45-12h22, +27, volume 1,7x et 2,2x, trou haussier 12h15 8041,5-8047).
+- Actualités : PMI flash France (S&P Global) en forte contraction (titre seulement pour l'heure exacte) ;
+  CAC −0,78 % vers 10h15 (Boursorama, vérifiée) ; cause précise de la baisse de 10h30 non vérifiée.
+- Rejeu causal à 12h34 : présentée 4 trades, −18,5 net (09h47 −7,5 ; 09h56 −12 ; 10h06 −13,5 ; call 11h56 à 8036
+  ouvert +14,5). V2 −28,5 (−2,15 R) ; union −14 ; zonestops +2,5 (call 10h03 −12, call 11h56 ouvert +14,5) ;
+  zstendance 0 trade ; capitulation −13,5 ; zscible −13,5 (call 11h56 ignoré, cible 8038,5 tirée avant le trou
+  8039,5-8044) ; sansexcl −14,5 (information, jugée à partir du 17/12) ; M1 +2,5 ; I1 +1,4 ; I2 −12 ;
+  lente −21 (7 trades) ; base +32 ; filtrée +39.
+- Constat : trois perdants de la présentée dans la même zone pivot 8060-8072 (zone de stops 8060-8064 de la veille).
+  Le put de la vraie cassure (base 10h30 +24,5) n'est pas pris par la présentée : sortie de zone en deux temps
+  (10h27 clôture 8063,5, 1,5 pt sous le bord ; 10h28 clôture 8061 mais la minute précédente n'était plus dans la
+  zone). C'est une cassure lente : la version lente la prend à 10h29 (8061 → 8033, +27). Perdants ajoutés au journal.
