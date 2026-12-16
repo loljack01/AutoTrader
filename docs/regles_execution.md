@@ -970,3 +970,10 @@
     avant à partir du 17/12, verdict à 100 trades : total positif, meilleure que la présentée, t de la différence
     journalière ≥ 3,46 : réussi ; 2 ≤ t < 3,46 : prometteur ; sinon rejeté. Présentée et test 16 inchangés. Aucun argent
     réel (règle 70).
+
+95. **Test 28 figé : cassure lente dans le sens de la tendance et de la VWAP (décision de l'utilisateur, mercredi
+    16/12/2026, « Lever la limite : test 28 », « Lente + tendance + VWAP » ; 28e levée de décembre)** : fiche
+    `docs/test_28_lente_tendance_vwap_fige_2026-12-16.md`. Version lentetv = présentée + cassure lente (règle 63) seulement
+    dans le sens de la tendance journalière (règle 89) et du côté de la VWAP de séance ; suivie en avant à partir du 17/12,
+    verdict à 100 trades : total positif, meilleure que la présentée, t de la différence journalière ≥ 3,46 : réussi ;
+    2 ≤ t < 3,46 : prometteur ; sinon rejeté. Présentée et test 16 inchangés. Aucun argent réel (règle 70).
