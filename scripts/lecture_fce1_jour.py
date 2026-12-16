@@ -161,11 +161,12 @@ def main():
         w = cl[-31:]
         path = sum(abs(y - xx) for xx, y in zip(w, w[1:]))
         er = abs(w[-1] - w[0]) / path if path else 0.0
-        lab = ("tendance " + ("hausse" if w[-1] > w[0] else "baisse")) if er >= 0.30 else "range"
+        sens = "hausse" if w[-1] > w[0] else "baisse"
+        lab = "/".join(sens if er >= s_ else "range" for s_ in (0.30, 0.20))
         fin = ts + pd.Timedelta(minutes=15)
         reg.append(f"{fin:%H:%M} {lab} {er:.2f}" if fin <= t.index[-1] + pd.Timedelta(minutes=1)
                    else f"{t.index[-1]:%H:%M} (en cours) {lab} {er:.2f}")
-    print("\nRegime 30 min a chaque cloture 15m (regle 96, efficacite >= 0,30 = tendance ; lecture seule) :")
+    print("\nRegime 30 min a chaque cloture 15m (regle 96, lecture seule ; seuil 0,30 / seuil 0,20 ; hausse ou baisse = tendance) :")
     print("  " + " ; ".join(reg))
     print("\nSommets et creux 1m (zigzag 12 points) :")
     print("  " + " ; ".join(f"{k} {v} {ts:%H:%M}" for k, v, ts in zigzag(t, 12)))

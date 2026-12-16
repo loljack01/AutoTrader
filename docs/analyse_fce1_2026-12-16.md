@@ -49,3 +49,6 @@
   range à toutes les clôtures 15m de 9h00 à 12h30 (0,00 à 0,30). Les 4 trades de la présentée sont entrés en range
   (0,06 à 0,14). Constat : la descente 10h30-11h45 (−52 pts) reste étiquetée range (0,15 à 0,27), car les minutes font
   des allers-retours ; le seuil 0,30 sur des minutes ne voit que les mouvements très directs.
+- Régime 30 min, deux seuils (règle 96 complétée) : à 0,20, 9h00, 10h45, 11h00 et 11h45 passent en tendance baissière,
+  12h15 et 12h30 en tendance haussière ; à 0,30 tout reste en range de 9h00 à 12h30. Comparaison sur 12 séances dans la
+  règle 96 (0,20 voit mieux les grands mouvements mais bascule 87 fois par jour).

@@ -986,3 +986,8 @@
     « indéterminé ». Affichée dans la ligne « lisible à l'entrée » du rejeu et dans la lecture du jour
     (`scripts/lecture_fce1_jour.py`, à chaque clôture 15m). **Aucune décision n'en dépend** : ce n'est ni un filtre ni un
     signal ; s'en servir pour bloquer ou prendre un trade serait un nouveau test (règle 29). Aucun argent réel (règle 70).
+    Complément (décision de l'utilisateur, 16/12/2026 vers 13h30, « Faire les 2 et comparer ») : deux seuils affichés côte
+    à côte, **0,30** (strict) et **0,20** (large). Comparaison descriptive du 01/12 au 16/12 (12 séances, sans aucun gain ou
+    perte par régime) : minutes en tendance 21 % / 42 % ; bascules 59 / 87 par jour ; grands mouvements (jambes du zigzag
+    12 pts ≥ 30 pts) vus au moins une minute 59/67 / 61/67 ; part des minutes de ces mouvements étiquetées tendance dans
+    le bon sens 26 % / 45 % ; part des minutes « tendance » situées dans un grand mouvement du même sens 51 % / 43 %.
