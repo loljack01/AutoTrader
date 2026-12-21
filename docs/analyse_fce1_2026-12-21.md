@@ -34,3 +34,10 @@
 - V2 : 0 trade. Zonestops jugée : 2 trades, +15 (9h01 +8, 9h24 +7). Lente, sansexcl, lentetv, capitulation : +13,5.
   Correction du point de 8h55 : l'entrée de 8h27 à 8182,5 venait de la version d'information zonestops (B, règle 65),
   pas de la zonestops jugée (bloquée à 8h27) ; elle a été stoppée à 8h59 (−7,5).
+
+## Point de 12h24 (CONCORDE)
+
+- 10h00-12h24 : range montant 8205,5 (10h24) - 8234 (12h08), volumes 0,3-1,3x, régime 30 min « range » ; trou 9h30
+  8195,5-8211,5 non comblé (plus bas 8205,5) ; nouveau trou haussier 11h00 8214-8217,5 ; 12h00 étoile filante (8234),
+  12h15 doji. Dernier 8225,5, VWAP 8203. Plus haut 8234 = bas de l'ancienne résistance de décembre 8224-8235 corrigée +10.
+- Rejeu : aucun nouveau trade depuis 9h33 (présentée +13,5 net, 2 trades) ; aucun niveau écrit la veille au-dessus de 8182.
