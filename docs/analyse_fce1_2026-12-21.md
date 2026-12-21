@@ -11,3 +11,9 @@
   rapport 0,60, entrée dans la zone de stops vendeurs 8183-8190) ouvert à 8182,5. V2, union, zonestops et zscible
   bloquent l'entrée de 8h16 (zone de stops) ; union prend un call à 8h27 (8182,5, stop 8176). Sansexcl, lentetv et
   capitulation identiques à la présentée.
+
+## Point de 8h55 (données 1m 8h00-8h54, CONCORDE)
+
+- Range serré 8178-8187,5 depuis 8h06 (bougies 15m de 0,4 à 0,8 fois le volume moyen), dernier 8184,5, VWAP 8179,7 ;
+  régime 30 min : range aux deux seuils (efficacité 0,01-0,04). Équivalent cash ≈ FCE1 − 12 (écart du 18/12).
+- Rejeu : call 8h16 à 8183 toujours ouvert (+0,5 net à 8184,5) ; union et zonestops (information) entrées à 8h27 à 8182,5.
