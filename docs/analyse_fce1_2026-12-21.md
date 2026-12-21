@@ -17,3 +17,9 @@
 - Range serré 8178-8187,5 depuis 8h06 (bougies 15m de 0,4 à 0,8 fois le volume moyen), dernier 8184,5, VWAP 8179,7 ;
   régime 30 min : range aux deux seuils (efficacité 0,01-0,04). Équivalent cash ≈ FCE1 − 12 (écart du 18/12).
 - Rejeu : call 8h16 à 8183 toujours ouvert (+0,5 net à 8184,5) ; union et zonestops (information) entrées à 8h27 à 8182,5.
+
+## Point de 9h00 (ouverture du cash, CONCORDE)
+
+- 8h59 : descente à 8172,5 (volume 239), égal au creux de 8h01 (double creux 8172,5 dans la résistance 8175-8182
+  devenue support) ; 9h00 (barre en formation) : 8173,5 → 8186,5, dernier 8185,5, volume 833 (le plus fort du jour).
+- Rejeu : call 8h16 toujours ouvert (+1,5 net), stop 8170,5 non touché (2 pts sous le double creux).
