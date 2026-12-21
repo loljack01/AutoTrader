@@ -49,3 +49,12 @@
   ajusté (contrat de décembre jusqu'au 17/12, environ +10 pour le contrat de janvier).
 - SMA20 journalière 8199,9 (non corrigée), SMA50 8108 ; le 21/12 le prix évolue au-dessus de la SMA20 (8234 à 12h08).
 - Capture : 8228,5 (+63,5 sur le règlement 8165) concorde avec les données de 13h. Éléments LuxAlgo ignorés (règle 62).
+
+## Point de 13h49 (capture de 13h48, données 1 minute, CONCORDE)
+
+- La capture concorde avec les données : dernier 8236 (+71 sur le règlement de 8165), Haut 8238,5 à 13h43, creux 8172,5 (8h59), sommet 8234 (12h00).
+- « Bas 8141 » sur la capture est le plus bas du 18/12 à 21h59, pas celui du jour (8160,5 à 8h00).
+- Depuis 13h00 : nouveau plus haut 8238,5 avec un volume faible (0,4x puis 0,1x), RSI 15m de 73 à 75 ; régime de 30 minutes « range » aux deux seuils (0,16).
+- Trou de cotation 15m 8230,5-8232,5 (13h15) non comblé ; VWAP 8206.
+- Rejeu présenté inchangé : +13,5 net, aucun trade depuis 9h33, aucune position. Au-dessus de 8182, la séance n'a aucun niveau d'entrée.
+- Les étiquettes 8227,5 / 8227 / 8226,5 viennent d'indicateurs non identifiés ; non lues. Éléments LuxAlgo non lus (règle 62).
