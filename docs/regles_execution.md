@@ -991,3 +991,21 @@
     perte par régime) : minutes en tendance 21 % / 42 % ; bascules 59 / 87 par jour ; grands mouvements (jambes du zigzag
     12 pts ≥ 30 pts) vus au moins une minute 59/67 / 61/67 ; part des minutes de ces mouvements étiquetées tendance dans
     le bon sens 26 % / 45 % ; part des minutes « tendance » situées dans un grand mouvement du même sens 51 % / 43 %.
+97. **Révision des niveaux « plusieurs mois » du FCE1 au changement de contrat (décision de l'utilisateur, lundi
+    21/12/2026 vers 13h55 : « Recherche les niveaux incertains et mets les à jour », après la revue « On revoit les
+    supports et résistances si tout est bien à jour sans devinette ni erreurs »)** : le FCE1! continu est passé du
+    contrat de décembre à celui de janvier le 18/12 sans ajustement (écart janvier − décembre aux règlements : +14,5
+    début décembre, +12 les 16-17/12, EURONEXT:FCEF2027) ; l'ajustement de +17,5 du graphique TradingView n'est pas
+    utilisé. Chaque contact cité dans un niveau est converti un par un : prix + (base actuelle − base de son jour), base =
+    règlement FCE1! − clôture du CAC 40 cash (fichier Euronext), base actuelle 10,7 (18/12 : 8165 − 8154,31) ; zone =
+    contacts convertis du plus bas au plus haut, niveau = son milieu. Contrôle : plus haut ou plus bas du cash du même jour
+    + 10,7, concordant à ±3 points quand le contact a eu lieu pendant la séance du cash ; les grands écarts venaient de
+    contacts hors séance du cash (8h-9h, après 17h30). Retirés : 8590 du 14/04 (faux cours), moyennes mobiles périmées
+    (SMA20, 50, 100, 200 du 24/11, d'où la suppression du niveau 8145), 8209,5 et 8210,5 du 19/11 (cours du contrat de
+    décembre), le 7862,5 du 04/05 (base −53,6, dividendes : le « double creux » 7862,5 / 7866,5 n'existe pas sur le
+    contrat courant). Script : `scripts/revision_niveaux_plusieurs_mois.py` ; 32 lignes « JEU COMPLET » datées du 21/12
+    (fixées à 14h00) dans `data/niveaux_cles.csv`. Le rejeu (`zones_for`) n'utilise plus, à partir du 22/12, que le
+    dernier jeu complet connu avant la séance ; les séances passées sont rejouées avec les anciens niveaux (vérifié : 18/12
+    et 21/12 inchangés). Limite : la base du contrat de janvier baisse jusqu'à l'échéance (15/01/2027), donc un écart de
+    quelques points s'accumule ; refaire la révision à chaque changement de contrat. Ce n'est pas un test (règle 29) :
+    c'est une correction de données ; aucune règle d'entrée, de stop ou de sortie n'est changée. Aucun argent réel (règle 70).

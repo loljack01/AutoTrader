@@ -425,7 +425,15 @@ SUIVI = ROOT / "data" / "suivi_test16_filtres.csv"
 
 def zones_for(day):
     day_z, multi, piv = [], [], []
-    for r in csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")):
+    rows = list(csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")))
+    # regle 97 : un « JEU COMPLET » de niveaux plusieurs mois remplace toutes les lignes plusieurs mois plus anciennes
+    # (revision apres un changement de contrat) ; seules les revisions connues avant la seance comptent
+    rev = max((r["date_seance"] for r in rows if r["symbole"] == "FCE1!" and r["horizon"] == "plusieurs mois"
+               and r["raison"].startswith("JEU COMPLET") and r["date_seance"] <= day
+               and not (r.get("fixe_le", "").replace("h", ":") >= f"{day} 08:00")), default="")
+    for r in rows:
+        if rev and r["horizon"] == "plusieurs mois" and r["date_seance"] < rev:
+            continue
         if r["symbole"] != "FCE1!":
             continue
         lv = float(r["niveau"])
