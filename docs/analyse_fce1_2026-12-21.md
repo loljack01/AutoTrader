@@ -23,3 +23,14 @@
 - 8h59 : descente à 8172,5 (volume 239), égal au creux de 8h01 (double creux 8172,5 dans la résistance 8175-8182
   devenue support) ; 9h00 (barre en formation) : 8173,5 → 8186,5, dernier 8185,5, volume 833 (le plus fort du jour).
 - Rejeu : call 8h16 toujours ouvert (+1,5 net), stop 8170,5 non touché (2 pts sous le double creux).
+
+## Point de 10h01 (CONCORDE)
+
+- 9h00 : 8173,5 → 8208,5 (9h02, volume 9,8x) ; 9h02-9h22 : retour à 8181 (−27,5) ; 9h22-9h55 : 8181 → 8221,5 (+40,5),
+  trou haussier 15m 9h30 8195,5-8211,5 ; 9h45 : étoile filante (plus haut 8221,5), RSI 15m 74-75. Dernier 8218, VWAP 8193,2.
+  Régime 30 min : tendance haussière aux deux seuils depuis 9h45.
+- Rejeu présentée : call 8h16 8183 → cible 8190,5 à 9h00 (+6,5) ; call 9h24 8192 (cassure de 8175-8182, stop 8173) →
+  cible 8200 (plusieurs mois) à 9h33 (+7) ; total +13,5 net, 2 trades, aucune position depuis 9h33.
+- V2 : 0 trade. Zonestops jugée : 2 trades, +15 (9h01 +8, 9h24 +7). Lente, sansexcl, lentetv, capitulation : +13,5.
+  Correction du point de 8h55 : l'entrée de 8h27 à 8182,5 venait de la version d'information zonestops (B, règle 65),
+  pas de la zonestops jugée (bloquée à 8h27) ; elle a été stoppée à 8h59 (−7,5).
