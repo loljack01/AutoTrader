@@ -41,3 +41,11 @@
   8195,5-8211,5 non comblé (plus bas 8205,5) ; nouveau trou haussier 11h00 8214-8217,5 ; 12h00 étoile filante (8234),
   12h15 doji. Dernier 8225,5, VWAP 8203. Plus haut 8234 = bas de l'ancienne résistance de décembre 8224-8235 corrigée +10.
 - Rejeu : aucun nouveau trade depuis 9h33 (présentée +13,5 net, 2 trades) ; aucun niveau écrit la veille au-dessus de 8182.
+
+## Lecture plusieurs mois (capture 1H de 13h, données journalières du cache, 0 appel)
+
+- Creux journaliers montants depuis octobre : 7678,5 (08/10), 7744 (23/10), 7866,5 (20/11), 8004,5 (16/12) ; sommets
+  plats 8408,5 (12/11), 8412 (04/12), 8420,5 (08/12) : triangle ascendant (constat, pas un signal). Valeurs du continu non
+  ajusté (contrat de décembre jusqu'au 17/12, environ +10 pour le contrat de janvier).
+- SMA20 journalière 8199,9 (non corrigée), SMA50 8108 ; le 21/12 le prix évolue au-dessus de la SMA20 (8234 à 12h08).
+- Capture : 8228,5 (+63,5 sur le règlement 8165) concorde avec les données de 13h. Éléments LuxAlgo ignorés (règle 62).
