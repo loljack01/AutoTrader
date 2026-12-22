@@ -50,3 +50,10 @@
 
 - Plus haut 8288 à 8h48 (le plafond 8284,5-8286 dépassé de 2 points, volume 15 lots), retour à 8282 (8h53), dernier
   8286,5 ; VWAP 8271,6. Rejeu : bornes 0 trade, minute + R1 + R4 0, V2 0 ; ecartouv (à part) en cours +11,5 net.
+
+## Point de 9h03 (CONCORDE)
+
+- 9h00 : ouverture du cash, minute de 994 lots, 8287 → 8305 ; 9h02 : plus haut 8318,5 ; dernier 8317,5 ; VWAP 8290,7.
+  Bougie 15m de 9h00 en cours : corps 30,5, volume 8,3x, RSI 87. Le plafond 8284,5-8288 a cédé (scénario A de l'analyste).
+- Rejeu : bornes (présentée) 0 trade, minute + R1 + R4 0, V2 0. ecartouv (test 29, à part, non enregistré) : cible
+  8292,5 touchée à 9h00-9h01, +17,5 net.
