@@ -1074,4 +1074,6 @@
       07/12 ; filtrée : 99 trades clos, verdict au prochain ; zonestops : 77 trades. La correction du 18/12 (règle 98)
       ne change aucun de ces verdicts (tous lus avant le 18/12). Conséquence à décider par écrit : la version présentée
       reste minute + R1 + R4 jusqu'à une décision de l'utilisateur (la règle 49 ne prévoit pas son remplacement).
+      Décision de l'utilisateur (22/12/2026, « En décider dimanche avec la révision de la PAUSE ») : le sort de la
+      version présentée sera décidé le dimanche 27/12/2026, avec la révision de la PAUSE (tâche programmée).
     Outillage et relecture : pas un test (règle 29). Aucun argent réel (règle 70).
