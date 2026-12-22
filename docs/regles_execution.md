@@ -1046,3 +1046,32 @@
     Corrections de données et d'outillage : pas un test (règle 29) ; aucune règle d'entrée, de stop ou de sortie
     n'est modifiée. Les points 5 à 7 de l'audit (moyenne 20 jours au changement de contrat, seuil de t unique,
     révision de la PAUSE) restent à décider. Aucun argent réel (règle 70).
+
+99. **Choix de méthode de l'audit du 22/12/2026 et verdicts du test 16 constatés en retard (décisions de l'utilisateur,
+    mardi 22/12/2026 : « Afficher seulement », « Afficher les deux seuils », « Révision un dimanche »)** :
+    - **Tendance au changement de contrat (point 5, affichage seulement)** : `scripts/rejeu_fce1.py` (`tendance_ajustee`)
+      et `scripts/day_plan.py` calculent aussi la tendance 20 jours sur une série ajustée (clôtures antérieures à un
+      changement de contrat des 20 dernières séances + écart entre contrats : 20/11 +7,5, 18/12 +12, puis les écarts
+      mesurés par l'étape 5 bis) et signalent « ATTENTION tendance ajustée » quand elle diffère de la brute. Aucune
+      version, ni la principale, ni zstendance, ni lentetv, ne l'utilise : leurs règles restent sur la tendance brute.
+    - **Deux seuils de t (point 6)** : `scripts/verdicts_fce1.py` affiche pour chaque version jugée son t par trade et
+      le t de la différence journalière avec sa référence, contre t ≥ 2 (critère figé) et le seuil du registre
+      (3,46 au 22/12, information). Les critères figés ne changent pas ; un passage en argent réel exigerait le seuil
+      du registre. Le script calcule aussi les jalons du test 16 et de zonestops (contrôle à 30 trades, verdict à
+      100 trades, lus une seule fois au trade qui atteint le seuil, contre la base sur la même période) ; la tâche de
+      22h20 les reprend chaque soir.
+    - **Révision de la PAUSE (point 7)** : quand la principale passe sous −15R de son plus haut, `scripts/risk_guard.py`
+      affiche la date de déclenchement et le dimanche de révision. Ce dimanche-là, Claude présente une relecture des
+      trades depuis le plus haut (sans calcul nouveau, règle 29) ; l'utilisateur décide par écrit de continuer,
+      d'arrêter ou d'ouvrir une modification (qui serait un nouveau test). PAUSE actuelle : déclenchée le 17/12/2026 à
+      9h00 ; le dimanche 20/12 étant passé avant cette règle, révision le **dimanche 27/12/2026** (tâche programmée).
+    - **Verdicts du test 16 non rendus (nouvelle erreur trouvée par l'audit)** : la fiche
+      `docs/test_16_filtres_en_avant_fige_2026-11-29.md` prévoit un verdict à 100 trades clos (total > 0, meilleur que
+      la base sur les mêmes séances, t ≥ 2). Il n'avait pas été lu. Relecture des trades enregistrés (pas un test) :
+      **minute REJETÉE** (100e trade le 11/12 à 17h00 : +5,5, base +31,5, t 0,04) ; **minute + R1 + R4, la version
+      présentée, REJETÉE** (100e trade le 17/12 à 13h19 : −27,5, base +139, t −0,19) ; minute + R1 (−51, t −0,35) et
+      minute + R1 + R7c (−153, t −1,20) rejetées aussi à 100 trades, après avoir échoué à leur contrôle à 30 trades le
+      07/12 ; filtrée : 99 trades clos, verdict au prochain ; zonestops : 77 trades. La correction du 18/12 (règle 98)
+      ne change aucun de ces verdicts (tous lus avant le 18/12). Conséquence à décider par écrit : la version présentée
+      reste minute + R1 + R4 jusqu'à une décision de l'utilisateur (la règle 49 ne prévoit pas son remplacement).
+    Outillage et relecture : pas un test (règle 29). Aucun argent réel (règle 70).

@@ -254,3 +254,19 @@ pas confirmé l'arrêt.
 promotion à son 30e trade (09/12 9h42 : +136,5 contre +68,5 pour minute + R1 + R4, 20 gagnants gardés sur 25). Elle devient
 version jugée (contrôle à 30 trades passé ; verdict à 100 trades : total > 0, meilleur que la base, t ≥ 2). Le résultat
 présenté reste minute + R1 + R4.
+
+## Verdicts à 100 trades clos, constatés le 22/12/2026 (règle 99)
+
+Lus en retard par l'audit du 22/12 (`scripts/verdicts_fce1.py`, partie « Jalons ») sur les trades enregistrés, critère
+inchangé (total > 0, meilleur que la base sur la même période, t ≥ 2) :
+
+| Version | 100e trade clos | Total des 100 trades | Base même période | t | Verdict |
+|---|---|---|---|---|---|
+| minute | 11/12 17h00 | +5,5 | +31,5 | 0,04 | **rejetée** |
+| minute + R1 | 17/12 11h20 | −51 | +136 | −0,35 | **rejetée** (déjà rejetée au contrôle à 30) |
+| minute + R1 + R4 (présentée) | 17/12 13h19 | −27,5 | +139 | −0,19 | **rejetée** |
+| minute + R1 + R7c | 17/12 15h47 | −153 | +152,5 | −1,20 | **rejetée** (déjà rejetée au contrôle à 30) |
+| filtrée F1-F4 | 99 trades clos au 22/12 | — | — | — | au prochain trade |
+| zonestops (règle 82) | 77 trades clos au 22/12 | — | — | — | à 100 trades |
+
+La version présentée reste minute + R1 + R4 jusqu'à une décision écrite de l'utilisateur.

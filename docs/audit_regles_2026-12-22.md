@@ -53,3 +53,13 @@ Relecture et outillage seulement : aucun calcul de règle nouvelle (règle 29), 
 | 8 à 11 | Corrigés : notes de renvoi sur les règles 5, 7, 8, 9, 12, 34, 37, 56, 59 et 68 |
 | 12 | Corrigé : `day_plan.py` (heure de formation des sommets et creux, libellés sans argent) |
 | 5 à 7 | En attente d'une décision de méthode |
+
+## Suite (22/12/2026) : choix de méthode et nouvelle erreur (règle 99)
+
+| # | État |
+|---|---|
+| 5 | Affichage seulement : tendance ajustée au changement de contrat dans le rejeu et le plan |
+| 6 | Deux seuils affichés : `scripts/verdicts_fce1.py`, repris chaque soir par la tâche de 22h20 |
+| 7 | Révision un dimanche : `risk_guard.py` donne la date ; révision programmée le dimanche 27/12/2026 |
+| 13 (nouveau) | **Verdicts du test 16 jamais rendus** : minute, minute + R1, minute + R1 + R4 (présentée) et minute + R1 + R7c sont rejetées à leur 100e trade ; la présentée reste en place jusqu'à décision écrite |
+| 14 (nouveau) | La tâche de 22h20 présentait encore minute + R1 et minute + R1 + R7c comme « jugées » après leur échec au contrôle à 30 trades : corrigé (étape 7 b) |

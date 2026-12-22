@@ -646,11 +646,59 @@ def regime_30(closes, n=REG_FEN, seuils=REG_SEUILS):
     return f"{labs} (efficacite {er:.2f}, {net:+g} pts)"
 
 
+def tendance_note(day):
+    """Regle 99 : texte a afficher quand la tendance ajustee au changement de contrat differe de la brute (ou est inconnue)."""
+    b, a, inc = tendance_ajustee(day)
+    if b is None:
+        return ""
+    if inc:
+        return " ; tendance ajustee au changement de contrat : ecart inconnu"
+    return "" if a == b else f" ; ATTENTION tendance ajustee au changement de contrat : {'haussiere' if a else 'non haussiere'} (regle 99, affichage seulement)"
+
+
 def tendance_haussiere(day):
     """Regle 89 (test 23) : cloture journaliere de la veille du FCE1! au-dessus de sa moyenne 20 jours (filtre de la
     principale, ma_grid_test.trend_up) ; False si l'historique manque."""
     c = journalier_fce1(day).Close
     return bool(len(c) >= 20 and c.iloc[-1] > c.iloc[-20:].mean())
+
+
+# regle 99 (affichage seulement) : ecarts entre contrats au changement de contrat du FCE1 (contrat suivant - contrat
+# sortant, au reglement de la veille de l'echeance), pour une tendance 20 jours AJUSTEE affichee a cote de la tendance
+# brute ; aucune version ne l'utilise. Les ecarts mesures plus tard par l'etape 5 bis de la tache de 22h20 sont relus
+# dans data/niveaux_cles.csv (lignes « JEU COMPLET decale de ... »).
+ECARTS_CONTRAT = {"2026-11-20": 7.5, "2026-12-18": 12.0}
+
+
+def ecarts_contrat():
+    out = dict(ECARTS_CONTRAT)
+    for r in csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")):
+        m = re.match(r"JEU COMPLET decale de ([+-]?\d+(?:\.\d+)?) le (\d{4}-\d{2}-\d{2})", r["raison"])
+        if m:  # ecart mesure la veille de l'echeance : l'echeance est le jour ouvre suivant
+            veille = pd.Timestamp(m.group(2))
+            out[(veille + pd.offsets.BDay(1)).strftime("%Y-%m-%d")] = float(m.group(1))
+    return out
+
+
+def tendance_ajustee(day):
+    """Regle 99 : (brute, ajustee, ecart_inconnu). Ajustee = les clotures anterieures a un changement de contrat des 20
+    dernieres seances recoivent l'ecart de ce changement. ecart_inconnu = True si un changement tombe dans la fenetre sans
+    ecart connu (3e vendredi sans valeur)."""
+    c = journalier_fce1(day).Close
+    if len(c) < 20:
+        return None, None, False
+    w = c.iloc[-20:].copy()
+    brute = bool(c.iloc[-1] > w.mean())
+    ec, inconnu = ecarts_contrat(), False
+    for jour in w.index:
+        j = pd.Timestamp(jour)
+        if j.weekday() == 4 and 15 <= j.day <= 21:  # 3e vendredi : premier jour sur le contrat suivant
+            e = ec.get(j.strftime("%Y-%m-%d"))
+            if e is None:
+                inconnu = True
+                continue
+            w[w.index < jour] += e
+    return brute, bool(c.iloc[-1] > w.mean()), inconnu
 
 
 def cible_obstacle(side, c, tgt, zday, szones, b15, b15_n, day_highs, day_lows):
@@ -1547,7 +1595,7 @@ def main():
                           cand="zstendance", szones=stop_zones_for(day))
         tot = sum(x["brut"] for x in tzt)
         print(f"VERSION ZONESTOPS + TENDANCE (regle 89, test 23, jugee a partir du {CAND15_START} ; tendance journaliere "
-              f"{'haussiere' if tendance_haussiere(day) else 'non haussiere : calls bloques'}) : {len(tzt)} trades, "
+              f"{'haussiere' if tendance_haussiere(day) else 'non haussiere : calls bloques'}{tendance_note(day)}) : {len(tzt)} trades, "
               f"{tot:+.2f} points bruts, {tot - COST * len(tzt):+.2f} nets")
     tcap = []
     if day >= CAND16_START or "--pistes" in args:

@@ -84,7 +84,14 @@ def main_strategy(now):
     print(f"  journees a {DAILY_STOP:+.0f}R ({DAILY_STOP * e:+.0f} EUR) ou pire (arret du jour) : "
           f"{', '.join(f'{d[:5]} {v:+.1f}R ({v * e:+.0f} EUR)' for d, v in bad.items()) if len(bad) else 'aucune'}")
     if len(dd) and dd[-1] <= PAUSE:
-        print("  PAUSE : ecart de -15R atteint, pas d'argent avant revision")
+        # regle 99 : revision le dimanche qui suit le declenchement (debut de la serie actuelle sous -15R)
+        k = len(dd) - 1
+        while k > 0 and dd[k - 1] <= PAUSE:
+            k -= 1
+        debut = t.order.iloc[k]
+        dim = (debut + pd.Timedelta(days=(6 - debut.weekday()) or 7)).normalize()
+        print(f"  PAUSE : ecart de -15R atteint, pas d'argent avant revision ; declenchee le {debut:%d/%m/%Y %H:%M} ; "
+              f"revision par relecture des trades le dimanche {dim:%d/%m/%Y} (regle 99), decision ecrite de l'utilisateur")
 
 
 def real_money(now):

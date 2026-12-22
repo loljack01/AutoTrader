@@ -189,6 +189,17 @@ def main():
     print(f"Veille : cloture {f(prev.Close)}, haut {f(prev.High)}, bas {f(prev.Low)} | ATR journalier {f(atr)}")
     print(f"Tendance : cloture veille {f(prev.Close)} {'>' if up else '<'} SMA20 {f(sma20)} -> "
           f"{'calls ET puts autorises' if up else 'PUTS seulement (calls interdits)'}")
+    if cac:  # regle 99 : tendance ajustee au changement de contrat, affichage seulement (la principale garde la brute)
+        try:
+            from rejeu_fce1 import tendance_ajustee
+            tb, ta, inc = tendance_ajustee(f"{today:%Y-%m-%d}")
+            if inc:
+                print("  Tendance ajustee au changement de contrat : ecart inconnu (regle 99)")
+            elif ta is not None and ta != tb:
+                print(f"  ATTENTION : tendance ajustee au changement de contrat {'haussiere' if ta else 'non haussiere'}, "
+                      "differente de la brute (regle 99, affichage seulement)")
+        except Exception as ex:  # affichage seulement : ne bloque jamais le plan
+            print(f"  (tendance ajustee non calculee : {ex})")
     if len(pre) and cac:
         before_open = now.tz_convert("Europe/Paris").hour < 9
         print(f"Depuis 8h00 : haut {f(pre.High.max())}, bas {f(pre.Low.min())} "
