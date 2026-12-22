@@ -28,3 +28,10 @@
 - Rejeu : aucun trade, aucune version jugée ; limitestops : put limite 8260 annulé à 8h15 (ouverture déjà au-delà).
 - Actualités : Wall Street en hausse lundi (S&P 500 +0,66 % à 7 349,16, titre seulement) ; Europe attendue en hausse
   (Zonebourse, brief matinal, titre seulement).
+
+## Décisions de 8h50 (règles 100 et 101)
+
+- A : niveaux formés pendant la séance lus dans chaque analyse (règle 100).
+- B : version présentée = bornes à partir d'aujourd'hui (règle 101) ; à 8h33, bornes : 0 trade.
+- C : test 29 ecartouv figé (fiche au commit 633ba60) ; aujourd'hui montré à part, non enregistré : CALL à 8h15 à 8274,
+  stop 8249, cible 8292,5 (écart d'ouverture à travers 8251-8257), en cours à 8279,5 à 8h33. Suivi à partir du 23/12.
