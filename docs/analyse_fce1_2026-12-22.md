@@ -127,3 +127,14 @@
   8277,5) ; prix sous la VWAP et l'EMA20, sur la SMA50 : neutre à vendeur.
 - Scénarios enregistrés à 17h29 : B3 sous 8277 (8271,5 / 8268 / 8263,5 / 8257,5 ; invalidé au-dessus de 8292 ; moyen) ;
   R3 range 8277-8297 jusqu'à 22h (moyen) ; H3 au-dessus de 8298 (8304 / 8311 / 8321 ; invalidé sous 8288 ; faible).
+
+## Capture de 18h10 : analyse et avis de l'analyste (vérifié)
+
+- Capture : 8292,5 (+60, +0,73 % contre le règlement 8232,5), données 8291,5 à 18h11 (minute en cours) ; « Bas 8248,5 »
+  vient de la soirée du 21/12 (21h24-21h30), pas de la séance du 22/12 (plus bas 8257,5 à 8h00). LuxAlgo non lu.
+- Fixing : plus bas 8273,5 à 17h33 ; 789 lots à 17h34 sur une minute haussière (8274 → 8279), 465 lots à 17h35
+  (→ 8285,5) : la vente du fixing est absorbée. Remontée à 8296,5 (17h53) à 0,3x ; 18h00 doji-marteau 8286-8293.
+- Rejeu : bornes 0 trade ; information : plusieursmois PUT 8292 ouvert depuis 18h00.
+- Analyste : B3 0/4 puis invalidé 17h51 ; R3 raté ; H3 non déclenché. Scénarios enregistrés à 18:12 : R4 range 8285-8297 (moyen) ;
+  H4 au-dessus de 8297 (8304 / 8311 ; invalidé sous 8289 ; faible à moyen) ; B4 sous 8285 (8279 / 8273,5 / 8271,5 / 8268 ;
+  invalidé au-dessus de 8293 ; faible à moyen).

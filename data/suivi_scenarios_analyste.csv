@@ -8,3 +8,6 @@ date,heure_avis,scenario,type,bas,haut,declencheur,objectifs,invalidation,heure_
 2026-12-22,17:29,B3,baisse,,,8277,8271.5/8268/8263.5/8257.5,8292,22:00,moyen,cloture sous 8277 ; invalide au-dessus de 8292,oui,17:32,0 (aucun),oui,0/4 objectifs puis invalide a 17:51,2026-12-22 18:11
 2026-12-22,17:29,R3,range,8277,8297,,,,22:00,moyen,range 8277-8297 jusqu'a 22h,-,17:32,-,oui,rate (cloture 8274 hors du range a 17:32),2026-12-22 18:11
 2026-12-22,17:29,H3,hausse,,,8298,8304/8311/8321,8288,22:00,faible,cloture au-dessus de 8298 ; invalide sous 8288,non,-,0,-,non declenche,2026-12-22 18:11
+2026-12-22,18:12,R4,range,8285,8297,,,,22:00,moyen,range 8285-8297 jusqu'a 22h,,,,,,
+2026-12-22,18:12,H4,hausse,,,8297,8304/8311,8289,22:00,faible a moyen,cloture au-dessus de 8297 ; invalide sous 8289,,,,,,
+2026-12-22,18:12,B4,baisse,,,8285,8279/8273.5/8271.5/8268,8293,22:00,faible a moyen,cloture sous 8285 ; invalide au-dessus de 8293,,,,,,
