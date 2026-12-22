@@ -103,3 +103,17 @@
 - Scénarios enregistrés à 12h41 : R2 range 8282-8295 jusqu'à 15h30 (moyenne) ; B2 sous 8282 (8277,5 / 8272,5 /
   8263,5 / 8257,5 ; invalidé au-dessus de 8292 ; moyenne) ; H2 au-dessus de 8295 (8300,5 / 8306 / 8311 ; invalidé
   sous 8286 ; faible à moyenne). Zone d'appui profonde 8224,5-8234 (50 % de la grande baisse corrigée, pivot, règlement).
+
+## Point de 17h23 (« depuis ce matin », données 1 minute jusqu'à 17h23, double contrôle CONCORDE)
+
+- Journée : ouverture 8263,5 ; plus haut 8329,5 (9h17) ; plus bas 8257,5 (8h00) ; dernier 8283,5 ; VWAP 8297,7.
+- Après 12h40 : baisse à 8268 (14h14, bougie 14h00 rouge, 0,8x), creux montants 8268 / 8271,5 (14h55) / 8277,5 (16h00),
+  hausse à 8304 (16h29 ; 448 lots à 16h09), puis bougie 17h15 rouge de 11,5 points (8295 → 8283,5, 1,1x).
+- Rejeu : bornes (présentée) 0 trade ; minute + R1 + R4 0 ; V2 et toutes les versions jugées 0 ; aucun niveau de la
+  veille retouché après 8h00. ecartouv (à part, suivi à partir du 23/12) : CALL 8274 → 8292,5 à 9h01, +17,5.
+- Information : niveauxjour 9 trades −16,5 ; bougies 3 trades −32 ; plusieursmois 5 trades −40 ; balayage 3 trades +23
+  (dont un PUT ouvert depuis 9h24).
+- Scénarios de l'analyste : R raté ; B 1/4 puis invalidé 16h15 ; H non déclenché ; R2 raté (13h08) ; B2 2/4 puis invalidé
+  16h13 ; H2 1/3 puis invalidé 17h21.
+- Actualité : confiance des consommateurs du Conference Board (16h00) 92,2 contre 102,4, très sous la prévision (titre
+  seulement) ; le FCE1 est pourtant monté de 8277,5 à 8304 après 16h00 : cause du mouvement non vérifiée.
