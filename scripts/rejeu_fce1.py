@@ -223,6 +223,8 @@ CAND17_START, M1_ATR, I1_STOP, I1_CIBLE, I2_ECART = "2026-12-14", 0.04, 0.25, 0.
 CAND18_START, ZC_TROU, ZC_MARGE = "2026-12-15", 2.0, 1.0  # regle 92 (test 26) : cible avant le premier obstacle
 CAND19_START = "2026-12-17"  # regle 94 (test 27) : sansexcl, minute + R1 sans exclusions horaires ni R4
 REG_FEN, REG_SEUILS = 30, (0.30, 0.20)  # regle 96 : regime intraday en lecture seule, deux seuils compares
+CAND21_START = "2026-12-23"  # regle 101 (test 29) : ecartouv, cassure d'une zone par l'ecart d'ouverture, en avant
+PRESENTEE_BORNES = "2026-12-22"  # regle 101 : la version presentee devient bornes (regle 65) a partir de cette seance
 CAND20_START = "2026-12-17"  # regle 95 (test 28) : lentetv, presentee + cassure lente dans le sens tendance et VWAP
 CAND16_START, CAP_VOL, CAP_MECHE, CAP_ZONE, CAP_FEN = "2026-12-14", 3.0, 0.5, 3.0, 15  # regle 90 (test 24) : capitulation  # regle 89 (test 23) : zonestops + tendance de la principale, jugee en avant  # regle 86 (test 21) : union zonestops + V2, jugee en avant a partir de cette seance
 # Regle 79 (decision de l'utilisateur du 11/12/2026 vers 17h05, limite de la regle 29 levee explicitement, 8e levee de
@@ -735,7 +737,7 @@ def cible_obstacle(side, c, tgt, zday, szones, b15, b15_n, day_highs, day_lows):
 
 
 def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None, cand=None,
-             szones=(), sdir=(), fortes=(), regl=None, etiquette=None):
+             szones=(), sdir=(), fortes=(), regl=None, etiquette=None, bloque=None):
     pos, trades, prev_close, bar, events, b15, win, closes = None, [], None, [], [], [], [], []
     b15_n = []  # regle 92 : nombre de minutes de la seance a la cloture de chaque bougie 15m
     vols, pend = [], None  # regle 66 : volumes 1 minute (volsec) ; signal en attente (attente)
@@ -915,7 +917,7 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
             o_ = o
         close_hm = (ts + pd.Timedelta(minutes=1)).strftime("%H:%M")
         pc, prev_close = prev_close, c
-        if pos or (minute and exited) or not ("08:15" <= close_hm <= "21:30"):
+        if pos or (minute and exited) or not ("08:15" <= close_hm <= "21:30") or (bloque and close_hm <= bloque):
             continue
         cands = []
         excl = None
@@ -1524,6 +1526,53 @@ def simulate_limite(d, zday, zmulti, sdir, annonces, verbose):
     return trades
 
 
+def trade_ecart(day, d, m, zday, zmulti, verbose):
+    """Regle 101 (test 29, ecartouv) : cassure d'une zone de la veille par l'ecart d'ouverture. Entree a la cloture de
+    la minute 8h14 si le prix est encore au-dela du bord franchi de BREAK points ; stop MARGIN points de l'autre cote de
+    la zone ; cible = 1re zone touchee (zones du jour, sinon plusieurs mois) ; stop prioritaire ; sortie au plus tard a
+    22h00. Renvoie (trade ou None, texte)."""
+    tag = "[ecartouv] "
+    avant = m[m.index < pd.Timestamp(f"{day} 08:00", tz=TZ)]
+    if avant.empty or d.empty or d.index[0].strftime("%H:%M") != "08:00":
+        return None, "pas de cloture precedente ou pas de barre de 8h00"
+    pc, op = avant.Close.iloc[-1], d.Open.iloc[0]
+    hausse = [(lo, hi) for lo, hi in zday if pc <= hi < op]
+    baisse = [(lo, hi) for lo, hi in zday if op < lo <= pc]
+    if not hausse and not baisse:
+        return None, f"aucune zone traversee par l'ecart (cloture precedente {pc:g}, ouverture {op:g})"
+    side, (lo, hi) = ("call", max(hausse, key=lambda z: z[1])) if hausse else ("put", min(baisse, key=lambda z: z[0]))
+    b814 = d[d.index.strftime("%H:%M") == "08:14"]
+    if b814.empty:
+        return None, "barre de 8h14 absente"
+    c = b814.Close.iloc[0]
+    if (side == "call" and c < hi + BREAK) or (side == "put" and c > lo - BREAK):
+        return None, f"ecart {side} a travers {lo:g}-{hi:g}, mais cloture de 8h14 {c:g} pas au-dela du bord de {BREAK:g} points"
+    stop = lo - MARGIN if side == "call" else hi + MARGIN
+    tgt = target(side, c, zday)
+    if tgt is None:
+        tgt = target(side, c, zmulti)
+    if tgt is None or abs(tgt - c) <= MIN_TGT:
+        return None, f"ecart {side} a travers {lo:g}-{hi:g} : cible absente ou a {MIN_TGT:g} points ou moins"
+    if verbose:
+        print(f"  {tag}08:15  ACHAT {side.upper()} a {c:g}, stop {stop:g}, cible {tgt:g} -- ecart d'ouverture a travers "
+              f"{lo:g}-{hi:g} (cloture precedente {pc:g}, ouverture {op:g})")
+    for ts, r in d[d.index >= pd.Timestamp(f"{day} 08:15", tz=TZ)].iterrows():
+        hit_s = r.Low <= stop if side == "call" else r.High >= stop
+        hit_t = r.High >= tgt if side == "call" else r.Low <= tgt
+        if hit_s or hit_t:
+            px, lab = (stop, "stop") if hit_s else (tgt, "cible")
+            hm = (ts + pd.Timedelta(minutes=1)).strftime("%H:%M")
+            break
+    else:
+        fini = d.index[-1].strftime("%H:%M") >= "21:59"
+        px, lab, hm = d.Close.iloc[-1], ("fin 22h" if fini else "ouvert"), ("22:00" if fini else d.index[-1].strftime("%H:%M"))
+    pts = (px - c) if side == "call" else (c - px)
+    if verbose:
+        print(f"  {tag}{hm}  {'EN COURS' if lab == 'ouvert' else 'VENTE'} {side.upper()} a {px:g} ({lab}) : {pts:+.2f} brut, {pts - COST:+.2f} net")
+    return (dict(entree="08:15", sortie=hm, sens=side, prix_entree=c, stop=stop, cible=tgt, prix_sortie=px, raison=lab,
+                 brut=pts), f"ecart {side} a travers {lo:g}-{hi:g}")
+
+
 def main():
     args = sys.argv[1:]
     day = args[0] if args and not args[0].startswith("--") else "2026-11-27"
@@ -1638,6 +1687,19 @@ def main():
         tot = sum(x["brut"] for x in tlt)
         print(f"VERSION LENTETV presentee + cassure lente dans le sens tendance et VWAP (regle 95, test 28, jugee a partir "
               f"du {CAND20_START}) : {len(tlt)} trades, {tot:+.2f} points bruts, {tot - COST * len(tlt):+.2f} nets")
+    if day >= PRESENTEE_BORNES:
+        print("RESULTAT PRESENTE A PARTIR DU " + PRESENTEE_BORNES + " (regle 101) : version bornes (regle 65), affichee dans les "
+              "versions d'information sous le label minute_r1_r4_bornes ; minute + R1 + R4 reste suivie (test 16, rejetee a 100 trades)")
+    tec = []
+    if day >= PRESENTEE_BORNES or "--pistes" in args:
+        te, why_e = trade_ecart(day, d, m, zday, zmulti, "--detail" in args)
+        tbo, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
+                          cand="bornes", szones=stop_zones_for(day), bloque=te["sortie"] if te else None)
+        tec = ([te] if te else []) + tbo
+        tot = sum(x["brut"] for x in tec)
+        print(f"VERSION ECARTOUV presentee (bornes) + cassure d'une zone par l'ecart d'ouverture (regle 101, test 29, jugee a "
+              f"partir du {CAND21_START}{'' if day >= CAND21_START else ' ; seance hors suivi, non enregistree'}) : {why_e} ; "
+              f"{len(tec)} trades, {tot:+.2f} points bruts, {tot - COST * len(tec):+.2f} nets")
     info = []
     for r4_, r7_ in ((True, "R7c"), (True, "R7b"), (True, "R7a"), (False, "R7a"), (False, "R7b"), (False, "R7"), (True, "R7")):
         if day >= STOP71_START and f"minute_r1{'_r4' if r4_ else ''}_{r7_.lower()}" in STOPPED71:
@@ -1835,7 +1897,7 @@ def main():
             if new:
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
-            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + ((("minute_r1_r4_zsm1", tm1), ("minute_r1_r4_zsatr", tat), ("minute_r1_r4_zsvwap", tvw)) if day >= CAND17_START else ()) + ((("minute_r1_r4_zscible", tzc),) if day >= CAND18_START else ()) + ((("minute_r1_sansexcl", tse),) if day >= CAND19_START else ()) + ((("minute_r1_r4_lentetv", tlt),) if day >= CAND20_START else ()) + tuple((k, t) for k, _, t in info):
+            for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + ((("minute_r1_r4_zsm1", tm1), ("minute_r1_r4_zsatr", tat), ("minute_r1_r4_zsvwap", tvw)) if day >= CAND17_START else ()) + ((("minute_r1_r4_zscible", tzc),) if day >= CAND18_START else ()) + ((("minute_r1_sansexcl", tse),) if day >= CAND19_START else ()) + ((("minute_r1_r4_lentetv", tlt),) if day >= CAND20_START else ()) + ((("minute_r1_r4_ecartouv", tec),) if day >= CAND21_START else ()) + tuple((k, t) for k, _, t in info):
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),

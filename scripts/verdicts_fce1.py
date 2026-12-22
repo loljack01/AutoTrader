@@ -33,6 +33,8 @@ VERSIONS = [
     ("minute_r1_r4_zscible", "2026-12-15", "minute_r1_r4_zonestops", "92", 100),
     ("minute_r1_sansexcl", "2026-12-17", "minute_r1_r4", "94", 100),
     ("minute_r1_r4_lentetv", "2026-12-17", "minute_r1_r4", "95", 100),
+    ("minute_r1_r4_bornes", "2026-12-02", "minute_r1_r4", "65 / 101 (presentee)", 100),
+    ("minute_r1_r4_ecartouv", "2026-12-23", "minute_r1_r4_bornes", "101 (test 29)", 100),
 ]
 
 

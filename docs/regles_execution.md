@@ -1087,3 +1087,22 @@
     les niveaux de la veille (règle 37). Les options B (version présentée fondée sur les niveaux du jour) et C (règle
     nouvelle « poursuite après un écart d'ouverture ») demandent une confirmation explicite et leurs réglages : elles ne
     sont pas appliquées par cette règle. Aucun argent réel (règle 70).
+
+101. **Version présentée « bornes » et test 29 « cassure par l'écart d'ouverture » (décisions de l'utilisateur, mardi
+    22/12/2026 vers 8h50 : « Oui les 3 pour aujourd'hui », choix « bornes (niveaux du jour) », « Oui, je lève la
+    limite », « Cassure par l'écart », « En avant seulement »)** :
+    - **(B) Version présentée** : à partir de la séance du 22/12/2026, le résultat présenté des analyses, des tableaux
+      et du rejeu du FCE1 est la version **bornes** (règle 65 : minute + R1 + R4 avec, en plus des niveaux de la veille,
+      les sommets et creux égaux formés depuis 8h00 ; label `minute_r1_r4_bornes`, suivi depuis le 02/12 : 117 trades,
+      +26,5 au 21/12). Elle remplace minute + R1 + R4, rejetée à son 100e trade (règle 99), qui reste enregistrée pour le
+      test 16. Les perdants de bornes vont au journal (règle 60) avec la source « rejeu bornes (version presentee, regle
+      101) ». Cette décision remplace pour ce point la décision prévue le 27/12 ; la révision de la PAUSE reste le 27/12.
+      bornes n'a pas de verdict propre (version d'information jusqu'ici) : ses jalons sont affichés à titre indicatif.
+    - **(C) Test 29** (limite de la règle 29 levée pour ce seul test, 29e levée de décembre, registre ligne 112) : fiche
+      `docs/test_29_cassure_ecart_ouverture_fige_2026-12-22.md` (figée au commit 633ba60 avant tout code). Version
+      `ecartouv` = bornes + un CALL (PUT) à 8h15 quand l'écart d'ouverture a traversé une zone de la veille et que la
+      clôture de 8h14 reste au-delà du bord de 3 points ; stop 2 points de l'autre côté de la zone ; cible = 1re zone
+      touchée. Suivie en avant à partir du 23/12 (le 22/12, d'où vient l'idée, est montré à part : CALL à 8274, stop
+      8249, cible 8292,5, non enregistré). Verdict à 100 trades : total positif, meilleure que bornes, t de la
+      différence journalière ≥ 3,46 réussi ; 2 ≤ t < 3,46 prometteur ; sinon rejeté.
+    Vérifié : le rejeu des séances passées (18/12, 21/12) est identique à l'octet près. Aucun argent réel (règle 70).

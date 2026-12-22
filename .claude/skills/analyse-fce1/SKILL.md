@@ -107,6 +107,12 @@ depuis le 1m (écart attendu : 0).
 
 ## 5. Rejeu « comme en direct » et trades perdants (règle 42)
 
+**Depuis le 22/12/2026 (règle 101), la version présentée est `bornes`** (règle 65, label `minute_r1_r4_bornes`) :
+partout où cette section dit « minute + R1 + R4 fait foi » ou « résultat présenté », lire bornes ; minute + R1 + R4
+reste affichée pour le test 16 (rejetée à 100 trades, règle 99). Perdants de bornes au journal avec la source
+« rejeu bornes (version presentee, regle 101) ». Test 29 `ecartouv` (bornes + cassure par l'écart d'ouverture) :
+à donner à côté, suivi à partir du 23/12.
+
 - Une fois les niveaux de la veille enregistrés et la séance terminée (ou à l'heure demandée), lancer le
   rejeu causal : `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ` (il lit le cache 1m du FCE1! ; si la
   séance n'y est pas encore, utiliser le fichier 1m récupéré et l'ingérer d'abord dans le cache, sans appel
