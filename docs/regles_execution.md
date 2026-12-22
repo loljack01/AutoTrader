@@ -1106,3 +1106,14 @@
       8249, cible 8292,5, non enregistré). Verdict à 100 trades : total positif, meilleure que bornes, t de la
       différence journalière ≥ 3,46 réussi ; 2 ≤ t < 3,46 prometteur ; sinon rejeté.
     Vérifié : le rejeu des séances passées (18/12, 21/12) est identique à l'octet près. Aucun argent réel (règle 70).
+
+102. **Suivi des scénarios de l'analyste graphique (décision de l'utilisateur, mardi 22/12/2026 : « Oui », à la question
+    « enregistrer chaque soir les scénarios de l'analyste et ce que le marché a réellement fait »)** : chaque fois que
+    l'analyste donne des scénarios chiffrés pour la suite de la séance, Claude les enregistre aussitôt, avant la suite,
+    dans `data/suivi_scenarios_analyste.csv` : heure de l'avis, type (range, hausse, baisse), déclencheur à la clôture
+    de la minute, objectifs, invalidation, heure limite, avis qualitatif (« le plus probable », « moyenne »…). Chaque
+    soir, la tâche de 22h20 lance `scripts/scenarios_analyste.py --evaluer JOUR` : déclenché ou non, à quelle heure,
+    objectifs atteints avant invalidation, range tenu ou non. `--bilan` donne les taux par type et par avis qualitatif.
+    Constat seulement : pas un test (règle 29), jamais un signal ni un filtre ; un scénario complexe (balayage puis
+    retour) n'est enregistré que si ses déclencheurs sont chiffrés. Premiers scénarios : ceux de 12h00 le 22/12 (R range
+    8289-8311 jusqu'à 15h30, H au-dessus de 8311, B sous 8289). Aucun argent réel (règle 70).

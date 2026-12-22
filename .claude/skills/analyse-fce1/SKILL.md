@@ -101,6 +101,9 @@ depuis le 1m (écart attendu : 0).
   retours du prix dessus et ce qu'il y a fait (rebond, rejet, cassure). Donner à côté les trades des versions
   d'information qui les utilisent (bornes, règle 65 ; niveauxjour, règle 79 ; bougies, règle 80 ; arbre, règle 81).
   C'est une lecture : la version présentée n'entre toujours que sur les niveaux de la veille (règle 37).
+- **Scénarios de l'analyste (règle 102)** : quand l'analyste donne des scénarios chiffrés, les enregistrer aussitôt dans
+  `data/suivi_scenarios_analyste.csv` (type, déclencheur, objectifs, invalidation, heure limite, avis qualitatif) ;
+  la tâche de 22h20 les évalue (`scripts/scenarios_analyste.py --evaluer JOUR`).
 - Équivalent cash (règle 71) : écart FCE1 - cash mesuré **à la même minute** : le soir, barre FCE1 de 17h34 contre
   la clôture du CAC cash ; en séance, les deux cours d'un même appel ou d'une même capture (jamais deux minutes
   différentes : erreur du 04/12). Sinon l'écart du dernier jour connu, en le disant.
