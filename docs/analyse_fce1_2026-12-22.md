@@ -57,3 +57,16 @@
   Bougie 15m de 9h00 en cours : corps 30,5, volume 8,3x, RSI 87. Le plafond 8284,5-8288 a cédé (scénario A de l'analyste).
 - Rejeu : bornes (présentée) 0 trade, minute + R1 + R4 0, V2 0. ecartouv (test 29, à part, non enregistré) : cible
   8292,5 touchée à 9h00-9h01, +17,5 net.
+
+## Analyse de 10h41 (/analyse-fce1, capture de 10h41, CONCORDE)
+
+- Capture vérifiée : 8318,5 (+86 sur 8232,5) ; Haut 8329,5 (9h17) ; « Bas 8248,5 » = plus bas de la partie visible
+  (21/12 21h30), pas celui du jour (8257,5 à 8h00) ; 8247 = creux du 21/12 21h24. Éléments LuxAlgo non lus (règle 62).
+- Mouvements : 8h00-8h48 8257,5 → 8288 (+30,5, faible volume) ; 9h00-9h03 8287 → 8320,5 (+33,5, 994 puis 517 lots) ;
+  9h03-9h06 → 8304,5 (−16, dans le trou) ; 9h06-9h17 → 8329,5 (+25, plus haut) ; 9h17-9h34 → 8309 (−20,5) ;
+  9h34-10h41 : range 8309-8321 (plafond 8319,5-8321 touché 9h48-10h00 et 10h40-10h41 ; creux 8309 à 9h34 et 9h46,
+  8311 à 10h34-10h38). Trou 15m 8289-8311 (9h00) non comblé. Régime 30 min : range. Bougies 15m de 10h00 à 10h30 :
+  marteaux et dojis, RSI 80, volume 1,3 à 1,6x.
+- Rejeu : bornes (présentée) 0 trade ; minute + R1 + R4 0 ; V2 0 ; zonestops 0 ; ecartouv (à part) +17,5 (cible 9h01).
+  Information : niveauxjour 2 perdants (put 9h14 −11,5, call 9h21 −11) et un put ouvert depuis 9h27 ; bougies : call
+  ouvert depuis 9h16 (8327,5) ; plusieursmois : call 9h01 +4, put ouvert depuis 9h07 (8305).
