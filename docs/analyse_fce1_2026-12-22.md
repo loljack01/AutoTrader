@@ -17,3 +17,14 @@
   armés dans les zones de stops (put 8260, stop 8265, cible 8251 ; calls 8224,5 / 8191,5 / 8168), aucun rempli.
 - Avis de l'analyste (8h14) : acceptation provisoire au-dessus de 8251-8257, hausse mince et étirée, retest de
   8257-8264 assez plausible vers 9h00 ; correction : la sortie de la zone s'est faite à l'ouverture, pas la veille au soir.
+
+## Analyse de 8h33 (/analyse-fce1, CONCORDE)
+
+- Ouverture 8263,5 ; plus bas 8257,5 (8h00) ; plus haut 8285 (8h20) ; dernier 8279,5 ; VWAP 8268,9. Bougies 15m :
+  8h00 verte (1,5x, RSI 76), 8h15 verte (0,6x, RSI 78, mèche haute 4), 8h30 en cours (0,1x). Trou 15m 8274-8278 ouvert.
+  Régime 30 min à 8h33 : hausse aux deux seuils (0,32). Tendance journalière haussière (clôture 8232,5 > moyenne 20 jours).
+- Mouvements : 8h00 8263,5 → 8257,5 (−6, 1re minute) ; 8h00-8h20 8257,5 → 8285 (+27,5, volume faible) ; 8h20-8h33
+  8285 → 8278 (−7, volume 0,1x). Cause de l'écart d'ouverture (+9 sur la clôture de 22h00) : non vérifiée.
+- Rejeu : aucun trade, aucune version jugée ; limitestops : put limite 8260 annulé à 8h15 (ouverture déjà au-delà).
+- Actualités : Wall Street en hausse lundi (S&P 500 +0,66 % à 7 349,16, titre seulement) ; Europe attendue en hausse
+  (Zonebourse, brief matinal, titre seulement).
