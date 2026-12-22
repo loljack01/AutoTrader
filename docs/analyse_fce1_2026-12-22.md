@@ -117,3 +117,13 @@
   16h13 ; H2 1/3 puis invalidé 17h21.
 - Actualité : confiance des consommateurs du Conference Board (16h00) 92,2 contre 102,4, très sous la prévision (titre
   seulement) ; le FCE1 est pourtant monté de 8277,5 à 8304 après 16h00 : cause du mouvement non vérifiée.
+
+## Avis de l'analyste à 17h29 (vérifié) et scénarios enregistrés (règle 102)
+
+- Correction de ma lecture de 17h23 : les trous haussiers 8291-8293 et 8294,5-8296 (16h00-16h15) ne sont plus ouverts ;
+  ils ont été traversés de 17h05 à 17h20. Le trou baissier de 10h45 (8306,5-8311) reste ouvert (plus haut 8306 à 11h43,
+  8304 à 16h29).
+- Lecture : sommets descendants depuis 9h17 (8329,5 / 8321 / 8306 / 8304), creux montants depuis 14h14 (8268 / 8271,5 /
+  8277,5) ; prix sous la VWAP et l'EMA20, sur la SMA50 : neutre à vendeur.
+- Scénarios enregistrés à 17h29 : B3 sous 8277 (8271,5 / 8268 / 8263,5 / 8257,5 ; invalidé au-dessus de 8292 ; moyen) ;
+  R3 range 8277-8297 jusqu'à 22h (moyen) ; H3 au-dessus de 8298 (8304 / 8311 / 8321 ; invalidé sous 8288 ; faible).
