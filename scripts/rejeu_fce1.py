@@ -687,7 +687,7 @@ def cible_obstacle(side, c, tgt, zday, szones, b15, b15_n, day_highs, day_lows):
 
 
 def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False, r1=False, r4=False, r7=None, cand=None,
-             szones=(), sdir=(), fortes=(), regl=None):
+             szones=(), sdir=(), fortes=(), regl=None, etiquette=None):
     pos, trades, prev_close, bar, events, b15, win, closes = None, [], None, [], [], [], [], []
     b15_n = []  # regle 92 : nombre de minutes de la seance a la cloture de chaque bougie 15m
     vols, pend = [], None  # regle 66 : volumes 1 minute (volsec) ; signal en attente (attente)
@@ -715,7 +715,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
     # Regle 71 (outillage, affichage seulement, aucune decision) : zones de stops ecrites la veille et structure 3h
     disp_sz = stop_zones_for(f"{d.index[0]:%Y-%m-%d}") if len(d) else []
     day_highs, day_lows = [], []
-    tag = f"[minute+R1{'+R4' if r4 else ''}+{cand}] " if cand else f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
+    # etiquette : nom affiche quand deux versions partagent la meme logique (M1 = zonestops avec zones calculees)
+    tag = f"[minute+R1{'+R4' if r4 else ''}+{etiquette or cand}] " if cand else f"[minute+R1{'+R4' if r4 else ''}+{r7}] " if r7 else "[minute+R1+R4] " if r4 else "[minute+R1] " if r1 else "[minute] " if minute else "[filtre] " if filtered else ""
     for ts, r in d.iterrows():
         exited = False
         if pos:
@@ -1141,7 +1142,8 @@ def simulate(d, zday, zmulti, pivots, filtered, annonces, verbose, minute=False,
                 lo_, hi_ = cd[4]
                 why_ = None
                 if cand in ("zonestops", "zstendance", "zsatr", "zsvwap", "zscible") and any(a <= c <= b for a, b in szones):
-                    why_ = "entree dans une zone de stops ecrite la veille"
+                    why_ = ("entree dans une zone de stops calculee (M1)" if etiquette == "zsm1"
+                            else "entree dans une zone de stops ecrite la veille")
                 if cand == "milieu" and len(day_highs) > 1:
                     H, L = max(day_highs[:-1]), min(day_lows[:-1])
                     if H - L >= MILIEU_MIN and abs((lo_ + hi_) / 2 - (H + L) / 2) <= MILIEU_FRAC / 2 * (H - L):
@@ -1558,7 +1560,7 @@ def main():
     if day >= CAND17_START or "--pistes" in args:
         sz_m1, _ = zones_stops_m1(day, zday)
         tm1, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
-                          cand="zonestops", szones=sz_m1)
+                          cand="zonestops", szones=sz_m1, etiquette="zsm1")
         tat, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
                           cand="zsatr", szones=stop_zones_for(day))
         tvw, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
@@ -1598,7 +1600,7 @@ def main():
         szones = stop_zones_for(day)
         for cd_, lab_ in (("aimant", "borne aimant, D1, regle 63"), ("lente", "cassure lente, D2, regle 63"),
                           ("r1annonce", "R1 leve apres annonce, D3, regle 63"), ("bornes", "bornes du jour, A, regle 65"),
-                          ("zonestops", "pas d'entree en zone de stops, B, regle 65"), ("milieu", "pas d'entree au milieu du range, C, regle 65")):
+                          ("zonestops", "pas d'entree en zone de stops, B, regle 65 ; JUGEE depuis le 09/12, regle 82"), ("milieu", "pas d'entree au milieu du range, C, regle 65")):
             t, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True, cand=cd_, szones=szones)
             info.append((f"minute_r1_r4_{cd_}", f"Minute+R1+R4+{cd_} ({lab_})", t))
     pistes = []

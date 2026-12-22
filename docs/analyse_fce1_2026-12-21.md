@@ -31,9 +31,12 @@
   Régime 30 min : tendance haussière aux deux seuils depuis 9h45.
 - Rejeu présentée : call 8h16 8183 → cible 8190,5 à 9h00 (+6,5) ; call 9h24 8192 (cassure de 8175-8182, stop 8173) →
   cible 8200 (plusieurs mois) à 9h33 (+7) ; total +13,5 net, 2 trades, aucune position depuis 9h33.
-- V2 : 0 trade. Zonestops jugée : 2 trades, +15 (9h01 +8, 9h24 +7). Lente, sansexcl, lentetv, capitulation : +13,5.
-  Correction du point de 8h55 : l'entrée de 8h27 à 8182,5 venait de la version d'information zonestops (B, règle 65),
-  pas de la zonestops jugée (bloquée à 8h27) ; elle a été stoppée à 8h59 (−7,5).
+- V2 : 0 trade. Zonestops jugée : 3 trades, +7,5 (8h27 −7,5, 9h01 +8, 9h24 +7). M1 (zones de stops calculées) : 2 trades,
+  +15. Lente, sansexcl, lentetv, capitulation : +13,5.
+  ERRATUM (22/12) : la « correction du point de 8h55 » écrite ici était fausse. Le point de 8h55 était juste : la
+  zonestops jugée (règle 82, qui est la version B de la règle 65 promue) est entrée à 8h27 à 8182,5 et a été stoppée à 8h59
+  (−7,5). Le bloc du détail qui montrait 8h27 « bloqué » était celui de M1 (règle 91), affiché à tort avec l'étiquette
+  zonestops ; l'étiquette du rejeu est corrigée (« zsm1 »). Le fichier de suivi était juste.
 
 ## Point de 12h24 (CONCORDE)
 
