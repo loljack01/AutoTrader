@@ -149,3 +149,13 @@
   « Positive sur la journée (+76), pas convaincante sur la fin : hausse du soir sans participants. » Pas de range
   (règle 103 non remplie). Scénarios enregistrés à 20h29 : B5 sous 8304,5 (8303 / 8299,5 / 8295,9 / 8292,5 ; invalidé
   au-dessus de 8312 ; faible à moyen) ; H5 au-dessus de 8317 (8321 / 8329,5 ; invalidé sous 8305 ; faible).
+
+## Graphique de 20h25 décortiqué par l'analyste (vérifié)
+
+- Volumes vérifiés : 34 143 lots sur la journée ; 9h00-9h29 : 5 409 (16 %) ; fixing 17h30-17h35 : 2 425 ; 18h00-20h29 :
+  1 760 (5 % en 2h30, hausse de 43 points sans participants).
+- Fibonacci vérifiés : rejet exact à 8316,5 (19h46) sur les 78,6 % de la correction 8329,5 → 8268 (8316,3) ; creux du
+  fixing 8273,5 sur les 78,6 % de la hausse du jour (8272,9) ; 61,8 % de la correction = 8306 = double sommet.
+- Structure : double sommet 8306/8304 invalidé par le haut vers 19h10, puis retesté par le haut (creux 8304,5 à 20h29).
+  Lecture possible d'une tête-épaules inversée (tête 8268, ligne de cou 8286,5-8291, objectif 8314 atteint vers 19h35).
+- B5 et H5 inchangés.
