@@ -35,3 +35,13 @@
 - B : version présentée = bornes à partir d'aujourd'hui (règle 101) ; à 8h33, bornes : 0 trade.
 - C : test 29 ecartouv figé (fiche au commit 633ba60) ; aujourd'hui montré à part, non enregistré : CALL à 8h15 à 8274,
   stop 8249, cible 8292,5 (écart d'ouverture à travers 8251-8257), en cours à 8279,5 à 8h33. Suivi à partir du 23/12.
+
+## Analyse de 8h47 (/analyse-fce1, CONCORDE)
+
+- Plus haut 8286 (8h38), dernier 8285,5, VWAP 8270,6 ; bougies 15m vertes, volume en baisse (1,5x, 0,6x, 0,4x, 0,1x),
+  RSI 79-80. Régime 30 min : range à 0,30, hausse à 0,20 (8h45). Trou 15m 8274-8277,5 ouvert.
+- Niveaux formés pendant la séance (règle 100) : creux 8257,5 (8h00, confirmé 8h05, jamais retesté) ; plafond
+  8284,5-8286 touché à 8h19-8h20, 8h38-8h40 et 8h47 (sommets égaux en 1 minute, pas encore un pivot 15m confirmé) ;
+  creux 8275,5 (8h26).
+- Rejeu : bornes (présentée) 0 trade ; minute + R1 + R4 0 ; V2 0 ; ecartouv (montré à part) : CALL 8274 en cours
+  (+10,5 net à 8285,5), cible 8292,5, stop 8249.
