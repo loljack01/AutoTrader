@@ -95,6 +95,12 @@ depuis le 1m (écart attendu : 0).
   version présentée reste le résultat.
   Ajouter les occasions ignorées ou non détectées avec la raison (cible trop proche, aucun niveau,
   heure exclue) et ce que le marché a fait ensuite.
+- **Niveaux du jour en lecture (règle 100, décision de l'utilisateur du 22/12/2026)** : sous le tableau, une partie
+  « Niveaux formés pendant la séance » : sommets et creux du zigzag 12 points et pivots 15m (`lecture_fce1_jour.py`),
+  sommets et creux égaux, plus haut et plus bas du jour, trous de cotation ; pour chacun, l'heure de formation, les
+  retours du prix dessus et ce qu'il y a fait (rebond, rejet, cassure). Donner à côté les trades des versions
+  d'information qui les utilisent (bornes, règle 65 ; niveauxjour, règle 79 ; bougies, règle 80 ; arbre, règle 81).
+  C'est une lecture : la version présentée n'entre toujours que sur les niveaux de la veille (règle 37).
 - Équivalent cash (règle 71) : écart FCE1 - cash mesuré **à la même minute** : le soir, barre FCE1 de 17h34 contre
   la clôture du CAC cash ; en séance, les deux cours d'un même appel ou d'une même capture (jamais deux minutes
   différentes : erreur du 04/12). Sinon l'écart du dernier jour connu, en le disant.

@@ -1077,3 +1077,13 @@
       Décision de l'utilisateur (22/12/2026, « En décider dimanche avec la révision de la PAUSE ») : le sort de la
       version présentée sera décidé le dimanche 27/12/2026, avec la révision de la PAUSE (tâche programmée).
     Outillage et relecture : pas un test (règle 29). Aucun argent réel (règle 70).
+
+100. **Niveaux formés pendant la séance dans les analyses du FCE1 (décision de l'utilisateur, mardi 22/12/2026 :
+    « Pourtant pour l'intraday c'est important », puis « Oui les 3 pour aujourd'hui »)** : (A) chaque analyse de séance et
+    chaque tableau des puts et calls donne une partie « Niveaux formés pendant la séance » (sommets et creux du zigzag
+    12 points et pivots 15m, sommets et creux égaux, plus haut et plus bas du jour, trous de cotation) avec ce que le
+    prix y a fait, et les trades des versions d'information qui les utilisent (bornes, niveauxjour, bougies, arbre).
+    Lecture seulement (skill `analyse-fce1`, section 4) : pas un test (règle 29) ; la version présentée n'entre que sur
+    les niveaux de la veille (règle 37). Les options B (version présentée fondée sur les niveaux du jour) et C (règle
+    nouvelle « poursuite après un écart d'ouverture ») demandent une confirmation explicite et leurs réglages : elles ne
+    sont pas appliquées par cette règle. Aucun argent réel (règle 70).
