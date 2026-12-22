@@ -45,3 +45,8 @@
   creux 8275,5 (8h26).
 - Rejeu : bornes (présentée) 0 trade ; minute + R1 + R4 0 ; V2 0 ; ecartouv (montré à part) : CALL 8274 en cours
   (+10,5 net à 8285,5), cible 8292,5, stop 8249.
+
+## Point de 8h55 (CONCORDE)
+
+- Plus haut 8288 à 8h48 (le plafond 8284,5-8286 dépassé de 2 points, volume 15 lots), retour à 8282 (8h53), dernier
+  8286,5 ; VWAP 8271,6. Rejeu : bornes 0 trade, minute + R1 + R4 0, V2 0 ; ecartouv (à part) en cours +11,5 net.
