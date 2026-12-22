@@ -159,3 +159,17 @@
 - Structure : double sommet 8306/8304 invalidé par le haut vers 19h10, puis retesté par le haut (creux 8304,5 à 20h29).
   Lecture possible d'une tête-épaules inversée (tête 8268, ligne de cou 8286,5-8291, objectif 8314 atteint vers 19h35).
 - B5 et H5 inchangés.
+
+## Mouvements de référence de la journée (donnés par l'utilisateur, vérifiés ; relecture, pas un test)
+
+| # | Ordre | Départ | Arrivée | Points | Pris par les règles |
+|---|---|---|---|---|---|
+| 1 | CALL 8210 → 8329,5 | 21/12 16h21 | 22/12 9h17 | +119,5 | en partie : ecartouv +17,5 (test 29, à part) |
+| 2 | PUT 8329,5 → 8268 | 9h17 | 14h14 | +61,5 | non (sommet formé dans la séance) |
+| 3 | CALL ≈ 8277,5-8279 → 8304 | 14h26-14h31 | 16h29 | +25 à +26,5 | non (niveauxjour +5,5 sur une partie) |
+| 4 | PUT 8304 → 8273,5 | 16h29 | 17h33 | +30,5 | non (niveauxjour +5,5 ; fixing bloqué par R4) |
+| 5 | CALL 8273,5 → 8316,5 | 17h33 | 19h46 | +43 | non (plusieursmois entré à 8316,5, stoppé −13) |
+
+Total parfait ≈ +270 points avant frais. Tous les points de retournement sauf le 1er se sont formés pendant la
+séance : la version présentée (bornes, règle 101) ne prend que les niveaux de la veille et les sommets ou creux
+égaux du jour ; elle n'a rien pris. Fichier de suivi : `data/mouvements_reference_fce1.csv`.
