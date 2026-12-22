@@ -95,3 +95,11 @@
   niveauxjour 6 trades −13 ; bougies 1 trade −31.
 - Scénarios de l'analyste de 12h00 (règle 102) : R raté (clôture 8287,5 à 12h26) ; B déclenché à 12h26, 0/4 objectifs
   à 12h40 ; H non déclenché. Déclencheurs rendus stricts (« au-dessus de », « sous ») dans le script.
+
+## Avis de l'analyste à 12h40 (vérifié) et scénarios enregistrés (règle 102)
+
+- Correction qui s'essouffle (0,4x) sur la base de la cassure de 9h00 (8282,5-8289), au 61,8 % de la hausse du jour
+  (8285) ; biais de séance vendeur sous l'EMA20 15m (8290,7) et la VWAP (8306,3).
+- Scénarios enregistrés à 12h41 : R2 range 8282-8295 jusqu'à 15h30 (moyenne) ; B2 sous 8282 (8277,5 / 8272,5 /
+  8263,5 / 8257,5 ; invalidé au-dessus de 8292 ; moyenne) ; H2 au-dessus de 8295 (8300,5 / 8306 / 8311 ; invalidé
+  sous 8286 ; faible à moyenne). Zone d'appui profonde 8224,5-8234 (50 % de la grande baisse corrigée, pivot, règlement).
