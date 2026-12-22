@@ -70,3 +70,14 @@
 - Rejeu : bornes (présentée) 0 trade ; minute + R1 + R4 0 ; V2 0 ; zonestops 0 ; ecartouv (à part) +17,5 (cible 9h01).
   Information : niveauxjour 2 perdants (put 9h14 −11,5, call 9h21 −11) et un put ouvert depuis 9h27 ; bougies : call
   ouvert depuis 9h16 (8327,5) ; plusieursmois : call 9h01 +4, put ouvert depuis 9h07 (8305).
+
+## Avis de l'analyste graphique à 12h00 (vérifié)
+
+- Phases : montée avant le cash (8h00-8h58), impulsion de 9h00 (17,4x), range haut 8309-8321 avec sommets plus bas
+  (8329,5, 8321, 8320,5), bascule baissière à 10h49 (cassure de 8309 sur 277 lots), creux 8290,5 (11h23), rebond raté
+  à 8306 (11h43) sous le trou baissier 8306,5-8311 et la VWAP 8307,5.
+- Lecture : zone 8290,5-8306 en équilibre ; biais vendeur à court terme sous 8307,5-8311, biais acheteur de fond
+  au-dessus de 8289. Scénarios : R range 8289-8311 jusqu'à 15h30 (le plus probable) ; H clôture au-dessus de 8311
+  (8320,5, 8329,5, 8344,5-8350,5) ; B clôture sous 8289 (8274-8277,5, 8263,5, 8251-8257, 8228-8234).
+- Correction : son calcul de retracement (74 % de 8438 → 8022) utilise le graphique relevé de +17,5 ; avec l'écart
+  réel des contrats (+12, règle 98) : 8432,5 → 8016,5, 8329,5 = 75 %, 78,6 % = 8343,5.
