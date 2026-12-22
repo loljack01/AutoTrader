@@ -117,7 +117,9 @@ depuis le 1m (écart attendu : 0).
 partout où cette section dit « minute + R1 + R4 fait foi » ou « résultat présenté », lire bornes ; minute + R1 + R4
 reste affichée pour le test 16 (rejetée à 100 trades, règle 99). Perdants de bornes au journal avec la source
 « rejeu bornes (version presentee, regle 101) ». Test 29 `ecartouv` (bornes + cassure par l'écart d'ouverture) :
-à donner à côté, suivi à partir du 23/12.
+à donner à côté, suivi à partir du 23/12. Test 30 `structure` (règle 104 : bornes + cassure du dernier
+sommet après un creux plus haut, symétrique en baisse) : à donner aussi à côté, suivi à partir du 23/12 ; enregistrer
+les mouvements de référence de l'utilisateur dans `data/mouvements_reference_fce1.csv`.
 
 - Une fois les niveaux de la veille enregistrés et la séance terminée (ou à l'heure demandée), lancer le
   rejeu causal : `python3 -W ignore scripts/rejeu_fce1.py AAAA-MM-JJ` (il lit le cache 1m du FCE1! ; si la

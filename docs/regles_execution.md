@@ -1153,3 +1153,19 @@
     ranges du 22/12 (R, R2, R3, R4) restent jugés par la règle 102 (première clôture de minute dehors) : pas de recalcul
     du passé, sinon ce serait un test (règle 29). Constat seulement, jamais un signal ni un filtre ; aucun argent réel
     (règle 70).
+
+104. **Test 30 « changement de structure » sur les mouvements de la séance en cours (décisions de l'utilisateur, mardi
+    22/12/2026 vers 20h55 : après « Call 8210 a 8329, Put 8329 a 8270, Call 8279 a 8302, Put 8302 a 8275, Call 8275 a
+    8316 » et « il faut aussi prendre les mouvements de la séance en cours », choix « Je lève la limite maintenant »,
+    « Changement de structure », « Garder R4 »)** : limite de la règle 29 levée pour ce seul test (30e levée de décembre,
+    registre ligne 113, 185 décisions, seuil 3,46). Fiche `docs/test_30_changement_structure_fige_2026-12-22.md` (figée au
+    commit 7f9b6c1 avant tout code). Version `structure` = version présentée (bornes) + CALL à la première clôture
+    au-dessus du dernier sommet après un creux plus haut (zigzag causal de 12 points de la règle 79), PUT symétrique
+    après un sommet plus bas ; stop 2 points au-delà du creux plus haut (sommet plus bas) ; cible = premier niveau connu
+    (veille, plusieurs mois, points confirmés de la séance) à plus de 3 points ; R4 gardée, règle 35 appliquée, R1 non
+    applicable (cassure) ; une position à la fois avec la présentée, qui passe en premier ; un montage cassé pendant
+    une position est consommé. Suivie en avant à partir du 23/12 (label `minute_r1_r4_structure`) ; le 22/12 est montré
+    à part (1 trade : CALL 8327,5 à 9h16, stoppé à 8302,5 à 11h01, −26 ; non enregistré). Verdict à 100 trades comme le
+    test 29. Les 5 mouvements de référence de l'utilisateur sont suivis dans `data/mouvements_reference_fce1.csv`
+    (relecture, pas un test). Vérifié : le rejeu des séances passées (18/12, 21/12) est identique à l'octet près. Aucun
+    argent réel (règle 70).
