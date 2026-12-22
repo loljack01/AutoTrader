@@ -1,7 +1,7 @@
 date,heure_avis,scenario,type,bas,haut,declencheur,objectifs,invalidation,heure_limite,avis_qualitatif,texte,declenche,heure_declenchement,objectifs_atteints,invalide,resultat,evalue_le
-2026-12-22,12:01,R,range,8289,8311,,,,15:30,le plus probable,range 8289-8311 jusqu'a 15h30,-,12:26,-,oui,rate (cloture 8287.5 hors du range a 12:26),2026-12-22 12:40
-2026-12-22,12:01,H,hausse,,,8311,8320.5/8329.5/8344.5,8295,22:00,moyenne apres 15h30,cloture au-dessus de 8311 et tenue au-dessus de la VWAP ; invalide sous 8295,non,-,0,-,non declenche,2026-12-22 12:40
-2026-12-22,12:01,B,baisse,,,8289,8277.5/8263.5/8257/8234,8295,22:00,moyenne apres 15h30,cloture sous 8289 ; invalide au-dessus de 8295,oui,12:26,0 (aucun),non,0/4 objectifs,2026-12-22 12:40
-2026-12-22,12:41,R2,range,8282,8295,,,,15:30,moyenne,range 8282-8295 jusqu'a 15h30,,,,,pas de donnees,2026-12-22 12:40
-2026-12-22,12:41,B2,baisse,,,8282,8277.5/8272.5/8263.5/8257.5,8292,22:00,moyenne,cloture sous 8282 ; invalide au-dessus de 8292,,,,,pas de donnees,2026-12-22 12:40
-2026-12-22,12:41,H2,hausse,,,8295,8300.5/8306/8311,8286,22:00,faible a moyenne,cloture au-dessus de 8295 ; invalide sous 8286,,,,,pas de donnees,2026-12-22 12:40
+2026-12-22,12:01,R,range,8289,8311,,,,15:30,le plus probable,range 8289-8311 jusqu'a 15h30,-,12:26,-,oui,rate (cloture 8287.5 hors du range a 12:26),2026-12-22 17:23
+2026-12-22,12:01,H,hausse,,,8311,8320.5/8329.5/8344.5,8295,22:00,moyenne apres 15h30,cloture au-dessus de 8311 et tenue au-dessus de la VWAP ; invalide sous 8295,non,-,0,-,non declenche,2026-12-22 17:23
+2026-12-22,12:01,B,baisse,,,8289,8277.5/8263.5/8257/8234,8295,22:00,moyenne apres 15h30,cloture sous 8289 ; invalide au-dessus de 8295,oui,12:26,1 (8277.5),oui,1/4 objectifs puis invalide a 16:15,2026-12-22 17:23
+2026-12-22,12:41,R2,range,8282,8295,,,,15:30,moyenne,range 8282-8295 jusqu'a 15h30,-,13:08,-,oui,rate (cloture 8281.5 hors du range a 13:08),2026-12-22 17:23
+2026-12-22,12:41,B2,baisse,,,8282,8277.5/8272.5/8263.5/8257.5,8292,22:00,moyenne,cloture sous 8282 ; invalide au-dessus de 8292,oui,13:08,2 (8277.5/8272.5),oui,2/4 objectifs puis invalide a 16:13,2026-12-22 17:23
+2026-12-22,12:41,H2,hausse,,,8295,8300.5/8306/8311,8286,22:00,faible a moyenne,cloture au-dessus de 8295 ; invalide sous 8286,oui,16:15,1 (8300.5),oui,1/3 objectifs puis invalide a 17:21,2026-12-22 17:23
