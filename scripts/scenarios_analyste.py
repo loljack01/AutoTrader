@@ -6,9 +6,9 @@ chiffres AVANT la suite de la seance, puis evalue le soir sur les barres 1 minut
 
 Types :
 - range   : reussi si aucune cloture de minute hors de [bas, haut] entre l'heure de l'avis et l'heure limite ;
-- hausse  : declenche a la 1re cloture >= declencheur ; objectifs atteints (plus haut des minutes suivantes) avant une
-            cloture <= invalidation ;
-- baisse  : symetrique (cloture <= declencheur ; objectifs atteints par le plus bas ; invalidation par cloture >=).
+- hausse  : declenche a la 1re cloture > declencheur (strict) ; objectifs atteints (plus haut des minutes suivantes)
+            avant une cloture < invalidation ;
+- baisse  : symetrique (cloture < declencheur ; objectifs atteints par le plus bas ; invalidation par cloture >).
 Usage : python3 -W ignore scripts/scenarios_analyste.py --evaluer AAAA-MM-JJ   (ecrit les colonnes de resultat)
         python3 -W ignore scripts/scenarios_analyste.py --bilan                (taux par type et par avis qualitatif)
 """
@@ -53,7 +53,7 @@ def evaluer_ligne(r, d):
     haus = r["type"] == "hausse"
     dec, inv = float(r["declencheur"]), float(r["invalidation"])
     objs = [float(v) for v in str(r["objectifs"]).split("/") if v.strip()]
-    trig = x[x.Close >= dec] if haus else x[x.Close <= dec]
+    trig = x[x.Close > dec] if haus else x[x.Close < dec]  # « au-dessus de » / « sous » : stricts
     if trig.empty:
         return dict(declenche="non", heure_declenchement="-", objectifs_atteints="0", invalide="-",
                     resultat="non declenche")
@@ -61,7 +61,7 @@ def evaluer_ligne(r, d):
     y = x[x.index > t]
     atteints, invalide, h_inv = [], "non", None
     for ts, b in y.iterrows():
-        if (haus and b.Close <= inv) or (not haus and b.Close >= inv):
+        if (haus and b.Close < inv) or (not haus and b.Close > inv):
             invalide, h_inv = "oui", ts
             break
         for o in objs:

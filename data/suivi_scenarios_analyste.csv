@@ -1,4 +1,4 @@
 date,heure_avis,scenario,type,bas,haut,declencheur,objectifs,invalidation,heure_limite,avis_qualitatif,texte,declenche,heure_declenchement,objectifs_atteints,invalide,resultat,evalue_le
-2026-12-22,12:01,R,range,8289,8311,,,,15:30,le plus probable,range 8289-8311 jusqu'a 15h30,-,-,-,non,en cours (tenu jusqu'a 12:01),2026-12-22 12:01
-2026-12-22,12:01,H,hausse,,,8311,8320.5/8329.5/8344.5,8295,22:00,moyenne apres 15h30,cloture au-dessus de 8311 et tenue au-dessus de la VWAP ; invalide sous 8295,non,-,0,-,non declenche,2026-12-22 12:01
-2026-12-22,12:01,B,baisse,,,8289,8277.5/8263.5/8257/8234,8295,22:00,moyenne apres 15h30,cloture sous 8289 ; invalide au-dessus de 8295,non,-,0,-,non declenche,2026-12-22 12:01
+2026-12-22,12:01,R,range,8289,8311,,,,15:30,le plus probable,range 8289-8311 jusqu'a 15h30,-,12:26,-,oui,rate (cloture 8287.5 hors du range a 12:26),2026-12-22 12:40
+2026-12-22,12:01,H,hausse,,,8311,8320.5/8329.5/8344.5,8295,22:00,moyenne apres 15h30,cloture au-dessus de 8311 et tenue au-dessus de la VWAP ; invalide sous 8295,non,-,0,-,non declenche,2026-12-22 12:40
+2026-12-22,12:01,B,baisse,,,8289,8277.5/8263.5/8257/8234,8295,22:00,moyenne apres 15h30,cloture sous 8289 ; invalide au-dessus de 8295,oui,12:26,0 (aucun),non,0/4 objectifs,2026-12-22 12:40
