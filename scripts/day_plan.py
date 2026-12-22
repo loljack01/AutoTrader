@@ -106,7 +106,7 @@ def swing_positions():
                 line = f"{x.marche} entree {x.entree} a {x.prix_entree} (journal)"
                 if not any(r.startswith(f"{x.marche} entree {x.entree}") for r in rows):
                     rows.append(line)
-    print("\nPositions SWING en argent : " + ("aucune" if not rows else ""))
+    print("\nPositions SWING du modele (suivi sans argent depuis le 06/12, regle 70) : " + ("aucune" if not rows else ""))
     for r in rows:
         print(f"  {r} ; sortie a la 1re cloture > SMA5 ou au 10e jour ; ouverture sous le stop = sortie a l'ouverture")
 
@@ -158,13 +158,17 @@ def main():
         levels += [(week.High.max(), "plus haut semaine"), (week.Low.min(), "plus bas semaine")]
     if len(pre) and cac:
         levels += [(pre.High.max(), "plus haut depuis 8h"), (pre.Low.min(), "plus bas depuis 8h")]
-    levels += [(p["level"], f"double sommet {p['members'][0][0].tz_convert(TZ):%d/%m %H:%M} (liquidite)") for p in eqh]
-    levels += [(p["level"], f"double creux {p['members'][0][0].tz_convert(TZ):%d/%m %H:%M} (liquidite)") for p in eql]
+    def forme(t):  # heure ou le sommet ou le creux s'est forme : confirmed_marks le date a sa confirmation (2 bougies apres)
+        k = d15.index.get_loc(t)
+        return d15.index[max(k - 2, 0)].tz_convert(TZ)
+
+    levels += [(p["level"], f"double sommet {forme(p['members'][0][0]):%d/%m %H:%M} (liquidite)") for p in eqh]
+    levels += [(p["level"], f"double creux {forme(p['members'][0][0]):%d/%m %H:%M} (liquidite)") for p in eql]
     since = pd.Timestamp(done.index[-1].tz_convert(TZ).date(), tz=TZ)
     singles_h = [p for p in singles_h if p["members"][0][0] >= since]
     singles_l = [p for p in singles_l if p["members"][0][0] >= since]
-    levels += [(p["level"], f"sommet isole {p['members'][0][0].tz_convert(TZ):%d/%m %H:%M}") for p in singles_h]
-    levels += [(p["level"], f"creux isole {p['members'][0][0].tz_convert(TZ):%d/%m %H:%M}") for p in singles_l]
+    levels += [(p["level"], f"sommet isole {forme(p['members'][0][0]):%d/%m %H:%M}") for p in singles_h]
+    levels += [(p["level"], f"creux isole {forme(p['members'][0][0]):%d/%m %H:%M}") for p in singles_l]
     step = 50 if cac else 100 if nq else 1.0
     base = np.floor(last / step) * step
     levels += [(base + j * step, "chiffre rond") for j in (-2, -1, 0, 1, 2, 3)]
@@ -228,7 +232,7 @@ def main():
                   f"{x.entry_time.tz_convert(TZ):%d/%m %H:%M} entree {x.entry:.1f} stop {x.stop:.1f} cible {x.take:.1f} -> {res}")
     if cac:
         swing_positions()
-        print("\nRappels : seul le SWING est joue en argent (ordre de 500 EUR en turbo call, levier reel de chaque indice dans docs/fiches_indices.md) ; la principale (15m) est suivie sans argent "
+        print("\nRappels : aucune strategie en argent reel depuis le 06/12 (regle 70) : swing et principale (15m) sont suivis sans argent "
               "(regle sequentielle + condition D) ; aucun ordre sur capture ni hors alerte ; rien dans les 15 min autour "
               "d'une annonce.")
     elif nq:

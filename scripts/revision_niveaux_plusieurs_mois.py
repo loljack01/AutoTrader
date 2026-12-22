@@ -7,6 +7,8 @@ La zone revisee va du plus bas au plus haut des contacts convertis ; le niveau e
 Controle independant : plus haut ou plus bas du CAC cash le meme jour + base actuelle (valable seulement si le
 contact du FCE1 a eu lieu pendant la seance du cash, 9h00-17h30).
 Usage : python3 -W ignore scripts/revision_niveaux_plusieurs_mois.py [--ecrire DATE_SEANCE FIXE_LE]
+        --echeance AAAA-MM : date d'echeance du mois et contrat suivant
+        --decaler ECART DATE_SEANCE FIXE_LE : recopie le dernier JEU COMPLET decale (regle 98)
 """
 import csv, sys, datetime as dt
 from pathlib import Path
@@ -138,5 +140,54 @@ def main():
         print(f"\n{len(lignes)} lignes ecrites pour {ds}")
 
 
+MOIS = "FGHJKMNQUVXZ"  # codes Euronext des mois (janvier = F ... decembre = Z)
+
+
+def echeance(annee, mois):
+    """3e vendredi du mois : echeance du contrat CAC 40 ; FCE1! passe au contrat suivant a l'ouverture de ce jour."""
+    d = dt.date(annee, mois, 1)
+    d += dt.timedelta(days=(4 - d.weekday()) % 7)
+    return d + dt.timedelta(days=14)
+
+
+def decaler(ecart, ds, fixe):
+    """Regle 98 : changement de contrat. Recopie le dernier JEU COMPLET de niveaux plusieurs mois decale de `ecart`
+    (reglement du contrat suivant - reglement de FCE1! la veille de l'echeance). Tous les niveaux du jeu etant sur le
+    contrat courant, le decalage uniforme est exact. date_seance = ds (la veille), fixe_le = fixe (avant 8h00 du jour
+    d'echeance)."""
+    import re
+    path = ROOT / "data/niveaux_cles.csv"
+    rows = list(csv.DictReader(open(path)))
+    jeux = [r for r in rows if r["symbole"] == "FCE1!" and r["horizon"] == "plusieurs mois"
+            and r["raison"].startswith("JEU COMPLET")]
+    if not jeux:
+        sys.exit("aucun JEU COMPLET a decaler")
+    der = max(r["date_seance"] for r in jeux)
+    if der >= ds:
+        sys.exit(f"refus : un JEU COMPLET existe deja pour {der}")
+    src = [r for r in jeux if r["date_seance"] == der]
+    with open(path, "a", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        for r in src:
+            niv = float(r["niveau"]) + ecart
+            m = re.search(r"(zone|niveau) (\d{4}(?:\.\d+)?)(?:-(\d{4}(?:\.\d+)?))?", r["raison"])
+            zone = (f"zone {float(m.group(2)) + ecart:g}-{float(m.group(3)) + ecart:g}" if m and m.group(3)
+                    else f"niveau {niv:g}")
+            raison = (f"JEU COMPLET decale de {ecart:+g} le {fixe[:10]} au changement de contrat (regle 98) : {zone} ; "
+                      f"jeu du {der}, niveau d'origine {float(r['niveau']):g}")
+            w.writerow([ds, "FCE1!", "plusieurs mois", f"{niv:g}", r["role"], r["importance"], raison, fixe])
+    print(f"{len(src)} niveaux du jeu du {der} recopies avec un decalage de {ecart:+g} pour {ds}")
+
+
 if __name__ == "__main__":
-    main()
+    if "--echeance" in sys.argv:
+        k = sys.argv.index("--echeance")
+        a_, m_ = map(int, sys.argv[k + 1].split("-"))
+        e = echeance(a_, m_)
+        print(f"echeance {e:%d/%m/%Y} ; decaler les niveaux le soir du {e - dt.timedelta(days=1):%d/%m/%Y} ; "
+              f"contrat suivant EURONEXT:FCE{MOIS[m_ % 12]}{a_ + (m_ == 12)}")
+    elif "--decaler" in sys.argv:
+        k = sys.argv.index("--decaler")
+        decaler(float(sys.argv[k + 1]), sys.argv[k + 2], sys.argv[k + 3])
+    else:
+        main()

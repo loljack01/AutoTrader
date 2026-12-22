@@ -43,3 +43,13 @@ Relecture et outillage seulement : aucun calcul de règle nouvelle (règle 29), 
 - Points 5 à 7 : choix de méthode (ajustement des moyennes au changement de contrat, seuil de t unique, procédure de
   révision de la PAUSE).
 - Points 8 à 12 : corrections de texte ou d'affichage, sans effet sur les résultats.
+
+## Suite (22/12/2026, décision « Toutes ») : règle 98
+
+| # | État |
+|---|---|
+| 1 | Corrigé : note sur la règle 71, procédure de changement de contrat (règle 98, étape 5 bis de la tâche de 22h20, options `--echeance` et `--decaler` du script de révision) |
+| 2 | Corrigé : 18/12 rejoué avec les niveaux décalés de +12 ; anciennes lignes archivées (`data/suivi_test16_filtres_avant_contrat.csv`) |
+| 8 à 11 | Corrigés : notes de renvoi sur les règles 5, 7, 8, 9, 12, 34, 37, 56, 59 et 68 |
+| 12 | Corrigé : `day_plan.py` (heure de formation des sommets et creux, libellés sans argent) |
+| 5 à 7 | En attente d'une décision de méthode |

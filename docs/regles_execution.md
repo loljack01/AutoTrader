@@ -17,6 +17,7 @@
    réalisés, pas d'ordre inverse après un stop sans signal du système (point 10). Pour la
    principale (sans argent) : arrêt du jour à −3R, pause si le suivi tombe 15R sous son
    plus haut.
+    [Note du 22/12/2026, règle 98 : la fenêtre de 91 jours et la « tolérance de 500 € sur 3 mois » sont remplacées par la règle 16 (−500 € au total) ; aucune stratégie en argent réel depuis le 06/12 (règle 70).]
 6. **Ordre minimum de 500 €** (courtage gratuit) : levier du turbo = (risque en € × cours /
    distance du stop en points) / 500.
 7. **Tailles (remplacé le 06/11/2026 : capital 10 000 €, tolérance 500 € sur 3 mois)** :
@@ -31,6 +32,7 @@
    - produit du swing : turbo call (infini de préférence), **ordre d'environ 500 €** (un peu
      plus au maximum, précision de l'utilisateur du 07/11), levier = exposition / 500 (≈ 1,2
      à 2,7 selon le stop), barrière à au moins 35 % du cours (levier ≤ 2,85) ; voir point 14.
+    [Note du 22/12/2026, règle 98 : tailles remplacées par les règles 15 et 16, puis swing sans argent depuis le 06/12 (règle 70).]
 8. **Réponses de l'utilisateur du 06/11/2026** (questions du groupe de travail) :
    - **perte maximale tolérée : 500 € sur 3 mois**, soit 20R à 25 €. Règle globale :
      si le résultat réel cumulé de TOUTES les stratégies en argent sur les 3 derniers
@@ -48,6 +50,7 @@
      modèles (0,05 % du sous-jacent pour le swing, environ 4 points CAC ; 1 et 3 points
      pour la principale) sont donc prudents, hors élargissement du spread à
      l'ouverture et autour des annonces.
+    [Note du 22/12/2026, règle 98 : la « tolérance de 500 € sur 3 mois » était une mauvaise lecture, corrigée par la règle 16.]
 9. **Capital porté à 10 000 € (06/11/2026, option D du groupe de travail).**
    Le risque par trade n'est PAS doublé : il reste borné par la tolérance de 500 € sur
    3 mois (pire période de 3 mois du swing : −13R).
@@ -60,6 +63,7 @@
      écart d'ouverture ;
    - principale (sans argent jusqu'à son verdict) : même borne de 25 € par trade, et la
      règle globale −500 € sur 3 mois s'applique à l'ensemble.
+    [Note du 22/12/2026, règle 98 : tailles remplacées par les règles 15 et 16 ; aucune stratégie en argent réel depuis le 06/12 (règle 70).]
 10. **Réponses de l'utilisateur au coach de discipline (06/11/2026)** :
    - ordres réels hors système depuis le 22/10 : **zéro** (le compteur global de −500 € sur
      3 mois part donc de 0 €) ;
@@ -85,6 +89,7 @@
       sortie brute) dans un commit séparé ;
     - chaque test et chaque changement de règle de passage est inscrit dans
       `docs/registre_tests.csv` (seuil corrigé selon le nombre cumulé de tests).
+    [Note du 22/12/2026, règle 98 : le moratoire est remplacé par la limite de la règle 29 (et n'a plus d'objet depuis la règle 57).]
 13. **Routines** : la « checklist pré-séance CAC 8h50 » (ancien plan v3, 100 € par trade) est
     supprimée le 06/11/2026. Les semaines où la Bourse de New York ferme à 21h00 (heure de
     Paris : Europe et États-Unis pas encore ou plus à la même heure d'été), le contrôle swing
@@ -287,6 +292,7 @@
     données 1 minute 5 appels les mardi, mercredi et jeudi (US mardi et jeudi, Europe mercredi) et 10 le
     samedi, CAC40 cash 1 minute le samedi seulement. Les demandes en direct (lecture minute par minute)
     coûtent un appel par point : au plus 15 minutes, ou un point toutes les 5 minutes.
+    [Note du 22/12/2026, règle 98 : la priorité « swing en argent réel » n'a plus d'objet (règle 70) ; ordre de priorité actuel du bilan : FCE1, les 9 autres marchés, les indices du swing, le pétrole. En pratique, la limite tombe vers 44 appels sur 24 heures glissantes (21/12 : 12 en journée et 32 au bilan) : le bilan a été incomplet les 18 et 21/12 (swing et pétrole manquants).]
 35. **Fenêtre des analyses du FCE1 : 8h00-22h00 (décision de l'utilisateur, jeudi 26/11/2026, « Les horaires
     du fce1 vont de 8h00 à 22h, prends-le en compte pour toutes les analyses »)** : toutes les analyses de
     séance, cartes de niveaux et tableaux de puts et calls après coup couvrent la séance complète du contrat
@@ -318,7 +324,7 @@
     après 9h15 (règles 31 et 35) ; (e) méthode : niveaux connus la veille (`data/niveaux_cles.csv`), entrée
     à la clôture 15m après un retournement ou une cassure sur une borne, stop 2 points derrière, sortie à la
     première zone touchée (depuis l'intérieur d'une zone : son bord opposé), pas de trade si la cible est à
-    3 points ou moins, 3 points de frais, une position à la fois ; **passer en revue tous les creux et
+    3 points ou moins, 3 points de frais (1 point depuis la règle 41 ; entrée à la minute depuis la règle 43), une position à la fois ; **passer en revue tous les creux et
     sommets qui touchent une borne** (creux ou sommets égaux, creux montants) avant de donner le tableau ;
     (f) enregistrer ensuite dans `data/niveaux_cles.csv` SEULEMENT les supports, résistances et pivots les
     plus importants (décision du 27/11 : « seulement les supports résistances et pivot les plus importants
@@ -464,6 +470,7 @@
     `frozen_swing_rsi2.py` et `swing_preclose.py` appliquent la limite ; le contrôle de référence n'est pas
     touché. Les autres règles du swing (500 EUR par ordre, turbo au plus petit levier, frein à −10 R, limite
     globale de −500 EUR) ne changent pas.
+    [Note du 22/12/2026, règle 98 : l'exécution réelle du swing est remplacée par la règle 70 (suivi sans argent depuis le 06/12) ; la limite de 3 positions reste dans le modèle.]
 57. **Arrêt de P2 et de l'alternance E1 et E3 (décision de l'utilisateur, dimanche 29/11/2026, « 5 »)** : suivis
     trop lents pour conclure (P2 : 8 trades en 3 semaines pour un verdict à 150 ; E1 : 5 trades et E3 : 6 pour un
     verdict à 100). Ils sont arrêtés sans verdict : ne plus les lancer ni les commenter (les scripts affichent
@@ -487,6 +494,7 @@
     stops (skill `analyse-fce1`, section 6) ; (5) commit et push ; (6) donne en quelques lignes les six versions
     jugées et le classement des sept versions d'information. Budget : 2 appels de plus par jour (environ 44 sur
     50). Les trades perdants ne vont pas au journal tant que l'utilisateur ne l'a pas décidé.
+    [Note du 22/12/2026, règle 98 : les perdants vont au journal depuis la règle 60 ; budget réel : voir la note de la règle 34.]
 60. **Perdants de la version présentée au journal, pour améliorer la stratégie (décision de l'utilisateur, lundi
     30/11/2026, « Ok prise en compte des perdants et leurs raisons pour améliorer la stratégie »)** : chaque trade
     perdant de la version minute + R1 + R4 (résultat présenté, règle 49) est ajouté à
@@ -625,6 +633,7 @@
       les barres ; sinon « cause non vérifiée » ;
     - c'est une **lecture de contexte** : jamais un signal, jamais un ordre, jamais un filtre des stratégies (un filtre
       tiré des actualités serait un nouveau test, règle 29). Seul le swing est joué en argent réel.
+    [Note du 22/12/2026, règle 98 : « Seul le swing est joué en argent réel » est périmé : aucune stratégie n'est jouée en argent réel depuis le 06/12 (règle 70), et les contrôles swing de 17h55 et 21h42 sont désactivés depuis le même jour.]
 
 69. **Confirmation formelle du test 16 et décisions du dimanche 06/12/2026 (décision de l'utilisateur, dimanche 06/12/2026).**
     - Le test 16 (rejeu causal du FCE1 suivi en avant depuis le 01/12, résultat présenté minute + R1 + R4) est
@@ -672,6 +681,9 @@
       différentes (erreur du 04/12).
     - **Échéance du 18/12** : le soir du 18/12, comparer le contrat continu FCE1! avant et après le passage au contrat de
       mars (saut de prix) et décaler la carte des niveaux de plusieurs mois si le continu n'est pas ajusté.
+      [ERREUR corrigée le 22/12/2026, règle 98 : les contrats du CAC 40 sont mensuels ; le contrat suivant était **janvier**
+      (FCEF2027), pas mars, et FCE1! est passé sur janvier dès l'ouverture du 18/12 (jour d'échéance) : le décalage devait
+      se faire le soir du 17/12. Procédure en vigueur : règle 98.]
 
 72. **Deux versions d'information nées du put perdant de 8h15 le 07/12 (décision de l'utilisateur, lundi 07/12/2026,
     « Ajoute l'amélioration tout de suite », choix « Zone de stops déjà balayée » et « Stop collé au règlement », mode
@@ -1009,3 +1021,28 @@
     et 21/12 inchangés). Limite : la base du contrat de janvier baisse jusqu'à l'échéance (15/01/2027), donc un écart de
     quelques points s'accumule ; refaire la révision à chaque changement de contrat. Ce n'est pas un test (règle 29) :
     c'est une correction de données ; aucune règle d'entrée, de stop ou de sortie n'est changée. Aucun argent réel (règle 70).
+
+98. **Corrections de l'audit du 22/12/2026 et procédure de changement de contrat (décision de l'utilisateur, mardi
+    22/12/2026, « Toutes », en réponse aux corrections proposées par `docs/audit_regles_2026-12-22.md`)** :
+    - **Changement de contrat du FCE1** : les contrats du CAC 40 sont mensuels et expirent le 3e vendredi du mois ;
+      FCE1! (continu, non ajusté) passe au contrat suivant **dès 8h00 le jour d'échéance**. La veille au soir, la
+      tâche de 22h20 (étape 5 bis) mesure l'écart = règlement du contrat suivant − règlement de FCE1! (1 appel
+      TradingView), écrit les niveaux du jour d'échéance décalés de cet écart (chiffres ronds non décalés) et recopie le
+      dernier jeu complet de niveaux de plusieurs mois décalé de cet écart (`scripts/revision_niveaux_plusieurs_mois.py
+      --echeance AAAA-MM` puis `--decaler ECART JOUR FIXE`). Prochaine échéance : vendredi 15/01/2027 (contrat de
+      février FCEG2027), décalage le soir du jeudi 14/01. La note de la règle 71 (« contrat de mars ») est corrigée.
+    - **Séance du 18/12 rejouée** : ses 5 niveaux, écrits le 17/12 sur le contrat de décembre et joués sur celui de
+      janvier, sont décalés de +12 (écart au règlement du 17/12, connu avant la séance ; chiffres ronds non décalés,
+      niveau d'origine écrit dans la raison, `fixe_le` inchangé). Les 137 lignes du 18/12 calculées avec les anciens
+      niveaux sont archivées dans `data/suivi_test16_filtres_avant_contrat.csv` et ne comptent plus ; le 18/12 est
+      rejoué avec `--annonces 08:00 --suivi`. Présentée : 3 trades +25 avant, 4 trades +21,5 après ; base +32,5 → +8 ;
+      zonestops +3,5 → +31,5 ; V2 +15 → +9. Le perdant de 8h59 garde sa ligne au journal avec la source « avant
+      correction du contrat (règle 98) » ; le perdant de 8h25 (call 8109, stop 8100, −10) est ajouté. Les niveaux de
+      plusieurs mois du 18/12 restent ceux de l'époque (la révision de la règle 97 vaut à partir du 22/12).
+    - **Textes périmés annotés** (règles 5, 7, 8, 9, 12, 34, 37, 56, 59, 68) sans changer leur contenu d'origine.
+    - **Affichage** : `scripts/day_plan.py` date un sommet ou un creux à l'heure où il s'est formé (et non plus à sa
+      confirmation, deux bougies plus tard) et n'écrit plus « SWING en argent » ; `scripts/rejeu_fce1.py` affiche M1
+      sous l'étiquette `zsm1`.
+    Corrections de données et d'outillage : pas un test (règle 29) ; aucune règle d'entrée, de stop ou de sortie
+    n'est modifiée. Les points 5 à 7 de l'audit (moyenne 20 jours au changement de contrat, seuil de t unique,
+    révision de la PAUSE) restent à décider. Aucun argent réel (règle 70).
