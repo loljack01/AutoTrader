@@ -9,3 +9,11 @@
 - Rejeu (minute + R1 + R4 et versions jugées) : aucun signal à 8h15. Le plus bas 8257,5 n'a pas touché la zone
   8251-8257 (rebond impossible), et aucune clôture n'est passée sous 8251 (pas de cassure).
 - La version présentée est rejetée à son 100e trade (règle 99) ; son sort sera décidé le 27/12.
+
+## Point de 8h18 (CONCORDE)
+
+- Plus haut 8281 à 8h18, dernier 8280 ; bougie 15m de 8h15 verte, volume faible (0,3x), RSI 78 ; VWAP 8266,1.
+- Rejeu : toujours aucun signal pour les versions jugées. Version d'information limitestops (règle 77) : ordres limites
+  armés dans les zones de stops (put 8260, stop 8265, cible 8251 ; calls 8224,5 / 8191,5 / 8168), aucun rempli.
+- Avis de l'analyste (8h14) : acceptation provisoire au-dessus de 8251-8257, hausse mince et étirée, retest de
+  8257-8264 assez plausible vers 9h00 ; correction : la sortie de la zone s'est faite à l'ouverture, pas la veille au soir.
