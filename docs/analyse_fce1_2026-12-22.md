@@ -81,3 +81,17 @@
   (8320,5, 8329,5, 8344,5-8350,5) ; B clôture sous 8289 (8274-8277,5, 8263,5, 8251-8257, 8228-8234).
 - Correction : son calcul de retracement (74 % de 8438 → 8022) utilise le graphique relevé de +17,5 ; avec l'écart
   réel des contrats (+12, règle 98) : 8432,5 → 8016,5, 8329,5 = 75 %, 78,6 % = 8343,5.
+
+## Analyse de 12h40 (/analyse-fce1, capture de 12h40, CONCORDE)
+
+- Capture vérifiée : 8285 (+52,5 sur 8232,5) ; Haut 8329,5 ; 8247 (creux du 21/12 21h24). LuxAlgo non lu.
+- Depuis 12h00 : grande bougie rouge 15m (8300 → 8290), première clôture sous 8289 à 12h26, plus bas 8284 (12h37),
+  dernier 8286 ; volume faible (0,4x) ; doji-étoile filante à 12h30 ; RSI 51 ; VWAP 8306,3. Régime : baisse aux deux
+  seuils à 12h15 et 12h30, range à 12h40. Structure 1 minute : sommets décroissants 8329,5 / 8321 / 8306 et creux
+  8309 / 8290,5 / 8284 depuis 9h17.
+- Le prix est dans la zone de demande d'avant 9h00 (8284-8289) et au bas du trou 8289-8311, comblé ; trous haussiers
+  8286-8287 (touché) et 8274-8277,5 encore ouverts en dessous.
+- Rejeu : bornes (présentée) 0 trade ; minute + R1 + R4 0 ; V2 0. Information : plusieursmois 3 trades +3,5 ;
+  niveauxjour 6 trades −13 ; bougies 1 trade −31.
+- Scénarios de l'analyste de 12h00 (règle 102) : R raté (clôture 8287,5 à 12h26) ; B déclenché à 12h26, 0/4 objectifs
+  à 12h40 ; H non déclenché. Déclencheurs rendus stricts (« au-dessus de », « sous ») dans le script.
