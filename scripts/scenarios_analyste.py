@@ -5,7 +5,11 @@ chiffres AVANT la suite de la seance, puis evalue le soir sur les barres 1 minut
 (regle 43). Fichier : data/suivi_scenarios_analyste.csv.
 
 Types :
-- range   : reussi si aucune cloture de minute hors de [bas, haut] entre l'heure de l'avis et l'heure limite ;
+- range   : jusqu'au 22/12 (regle 102) reussi si aucune cloture de minute hors de [bas, haut] entre l'heure de l'avis et
+            l'heure limite ; a partir du 23/12 (regle 103, cassure de l'analyste) rate si (a) une bougie 15m close dans
+            la fenetre cloture a 2 points ou plus au-dela d'une borne, (b) 5 clotures de minute de suite hors du range,
+            ou (c) un extreme de minute a plus de 0,5 x ATR15 (Wilder 14, connu a l'avis) au-dela d'une borne ; une
+            sortie revenue en 5 minutes ou moins sans (a) ni (c) est un faux passage, note a part (le range tient) ;
 - hausse  : declenche a la 1re cloture > declencheur (strict) ; objectifs atteints (plus haut des minutes suivantes)
             avant une cloture < invalidation ;
 - baisse  : symetrique (cloture < declencheur ; objectifs atteints par le plus bas ; invalidation par cloture >).
@@ -34,12 +38,78 @@ def barres(day):
     return m[(m.index.date == pd.Timestamp(day).date()) & (m.index.hour >= 8) & (m.index.hour < 22)]
 
 
+REGLE103 = "2026-12-23"  # evaluation des ranges selon la regle 103 a partir de cette date (pas de recalcul avant)
+
+
+def atr15(t0, n=14):
+    """ATR(14) de Wilder sur les bougies 15m (8h-22h) closes avant l'heure de l'avis."""
+    m = cache.load("FCE1!", "1m")
+    m.index = m.index.tz_convert("Europe/Paris")
+    m = m[(m.index < t0) & (m.index.hour >= 8) & (m.index.hour < 22)]
+    q = m.resample("15min").agg({"High": "max", "Low": "min", "Close": "last"}).dropna()
+    q = q[q.index + pd.Timedelta(minutes=15) <= t0]
+    tr = pd.concat([q.High - q.Low, (q.High - q.Close.shift()).abs(), (q.Low - q.Close.shift()).abs()], axis=1).max(axis=1)
+    return float(tr.ewm(alpha=1 / n, adjust=False).mean().iloc[-1])
+
+
+def evaluer_range_103(r, x, t0, fin):
+    bas, haut = float(r["bas"]), float(r["haut"])
+    a = atr15(t0)
+    marge = 0.5 * a
+    cass = []  # (heure, raison)
+    q = x.resample("15min").agg({"High": "max", "Low": "min", "Close": "last", "Open": "first"}).dropna()
+    for ts, b in q.iterrows():
+        fin_b = ts + pd.Timedelta(minutes=15)
+        complete = len(x[(x.index >= ts) & (x.index < fin_b)]) > 0 and fin_b <= fin and x.index[-1] >= fin_b - pd.Timedelta(minutes=1)
+        if ts >= t0.floor("15min") and complete and (b.Close >= haut + 2 or b.Close <= bas - 2):
+            cass.append((fin_b - pd.Timedelta(minutes=1), f"cloture 15m {b.Close:g} a {fin_b:%H:%M}"))
+            break
+    dehors = (x.Close < bas) | (x.Close > haut)
+    serie = 0
+    for ts, v in dehors.items():
+        serie = serie + 1 if v else 0
+        if serie >= 5:
+            cass.append((ts, f"5 clotures 1m dehors jusqu'a {ts:%H:%M}"))
+            break
+    ext = x[(x.High > haut + marge) | (x.Low < bas - marge)]
+    if len(ext):
+        cass.append((ext.index[0], f"extreme a plus de 0,5 ATR ({marge:.1f} pts) a {ext.index[0]:%H:%M}"))
+    t_cass = min(cass)[0] if cass else None
+    # faux passages : sorties revenues en 5 minutes ou moins avant la cassure
+    faux, i, idx = [], 0, list(x.index)
+    while i < len(idx):
+        ts = idx[i]
+        if t_cass is not None and ts >= t_cass:
+            break
+        if dehors.iloc[i]:
+            j = i
+            while j < len(idx) and dehors.iloc[j]:
+                j += 1
+            if j < len(idx) and (idx[j] - ts) <= pd.Timedelta(minutes=5):
+                faux.append(f"{ts:%H:%M}")
+            i = j
+        else:
+            i += 1
+    nf = f", {len(faux)} faux passage(s) {' '.join(faux)}" if faux else ""
+    base = dict(declenche="-", objectifs_atteints="-")
+    if t_cass is not None:
+        why = min(cass)[1]
+        return dict(base, heure_declenchement=f"{t_cass:%H:%M}", invalide="oui",
+                    resultat=f"rate, regle 103 (ATR15 {a:.1f} ; {why}{nf})")
+    fini = x.index[-1] >= fin - pd.Timedelta(minutes=2)
+    return dict(base, heure_declenchement="-", invalide="non",
+                resultat=(f"reussi, regle 103 (tenu jusqu'a {x.index[-1]:%H:%M} ; ATR15 {a:.1f}{nf})" if fini
+                          else f"en cours, regle 103 (tenu jusqu'a {x.index[-1]:%H:%M} ; ATR15 {a:.1f}{nf})"))
+
+
 def evaluer_ligne(r, d):
     t0 = pd.Timestamp(f"{r['date']} {r['heure_avis']}", tz="Europe/Paris")
     fin = pd.Timestamp(f"{r['date']} {r['heure_limite'] or '22:00'}", tz="Europe/Paris")
     x = d[(d.index >= t0) & (d.index < fin)]
     if x.empty:
         return dict(resultat="pas de donnees")
+    if r["type"] == "range" and r["date"] >= REGLE103:
+        return evaluer_range_103(r, x, t0, fin)
     if r["type"] == "range":
         bas, haut = float(r["bas"]), float(r["haut"])
         dehors = x[(x.Close < bas) | (x.Close > haut)]

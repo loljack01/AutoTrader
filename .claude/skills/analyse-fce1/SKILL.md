@@ -104,6 +104,9 @@ depuis le 1m (écart attendu : 0).
 - **Scénarios de l'analyste (règle 102)** : quand l'analyste donne des scénarios chiffrés, les enregistrer aussitôt dans
   `data/suivi_scenarios_analyste.csv` (type, déclencheur, objectifs, invalidation, heure limite, avis qualitatif) ;
   la tâche de 22h20 les évalue (`scripts/scenarios_analyste.py --evaluer JOUR`).
+  Règle 103 (à partir du 23/12) : un scénario « range » doit respecter la définition de la règle 103 (bornes touchées
+  2 fois, 4 touches en alternance, 45 min, largeur 1 à 3 ATR15, prix dans le tiers central, heures interdites,
+  heure limite 90 min) ; la rappeler à l'analyste à chaque demande et noter « non conforme à la règle 103 » sinon.
 - Équivalent cash (règle 71) : écart FCE1 - cash mesuré **à la même minute** : le soir, barre FCE1 de 17h34 contre
   la clôture du CAC cash ; en séance, les deux cours d'un même appel ou d'une même capture (jamais deux minutes
   différentes : erreur du 04/12). Sinon l'écart du dernier jour connu, en le disant.

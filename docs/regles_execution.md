@@ -1117,3 +1117,39 @@
     Constat seulement : pas un test (règle 29), jamais un signal ni un filtre ; un scénario complexe (balayage puis
     retour) n'est enregistré que si ses déclencheurs sont chiffrés. Premiers scénarios : ceux de 12h00 le 22/12 (R range
     8289-8311 jusqu'à 15h30, H au-dessus de 8311, B sous 8289). Aucun argent réel (règle 70).
+
+103. **Définition du range pour les scénarios de l'analyste (décisions de l'utilisateur, mardi 22/12/2026 vers 18h25 :
+    « Il faut définir les règles du range on voit que cela ne fonctionne pas », puis choix « Synthèse des deux » pour la
+    définition et « Cassure de l'analyste » pour l'évaluation)** : constat du 22/12 : les 3 ranges terminés de l'analyste
+    (R 8289-8311, R2 8282-8295, R3 8277-8297) ont échoué ; ils étaient annoncés avec le prix à 1 à 6 points de la borne
+    basse, des bornes tirées de trous ou d'anciens plateaux jamais touchés dans la phase, dans une séance à sommets
+    descendants, et R3 une minute avant le fixing. À partir du 23/12, l'analyste n'annonce un scénario « range » que si
+    TOUTES les conditions suivantes sont réunies (ATR15 = ATR(14) de Wilder des bougies 15m closes à l'avis) :
+    - **(A) Bornes réelles** : borne haute = au moins 2 sommets 1m à 0,2 × ATR15 près, séparés d'au moins 15 minutes,
+      chacun suivi d'un recul d'au moins 0,5 × ATR15 ; borne basse symétrique avec les creux. Haut = plus haut des
+      touches, bas = plus bas des touches ; jamais un trou, la VWAP ou un ancien plateau non touché dans la phase.
+    - **(B) Rotation** : au moins 4 touches en alternance (haut, bas, haut, bas ou l'inverse).
+    - **(C) Ancienneté** : le range existe depuis au moins 45 minutes (3 bougies 15m) ; la dernière touche de chaque
+      borne date de moins de 120 minutes.
+    - **(D) Largeur** : au moins max(10 points ; 1,0 × ATR15), au plus 3,0 × ATR15.
+    - **(E) Volume et bougies** : bougies 15m du range à 1,0 fois la moyenne ou moins, aucune à 2,0 fois ; aucun corps
+      15m d'au moins 0,8 × ATR15.
+    - **(F) Régime et moyennes** : régime 30 min de la règle 96 « range/range » aux deux dernières clôtures 15m ; VWAP
+      dans le range ou à moins de 0,5 × ATR15 d'une borne ; EMA20 15m dans le range et à plat (variation sur 4 bougies
+      inférieure à 0,25 × ATR15).
+    - **(G) Position du prix** : dans le tiers central du range à l'annonce (jamais dans le tiers près d'une borne).
+    - **(H) Annonce interdite** : de 8h45 à 9h30 ; de 15h15 à 16h00 ; de 15 minutes avant à 30 minutes après une annonce
+      de moyenne ou forte importance ; de 17h15 à 17h50 ; régime « hausse » ou « baisse » à l'une des 2 dernières
+      clôtures 15m ; nouvel extrême de séance ou cassure de structure dans les 30 dernières minutes ; bougie 15m de corps
+      ≥ 0,8 × ATR15 ou de volume ≥ 2,0 fois parmi les 2 dernières.
+    - **(I) Heure limite** : au plus 90 minutes après l'annonce, et au plus tard 15 minutes avant la prochaine fenêtre
+      interdite (8h45, 15h15, annonce, 17h15) ; la plus proche des deux.
+    - **(J) Évaluation** (`scripts/scenarios_analyste.py`, ranges datés du 23/12 ou après) : le range est raté si (a) une
+      bougie 15m close dans la fenêtre clôture à 2 points ou plus au-delà d'une borne, (b) 5 clôtures de minute de suite
+      hors du range, ou (c) un extrême de minute à plus de 0,5 × ATR15 au-delà d'une borne. Une sortie revenue dans le
+      range en 5 minutes ou moins sans (a) ni (c) est un « faux passage », noté à part : le range tient.
+    Claude rappelle cette définition à l'analyste à chaque demande de scénarios et signale tout range annoncé qui ne la
+    respecte pas (il est enregistré quand même, avec la mention « non conforme à la règle 103 » dans le texte). Les
+    ranges du 22/12 (R, R2, R3, R4) restent jugés par la règle 102 (première clôture de minute dehors) : pas de recalcul
+    du passé, sinon ce serait un test (règle 29). Constat seulement, jamais un signal ni un filtre ; aucun argent réel
+    (règle 70).
