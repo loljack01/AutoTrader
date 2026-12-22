@@ -138,3 +138,14 @@
 - Analyste : B3 0/4 puis invalidé 17h51 ; R3 raté ; H3 non déclenché. Scénarios enregistrés à 18:12 : R4 range 8285-8297 (moyen) ;
   H4 au-dessus de 8297 (8304 / 8311 ; invalidé sous 8289 ; faible à moyen) ; B4 sous 8285 (8279 / 8273,5 / 8271,5 / 8268 ;
   invalidé au-dessus de 8293 ; faible à moyen).
+
+## Soirée (données jusqu'à 20h29) et avis de l'analyste de 20h21 (vérifié)
+
+- 18h30 avalement haussier, 19h00-19h45 hausse à 8316,5 à 0,1-0,3x (double sommet 8304-8306 cassé, trou 8306,5-8311
+  comblé), 20h00 rouge, creux 8304,5 à 20h29 ; dernier 8305,5 ; VWAP 8295,9.
+- Rejeu : bornes 0 trade (PUT de rejet de 8304 à 19h17 bloqué par R1, bon blocage) ; information : niveauxjour 11 trades
+  −33 ; bougies 4 −40 ; plusieursmois 7 −68,5 ; balayage 3 +1 (PUT 8320 ouvert).
+- Analyste : R4 raté 18h46 ; H4 2/2 ; B4 non déclenché ; journée : ranges 0/4, directionnels 6 objectifs sur 17.
+  « Positive sur la journée (+76), pas convaincante sur la fin : hausse du soir sans participants. » Pas de range
+  (règle 103 non remplie). Scénarios enregistrés à 20h29 : B5 sous 8304,5 (8303 / 8299,5 / 8295,9 / 8292,5 ; invalidé
+  au-dessus de 8312 ; faible à moyen) ; H5 au-dessus de 8317 (8321 / 8329,5 ; invalidé sous 8305 ; faible).
