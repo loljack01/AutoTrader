@@ -30,3 +30,15 @@
   contrat de janvier.
 - Le prix (8345) est sur les 78,6 % de la grande baisse corrigée 8432,5 → 8016,5 (8343,5) et dans la zone de plusieurs
   mois 8344,5-8350,5 (lecture, pas un signal).
+
+## Analyse de 10h29 (données jusqu'à 10h26, CONCORDE)
+
+- Journée : ouverture 8325 (écart +44,5 sur le règlement 8280,5) ; plafond plat 8347-8347,5 (8h11, 8h12, 8h30, 8h45) ;
+  balayage à 8353,5 (8h59) puis retournement à l'ouverture du cash (863 lots à 9h00, bougie 15m à 12,5x) ; plus bas 8314,5
+  (9h28), 1,5 point sous la zone de la veille 8316-8321 (faux passage) ; remontée à 8343 (10h15) ; dernier 8340 ; VWAP
+  8334,1.
+- Écart cash : CAC 8 308,96 à 9h40 (Boursorama) contre FCE1 8320,5-8322,5 à la même minute : +11,5 à +13,5, cohérent
+  avec +13,4 au règlement.
+- Rejeu : bornes 0 trade (4 CALL de rebond sur 8316-8321 bloqués par R1 à 9h22, 9h32, 9h39, 9h41 ; rebond manqué environ
+  +21) ; capitulation (jugée) CALL 8321,5 -> 8337 (+14,5) ; tests 29 et 30 : 0 trade.
+- Scénarios de l'analyste : B 3/3 ; H invalidé.
