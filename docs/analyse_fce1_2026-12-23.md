@@ -19,3 +19,14 @@
 - Cash équivalent ≈ +61 points au-dessus de la clôture d'hier, alors que le Nasdaq a fini à −1,08 % (cause non vérifiée).
 - Pas de range (règle 103). Scénarios enregistrés : B sous 8337,5 (8329,5 / 8325 / 8321 ; invalidé au-dessus de 8344 ;
   limite 12h ; moyen) ; H au-dessus de 8351 (8371,5 / 8384 ; invalidé sous 8338 ; limite 12h ; faible à moyen).
+
+## Capture 1H de 8h27 (contrôle)
+
+- Règlement du 22/12 = **8280,5** (bougie 1D du cache ; la capture affiche +64,5 par rapport à 8280,5), et non le
+  dernier cours de 21h59 (8312). Écart FCE1 − cash au règlement : 8280,5 − 8267,09 = **+13,4** (règle 71) ; il remplace
+  l'écart du 21/12 (+10,9) pour l'équivalent cash du 23/12.
+- Le graphique 1H est ajusté de +17,5 avant l'échéance du 18/12 (Haut 8438 = 8420,5 + 17,5 du 08/12 ; Bas 7884 =
+  7866,5 + 17,5 du 20/11) ; l'écart réel au roll était +12 (règle 98) : ces deux extrêmes valent 8432,5 et 7878,5 en
+  contrat de janvier.
+- Le prix (8345) est sur les 78,6 % de la grande baisse corrigée 8432,5 → 8016,5 (8343,5) et dans la zone de plusieurs
+  mois 8344,5-8350,5 (lecture, pas un signal).
