@@ -11,3 +11,11 @@
   0 trade (un seul creux confirmé, 8322).
 - Niveaux de la veille au-dessus : aucun ; en dessous : 8316-8321 (résistance traversée), 8303-8306,5 (pivot),
   8292,5-8298, 8268-8277,5, 8251-8258.
+
+## Avis de l'analyste sur l'ouverture (données jusqu'à 8h23, vérifié)
+
+- Écart d'ouverture à travers 8316-8321 et les stops vendeurs 8322-8326 ; arrêt à 8347,5 dans la zone de plusieurs mois
+  8344,5-8350,5 ; volume 59-89 lots par minute de 8h00 à 8h06, puis 8-30 ; RSI 72-75 ; prix revenu sur la VWAP.
+- Cash équivalent ≈ +61 points au-dessus de la clôture d'hier, alors que le Nasdaq a fini à −1,08 % (cause non vérifiée).
+- Pas de range (règle 103). Scénarios enregistrés : B sous 8337,5 (8329,5 / 8325 / 8321 ; invalidé au-dessus de 8344 ;
+  limite 12h ; moyen) ; H au-dessus de 8351 (8371,5 / 8384 ; invalidé sous 8338 ; limite 12h ; faible à moyen).
