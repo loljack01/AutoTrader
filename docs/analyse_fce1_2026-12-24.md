@@ -10,3 +10,10 @@
 - Analyste : contrôle vendeur depuis 9h00 ; scénarios enregistrés B (sous 8374,5 ; 8371,5 / 8358 / 8351 ; invalidé
   au-dessus de 8384 ; 14h05 ; moyen) et H (au-dessus de 8388 ; 8398,5 / 8404,5 ; invalidé sous 8377 ; faible).
   Scénario « balayage sous 8374 puis reprise au-dessus de 8375 » non enregistré (type non pris en charge par l'évaluation).
+
+## Observation de l'utilisateur (captures 4H, 1H, 15m vers 9h38)
+
+- « 8400 est une grosse résistance ». Vérifié avec les niveaux déjà enregistrés : 8400 se trouve entre deux résistances
+  de plusieurs mois du contrat de janvier (21/12) : le triple sommet 8384-8399 et la zone principale 8408-8413,5.
+  Le 24/12 : passage au-dessus à 8h08 (8404,5), plateau sans volume jusqu'à 8h58, puis vente (8h59-9h00).
+- À reprendre pour choisir les niveaux du 28/12 ce soir (pas de niveau ajouté pendant la séance pour une entrée).
