@@ -100,7 +100,13 @@ def ingest(symbol: str, interval: str, bars) -> pd.DataFrame:
     Returns the full merged cache."""
     new = _bars_to_frame(bars)
     existing = load(symbol, interval)
-    merged = pd.concat([existing, new])
+    # An empty placeholder has object dtypes and an untyped index; do not
+    # let it coerce the real bars during concatenation. Preserve the CSV
+    # index header used by the existing cache format.
+    if existing.empty:
+        merged = new.rename_axis(existing.index.name)
+    else:
+        merged = pd.concat([existing, new])
     merged = merged[~merged.index.duplicated(keep="last")].sort_index()
 
     path = cache_path(symbol, interval)

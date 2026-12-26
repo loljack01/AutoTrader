@@ -32,6 +32,9 @@ def test_ingest_creates_and_persists_cache():
 
     reloaded = cache.load("TVC:CAC40", "1m")
     assert len(reloaded) == 2
+    # The first ingest must preserve numeric dtypes and the existing CSV header.
+    pd.testing.assert_frame_equal(df, reloaded)
+    assert df.index.name is None
 
 
 def test_ingest_merges_and_dedupes_on_overlap():
