@@ -49,6 +49,7 @@ VERSIONS = [
         "104 (test 30)",
         100,
     ),
+    ("base_zonestops", "2026-12-28", "base", "106 (test 31)", 100),
 ]
 
 

@@ -320,6 +320,7 @@ REG_FEN, REG_SEUILS = 30, (
     0.20,
 )  # regle 96 : regime intraday en lecture seule, deux seuils compares
 CAND21_START = "2026-12-23"  # regle 101 (test 29) : ecartouv, cassure d'une zone par l'ecart d'ouverture, en avant
+CAND23_START = "2026-12-28"  # regle 106 (test 31) : base 15 min + zonestops, en avant
 CAND22_START = "2026-12-23"  # regle 104 (test 30) : structure, cassure du dernier sommet apres un creux plus haut, en avant
 PRESENTEE_BORNES = "2026-12-22"  # regle 101 : la version presentee devient bornes (regle 65) a partir de cette seance
 CAND20_START = "2026-12-17"  # regle 95 (test 28) : lentetv, presentee + cassure lente dans le sens tendance et VWAP
@@ -1184,18 +1185,22 @@ def simulate(
     day_highs, day_lows = [], []
     # etiquette : nom affiche quand deux versions partagent la meme logique (M1 = zonestops avec zones calculees)
     tag = (
-        f"[minute+R1{'+R4' if r4 else ''}+{etiquette or cand}] "
-        if cand
+        "[base15+zonestops] "
+        if etiquette == "base_zonestops"
         else (
-            f"[minute+R1{'+R4' if r4 else ''}+{r7}] "
-            if r7
+            f"[minute+R1{'+R4' if r4 else ''}+{etiquette or cand}] "
+            if cand
             else (
-                "[minute+R1+R4] "
-                if r4
+                f"[minute+R1{'+R4' if r4 else ''}+{r7}] "
+                if r7
                 else (
-                    "[minute+R1] "
-                    if r1
-                    else "[minute] " if minute else "[filtre] " if filtered else ""
+                    "[minute+R1+R4] "
+                    if r4
+                    else (
+                        "[minute+R1] "
+                        if r1
+                        else "[minute] " if minute else "[filtre] " if filtered else ""
+                    )
                 )
             )
         )
@@ -3344,6 +3349,26 @@ def main():
                     f"  [structure complete] {x['entree']}-{x['sortie']} {x['source']:9} {x['sens'].upper()} {x['prix_entree']:g} -> "
                     f"{x['prix_sortie']:g} ({x['raison']}) {x['brut'] - COST:+.2f} net"
                 )
+    tbz = []
+    if day >= CAND23_START or "--pistes" in args or "--test31" in args:
+        tbz, _ = simulate(
+            d,
+            zday,
+            zmulti,
+            pivots,
+            False,
+            annonces,
+            "--detail" in args,
+            cand="zonestops",
+            szones=stop_zones_for(day),
+            etiquette="base_zonestops",
+        )
+        tot = sum(x["brut"] for x in tbz)
+        print(
+            f"VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a "
+            f"partir du {CAND23_START}{'' if day >= CAND23_START else ' ; seance hors suivi, information'}) : "
+            f"{len(tbz)} trades, {tot:+.2f} points bruts, {tot - COST * len(tbz):+.2f} nets"
+        )
     info = []
     for r4_, r7_ in (
         (True, "R7c"),
@@ -3837,6 +3862,7 @@ def main():
                     if day >= CAND22_START
                     else ()
                 )
+                + ((("base_zonestops", tbz),) if day >= CAND23_START else ())
                 + tuple((k, t) for k, _, t in info)
             ):
                 if arretee105(day, lab):

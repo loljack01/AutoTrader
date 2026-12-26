@@ -1,0 +1,275 @@
+2026-12-02 Base : 3 trades, +61.00 points bruts, +58.00 nets (1 point par trade)
+2026-12-02   [base15+zonestops] 08:45  ACHAT CALL a 8226, stop 8211, cible 8240 (jour) -- cassure de 8213-8221
+2026-12-02   [base15+zonestops] 08:59  VENTE CALL a 8240 (cible) : +14.00 brut, +13.00 net
+2026-12-02   [base15+zonestops] 09:15  ACHAT CALL a 8278, stop 8238, cible 8331 (jour) -- cassure de 8240-8244
+2026-12-02   [base15+zonestops] 14:00  VENTE CALL a 8331 (cible) : +53.00 brut, +52.00 net
+2026-12-02   [base15+zonestops] 14:30  ACHAT PUT a 8330.5, stop 8336.5, cible 8244 (jour) -- rejet de 8331-8343 (plus haut 8334.5)
+2026-12-02   [base15+zonestops] 14:33  VENTE PUT a 8336.5 (stop) : -6.00 brut, -7.00 net
+2026-12-02   [base15+zonestops] 15:45  (cassure de 8331-8343) call BLOQUE : regle 35 (ouverture americaine 15h30-15h45)
+2026-12-02 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 3 trades, +61.00 points bruts, +58.00 nets
+2026-12-03 Base : 14 trades, +93.00 points bruts, +79.00 nets (1 point par trade)
+2026-12-03   [base15+zonestops] 08:30  ACHAT CALL a 8362, stop 8353, cible 8371 (jour) -- rebond sur 8353.5-8356.5 (plus bas 8355)
+2026-12-03   [base15+zonestops] 08:59  VENTE CALL a 8371 (cible) : +9.00 brut, +8.00 net
+2026-12-03   [base15+zonestops] 09:15  ACHAT CALL a 8379.5, stop 8357, cible 8387 (jour) -- cassure de 8359-8371
+2026-12-03   [base15+zonestops] 09:21  VENTE CALL a 8387 (cible) : +7.50 brut, +6.50 net
+2026-12-03   [base15+zonestops] 09:30  ACHAT PUT a 8379.5, stop 8392, cible 8371 (jour) -- rejet de 8387-8393.5 (plus haut 8390)
+2026-12-03   [base15+zonestops] 09:50  VENTE PUT a 8371 (cible) : +8.50 brut, +7.50 net
+2026-12-03   [base15+zonestops] 10:00  ACHAT CALL a 8374.5, stop 8368, cible 8387 (jour) -- rebond sur 8359-8371 (plus bas 8370)
+2026-12-03   [base15+zonestops] 10:02  VENTE CALL a 8387 (cible) : +12.50 brut, +11.50 net
+2026-12-03   [base15+zonestops] 11:15  ACHAT CALL a 8388, stop 8366, cible 8393.5 (jour) -- rebond sur 8359-8371 (plus bas 8368)
+2026-12-03   [base15+zonestops] 11:27  VENTE CALL a 8393.5 (cible) : +5.50 brut, +4.50 net
+2026-12-03   [base15+zonestops] 11:30  (rebond sur 8387-8393.5 (plus bas 8385.5)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-03   [base15+zonestops] 11:30  (cassure de 8387-8393.5) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-03   [base15+zonestops] 11:45  ACHAT PUT a 8384, stop 8395.5, cible 8371 (jour) -- cassure de 8387-8393.5 vers le bas
+2026-12-03   [base15+zonestops] 12:00  VENTE PUT a 8371 (cible) : +13.00 brut, +12.00 net
+2026-12-03   [base15+zonestops] 12:15  ACHAT CALL a 8382, stop 8368, cible 8387 (jour) -- rebond sur 8359-8371 (plus bas 8370)
+2026-12-03   [base15+zonestops] 13:16  VENTE CALL a 8368 (stop) : -14.00 brut, -15.00 net
+2026-12-03   [base15+zonestops] 13:30  ACHAT CALL a 8374, stop 8362.5, cible 8387 (jour) -- rebond sur 8359-8371 (plus bas 8364.5)
+2026-12-03   [base15+zonestops] 14:15  VENTE CALL a 8387 (cible) : +13.00 brut, +12.00 net
+2026-12-03   [base15+zonestops] 14:30  ACHAT PUT a 8385.5, stop 8392.5, cible 8371 (jour) -- rejet de 8387-8393.5 (plus haut 8390.5)
+2026-12-03   [base15+zonestops] 15:36  VENTE PUT a 8371 (cible) : +14.50 brut, +13.50 net
+2026-12-03   [base15+zonestops] 16:00  ACHAT CALL a 8380, stop 8357, cible 8387 (jour) -- cassure de 8359-8371
+2026-12-03   [base15+zonestops] 16:20  VENTE CALL a 8387 (cible) : +7.00 brut, +6.00 net
+2026-12-03   [base15+zonestops] 16:30  ACHAT PUT a 8385.5, stop 8392.5, cible 8371 (jour) -- rejet de 8387-8393.5 (plus haut 8390.5)
+2026-12-03   [base15+zonestops] 17:36  VENTE PUT a 8371 (cible) : +14.50 brut, +13.50 net
+2026-12-03   [base15+zonestops] 17:45  ACHAT PUT a 8377, stop 8389, cible 8371 (jour) -- rejet de 8387-8393.5 (plus haut 8387)
+2026-12-03   [base15+zonestops] 17:59  VENTE PUT a 8371 (cible) : +6.00 brut, +5.00 net
+2026-12-03   [base15+zonestops] 18:15  ACHAT CALL a 8372.5, stop 8367.5, cible 8387 (jour) -- rebond sur 8359-8371 (plus bas 8369.5)
+2026-12-03   [base15+zonestops] 22:00  VENTE CALL a 8380 (fin de seance) : +7.50 brut, +6.50 net
+2026-12-03 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 13 trades, +104.50 points bruts, +91.50 nets
+2026-12-04 Base : 10 trades, -54.50 points bruts, -64.50 nets (1 point par trade)
+2026-12-04   [base15+zonestops] 09:30  ACHAT PUT a 8364.5, stop 8378.5, cible 8356.5 (jour) -- rejet de 8376-8384 (plus haut 8376.5)
+2026-12-04   [base15+zonestops] 10:24  VENTE PUT a 8378.5 (stop) : -14.00 brut, -15.00 net
+2026-12-04   [base15+zonestops] 12:15  ACHAT CALL a 8393, stop 8374, cible 8399 (jour) -- cassure de 8376-8384
+2026-12-04   [base15+zonestops] 12:49  VENTE CALL a 8399 (cible) : +6.00 brut, +5.00 net
+2026-12-04   [base15+zonestops] 13:00  (rebond sur 8387-8399 (plus bas 8396.5)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-04   [base15+zonestops] 14:30  ACHAT CALL a 8402.5, stop 8385, cible 8419.5 (plusieurs mois) -- cassure de 8387-8399
+2026-12-04   [base15+zonestops] 15:47  VENTE CALL a 8385 (stop) : -17.50 brut, -18.50 net
+2026-12-04   [base15+zonestops] 16:00  ACHAT CALL a 8390, stop 8377, cible 8399 (jour) -- rebond sur 8376-8384 (plus bas 8379)
+2026-12-04   [base15+zonestops] 16:29  VENTE CALL a 8377 (stop) : -13.00 brut, -14.00 net
+2026-12-04   [base15+zonestops] 16:30  ACHAT PUT a 8380.5, stop 8397, cible 8376 (jour) -- rejet de 8387-8399 (plus haut 8395)
+2026-12-04   [base15+zonestops] 16:58  VENTE PUT a 8376 (cible) : +4.50 brut, +3.50 net
+2026-12-04   [base15+zonestops] 17:30  (cassure de 8364.5-8370.5 vers le bas) put BLOQUE : regle 35 (fixing 17h30-17h35)
+2026-12-04   [base15+zonestops] 17:45  (rebond sur 8352.5-8356.5 (plus bas 8351)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-04   [base15+zonestops] 17:45  (rejet de 8364.5-8370.5 (plus haut 8366.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-04   [base15+zonestops] 18:30  (rejet de 8364.5-8370.5 (plus haut 8367)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-04   [base15+zonestops] 18:45  ACHAT CALL a 8358, stop 8352.5, cible 8364.5 (jour) -- rebond sur 8352.5-8356.5 (plus bas 8354.5)
+2026-12-04   [base15+zonestops] 19:05  VENTE CALL a 8352.5 (stop) : -5.50 brut, -6.50 net
+2026-12-04   [base15+zonestops] 19:45  (rejet de 8352.5-8356.5 (plus haut 8357.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-04   [base15+zonestops] 20:00  ACHAT PUT a 8347.5, stop 8355.5, cible 8343 (plusieurs mois) -- rejet de 8352.5-8356.5 (plus haut 8353.5)
+2026-12-04   [base15+zonestops] 20:20  VENTE PUT a 8355.5 (stop) : -8.00 brut, -9.00 net
+2026-12-04   [base15+zonestops] 20:30  (rejet de 8352.5-8356.5 (plus haut 8355.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-04 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 7 trades, -47.50 points bruts, -54.50 nets
+2026-12-07 Base : 13 trades, +18.50 points bruts, +5.50 nets (1 point par trade)
+2026-12-07   [base15+zonestops] 08:15  (rebond sur 8331-8336 (plus bas 8336)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-07   [base15+zonestops] 08:15  (rejet de 8343-8351 (plus haut 8353.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-07   [base15+zonestops] 08:45  ACHAT CALL a 8356.5, stop 8341, cible 8365 (jour) -- cassure de 8343-8351
+2026-12-07   [base15+zonestops] 08:59  VENTE CALL a 8341 (stop) : -15.50 brut, -16.50 net
+2026-12-07   [base15+zonestops] 09:15  ACHAT CALL a 8354.5, stop 8341, cible 8365 (jour) -- cassure de 8343-8351
+2026-12-07   [base15+zonestops] 10:14  VENTE CALL a 8365 (cible) : +10.50 brut, +9.50 net
+2026-12-07   [base15+zonestops] 10:30  ACHAT CALL a 8381.5, stop 8363, cible 8386.5 (jour) -- cassure de 8365-8376
+2026-12-07   [base15+zonestops] 10:39  VENTE CALL a 8386.5 (cible) : +5.00 brut, +4.00 net
+2026-12-07   [base15+zonestops] 10:45  ACHAT PUT a 8383, stop 8390, cible 8376 (jour) -- rejet de 8386.5-8396 (plus haut 8388)
+2026-12-07   [base15+zonestops] 11:03  VENTE PUT a 8376 (cible) : +7.00 brut, +6.00 net
+2026-12-07   [base15+zonestops] 13:15  ACHAT PUT a 8381.5, stop 8398, cible 8376 (jour) -- cassure de 8386.5-8396 vers le bas
+2026-12-07   [base15+zonestops] 13:25  VENTE PUT a 8376 (cible) : +5.50 brut, +4.50 net
+2026-12-07   [base15+zonestops] 16:00  ACHAT CALL a 8389, stop 8363, cible 8396 (jour) -- cassure de 8365-8376
+2026-12-07   [base15+zonestops] 16:03  VENTE CALL a 8396 (cible) : +7.00 brut, +6.00 net
+2026-12-07   [base15+zonestops] 16:15  ACHAT PUT a 8386, stop 8399.5, cible 8376 (jour) -- rejet de 8386.5-8396 (plus haut 8397.5)
+2026-12-07   [base15+zonestops] 16:50  VENTE PUT a 8376 (cible) : +10.00 brut, +9.00 net
+2026-12-07   [base15+zonestops] 17:15  ACHAT PUT a 8360, stop 8378, cible 8351 (jour) -- cassure de 8365-8376 vers le bas
+2026-12-07   [base15+zonestops] 17:30  VENTE PUT a 8351 (cible) : +9.00 brut, +8.00 net
+2026-12-07   [base15+zonestops] 17:45  ACHAT CALL a 8361, stop 8348.5, cible 8365 (jour) -- rebond sur 8343-8351 (plus bas 8350.5)
+2026-12-07   [base15+zonestops] 17:51  VENTE CALL a 8365 (cible) : +4.00 brut, +3.00 net
+2026-12-07   [base15+zonestops] 18:30  ACHAT PUT a 8385.5, stop 8396, cible 8376 (jour) -- rejet de 8386.5-8396 (plus haut 8394)
+2026-12-07   [base15+zonestops] 19:13  VENTE PUT a 8396 (stop) : -10.50 brut, -11.50 net
+2026-12-07   [base15+zonestops] 19:30  ACHAT PUT a 8400.5, stop 8406.5, cible 8396 (jour) -- rejet de 8402-8412 (plus haut 8404.5)
+2026-12-07   [base15+zonestops] 19:55  VENTE PUT a 8396 (cible) : +4.50 brut, +3.50 net
+2026-12-07   [base15+zonestops] 20:00  ACHAT PUT a 8392.5, stop 8414, cible 8386.5 (jour) -- cassure de 8402-8412 vers le bas
+2026-12-07   [base15+zonestops] 22:00  VENTE PUT a 8397 (fin de seance) : -4.50 brut, -5.50 net
+2026-12-07 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 12 trades, +32.00 points bruts, +20.00 nets
+2026-12-08 Base : 12 trades, +17.50 points bruts, +5.50 nets (1 point par trade)
+2026-12-08   [base15+zonestops] 08:15  ACHAT CALL a 8415.5, stop 8408.5, cible 8419.5 (plusieurs mois) -- rebond sur 8402-8412 (plus bas 8410.5)
+2026-12-08   [base15+zonestops] 08:26  VENTE CALL a 8419.5 (cible) : +4.00 brut, +3.00 net
+2026-12-08   [base15+zonestops] 09:00  (rejet de 8402-8412 (plus haut 8416.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-08   [base15+zonestops] 09:00  (cassure de 8402-8412 vers le bas) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-08   [base15+zonestops] 09:15  (rebond sur 8386.5-8396 (plus bas 8381)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-08   [base15+zonestops] 09:15  (cassure de 8386.5-8396) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-08   [base15+zonestops] 09:45  ACHAT PUT a 8401.5, stop 8416.5, cible 8396 (jour) -- rejet de 8402-8412 (plus haut 8414.5)
+2026-12-08   [base15+zonestops] 09:48  VENTE PUT a 8396 (cible) : +5.50 brut, +4.50 net
+2026-12-08   [base15+zonestops] 10:00  ACHAT CALL a 8404, stop 8392.5, cible 8412 (jour) -- rebond sur 8386.5-8396 (plus bas 8394.5)
+2026-12-08   [base15+zonestops] 10:09  VENTE CALL a 8412 (cible) : +8.00 brut, +7.00 net
+2026-12-08   [base15+zonestops] 11:15  (rejet de 8386.5-8396 (plus haut 8387.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-08   [base15+zonestops] 11:15  (cassure de 8386.5-8396 vers le bas) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-08   [base15+zonestops] 11:45  ACHAT CALL a 8380.5, stop 8372.5, cible 8386.5 (jour) -- rebond sur 8365-8376 (plus bas 8374.5)
+2026-12-08   [base15+zonestops] 13:00  VENTE CALL a 8372.5 (stop) : -8.00 brut, -9.00 net
+2026-12-08   [base15+zonestops] 13:15  ACHAT PUT a 8364.5, stop 8376.5, cible 8351 (jour) -- rejet de 8365-8376 (plus haut 8374.5)
+2026-12-08   [base15+zonestops] 15:00  VENTE PUT a 8351 (cible) : +13.50 brut, +12.50 net
+2026-12-08   [base15+zonestops] 15:15  ACHAT CALL a 8358, stop 8345, cible 8365 (jour) -- rebond sur 8343-8351 (plus bas 8347)
+2026-12-08   [base15+zonestops] 15:25  VENTE CALL a 8365 (cible) : +7.00 brut, +6.00 net
+2026-12-08   [base15+zonestops] 15:45  (cassure de 8365-8376 vers le bas) put BLOQUE : regle 35 (ouverture americaine 15h30-15h45)
+2026-12-08   [base15+zonestops] 16:15  ACHAT CALL a 8355, stop 8341, cible 8365 (jour) -- cassure de 8343-8351
+2026-12-08   [base15+zonestops] 16:40  VENTE CALL a 8341 (stop) : -14.00 brut, -15.00 net
+2026-12-08   [base15+zonestops] 16:45  ACHAT PUT a 8339.5, stop 8353, cible 8336 (jour) -- cassure de 8343-8351 vers le bas
+2026-12-08   [base15+zonestops] 16:54  VENTE PUT a 8336 (cible) : +3.50 brut, +2.50 net
+2026-12-08   [base15+zonestops] 17:00  ACHAT PUT a 8322, stop 8347.5, cible 8311 (plusieurs mois) -- rejet de 8343-8351 (plus haut 8345.5)
+2026-12-08   [base15+zonestops] 19:18  VENTE PUT a 8347.5 (stop) : -25.50 brut, -26.50 net
+2026-12-08   [base15+zonestops] 20:00  ACHAT CALL a 8352.5, stop 8347, cible 8365 (jour) -- rebond sur 8343-8351 (plus bas 8349)
+2026-12-08   [base15+zonestops] 21:31  VENTE CALL a 8365 (cible) : +12.50 brut, +11.50 net
+2026-12-08 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 10 trades, +6.50 points bruts, -3.50 nets
+2026-12-09 Base : 12 trades, -36.50 points bruts, -48.50 nets (1 point par trade)
+2026-12-09   [base15+zonestops] 08:15  ACHAT CALL a 8366.5, stop 8345.5, cible 8376 (jour) -- rebond sur 8343-8351 (plus bas 8347.5)
+2026-12-09   [base15+zonestops] 09:01  VENTE CALL a 8345.5 (stop) : -21.00 brut, -22.00 net
+2026-12-09   [base15+zonestops] 09:15  ACHAT CALL a 8366, stop 8338.5, cible 8376 (jour) -- rebond sur 8343-8351 (plus bas 8340.5)
+2026-12-09   [base15+zonestops] 10:02  VENTE CALL a 8376 (cible) : +10.00 brut, +9.00 net
+2026-12-09   [base15+zonestops] 10:30  ACHAT PUT a 8363.5, stop 8374.5, cible 8351 (jour) -- rejet de 8365-8376 (plus haut 8372.5)
+2026-12-09   [base15+zonestops] 12:49  VENTE PUT a 8351 (cible) : +12.50 brut, +11.50 net
+2026-12-09   [base15+zonestops] 13:45  ACHAT CALL a 8351.5, stop 8343, cible 8365 (jour) -- rebond sur 8343-8351 (plus bas 8345)
+2026-12-09   [base15+zonestops] 14:27  VENTE CALL a 8343 (stop) : -8.50 brut, -9.50 net
+2026-12-09   [base15+zonestops] 15:00  ACHAT CALL a 8355, stop 8341, cible 8365 (jour) -- cassure de 8343-8351
+2026-12-09   [base15+zonestops] 15:34  VENTE CALL a 8365 (cible) : +10.00 brut, +9.00 net
+2026-12-09   [base15+zonestops] 15:45  (cassure de 8365-8376) call BLOQUE : regle 35 (ouverture americaine 15h30-15h45)
+2026-12-09   [base15+zonestops] 16:45  ACHAT CALL a 8401.5, stop 8384.5, cible 8419.5 (plusieurs mois) -- cassure de 8386.5-8396
+2026-12-09   [base15+zonestops] 17:32  VENTE CALL a 8384.5 (stop) : -17.00 brut, -18.00 net
+2026-12-09   [base15+zonestops] 17:45  ACHAT PUT a 8385.5, stop 8394, cible 8376 (jour) -- rejet de 8386.5-8396 (plus haut 8392)
+2026-12-09   [base15+zonestops] 18:09  VENTE PUT a 8376 (cible) : +9.50 brut, +8.50 net
+2026-12-09   [base15+zonestops] 18:15  (rebond sur 8365-8376 (plus bas 8373)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-09   [base15+zonestops] 18:30  ACHAT CALL a 8380.5, stop 8373, cible 8386.5 (jour) -- rebond sur 8365-8376 (plus bas 8375)
+2026-12-09   [base15+zonestops] 18:43  VENTE CALL a 8386.5 (cible) : +6.00 brut, +5.00 net
+2026-12-09   [base15+zonestops] 18:45  ACHAT CALL a 8390, stop 8372.5, cible 8396 (jour) -- rebond sur 8365-8376 (plus bas 8374.5)
+2026-12-09   [base15+zonestops] 20:00  VENTE CALL a 8372.5 (stop) : -17.50 brut, -18.50 net
+2026-12-09   [base15+zonestops] 20:45  ACHAT PUT a 8361, stop 8371.5, cible 8351 (jour) -- rejet de 8365-8376 (plus haut 8369.5)
+2026-12-09   [base15+zonestops] 20:48  VENTE PUT a 8351 (cible) : +10.00 brut, +9.00 net
+2026-12-09   [base15+zonestops] 21:00  ACHAT CALL a 8367, stop 8348.5, cible 8376 (jour) -- rebond sur 8343-8351 (plus bas 8350.5)
+2026-12-09   [base15+zonestops] 21:18  VENTE CALL a 8348.5 (stop) : -18.50 brut, -19.50 net
+2026-12-09   [base15+zonestops] 21:30  ACHAT PUT a 8337, stop 8353, cible 8331 (jour) -- cassure de 8343-8351 vers le bas
+2026-12-09   [base15+zonestops] 21:41  VENTE PUT a 8353 (stop) : -16.00 brut, -17.00 net
+2026-12-09 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 12 trades, -40.50 points bruts, -52.50 nets
+2026-12-10 Base : 9 trades, -7.00 points bruts, -16.00 nets (1 point par trade)
+2026-12-10   [base15+zonestops] 08:15  ACHAT PUT a 8370, stop 8390.5, cible 8351 (jour) -- rejet de 8384-8394 (plus haut 8388.5)
+2026-12-10   [base15+zonestops] 09:27  VENTE PUT a 8351 (cible) : +19.00 brut, +18.00 net
+2026-12-10   [base15+zonestops] 10:00  ACHAT CALL a 8353.5, stop 8339, cible 8370 (jour) -- rebond sur 8340.5-8351 (plus bas 8341)
+2026-12-10   [base15+zonestops] 11:12  VENTE CALL a 8339 (stop) : -14.50 brut, -15.50 net
+2026-12-10   [base15+zonestops] 11:45  (rejet de 8340.5-8351 (plus haut 8343)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-10   [base15+zonestops] 11:45  (cassure de 8340.5-8351 vers le bas) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-10   [base15+zonestops] 13:45  (rejet de 8340.5-8351 (plus haut 8345.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-10   [base15+zonestops] 14:30  ACHAT CALL a 8362.5, stop 8338.5, cible 8370 (jour) -- cassure de 8340.5-8351
+2026-12-10   [base15+zonestops] 14:30  VENTE CALL a 8370 (cible) : +7.50 brut, +6.50 net
+2026-12-10   [base15+zonestops] 14:45  ACHAT PUT a 8345.5, stop 8375, cible 8340.5 (jour) -- rejet de 8370-8377 (plus haut 8373)
+2026-12-10   [base15+zonestops] 14:49  VENTE PUT a 8340.5 (cible) : +5.00 brut, +4.00 net
+2026-12-10   [base15+zonestops] 15:00  (rebond sur 8326.5-8334 (plus bas 8333)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-10   [base15+zonestops] 15:00  (rejet de 8340.5-8351 (plus haut 8347)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-10   [base15+zonestops] 15:00  (cassure de 8340.5-8351 vers le bas) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-10   [base15+zonestops] 15:30  (cassure de 8340.5-8351) call BLOQUE : regle 35 (ouverture americaine 15h30-15h45)
+2026-12-10   [base15+zonestops] 16:00  (rejet de 8340.5-8351 (plus haut 8351)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-10   [base15+zonestops] 16:30  ACHAT PUT a 8306, stop 8336, cible 8297 (plusieurs mois) -- cassure de 8326.5-8334 vers le bas
+2026-12-10   [base15+zonestops] 16:32  VENTE PUT a 8297 (cible) : +9.00 brut, +8.00 net
+2026-12-10 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 5 trades, +26.00 points bruts, +21.00 nets
+2026-12-11 Base : 3 trades, +31.50 points bruts, +28.50 nets (1 point par trade)
+2026-12-11   [base15+zonestops] 09:00  (rejet de 8148.5-8175 (plus haut 8167.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-11   [base15+zonestops] 13:00  ACHAT CALL a 8188, stop 8146.5, cible 8200 (jour) -- cassure de 8148.5-8175
+2026-12-11   [base15+zonestops] 17:00  VENTE CALL a 8200 (cible) : +12.00 brut, +11.00 net
+2026-12-11   [base15+zonestops] 17:45  ACHAT PUT a 8214.5, stop 8237, cible 8200 (jour) -- rejet de 8232.5-8242.5 (plus haut 8235)
+2026-12-11   [base15+zonestops] 21:26  VENTE PUT a 8200 (cible) : +14.50 brut, +13.50 net
+2026-12-11 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 2 trades, +26.50 points bruts, +24.50 nets
+2026-12-14 Base : 9 trades, -11.00 points bruts, -20.00 nets (1 point par trade)
+2026-12-14   [base15+zonestops] 08:30  ACHAT PUT a 8222.5, stop 8228.5, cible 8208.5 (jour) -- rejet de 8224-8235 (plus haut 8226.5)
+2026-12-14   [base15+zonestops] 08:35  VENTE PUT a 8228.5 (stop) : -6.00 brut, -7.00 net
+2026-12-14   [base15+zonestops] 09:15  ACHAT CALL a 8256.5, stop 8222, cible 8267.5 (jour) -- cassure de 8224-8235
+2026-12-14   [base15+zonestops] 09:52  VENTE CALL a 8267.5 (cible) : +11.00 brut, +10.00 net
+2026-12-14   [base15+zonestops] 10:15  ACHAT CALL a 8278, stop 8251, cible 8285.5 (plusieurs mois) -- cassure de 8253-8267.5
+2026-12-14   [base15+zonestops] 11:18  VENTE CALL a 8251 (stop) : -27.00 brut, -28.00 net
+2026-12-14   [base15+zonestops] 11:30  ACHAT PUT a 8232, stop 8269.5, cible 8224 (jour) -- cassure de 8253-8267.5 vers le bas
+2026-12-14   [base15+zonestops] 17:32  VENTE PUT a 8224 (cible) : +8.00 brut, +7.00 net
+2026-12-14   [base15+zonestops] 17:45  ACHAT PUT a 8217, stop 8237, cible 8208.5 (jour) -- cassure de 8224-8235 vers le bas
+2026-12-14   [base15+zonestops] 17:46  VENTE PUT a 8208.5 (cible) : +8.50 brut, +7.50 net
+2026-12-14   [base15+zonestops] 18:00  ACHAT CALL a 8217, stop 8201.5, cible 8224 (jour) -- rebond sur 8199.5-8208.5 (plus bas 8203.5)
+2026-12-14   [base15+zonestops] 18:17  VENTE CALL a 8201.5 (stop) : -15.50 brut, -16.50 net
+2026-12-14   [base15+zonestops] 18:30  ACHAT PUT a 8192, stop 8210.5, cible 8159 (jour) -- cassure de 8199.5-8208.5 vers le bas
+2026-12-14   [base15+zonestops] 19:29  VENTE PUT a 8210.5 (stop) : -18.50 brut, -19.50 net
+2026-12-14   [base15+zonestops] 19:30  ACHAT CALL a 8210.5, stop 8196.5, cible 8224 (jour) -- rebond sur 8199.5-8208.5 (plus bas 8198.5)
+2026-12-14   [base15+zonestops] 19:42  VENTE CALL a 8224 (cible) : +13.50 brut, +12.50 net
+2026-12-14   [base15+zonestops] 19:45  ACHAT PUT a 8223.5, stop 8226.5, cible 8208.5 (jour) -- rejet de 8224-8235 (plus haut 8224.5)
+2026-12-14   [base15+zonestops] 20:45  VENTE PUT a 8208.5 (cible) : +15.00 brut, +14.00 net
+2026-12-14 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 9 trades, -11.00 points bruts, -20.00 nets
+2026-12-15 Base : 5 trades, +38.00 points bruts, +33.00 nets (1 point par trade)
+2026-12-15   [base15+zonestops] 08:30  ACHAT CALL a 8233, stop 8221.5, cible 8253 (jour) -- rebond sur 8214.5-8225 (plus bas 8223.5)
+2026-12-15   [base15+zonestops] 08:55  VENTE CALL a 8221.5 (stop) : -11.50 brut, -12.50 net
+2026-12-15   [base15+zonestops] 09:30  ACHAT CALL a 8204.5, stop 8184, cible 8214.5 (jour) -- cassure de 8186-8193.5
+2026-12-15   [base15+zonestops] 11:14  VENTE CALL a 8184 (stop) : -20.50 brut, -21.50 net
+2026-12-15   [base15+zonestops] 11:30  (rejet de 8186-8193.5 (plus haut 8189.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-15   [base15+zonestops] 11:45  ACHAT PUT a 8176, stop 8190, cible 8159 (jour) -- rejet de 8186-8193.5 (plus haut 8188)
+2026-12-15   [base15+zonestops] 14:32  VENTE PUT a 8159 (cible) : +17.00 brut, +16.00 net
+2026-12-15   [base15+zonestops] 16:00  (rejet de 8150-8159 (plus haut 8165.5)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-15   [base15+zonestops] 16:15  ACHAT PUT a 8123, stop 8153, cible 8092.5 (jour) -- rejet de 8150-8159 (plus haut 8151)
+2026-12-15   [base15+zonestops] 18:55  VENTE PUT a 8092.5 (cible) : +30.50 brut, +29.50 net
+2026-12-15   [base15+zonestops] 19:00  ACHAT CALL a 8097, stop 8089, cible 8150 (jour) -- rebond sur 8086-8092.5 (plus bas 8091)
+2026-12-15   [base15+zonestops] 21:49  VENTE CALL a 8089 (stop) : -8.00 brut, -9.00 net
+2026-12-15 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 5 trades, +7.50 points bruts, +2.50 nets
+2026-12-16 Base : 7 trades, +46.50 points bruts, +39.50 nets (1 point par trade)
+2026-12-16   [base15+zonestops] 08:15  ACHAT PUT a 8068.5, stop 8097.5, cible 8065 (jour) -- rejet de 8091-8105 (plus haut 8095.5)
+2026-12-16   [base15+zonestops] 09:00  VENTE PUT a 8065 (cible) : +3.50 brut, +2.50 net
+2026-12-16   [base15+zonestops] 09:15  ACHAT CALL a 8072.5, stop 8044.5, cible 8091 (jour) -- rebond sur 8065-8071 (plus bas 8046.5)
+2026-12-16   [base15+zonestops] 10:54  VENTE CALL a 8044.5 (stop) : -28.00 brut, -29.00 net
+2026-12-16   [base15+zonestops] 12:00  ACHAT CALL a 8034, stop 8024.5, cible 8065 (jour) -- rebond sur 8004.5-8033 (plus bas 8026.5)
+2026-12-16   [base15+zonestops] 13:49  VENTE CALL a 8065 (cible) : +31.00 brut, +30.00 net
+2026-12-16   [base15+zonestops] 14:15  ACHAT PUT a 8051, stop 8073, cible 8033 (jour) -- cassure de 8065-8071 vers le bas
+2026-12-16   [base15+zonestops] 14:43  VENTE PUT a 8033 (cible) : +18.00 brut, +17.00 net
+2026-12-16   [base15+zonestops] 14:45  ACHAT CALL a 8035, stop 8030, cible 8065 (jour) -- rebond sur 8004.5-8033 (plus bas 8032)
+2026-12-16   [base15+zonestops] 15:30  VENTE CALL a 8030 (stop) : -5.00 brut, -6.00 net
+2026-12-16   [base15+zonestops] 18:00  ACHAT CALL a 8037.5, stop 8002.5, cible 8065 (jour) -- cassure de 8004.5-8033
+2026-12-16   [base15+zonestops] 19:49  VENTE CALL a 8065 (cible) : +27.50 brut, +26.50 net
+2026-12-16   [base15+zonestops] 20:45  ACHAT PUT a 8057.5, stop 8073, cible 8033 (jour) -- cassure de 8065-8071 vers le bas
+2026-12-16   [base15+zonestops] 22:00  VENTE PUT a 8058 (fin de seance) : -0.50 brut, -1.50 net
+2026-12-16 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 7 trades, +46.50 points bruts, +39.50 nets
+2026-12-17 Base : 9 trades, +35.00 points bruts, +26.00 nets (1 point par trade)
+2026-12-17   [base15+zonestops] 08:15  ACHAT PUT a 8053, stop 8075, cible 8048 (jour) -- rejet de 8063-8074 (plus haut 8073)
+2026-12-17   [base15+zonestops] 08:32  VENTE PUT a 8048 (cible) : +5.00 brut, +4.00 net
+2026-12-17   [base15+zonestops] 08:45  ACHAT CALL a 8050, stop 8044.5, cible 8063 (jour) -- rebond sur 8036-8048 (plus bas 8046.5)
+2026-12-17   [base15+zonestops] 09:01  VENTE CALL a 8044.5 (stop) : -5.50 brut, -6.50 net
+2026-12-17   [base15+zonestops] 09:15  ACHAT CALL a 8054.5, stop 8038.5, cible 8063 (jour) -- rebond sur 8036-8048 (plus bas 8040.5)
+2026-12-17   [base15+zonestops] 09:23  VENTE CALL a 8063 (cible) : +8.50 brut, +7.50 net
+2026-12-17   [base15+zonestops] 09:30  ACHAT PUT a 8051.5, stop 8065, cible 8048 (jour) -- rejet de 8063-8074 (plus haut 8063)
+2026-12-17   [base15+zonestops] 09:30  VENTE PUT a 8048 (cible) : +3.50 brut, +2.50 net
+2026-12-17   [base15+zonestops] 13:15  ACHAT CALL a 8059, stop 8034, cible 8063 (jour) -- cassure de 8036-8048
+2026-12-17   [base15+zonestops] 13:19  VENTE CALL a 8063 (cible) : +4.00 brut, +3.00 net
+2026-12-17   [base15+zonestops] 13:30  ACHAT PUT a 8062.5, stop 8068.5, cible 8048 (jour) -- rejet de 8063-8074 (plus haut 8066.5)
+2026-12-17   [base15+zonestops] 14:32  VENTE PUT a 8048 (cible) : +14.50 brut, +13.50 net
+2026-12-17   [base15+zonestops] 16:00  ACHAT PUT a 8062, stop 8071, cible 8048 (jour) -- rejet de 8063-8074 (plus haut 8069)
+2026-12-17   [base15+zonestops] 16:17  VENTE PUT a 8071 (stop) : -9.00 brut, -10.00 net
+2026-12-17   [base15+zonestops] 17:30  (cassure de 8063-8074) call BLOQUE : regle 35 (fixing 17h30-17h35)
+2026-12-17   [base15+zonestops] 17:45  (rebond sur 8063-8074 (plus bas 8066.5)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-17   [base15+zonestops] 18:30  ACHAT CALL a 8074.5, stop 8066, cible 8088 (jour) -- rebond sur 8063-8074 (plus bas 8068)
+2026-12-17   [base15+zonestops] 19:27  VENTE CALL a 8088 (cible) : +13.50 brut, +12.50 net
+2026-12-17   [base15+zonestops] 19:45  ACHAT PUT a 8074, stop 8090, cible 8063 (jour) -- rejet de 8088-8095.5 (plus haut 8088)
+2026-12-17   [base15+zonestops] 22:00  VENTE PUT a 8072.5 (fin de seance) : +1.50 brut, +0.50 net
+2026-12-17 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 9 trades, +36.00 points bruts, +27.00 nets
+2026-12-18 Base : 6 trades, +14.00 points bruts, +8.00 nets (1 point par trade)
+2026-12-18   [base15+zonestops] 08:30  (rebond sur 8093-8108 (plus bas 8106.5)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-18   [base15+zonestops] 08:30  (cassure de 8093-8108) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-18   [base15+zonestops] 09:00  ACHAT PUT a 8090, stop 8110, cible 8082 (jour) -- cassure de 8093-8108 vers le bas
+2026-12-18   [base15+zonestops] 09:00  VENTE PUT a 8082 (cible) : +8.00 brut, +7.00 net
+2026-12-18   [base15+zonestops] 09:15  (rejet de 8093-8108 (plus haut 8094)) put BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-18   [base15+zonestops] 09:30  ACHAT CALL a 8089, stop 8072, cible 8093 (jour) -- cassure de 8074-8082
+2026-12-18   [base15+zonestops] 09:33  VENTE CALL a 8093 (cible) : +4.00 brut, +3.00 net
+2026-12-18   [base15+zonestops] 10:30  ACHAT CALL a 8124, stop 8091, cible 8128.5 (plusieurs mois) -- cassure de 8093-8108
+2026-12-18   [base15+zonestops] 12:15  VENTE CALL a 8128.5 (cible) : +4.50 brut, +3.50 net
+2026-12-18   [base15+zonestops] 14:45  ACHAT CALL a 8116.5, stop 8105.5, cible 8128.5 (plusieurs mois) -- rebond sur 8093-8108 (plus bas 8107.5)
+2026-12-18   [base15+zonestops] 15:26  VENTE CALL a 8128.5 (cible) : +12.00 brut, +11.00 net
+2026-12-18 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 4 trades, +28.50 points bruts, +24.50 nets
+2026-12-21 Base : 2 trades, -2.50 points bruts, -4.50 nets (1 point par trade)
+2026-12-21   [base15+zonestops] 08:30  (rebond sur 8175-8182 (plus bas 8178)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-21   [base15+zonestops] 09:15  (rebond sur 8175-8182 (plus bas 8173.5)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-21   [base15+zonestops] 09:15  (cassure de 8175-8182) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-21   [base15+zonestops] 09:30  ACHAT CALL a 8195.5, stop 8179, cible 8200 (plusieurs mois) -- rebond sur 8175-8182 (plus bas 8181)
+2026-12-21   [base15+zonestops] 09:33  VENTE CALL a 8200 (cible) : +4.50 brut, +3.50 net
+2026-12-21 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 1 trades, +4.50 points bruts, +3.50 nets
+2026-12-22 Base : 0 trades, +0.00 points bruts, +0.00 nets (1 point par trade)
+2026-12-22 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 0 trades, +0.00 points bruts, +0.00 nets
+2026-12-23 Base : 0 trades, +0.00 points bruts, +0.00 nets (1 point par trade)
+2026-12-23 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 0 trades, +0.00 points bruts, +0.00 nets
+2026-12-24 Base : 2 trades, -3.00 points bruts, -5.00 nets (1 point par trade)
+2026-12-24   [base15+zonestops] 09:15  ACHAT PUT a 8381, stop 8392, cible 8375 (jour) -- cassure de 8386-8390 vers le bas
+2026-12-24   [base15+zonestops] 09:58  VENTE PUT a 8392 (stop) : -11.00 brut, -12.00 net
+2026-12-24   [base15+zonestops] 11:30  (rebond sur 8386-8390 (plus bas 8390)) call BLOQUE : entree dans une zone de stops ecrite la veille
+2026-12-24 VERSION BASE + ZONESTOPS base 15 min sans entree en zone de stops de la veille (regle 106, test 31, jugee a partir du 2026-12-28 ; seance hors suivi, information) : 1 trades, -11.00 points bruts, -12.00 nets
