@@ -1197,3 +1197,11 @@
     `scripts/verdicts_fce1.py` (versions arrêtées à part), routines du matin, du soir et de 22h20 allégées, routine 1
     minute du filtre delta désactivée. Le code et les données passés ne sont pas effacés. Une version arrêtée ne peut
     revenir que comme nouveau test (règle 29). Aucun argent réel (règle 70).
+
+106. **Tests 31 et 32 (décisions de l'utilisateur, samedi 26/12/2026 : « Exécute A et B », puis, au rappel de la règle
+    29 (12 levées déjà en décembre, samedi et non dimanche), « Je lève la limite pour A et B »)** : limite levée pour ces
+    deux tests (31e et 32e levées de décembre, registre lignes 114 et 115, 187 décisions, seuil 3,46). Fiches figées avant
+    tout code : `docs/test_31_base15_zonestops_fige_2026-12-26.md` (A : base 15 minutes + zonestops, en avant à partir du
+    28/12, verdict à 100 trades) et `docs/test_32_niveaux_veille_automatiques_fige_2026-12-26.md` (B : faux passage du
+    plus haut et du plus bas de la veille, niveaux automatiques, phase 1 sur l'historique 1 minute du 17/09 au 24/12,
+    phase 2 en avant jusqu'à 300 trades). Aucun argent réel (règle 70).
