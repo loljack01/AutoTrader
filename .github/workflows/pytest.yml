@@ -35,7 +35,7 @@ jobs:
           WORKDIR /app
           ENV PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
           COPY . /app
-          RUN python -m pip install --no-cache-dir 'numpy<2' 'pandas<3' '.[ib,rl]' 'pytest>=7,<9' && python -m pip check
+          RUN python -m pip install --no-cache-dir 'numpy<2' 'pandas<3' '.[ib,rl,ccxt]' 'pytest>=7,<9' && python -m pip check
           DOCKERFILE
 
       - name: Run existing technical tests with network disabled
