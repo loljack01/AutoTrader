@@ -58,3 +58,27 @@ Le cumul incluant la valorisation historique ouverte était déjà +6,5 points p
 Le verdict V2 reste exprimé en R (-8,0 R arrondi, 16/30). Aucun changement de règle, aucun nouveau test de
 stratégie, aucun ordre réel. Les cumuls sont des résultats de simulation sur observations historiques, non des
 profits réalisés ; les versions ne sont pas indépendantes.
+
+## Analyse complète de la séance (règle 37, faite le samedi 26/12/2026, données du cache, 0 appel TradingView)
+
+Règlement du 23/12 : 8366,5. Ouverture 8384 (écart haussier de 17,5 au-dessus du règlement, par-dessus 8375-8381),
+plus haut 8404,5 (8h08, puis égalé à 13h45), plus bas 8377 (9h21), dernier cours 8401 (13h59), clôture journalière
+TradingView 8394. Double contrôle : CONCORDE (VWAP 8391,6, 24 bougies 15m).
+
+| Heure | De → à | Points | Ce qui s'est passé |
+|---|---|---:|---|
+| 8h00-8h08 | 8384 → 8404,5 | +20,5 | Écart d'ouverture, stops 8391-8396 et chiffre rond 8400 pris |
+| 8h08-8h58 | 8397,5-8404,5 | — | Plateau sans volume (1 à 36 lots par minute) |
+| 8h59-9h21 | 8397,5 → 8377 | −20,5 | Vente de 210 puis 453 lots (bougie 9h00 à 7,9x), 8386-8390 cassée, arrêt sur 8375-8381 |
+| 9h21-10h45 | 8377 → 8397 | +20 | 5 rebonds sur 8375-8381 (9h06-9h31), grande bougie verte de 9h45 au-dessus de 8386-8390 |
+| 10h45-11h15 | 8397 → 8390 | −7 | Repli sur l'ancienne résistance 8386-8390, devenue support |
+| 11h15-13h59 | 8390 → 8401 | +11 | Montée lente, sommets égaux 8396,5-8397 cassés à 13h00, 8404,5 retouché à 13h45 |
+
+Cause des mouvements : non vérifiée (aucune annonce de forte importance ; actualités du jour sans heure concordante).
+
+Tableau après coup : un seul trade conforme aux niveaux de la veille, le CALL de 10h01 sur la cassure lente de
+8386-8390 (8393, stop 8384, cible 8399 de la zone de plusieurs mois, sortie à 13h06, +5 net) ; le rebond de 11h30 sur
+8386-8390 est un renfort, non compté. Écartés : PUT de 9h00 (cible 8381 à 2 points), CALL de 9h06-9h31 (R1),
+PUT de 12h45-12h53 sur les sommets égaux du jour (R1 ; le prix est ensuite monté à 8401), CALL de 13h02-13h56
+(cible à moins de 3 points). Rejeu causal (fait foi) : bornes 0 trade, zonestops 0 trade ; ecartouv −2 (sortie à
+14h00), structure 0.
