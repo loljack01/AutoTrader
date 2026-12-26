@@ -1,0 +1,16 @@
+# Never copy repository history or local credentials into CI images.
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+config/keys.yaml
+**/*.pem
+**/*.key
+**/.virtual_broker
+.venv
+venv
+**/__pycache__
+.pytest_cache
+.coverage*
+autotrader_logs

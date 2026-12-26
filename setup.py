@@ -34,7 +34,7 @@ rl_dep = [
     "gymnasium >= 0.29.0",
 ]
 dev_dep = [
-    "pytest >= 7.1.1",
+    "pytest >= 9.0.3",
     "black >= 22.10.0",
     "sphinx-copybutton >= 0.5.0",
     "sphinx-inline-tabs >= 2022.1.2b11",
@@ -78,7 +78,7 @@ setuptools.setup(
         "pandas >= 1.3.4",
         "art >= 5.7",
         "PyYAML",
-        "bokeh == 3.3.0",
+        "bokeh == 3.8.2",
         "scipy >= 1.7.1",
         "finta >= 1.3",
         "tqdm>=4.64.0",
