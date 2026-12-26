@@ -22,3 +22,13 @@ décembre). Proposition A de l'analyste et du trader de desk (`docs/avis_experts
   (3,46 avec 187 décisions) et si le total dépasse, sur les mêmes séances, celui de la base 15 minutes et celui de
   zonestops ; **PROMETTEUR** si les mêmes conditions tiennent avec 2 ≤ t < seuil ; sinon **REJETÉ**.
 - Aucun argent réel (règle 70). Aucun changement de règle pendant le suivi.
+
+## Correction du calcul d'information (26/12/2026, avant le suivi en avant)
+
+Le premier calcul d'information (100 trades, +169,5 du 02/12 au 24/12) avait été rejoué sans les heures des annonces
+de forte importance, alors que la base enregistrée chaque soir les appliquait (exclusions de la règle 35) : il n'était
+pas comparable. Refait du 01/12 au 24/12 avec les heures du calendrier économique (un appel, 26/12) ; le rejeu de la
+base retrouve alors exactement les chiffres enregistrés (120 trades, +153). Résultat d'information : A 101 trades,
++230,5, 67,3 % de gagnants (t 1,77) ; base 120 trades, +153 (t 1,04) ; zonestops 77 trades, +111,5 (t 0,84) ; écart
+journalier A − base +77,5 (t 1,29, 16 séances). Rien ne change à la règle ni au critère : le verdict reste en avant,
+à partir du 28/12. Fichier : `data/backtests/test31_information_0112_2412.txt`.

@@ -65,7 +65,7 @@ def main(out):
             )
         )
     info = (
-        ROOT / "data" / "backtests" / "test31_information_0212_2412.txt"
+        ROOT / "data" / "backtests" / "test31_information_0112_2412.txt"
     ).read_text()
     n31, net31 = 0, 0.0
     for m in re.finditer(
@@ -80,8 +80,16 @@ def main(out):
             groupe="Nouveau test",
             trades=n31,
             net=round(net31, 2),
-            unite="points (information, 02/12-24/12)",
-            t=None,
+            unite="points (information, 01/12-24/12, annonces appliquees)",
+            t=t_stat(
+                [
+                    float(m.group(1))
+                    for m in re.finditer(
+                        r"\[base15\+zonestops\] .*VENTE .*?: [+-]?[\d.]+ brut, ([+-]?[\d.]+) net",
+                        info,
+                    )
+                ]
+            ),
             objectif=100,
             depuis="2026-12-28",
         )
@@ -160,7 +168,7 @@ def main(out):
         },
         {
             "label": "Entrées",
-            "value": "suivi_test16_filtres.csv, suivi_test20.csv, test31_information_0212_2412.txt, "
+            "value": "suivi_test16_filtres.csv, suivi_test20.csv, test31_information_0112_2412.txt, "
             "test32_phase1_trades.csv, frozen_gap_continuation_trades.csv, frozen_swing_rsi2_trades.csv",
         },
     ]
@@ -188,7 +196,7 @@ def main(out):
         ("Base 15 minutes seule", "base"),
         ("Zonestops, version minute", "minute_r1_r4_zonestops"),
     ):
-        x = s[(s.version == lab) & (s.date >= "2026-12-02") & (s.date <= "2026-12-24")]
+        x = s[(s.version == lab) & (s.date >= "2026-12-01") & (s.date <= "2026-12-24")]
         comp.append(
             dict(
                 version=name,
