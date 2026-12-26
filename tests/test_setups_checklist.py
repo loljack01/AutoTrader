@@ -112,6 +112,8 @@ def test_zone_reclaimed_true_after_crossing_from_below():
     close = _price_series([98, 99, 101, 102])
     level = _price_series([100, 100, 100, 100])
     reclaimed = checklist.zone_reclaimed(close, level, "buy", lookback=2)
+    assert reclaimed.dtype == bool
+    assert reclaimed.index.equals(close.index)
     assert not reclaimed.iloc[0]  # below, no prior side to reclaim from
     assert not reclaimed.iloc[1]  # still below
     assert reclaimed.iloc[2]  # just crossed above, was below within lookback
@@ -129,6 +131,7 @@ def test_zone_reclaimed_short_direction_mirrors_long():
     close = _price_series([102, 101, 99, 98])
     level = _price_series([100, 100, 100, 100])
     reclaimed = checklist.zone_reclaimed(close, level, "sell", lookback=2)
+    assert not reclaimed.iloc[0]  # no prior observation for either direction
     assert reclaimed.iloc[2]  # crossed below
 
 

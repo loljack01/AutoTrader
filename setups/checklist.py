@@ -128,7 +128,7 @@ def zone_reclaimed(
     # was_other_side at i also covers bar i itself; a bar can't reclaim on
     # the same bar it's already on the wrong side of, so require it held
     # among the PRIOR `lookback` bars specifically.
-    was_other_side_prior = was_other_side.shift(1).fillna(False).astype(bool)
+    was_other_side_prior = was_other_side.shift(1, fill_value=False)
     return on_side & was_other_side_prior
 
 

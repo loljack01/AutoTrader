@@ -5,11 +5,13 @@ on:
     branches:
       - ci/pytest-supervised
       - ci/black-format-supervised
+      - ci/hardening-supervised
   pull_request:
     branches:
       - main
       - claude/trading-environment-4w4s95
       - docs/coding-agent-supervised
+      - ci/black-format-supervised
 
 permissions:
   contents: read
@@ -25,18 +27,18 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout without persistent credentials
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (Node 24)
         with:
           persist-credentials: false
 
       - name: Build isolated Python 3.11 test environment
         run: |
           docker build --tag autotrader-ci:local -f - . <<'DOCKERFILE'
-          FROM python:3.11-slim
+          FROM python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
           WORKDIR /app
           ENV PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
           COPY . /app
-          RUN python -m pip install --no-cache-dir 'numpy<2' 'pandas<3' '.[ib,rl,ccxt]' 'pytest>=7,<9' && python -m pip check
+          RUN python -m pip install --no-cache-dir --constraint .github/ci/pytest-constraints.txt '.[ib,rl,ccxt]' 'pytest==8.4.2' && python -m pip check
           DOCKERFILE
 
       - name: Run existing technical tests with network disabled
@@ -48,4 +50,4 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges \
             --user 10001:10001 --env HOME=/tmp \
             autotrader-ci:local \
-            python -m pytest -ra -p no:cacheprovider tests/ --ignore=tests/test_luxalgo_iofsc.py
+            python -m pytest -ra -W error -p no:cacheprovider tests/ --ignore=tests/test_luxalgo_iofsc.py

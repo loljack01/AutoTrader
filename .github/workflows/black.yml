@@ -2,9 +2,42 @@ name: Lint
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v2
-      - uses: psf/black@stable
+      - name: Checkout without persistent credentials
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (Node 24)
+        with:
+          persist-credentials: false
+
+      - name: Build pinned Black environment
+        run: |
+          docker build --tag autotrader-lint:local -f - . <<'DOCKERFILE'
+          FROM python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+          ENV PIP_DISABLE_PIP_VERSION_CHECK=1
+          COPY .github/ci/lint-requirements.txt /tmp/lint-requirements.txt
+          RUN python -m pip install --no-cache-dir -r /tmp/lint-requirements.txt && python -m pip check
+          DOCKERFILE
+
+      - name: Check formatting offline and write bounded summary
+        run: |
+          if docker run --rm --network none --read-only \
+            --tmpfs /tmp:rw,nosuid,nodev,size=128m \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --user 10001:10001 --env HOME=/tmp --env BLACK_CACHE_DIR=/tmp/black \
+            --volume "${GITHUB_WORKSPACE}:/src:ro" --workdir /src \
+            autotrader-lint:local python -m black --check .; then
+            printf 'Black formatting check passed.\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf 'Black formatting check failed. See the job log for filenames.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
