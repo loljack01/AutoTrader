@@ -105,6 +105,37 @@ import pandas as pd
 from data import cache
 
 TZ = "Europe/Paris"
+# FCE central order book, Euronext 2026 calendar and derivatives schedule:
+# https://live.euronext.com/en/resources/trading-hours-holidays
+# https://live.euronext.com/sites/default/files/documentation/product/euronext-derivatives-trading-hours-20261019.pdf
+# Explicit dates only: do not infer a holiday from a truncated market feed.
+HALF_DAYS = frozenset({"2026-12-24", "2026-12-31"})
+
+
+def session_end(day):
+    hour = "14:00" if str(day) in HALF_DAYS else "22:00"
+    return pd.Timestamp(f"{day} {hour}", tz=TZ)
+
+
+def session_minutes(day):
+    return pd.date_range(
+        pd.Timestamp(f"{day} 08:00", tz=TZ),
+        session_end(day),
+        freq="1min",
+        inclusive="left",
+    )
+
+
+def session_exit(d, *, now=None):
+    """A minute is labelled by its start; only the scheduled final bar closes a trade."""
+    last = d.index[-1].tz_convert(TZ)
+    end = session_end(last.strftime("%Y-%m-%d"))
+    now = pd.Timestamp.now(tz=TZ) if now is None else now
+    if last == end - pd.Timedelta(minutes=1) and now >= end:
+        return f"fin {end.hour}h", f"{end:%H:%M}"
+    return "ouvert", f"{last:%H:%M}"
+
+
 COST, MARGIN, BREAK, MIN_TGT = 1.0, 2.0, 3.0, 3.0
 F1_DIST, F4_MIN = 2.0, 15
 FIRST_FORWARD = "2026-12-01"  # regle 61 : le suivi du test 16 repart le 01/12/2026 avec la correction D1
@@ -383,11 +414,8 @@ PISTES81 = (
 def simulate_arbre(m, day, annonces, verbose, vol_min=None):
     """Regle 81 (arbre) : cassures de triangles 15m confirmees par volume, RSI et MACD (voir CAND13_START)."""
     tag = "[arbre] "
-    s = m[
-        (m.index.hour >= 8)
-        & (m.index.hour < 22)
-        & (m.index.date <= pd.Timestamp(day).date())
-    ]
+    end = session_end(day)
+    s = m[(m.index.hour >= 8) & (m.index.hour < 22) & (m.index < end)]
     b = (
         s.resample("15min")
         .agg(
@@ -422,6 +450,8 @@ def simulate_arbre(m, day, annonces, verbose, vol_min=None):
     for k in idx:
         close_t = b.index[k] + pd.Timedelta(minutes=15)
         hm = f"{close_t:%H:%M}"
+        if close_t >= end or close_t > d1.index[-1] + pd.Timedelta(minutes=1):
+            continue  # no new position at market close or on an unfinished 15m bar
         if busy_until is not None and close_t <= busy_until:
             continue
         lo_w = max(i0, k - ARB_FEN + 1)
@@ -535,7 +565,8 @@ def simulate_arbre(m, day, annonces, verbose, vol_min=None):
                 px, lab, t_out = (stop, "stop", ts) if hit_s else (tgt, "cible", ts)
                 break
         if px is None:
-            px, lab, t_out = d1.Close.iloc[-1], "fin de seance", d1.index[-1]
+            lab, hm_out = session_exit(d1)
+            px, t_out = d1.Close.iloc[-1], pd.Timestamp(f"{day} {hm_out}", tz=TZ)
         pts = (px - entry) if side == "call" else (entry - px)
         trades.append(
             dict(
@@ -552,7 +583,7 @@ def simulate_arbre(m, day, annonces, verbose, vol_min=None):
         )
         if verbose:
             print(
-                f"  {tag}{t_out:%H:%M}  VENTE {side.upper()} a {px:g} ({lab}) : {pts:+.2f} brut, {pts - COST:+.2f} net"
+                f"  {tag}{t_out:%H:%M}  {'EN COURS' if lab == 'ouvert' else 'VENTE'} {side.upper()} a {px:g} ({lab}) : {pts:+.2f} brut, {pts - COST:+.2f} net"
             )
         busy_until = t_out
     return trades
@@ -631,9 +662,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SUIVI = ROOT / "data" / "suivi_test16_filtres.csv"
 
 
+def level_rows():
+    with (ROOT / "data" / "niveaux_cles.csv").open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
 def zones_for(day):
     day_z, multi, piv = [], [], []
-    rows = list(csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")))
+    rows = level_rows()
     # regle 97 : un « JEU COMPLET » de niveaux plusieurs mois remplace toutes les lignes plusieurs mois plus anciennes
     # (revision apres un changement de contrat) ; seules les revisions connues avant la seance comptent
     rev = max(
@@ -690,7 +726,7 @@ def stop_zones_for(day, with_dir=False):
     with_dir (regle 66, cassestops) : ajoute le sens, « haut » (stops des vendeurs, au-dessus) ou « bas » (stops des
     acheteurs, au-dessous) ; zone sans sens lisible ignoree."""
     out = []
-    for r in csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")):
+    for r in level_rows():
         if r["symbole"] != "FCE1!" or r["date_seance"] != day or r["horizon"] != "jour":
             continue
         fixe = r.get("fixe_le", "").replace("h", ":")
@@ -726,7 +762,7 @@ def stop_zones_for(day, with_dir=False):
 def strong_zones_for(day):
     """Regle 67 (r1premier) : zones du jour d'importance forte ou tres forte, fixees avant la seance."""
     out = []
-    for r in csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")):
+    for r in level_rows():
         if r["symbole"] != "FCE1!" or r["date_seance"] != day or r["horizon"] != "jour":
             continue
         fixe = r.get("fixe_le", "").replace("h", ":")
@@ -931,7 +967,7 @@ ECARTS_CONTRAT = {"2026-11-20": 7.5, "2026-12-18": 12.0}
 
 def ecarts_contrat():
     out = dict(ECARTS_CONTRAT)
-    for r in csv.DictReader(open(ROOT / "data" / "niveaux_cles.csv")):
+    for r in level_rows():
         m = re.match(
             r"JEU COMPLET decale de ([+-]?\d+(?:\.\d+)?) le (\d{4}-\d{2}-\d{2})",
             r["raison"],
@@ -1115,6 +1151,9 @@ def simulate(
                 )
             )
         )
+    )
+    end_hm = (
+        f"{session_end(d.index[0].strftime('%Y-%m-%d')):%H:%M}" if len(d) else "22:00"
     )
     for ts, r in d.iterrows():
         exited = False
@@ -1336,6 +1375,7 @@ def simulate(
         if (
             pos
             or (minute and exited)
+            or close_hm >= end_hm
             or not ("08:15" <= close_hm <= "21:30")
             or (bloque and close_hm <= bloque)
         ):
@@ -2384,15 +2424,18 @@ def simulate(
         side, entry, stop, tgt, t_in = pos
         px = d.Close.iloc[-1]
         pts = (px - entry) if side == "call" else (entry - px)
-        lab_f = "fin 22h"
+        lab_f, hm_out = session_exit(d)
+        terminal_reason = lab_f
         if cand == "v2" or umode == "v2":
             if phase2:
-                pts, lab_f = 0.5 * v2_leg1 + 0.5 * pts, "1re zone + fin 22h"
+                pts = 0.5 * v2_leg1 + 0.5 * pts
+                if lab_f != "ouvert":
+                    lab_f = f"1re zone + {lab_f}"
             stop = v2_stop0
         trades.append(
             dict(
                 entree=t_in,
-                sortie="22:00",
+                sortie=hm_out,
                 sens=side,
                 prix_entree=entry,
                 stop=stop,
@@ -2406,15 +2449,15 @@ def simulate(
             trades[-1]["mode"] = umode
         if verbose:
             print(
-                f"  {tag}22:00  VENTE {side.upper()} a {px:g} (fin de seance) : {pts:+.2f} brut, {pts - COST:+.2f} net"
+                f"  {tag}{hm_out}  {'EN COURS' if terminal_reason == 'ouvert' else 'VENTE'} {side.upper()} a {px:g} ({'ouvert' if terminal_reason == 'ouvert' else 'fin de seance'}) : {pts:+.2f} brut, {pts - COST:+.2f} net"
             )
         events.append(
             dict(
                 t=f"{d.index[-1]:%H:%M}",
-                kind="sortie",
+                kind="valorisation" if terminal_reason == "ouvert" else "sortie",
                 side=side,
                 px=px,
-                why="fin 22h",
+                why=terminal_reason,
                 net=round(pts - COST, 2),
             )
         )
@@ -2543,22 +2586,23 @@ def simulate_limite(d, zday, zmulti, sdir, annonces, verbose):
         side, entry, stop, tgt, t_in = pos
         px = d.Close.iloc[-1]
         pts = (px - entry) if side == "call" else (entry - px)
+        lab, hm_out = session_exit(d)
         trades.append(
             dict(
                 entree=t_in,
-                sortie="22:00",
+                sortie=hm_out,
                 sens=side,
                 prix_entree=entry,
                 stop=stop,
                 cible=tgt,
                 prix_sortie=px,
-                raison="fin 22h",
+                raison=lab,
                 brut=pts,
             )
         )
         if verbose:
             print(
-                f"  {tag}22:00  VENTE {side.upper()} a {px:g} (fin de seance) : {pts:+.2f} brut, {pts - COST:+.2f} net"
+                f"  {tag}{hm_out}  {'EN COURS' if lab == 'ouvert' else 'VENTE'} {side.upper()} a {px:g} ({'ouvert' if lab == 'ouvert' else 'fin de seance'}) : {pts:+.2f} brut, {pts - COST:+.2f} net"
             )
     return trades
 
@@ -2616,12 +2660,8 @@ def trade_ecart(day, d, m, zday, zmulti, verbose):
             hm = (ts + pd.Timedelta(minutes=1)).strftime("%H:%M")
             break
     else:
-        fini = d.index[-1].strftime("%H:%M") >= "21:59"
-        px, lab, hm = (
-            d.Close.iloc[-1],
-            ("fin 22h" if fini else "ouvert"),
-            ("22:00" if fini else d.index[-1].strftime("%H:%M")),
-        )
+        px = d.Close.iloc[-1]
+        lab, hm = session_exit(d)
     pts = (px - c) if side == "call" else (c - px)
     if verbose:
         print(
@@ -2655,6 +2695,9 @@ def trades_structure(
     sont prises. Renvoie la liste des trades (une position a la fois)."""
     zz = {"mode": None, "hi": None, "lo": None}
     pts_, used, pos, trades, i_z = [], set(), None, [], -1
+    end_hm = (
+        f"{session_end(d.index[0].strftime('%Y-%m-%d')):%H:%M}" if len(d) else "22:00"
+    )
     for ts, r in d.iterrows():
         i_z += 1
         if pos:
@@ -2724,7 +2767,7 @@ def trades_structure(
         if not ((side == "call" and c > niveau) or (side == "put" and c < niveau)):
             continue
         close_hm = (ts + pd.Timedelta(minutes=1)).strftime("%H:%M")
-        if pos or close_hm <= start:
+        if pos or close_hm <= start or close_hm >= end_hm:
             used.add(
                 i3
             )  # cassure arrivee pendant une position (ou avant start) : montage consomme, sans entree
@@ -2775,14 +2818,13 @@ def trades_structure(
             )
     if pos:
         side, entry, stop, tgt, t_in = pos
-        fini = d.index[-1].strftime("%H:%M") >= "21:59"
+        lab, hm_out = session_exit(d)
         px = d.Close.iloc[-1]
         pts = (px - entry) if side == "call" else (entry - px)
-        lab = "fin 22h" if fini else "ouvert"
         trades.append(
             dict(
                 entree=t_in,
-                sortie="22:00" if fini else f"{d.index[-1]:%H:%M}",
+                sortie=hm_out,
                 sens=side,
                 prix_entree=entry,
                 stop=stop,
@@ -2832,7 +2874,8 @@ def version_structure(day, d, zday, zmulti, pivots, annonces):
             else dict(s_, source="structure")
         )
         out.append(pick)
-        if pick["raison"] in ("fin 22h", "ouvert") or pick["sortie"] >= "21:59":
+        last_minute = session_end(day) - pd.Timedelta(minutes=1)
+        if pick["raison"] == "ouvert" or pick["sortie"] >= f"{last_minute:%H:%M}":
             break
         t = (
             pd.Timestamp(f"{day} {pick['sortie']}") + pd.Timedelta(minutes=1)
@@ -2849,15 +2892,14 @@ def main():
     zday, zmulti, pivots = zones_for(day)
     m = cache.load("FCE1!", "1m")
     m.index = m.index.tz_convert(TZ)
-    d = m[
-        (m.index.date == pd.Timestamp(day).date())
-        & (m.index.hour >= 8)
-        & (m.index.hour < 22)
-    ]
+    full = session_minutes(day)
+    d = m[(m.index >= full[0]) & (m.index < session_end(day))]
     if d.empty or not zday:
         sys.exit(
             f"Rien a rejouer le {day} : barres 1m ({len(d)}) ou niveaux du jour ({len(zday)}) absents."
         )
+    if "--suivi" in args and session_exit(d)[0] == "ouvert":
+        sys.exit("--suivi refuse : seance non terminee ou derniere minute absente.")
     print(
         f"Rejeu FCE1! {day}, {len(d)} minutes. Zones connues avant la seance : "
         + ", ".join(f"{lo:g}" if lo == hi else f"{lo:g}-{hi:g}" for lo, hi in zday)
@@ -2876,7 +2918,6 @@ def main():
             else "NON appliquees (--avant-d3)"
         )
     )
-    full = pd.date_range(f"{day} 08:00", f"{day} 21:59", freq="1min", tz=TZ)
     miss = full.difference(d.index)
     if len(miss):
         runs, start = [], miss[0]
@@ -3644,7 +3685,8 @@ def main():
             sys.exit(f"--suivi refuse : le suivi en avant commence le {FIRST_FORWARD}.")
         done = set()
         if SUIVI.exists():
-            done = {row["date"] for row in csv.DictReader(open(SUIVI))}
+            with SUIVI.open(encoding="utf-8") as f:
+                done = {row["date"] for row in csv.DictReader(f)}
         if day in done:
             sys.exit(f"--suivi : la seance du {day} est deja dans {SUIVI.name}.")
         if len(miss) > 15:
