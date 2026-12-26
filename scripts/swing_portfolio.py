@@ -21,9 +21,18 @@ from test_swing_rsi2_cap5 import candidates, select
 
 DEV = ("2012-01-01", "2022-01-01")
 RESERVED = ("2022-01-01", "2100-01-01")
-ZONES = {"EURONEXT:PX1": "euro", "XETR:DAX": "euro", "TVC:SX5E": "euro", "TVC:FTMIB": "euro",
-         "SP:SPX": "us", "NASDAQ:NDX": "us", "TVC:DJI": "us", "TVC:RUT": "us",
-         "TVC:UKX": "autre", "SIX:SMI": "autre"}
+ZONES = {
+    "EURONEXT:PX1": "euro",
+    "XETR:DAX": "euro",
+    "TVC:SX5E": "euro",
+    "TVC:FTMIB": "euro",
+    "SP:SPX": "us",
+    "NASDAQ:NDX": "us",
+    "TVC:DJI": "us",
+    "TVC:RUT": "us",
+    "TVC:UKX": "autre",
+    "SIX:SMI": "autre",
+}
 ZONE_CAPS = {"euro": 2, "us": 2, "autre": 1}
 
 

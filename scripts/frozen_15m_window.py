@@ -50,7 +50,12 @@ HOURS = (1, 2, 4, 6, 8)
 REFERENCE = 4
 VERDICT_TRADES = 100
 T_MIN = 2.64
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "frozen_15m_window_trades.csv"
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "frozen_15m_window_trades.csv"
+)
 
 
 def run(symbol, d, cost, hours):
@@ -61,55 +66,117 @@ def run(symbol, d, cost, hours):
     bt.SWING_N = 2
     bt.MIN_NET_RR = 1.3
     bt.CHOCH_WINDOW = pd.Timedelta(hours=hours)
-    t = pd.concat([bt.backtest(d, True, False, direction="sell"),
-                   bt.backtest(d, True, False, direction="buy", entry_mask=trend_up(symbol, d, "SMA", 20))],
-                  ignore_index=True)
-    return t[t.entry_time >= FORWARD_START]  # nothing before the freeze is kept, shown or summed
+    t = pd.concat(
+        [
+            bt.backtest(d, True, False, direction="sell"),
+            bt.backtest(
+                d,
+                True,
+                False,
+                direction="buy",
+                entry_mask=trend_up(symbol, d, "SMA", 20),
+            ),
+        ],
+        ignore_index=True,
+    )
+    return t[
+        t.entry_time >= FORWARD_START
+    ]  # nothing before the freeze is kept, shown or summed
 
 
 def main():
     now = pd.Timestamp.now(tz="UTC")
     paris = lambda ts: ts.tz_convert("Europe/Paris").strftime("%d/%m %H:%M")
-    data = {s: bt.cache.closed_bars(bt.cache.load(s, "15m"), "15m", now) for s in MARKETS}
+    data = {
+        s: bt.cache.closed_bars(bt.cache.load(s, "15m"), "15m", now) for s in MARKETS
+    }
     fw = {}
     for h in HOURS:
         for cost in (1.0, 3.0):
-            fw[h, cost] = pd.concat([run(s, d, cost, h).assign(market=MARKETS[s][0]) for s, d in data.items()],
-                                    ignore_index=True)
+            fw[h, cost] = pd.concat(
+                [
+                    run(s, d, cost, h).assign(market=MARKETS[s][0])
+                    for s, d in data.items()
+                ],
+                ignore_index=True,
+            )
     closed = lambda t: t[t.result != "open"]
     ref = closed(fw[REFERENCE, 1.0]).sort_values("exit_time")
     done = len(ref) >= VERDICT_TRADES
     cutoff = ref.exit_time.iloc[VERDICT_TRADES - 1] if done else None
     upto = lambda t: closed(t)[closed(t).exit_time <= cutoff] if done else closed(t)
-    day = lambda t: t.net_r.astype(float).groupby(
-        pd.to_datetime(t.entry_time, utc=True).dt.tz_convert("Europe/Paris").dt.date).sum()
+    day = (
+        lambda t: t.net_r.astype(float)
+        .groupby(
+            pd.to_datetime(t.entry_time, utc=True).dt.tz_convert("Europe/Paris").dt.date
+        )
+        .sum()
+    )
 
-    print(f"Test 9 - duree de la fenetre balayage -> CHoCH, suivi en avant depuis le {paris(FORWARD_START)} (Paris)")
+    print(
+        f"Test 9 - duree de la fenetre balayage -> CHoCH, suivi en avant depuis le {paris(FORWARD_START)} (Paris)"
+    )
     rows, stats = [], {}
     for h in HOURS:
         t1, t3 = fw[h, 1.0], fw[h, 3.0]
         c1, c3 = upto(t1), upto(t3)
-        stats[h] = (len(c1), c1.net_r.sum(), c3.net_r.sum(), np.minimum(c1.net_r, 5.0).sum(), day(c1))
+        stats[h] = (
+            len(c1),
+            c1.net_r.sum(),
+            c3.net_r.sum(),
+            np.minimum(c1.net_r, 5.0).sum(),
+            day(c1),
+        )
         n, net, net3, cap, _ = stats[h]
         tag = " (reference = principale)" if h == REFERENCE else ""
-        print(f"  {h}h{tag} : {n} trades clos, net {net:+.2f}R, 3pt {net3:+.2f}R, plafond 5R {cap:+.2f}R, "
-              f"{int((t1.result == 'open').sum())} ouverts")
+        print(
+            f"  {h}h{tag} : {n} trades clos, net {net:+.2f}R, 3pt {net3:+.2f}R, plafond 5R {cap:+.2f}R, "
+            f"{int((t1.result == 'open').sum())} ouverts"
+        )
         for x in t1.sort_values("entry_time").itertuples():
             side = "call" if x.take > x.entry else "put"
-            rows.append({"duree_h": h, "marche": x.market, "sens": side, "balayage_paris": paris(x.sweep_time),
-                         "entree_paris": paris(x.entry_time), "entree": x.entry, "stop": round(x.stop, 2),
-                         "cible": round(x.take, 2), "resultat": x.result,
-                         "sortie_paris": None if x.result == "open" else paris(x.exit_time),
-                         "net_r": None if x.result == "open" else round(x.net_r, 3)})
-    pd.DataFrame(rows, columns=["duree_h", "marche", "sens", "balayage_paris", "entree_paris", "entree", "stop",
-                                "cible", "resultat", "sortie_paris", "net_r"]).to_csv(OUT, index=False)
+            rows.append(
+                {
+                    "duree_h": h,
+                    "marche": x.market,
+                    "sens": side,
+                    "balayage_paris": paris(x.sweep_time),
+                    "entree_paris": paris(x.entry_time),
+                    "entree": x.entry,
+                    "stop": round(x.stop, 2),
+                    "cible": round(x.take, 2),
+                    "resultat": x.result,
+                    "sortie_paris": None if x.result == "open" else paris(x.exit_time),
+                    "net_r": None if x.result == "open" else round(x.net_r, 3),
+                }
+            )
+    pd.DataFrame(
+        rows,
+        columns=[
+            "duree_h",
+            "marche",
+            "sens",
+            "balayage_paris",
+            "entree_paris",
+            "entree",
+            "stop",
+            "cible",
+            "resultat",
+            "sortie_paris",
+            "net_r",
+        ],
+    ).to_csv(OUT, index=False)
 
     n_ref, net_ref, net3_ref, cap_ref, day_ref = stats[REFERENCE]
     if not done:
-        print(f"Verdict a {VERDICT_TRADES} trades clos de la reference 4h (encore {VERDICT_TRADES - n_ref}). "
-              "Aucune duree n'est retenue ni ecartee avant.")
+        print(
+            f"Verdict a {VERDICT_TRADES} trades clos de la reference 4h (encore {VERDICT_TRADES - n_ref}). "
+            "Aucune duree n'est retenue ni ecartee avant."
+        )
         return
-    print(f"VERDICT (coupure a la sortie du {VERDICT_TRADES}e trade de la reference, {paris(cutoff)}) :")
+    print(
+        f"VERDICT (coupure a la sortie du {VERDICT_TRADES}e trade de la reference, {paris(cutoff)}) :"
+    )
     kept = []
     for h in HOURS:
         if h == REFERENCE:
@@ -118,13 +185,24 @@ def main():
         diff = dd.sub(day_ref, fill_value=0.0)
         sd = diff.std(ddof=1)
         t = diff.mean() / (sd / np.sqrt(len(diff))) if len(diff) > 1 and sd > 0 else 0.0
-        ok = net > net_ref and net3 > net3_ref and cap > cap_ref and net3 > 0 and t >= T_MIN
-        print(f"  {h}h : net {net:+.2f}R vs {net_ref:+.2f}R, 3pt {net3:+.2f}R vs {net3_ref:+.2f}R, plafond "
-              f"{cap:+.2f}R vs {cap_ref:+.2f}R, t {t:.2f} (seuil {T_MIN}) -> {'RETENUE' if ok else 'non retenue'}")
+        ok = (
+            net > net_ref
+            and net3 > net3_ref
+            and cap > cap_ref
+            and net3 > 0
+            and t >= T_MIN
+        )
+        print(
+            f"  {h}h : net {net:+.2f}R vs {net_ref:+.2f}R, 3pt {net3:+.2f}R vs {net3_ref:+.2f}R, plafond "
+            f"{cap:+.2f}R vs {cap_ref:+.2f}R, t {t:.2f} (seuil {T_MIN}) -> {'RETENUE' if ok else 'non retenue'}"
+        )
         if ok:
             kept.append((cap, h))
-    print(f"  -> nouvelle candidate : {max(kept)[1]}h (la principale n'est pas modifiee)" if kept
-          else "  -> 4h reste ; aucune autre duree ne sera essayee")
+    print(
+        f"  -> nouvelle candidate : {max(kept)[1]}h (la principale n'est pas modifiee)"
+        if kept
+        else "  -> 4h reste ; aucune autre duree ne sera essayee"
+    )
 
 
 if __name__ == "__main__":

@@ -50,7 +50,9 @@ class ChecklistResult:
     missing: list = field(default_factory=list)
 
 
-def evaluate(direction: str, confirmations: dict, min_confirmations: int = 3) -> ChecklistResult:
+def evaluate(
+    direction: str, confirmations: dict, min_confirmations: int = 3
+) -> ChecklistResult:
     """Pure scoring gate: `confirmations` must supply a bool for every
     name in CONFIRMATION_NAMES - no partial or inferred confirmations."""
     if direction not in ("buy", "sell"):
@@ -112,7 +114,9 @@ def structure_aligned(
     return bullish, bearish
 
 
-def zone_reclaimed(close: pd.Series, level: pd.Series, direction: str, lookback: int) -> pd.Series:
+def zone_reclaimed(
+    close: pd.Series, level: pd.Series, direction: str, lookback: int
+) -> pd.Series:
     """True at bar i iff close[i] is on `direction`'s side of level[i]
     AND, within the last `lookback` bars, close was on the OTHER side -
     a genuine reclaim, not just "currently above" in a steady uptrend."""
@@ -124,11 +128,13 @@ def zone_reclaimed(close: pd.Series, level: pd.Series, direction: str, lookback:
     # was_other_side at i also covers bar i itself; a bar can't reclaim on
     # the same bar it's already on the wrong side of, so require it held
     # among the PRIOR `lookback` bars specifically.
-    was_other_side_prior = was_other_side.shift(1).fillna(False).astype(bool)
+    was_other_side_prior = was_other_side.shift(1, fill_value=False)
     return on_side & was_other_side_prior
 
 
-def pullback_holds(close: pd.Series, level: pd.Series, reclaimed: pd.Series, direction: str) -> pd.Series:
+def pullback_holds(
+    close: pd.Series, level: pd.Series, reclaimed: pd.Series, direction: str
+) -> pd.Series:
     """True at bar i iff a reclaim (per `reclaimed`) happened at or
     before i, and close has not, since the most recent reclaim, closed
     back on the wrong side of `level`."""
@@ -150,7 +156,9 @@ def pullback_holds(close: pd.Series, level: pd.Series, reclaimed: pd.Series, dir
     return out
 
 
-def pullback_extreme(price: pd.Series, reclaimed: pd.Series, direction: str) -> pd.Series:
+def pullback_extreme(
+    price: pd.Series, reclaimed: pd.Series, direction: str
+) -> pd.Series:
     """Returns, at each bar, the running extreme of `price` since the
     most recent reclaim event (min for a long, using Low; max for a
     short, using High) - the actual retracement low/high THIS setup
@@ -169,13 +177,19 @@ def pullback_extreme(price: pd.Series, reclaimed: pd.Series, direction: str) -> 
             last_reclaim = i
             running = price_np[i]
         elif last_reclaim is not None:
-            running = min(running, price_np[i]) if direction == "buy" else max(running, price_np[i])
+            running = (
+                min(running, price_np[i])
+                if direction == "buy"
+                else max(running, price_np[i])
+            )
         if last_reclaim is not None:
             out.iloc[i] = running
     return out
 
 
-def breakout_volume(volume: pd.Series, event: pd.Series, window: int = 20, multiplier: float = 1.5) -> pd.Series:
+def breakout_volume(
+    volume: pd.Series, event: pd.Series, window: int = 20, multiplier: float = 1.5
+) -> pd.Series:
     """True at bar i iff `event[i]` (e.g. a reclaim) is True AND
     volume[i] >= multiplier * the trailing `window`-bar average volume
     (excluding bar i itself)."""

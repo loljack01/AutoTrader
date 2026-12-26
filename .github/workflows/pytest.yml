@@ -1,0 +1,61 @@
+name: Pytest
+
+on:
+  push:
+    branches:
+      - ci/pytest-supervised
+      - ci/black-format-supervised
+      - ci/hardening-supervised
+      - ci/security-audit-supervised
+      - fix/fce1-session-close-supervised
+  pull_request:
+    branches:
+      - main
+      - claude/trading-environment-4w4s95
+      - docs/coding-agent-supervised
+      - ci/black-format-supervised
+      - ci/hardening-supervised
+      - ci/security-audit-supervised
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pytest-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest-offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout without persistent credentials
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (Node 24)
+        with:
+          persist-credentials: false
+
+      - name: Build isolated Python 3.11 test environment
+        run: |
+          docker build --tag autotrader-ci:local -f - . <<'DOCKERFILE'
+          FROM python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+          WORKDIR /app
+          ENV PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+          COPY . /app
+          RUN python -m pip install --no-cache-dir --constraint .github/ci/pytest-constraints.txt '.[ib,rl,ccxt]' 'pytest==9.0.3' 'coverage==7.18.0' && python -m pip check
+          DOCKERFILE
+
+      - name: Run existing technical tests with network disabled
+        # Rule 62 excludes the retired LuxAlgo family, including its historical replays.
+        # This is a technical regression check, not a financial backtest or a new strategy experiment.
+        run: |
+          docker run --rm --network none --read-only \
+            --tmpfs /tmp:rw,nosuid,nodev,size=512m \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --user 10001:10001 --env HOME=/tmp \
+            autotrader-ci:local \
+            sh -ec '
+              export COVERAGE_FILE=/tmp/.coverage
+              python -m coverage run --branch --source=autotrader,data,levels,setups,strategies -m pytest -ra -W error -p no:cacheprovider tests/ --ignore=tests/test_luxalgo_iofsc.py
+              python -m coverage report --precision=2 --fail-under=22.69
+            '

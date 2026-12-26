@@ -39,19 +39,33 @@ def main():
         stop = sw.STOP_ATR * atr
         expo = RISK_EUR * c / stop
         b = book[book.sym == s]
-        rows.append({"indice": name, "date": f"{d.index[-1]:%d/%m}", "cloture": round(c, 2),
-                     "tendance": "au-dessus SMA200" if c > s200 else "SOUS SMA200 (pas de call)",
-                     "atr14": round(atr, 1), "stop_pts": round(stop, 1), "stop_pct": f"{stop / c:.1%}",
-                     "expo_pour_25eur": round(expo),
-                     "levier_turbo": LEV_BY_INDEX.get(name, LEV_TURBO),
-                     "perte_stop_500eur": round(500 * LEV_BY_INDEX.get(name, LEV_TURBO) * stop / c),
-                     "trades_par_an": round(len(b) / years, 1),
-                     "r_par_trade": round(b.r.mean(), 3) if len(b) else np.nan})
+        rows.append(
+            {
+                "indice": name,
+                "date": f"{d.index[-1]:%d/%m}",
+                "cloture": round(c, 2),
+                "tendance": (
+                    "au-dessus SMA200" if c > s200 else "SOUS SMA200 (pas de call)"
+                ),
+                "atr14": round(atr, 1),
+                "stop_pts": round(stop, 1),
+                "stop_pct": f"{stop / c:.1%}",
+                "expo_pour_25eur": round(expo),
+                "levier_turbo": LEV_BY_INDEX.get(name, LEV_TURBO),
+                "perte_stop_500eur": round(
+                    500 * LEV_BY_INDEX.get(name, LEV_TURBO) * stop / c
+                ),
+                "trades_par_an": round(len(b) / years, 1),
+                "r_par_trade": round(b.r.mean(), 3) if len(b) else np.nan,
+            }
+        )
     t = pd.DataFrame(rows)
     pd.set_option("display.width", 250)
     print(t.to_string(index=False))
-    print(f"\nCarnet de reference : {len(book)} trades sur {years:.1f} ans ; choix du 07/11 : ordre de 500 EUR en turbo "
-          f"call au levier reel le plus bas trouve (08/11) -> perte au stop = 500 x levier x stop %.")
+    print(
+        f"\nCarnet de reference : {len(book)} trades sur {years:.1f} ans ; choix du 07/11 : ordre de 500 EUR en turbo "
+        f"call au levier reel le plus bas trouve (08/11) -> perte au stop = 500 x levier x stop %."
+    )
 
 
 if __name__ == "__main__":

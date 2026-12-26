@@ -90,25 +90,52 @@ def plan_levels(d):
     days = sorted(set(day))
     prev_of = {x: days[k - 1] if k else None for k, x in enumerate(days)}
     daily = d.groupby(day.values).agg({"High": "max", "Low": "min"})
-    prev_hi = np.array([daily.High.get(prev_of[x], np.nan) if prev_of[x] else np.nan for x in day])
-    prev_lo = np.array([daily.Low.get(prev_of[x], np.nan) if prev_of[x] else np.nan for x in day])
+    prev_hi = np.array(
+        [daily.High.get(prev_of[x], np.nan) if prev_of[x] else np.nan for x in day]
+    )
+    prev_lo = np.array(
+        [daily.Low.get(prev_of[x], np.nan) if prev_of[x] else np.nan for x in day]
+    )
     g = d.groupby(day.values)
     hi_incl = g.High.cummax().to_numpy()
     lo_incl = g.Low.cummin().to_numpy()
     hi_before = g.High.transform(lambda s: s.cummax().shift(1)).to_numpy()
     lo_before = g.Low.transform(lambda s: s.cummin().shift(1)).to_numpy()
 
-    m15 = d.resample("15min").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last"}).dropna()
+    m15 = (
+        d.resample("15min")
+        .agg({"Open": "first", "High": "max", "Low": "min", "Close": "last"})
+        .dropna()
+    )
     is_hi, is_lo = structure.find_swings(m15, n=2)
     m15_day = m15.index.tz_convert("Europe/Paris").date
-    swings = [(ts + pd.Timedelta(minutes=45), m15_day[k], m15.High.iloc[k] if is_hi.iloc[k] else None,
-               m15.Low.iloc[k] if is_lo.iloc[k] else None)
-              for k, ts in enumerate(m15.index) if is_hi.iloc[k] or is_lo.iloc[k]]
-    return day.to_numpy(), prev_of, prev_hi, prev_lo, hi_before, lo_before, hi_incl, lo_incl, swings
+    swings = [
+        (
+            ts + pd.Timedelta(minutes=45),
+            m15_day[k],
+            m15.High.iloc[k] if is_hi.iloc[k] else None,
+            m15.Low.iloc[k] if is_lo.iloc[k] else None,
+        )
+        for k, ts in enumerate(m15.index)
+        if is_hi.iloc[k] or is_lo.iloc[k]
+    ]
+    return (
+        day.to_numpy(),
+        prev_of,
+        prev_hi,
+        prev_lo,
+        hi_before,
+        lo_before,
+        hi_incl,
+        lo_incl,
+        swings,
+    )
 
 
 def masks(d, events):
-    day, prev_of, prev_hi, prev_lo, hi_before, lo_before, hi_incl, lo_incl, swings = plan_levels(d)
+    day, prev_of, prev_hi, prev_lo, hi_before, lo_before, hi_incl, lo_incl, swings = (
+        plan_levels(d)
+    )
     n = len(d)
     hi, lo = d.High.to_numpy(), d.Low.to_numpy()
     lvl = {"buy": np.zeros(n, bool), "sell": np.zeros(n, bool)}
@@ -123,9 +150,13 @@ def masks(d, events):
         lows = [prev_lo[i], lo_before[i]] + [l for _, l in known if l is not None]
         levels = [x for x in highs + lows if not np.isnan(x)]
         r50_up = np.floor((lo[i] + MARGIN) / 50) * 50
-        lvl["buy"][i] = any(lo[i] < x <= lo[i] + MARGIN for x in levels) or r50_up > lo[i]
+        lvl["buy"][i] = (
+            any(lo[i] < x <= lo[i] + MARGIN for x in levels) or r50_up > lo[i]
+        )
         r50_dn = np.ceil((hi[i] - MARGIN) / 50) * 50
-        lvl["sell"][i] = any(hi[i] - MARGIN <= x < hi[i] for x in levels) or r50_dn < hi[i]
+        lvl["sell"][i] = (
+            any(hi[i] - MARGIN <= x < hi[i] for x in levels) or r50_dn < hi[i]
+        )
         top, bot = max(prev_hi[i], hi_incl[i]), min(prev_lo[i], lo_incl[i])
         third = (top - bot) / 3
         ctx["buy"][i] = lo[i] <= bot + third
@@ -154,7 +185,9 @@ def run(d, cost, side, use, lvl, ctx, sweep_ok, entry_ok):
         sm &= sweep_ok
         em = entry_ok
     t = bt.backtest(d, True, False, direction=side, sweep_mask=sm, entry_mask=em)
-    return t[t.result.isin(["stop", "take"])].assign(side="call" if side == "buy" else "put")
+    return t[t.result.isin(["stop", "take"])].assign(
+        side="call" if side == "buy" else "put"
+    )
 
 
 def main():
@@ -162,21 +195,35 @@ def main():
     d = bt.cache.closed_bars(bt.cache.load("FCE1!", "1m"), "1m", now)
     d = d[d.index < REFERENCE_END]
     events = pd.to_datetime(pd.read_csv(CALENDAR).date, utc=True)
-    print(f"FCE1! 1m {d.index[0]} -> {d.index[-1]} ({len(d)} barres), {len(events)} annonces majeures")
+    print(
+        f"FCE1! 1m {d.index[0]} -> {d.index[-1]} ({len(d)} barres), {len(events)} annonces majeures"
+    )
     lvl, ctx, sweep_ok, entry_ok = masks(d, events)
     res = {}
-    for use, label in (("", "sans filtre (reference)"), ("N", "N niveau du plan"), ("A", "A annonces"),
-                       ("C", "C contexte (tiers du range)"), ("NAC", "N+A+C (DECISION)")):
+    for use, label in (
+        ("", "sans filtre (reference)"),
+        ("N", "N niveau du plan"),
+        ("A", "A annonces"),
+        ("C", "C contexte (tiers du range)"),
+        ("NAC", "N+A+C (DECISION)"),
+    ):
         out = {}
         for cost in (1.0, 3.0):
-            out[cost] = pd.concat([run(d, cost, s, use, lvl, ctx, sweep_ok, entry_ok) for s in ("buy", "sell")])
+            out[cost] = pd.concat(
+                [
+                    run(d, cost, s, use, lvl, ctx, sweep_ok, entry_ok)
+                    for s in ("buy", "sell")
+                ]
+            )
         res[use] = out
         a, b = out[1.0], out[3.0]
         r = a.net_r.to_numpy()
-        print(f"  {label:28s} 1pt: {len(r):3d} trades, {(r > 0).mean() if len(r) else 0:4.0%} gagnants, net {r.sum():+6.1f}R, "
-              f"plafond 5R {np.minimum(r, 5).sum():+6.1f}R | 3pt: {len(b):3d} trades, net {b.net_r.sum():+6.1f}R | "
-              f"calls {a[a.side == 'call'].net_r.sum():+.1f}R ({(a.side == 'call').sum()}), "
-              f"puts {a[a.side == 'put'].net_r.sum():+.1f}R ({(a.side == 'put').sum()})")
+        print(
+            f"  {label:28s} 1pt: {len(r):3d} trades, {(r > 0).mean() if len(r) else 0:4.0%} gagnants, net {r.sum():+6.1f}R, "
+            f"plafond 5R {np.minimum(r, 5).sum():+6.1f}R | 3pt: {len(b):3d} trades, net {b.net_r.sum():+6.1f}R | "
+            f"calls {a[a.side == 'call'].net_r.sum():+.1f}R ({(a.side == 'call').sum()}), "
+            f"puts {a[a.side == 'put'].net_r.sum():+.1f}R ({(a.side == 'put').sum()})"
+        )
 
     f1, f3 = res["NAC"][1.0], res["NAC"][3.0]
     r = f1.net_r.to_numpy()
@@ -185,16 +232,33 @@ def main():
     h2 = f1[f1.entry_time >= mid].net_r.sum()
     base = res[""][1.0].net_r.to_numpy()
     rng = np.random.default_rng(0)
-    rand = np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)]) if 0 < len(r) <= len(base) else np.array([np.inf])
+    rand = (
+        np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)])
+        if 0 < len(r) <= len(base)
+        else np.array([np.inf])
+    )
     p95 = np.percentile(rand, 95)
     cap = np.minimum(r, 5).sum()
-    print(f"\nN+A+C : moities (coupure {mid.tz_convert('Europe/Paris'):%d/%m %H:%M}) {h1:+.1f}R / {h2:+.1f}R | "
-          f"95e centile de 2000 tirages au hasard de {len(r)} trades sans filtre : {p95:+.1f}R")
+    print(
+        f"\nN+A+C : moities (coupure {mid.tz_convert('Europe/Paris'):%d/%m %H:%M}) {h1:+.1f}R / {h2:+.1f}R | "
+        f"95e centile de 2000 tirages au hasard de {len(r)} trades sans filtre : {p95:+.1f}R"
+    )
     for x in f1.sort_values("entry_time").itertuples():
-        print(f"     {x.entry_time.tz_convert('Europe/Paris'):%d/%m %H:%M} {x.side:4s} entree {x.entry:.1f} stop {x.stop:.1f} "
-              f"cible {x.take:.1f} -> {x.result} {x.net_r:+.2f}R")
-    ok = len(r) >= MIN_TRADES and f3.net_r.sum() > 0 and cap > 0 and h1 > 0 and h2 > 0 and r.sum() > p95
-    print(f"\nRegle fixee avant : 1m avec contexte {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETEE'}")
+        print(
+            f"     {x.entry_time.tz_convert('Europe/Paris'):%d/%m %H:%M} {x.side:4s} entree {x.entry:.1f} stop {x.stop:.1f} "
+            f"cible {x.take:.1f} -> {x.result} {x.net_r:+.2f}R"
+        )
+    ok = (
+        len(r) >= MIN_TRADES
+        and f3.net_r.sum() > 0
+        and cap > 0
+        and h1 > 0
+        and h2 > 0
+        and r.sum() > p95
+    )
+    print(
+        f"\nRegle fixee avant : 1m avec contexte {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETEE'}"
+    )
 
 
 if __name__ == "__main__":

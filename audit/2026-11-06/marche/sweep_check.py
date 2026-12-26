@@ -10,6 +10,7 @@ data/backtests/frozen_15m_calls_trend_trades.csv (sma20). Descriptif.
 
 Usage: PYTHONDONTWRITEBYTECODE=1 python3 /home/user/AutoTrader/audit/2026-11-06/marche/sweep_check.py
 """
+
 import sys
 from pathlib import Path
 
@@ -31,7 +32,9 @@ NOW = pd.Timestamp("2026-11-06 07:00", tz="UTC")
 
 
 def main():
-    t = pd.read_csv(HERE / "trades_principale.csv", parse_dates=["entry_time", "sweep_time"])
+    t = pd.read_csv(
+        HERE / "trades_principale.csv", parse_dates=["entry_time", "sweep_time"]
+    )
     nB, totB, gone, tot = 0, 0, 0, 0
     for sym, (name, k) in fc.MARKETS.items():
         d = bt.cache.closed_bars(bt.cache.load(sym, "15m"), "15m", NOW)
@@ -42,37 +45,63 @@ def main():
         pos = {ts: i for i, ts in enumerate(d.index)}
         c = d.Close.to_numpy()
         for side, sname in ((1, "call"), (-1, "put")):
-            marks = structure.confirmed_marks(is_lo if side == 1 else is_hi, d.Low if side == 1 else d.High, 2)
-            pools = liquidity.find_sweeps(liquidity.find_pools(marks, atr), d, "low" if side == 1 else "high")
+            marks = structure.confirmed_marks(
+                is_lo if side == 1 else is_hi, d.Low if side == 1 else d.High, 2
+            )
+            pools = liquidity.find_sweeps(
+                liquidity.find_pools(marks, atr), d, "low" if side == 1 else "high"
+            )
             mine = t[(t.symbol == sym) & (t.side == sname)]
             for s in mine.sweep_time:
-                ps = [p for p in pools if p["swept_at"] is not None and p["swept_at"] == s]
+                ps = [
+                    p for p in pools if p["swept_at"] is not None and p["swept_at"] == s
+                ]
                 if not ps:
                     continue
                 totB += 1
                 ok = []
                 for p in ps:
-                    seg = c[pos[p["members"][0][0]] + 1:pos[s]]
-                    ok.append(bool((seg < p["level"]).any() if side == 1 else (seg > p["level"]).any()))
+                    seg = c[pos[p["members"][0][0]] + 1 : pos[s]]
+                    ok.append(
+                        bool(
+                            (seg < p["level"]).any()
+                            if side == 1
+                            else (seg > p["level"]).any()
+                        )
+                    )
                 nB += all(ok)
         # C : moteur avec consumed_pools
         k_ = k
-        bt.ROUND_TRIP_COST, bt.MIN_RISK_ATR_MULT, bt.STOP_MARGIN = 1.0 * k_, 2.0, 8.0 * k_
+        bt.ROUND_TRIP_COST, bt.MIN_RISK_ATR_MULT, bt.STOP_MARGIN = (
+            1.0 * k_,
+            2.0,
+            8.0 * k_,
+        )
         bt.SWING_N, bt.MIN_NET_RR, bt.CHOCH_WINDOW = 2, 1.3, pd.Timedelta(hours=4)
         up = trend_up(sym, d, "SMA", 20)
-        alt = pd.concat([bt.backtest(d, True, False, direction="buy", entry_mask=up, consumed_pools=True),
-                         bt.backtest(d, True, False, direction="sell", consumed_pools=True)])
+        alt = pd.concat(
+            [
+                bt.backtest(
+                    d, True, False, direction="buy", entry_mask=up, consumed_pools=True
+                ),
+                bt.backtest(d, True, False, direction="sell", consumed_pools=True),
+            ]
+        )
         alt = alt[alt.result != "open"]
         base = t[t.symbol == sym]
         tot += len(base)
         gone += (~base.entry_time.isin(alt.entry_time)).sum()
-    a = (t.sweep_broken_all.astype(str).str.lower() == "true")
+    a = t.sweep_broken_all.astype(str).str.lower() == "true"
     print(f"A (depuis le 2e membre) : {a.mean():.1%} ({a.sum()}/{len(t)})")
     print(f"B (depuis le 1er membre) : {nB / totB:.1%} ({nB}/{totB})")
-    print(f"C (trades absents avec consumed_pools=True) : {gone / tot:.1%} ({gone}/{tot})")
+    print(
+        f"C (trades absents avec consumed_pools=True) : {gone / tot:.1%} ({gone}/{tot})"
+    )
     # avant le 04/11 inclus (perimetre de l'audit du 05/11 : 333 trades)
     m = t.entry_time < pd.Timestamp("2026-11-05", tz="UTC")
-    print(f"A sur les trades entres avant le 05/11 : {a[m].mean():.1%} ({a[m].sum()}/{m.sum()})")
+    print(
+        f"A sur les trades entres avant le 05/11 : {a[m].mean():.1%} ({a[m].sum()}/{m.sum()})"
+    )
 
     # recoupement du suivi avec le CSV officiel
     csv = pd.read_csv(REPO / "data/backtests/frozen_15m_calls_trend_trades.csv")
@@ -80,9 +109,15 @@ def main():
     live = t[t.live]
     key = lambda x: set(zip(x.iloc[:, 0], x.iloc[:, 1]))
     a1 = key(csv[["marche", "entree_paris"]])
-    a2 = key(live.assign(e=pd.to_datetime(live.entry_paris).dt.strftime("%d/%m %H:%M"))[["market", "e"]])
-    print(f"suivi : CSV officiel {len(csv)} trades clos ({csv.net_r.sum():+.1f}R) ; reproduction {len(live)} "
-          f"({live.net_r.sum():+.1f}R) ; communs {len(a1 & a2)} ; seulement CSV {sorted(a1 - a2)} ; seulement reproduction {sorted(a2 - a1)}")
+    a2 = key(
+        live.assign(e=pd.to_datetime(live.entry_paris).dt.strftime("%d/%m %H:%M"))[
+            ["market", "e"]
+        ]
+    )
+    print(
+        f"suivi : CSV officiel {len(csv)} trades clos ({csv.net_r.sum():+.1f}R) ; reproduction {len(live)} "
+        f"({live.net_r.sum():+.1f}R) ; communs {len(a1 & a2)} ; seulement CSV {sorted(a1 - a2)} ; seulement reproduction {sorted(a2 - a1)}"
+    )
 
 
 if __name__ == "__main__":

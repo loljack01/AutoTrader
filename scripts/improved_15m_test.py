@@ -41,8 +41,20 @@ import pandas as pd
 import backtest_liquidity_sweep_buy as bt
 from other_markets_test import CAC_LEVEL, ingest, tstat, trend_up
 
-IN_SAMPLE = {"FCE1!": "CAC 40", "FDAX1!": "DAX", "FESX1!": "Euro Stoxx 50", "ES1!": "S&P 500", "NQ1!": "Nasdaq 100"}
-NEW = {"ICEEUR:Z1!": "FTSE 100", "FSMI1!": "SMI", "YM1!": "Dow Jones", "RTY1!": "Russell 2000", "FIB1!": "FTSE MIB"}
+IN_SAMPLE = {
+    "FCE1!": "CAC 40",
+    "FDAX1!": "DAX",
+    "FESX1!": "Euro Stoxx 50",
+    "ES1!": "S&P 500",
+    "NQ1!": "Nasdaq 100",
+}
+NEW = {
+    "ICEEUR:Z1!": "FTSE 100",
+    "FSMI1!": "SMI",
+    "YM1!": "Dow Jones",
+    "RTY1!": "Russell 2000",
+    "FIB1!": "FTSE MIB",
+}
 BAR = pd.Timedelta(minutes=15)
 VERSIONS = {
     "frozen none": {},
@@ -79,8 +91,13 @@ def run(symbol, d, k, cost, opts):
         hm = np.asarray(hours_mask(d))
         buy &= hm
         sell &= hm
-    t = pd.concat([bt.backtest(d, True, False, direction="buy", entry_mask=buy),
-                   bt.backtest(d, True, False, direction="sell", entry_mask=sell)], ignore_index=True)
+    t = pd.concat(
+        [
+            bt.backtest(d, True, False, direction="buy", entry_mask=buy),
+            bt.backtest(d, True, False, direction="sell", entry_mask=sell),
+        ],
+        ignore_index=True,
+    )
     return t[t.result != "open"]
 
 
@@ -90,20 +107,26 @@ def evaluate(markets, now, title):
     for symbol, name in markets.items():
         d = bt.cache.closed_bars(bt.cache.load(symbol, "15m"), "15m", now)
         k = float(d[d.index < "2026-10-27"].Close.median()) / CAC_LEVEL
-        print(f"\n## {name} ({symbol}) {d.index[0].date()} -> {d.index[-1].date()}, facteur {k:.2f}")
+        print(
+            f"\n## {name} ({symbol}) {d.index[0].date()} -> {d.index[-1].date()}, facteur {k:.2f}"
+        )
         for v, opts in VERSIONS.items():
             line = []
             for cost in (1.0, 3.0):
                 r = run(symbol, d, k, cost, opts).net_r.to_numpy()
                 res[(v, cost)].append(r)
-                line.append(f"{len(r):3d} trades {(r > 0).mean() if len(r) else 0:4.0%} {r.sum():+6.1f}R")
+                line.append(
+                    f"{len(r):3d} trades {(r > 0).mean() if len(r) else 0:4.0%} {r.sum():+6.1f}R"
+                )
             print(f"  {v:26s} 1pt-eq: {line[0]} | 3pt-eq: {line[1]}")
     print(f"\n## {title} - tous ensemble")
     for v in VERSIONS:
         r1, r3 = np.concatenate(res[(v, 1.0)]), np.concatenate(res[(v, 3.0)])
         pos = sum(x.sum() > 0 for x in res[(v, 1.0)])
-        print(f"  {v:26s} 1pt-eq: n={len(r1):3d} gagnants={(r1 > 0).mean():4.0%} net={r1.sum():+6.1f}R moy={r1.mean():+.3f}R "
-              f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+6.1f}R | marches positifs {pos}/{len(markets)}")
+        print(
+            f"  {v:26s} 1pt-eq: n={len(r1):3d} gagnants={(r1 > 0).mean():4.0%} net={r1.sum():+6.1f}R moy={r1.mean():+.3f}R "
+            f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+6.1f}R | marches positifs {pos}/{len(markets)}"
+        )
     return res
 
 
@@ -113,13 +136,25 @@ def main():
     now = pd.Timestamp.now(tz="UTC")
     evaluate(IN_SAMPLE, now, "5 marches ou les points ont ete trouves (info seulement)")
     res = evaluate(NEW, now, "5 NOUVEAUX marches (decision)")
-    v1, v3 = np.concatenate(res[("v2 (les 5)", 1.0)]), np.concatenate(res[("v2 (les 5)", 3.0)])
-    b1, b3 = np.concatenate(res[("frozen none", 1.0)]), np.concatenate(res[("frozen none", 3.0)])
+    v1, v3 = np.concatenate(res[("v2 (les 5)", 1.0)]), np.concatenate(
+        res[("v2 (les 5)", 3.0)]
+    )
+    b1, b3 = np.concatenate(res[("frozen none", 1.0)]), np.concatenate(
+        res[("frozen none", 3.0)]
+    )
     pos = sum(x.sum() > 0 for x in res[("v2 (les 5)", 1.0)])
-    ok = v1.sum() > 0 and v3.sum() > 0 and v1.sum() > b1.sum() and v3.sum() > b3.sum() and pos >= 3
-    print(f"\nRegle fixee avant: v2 {'RETENUE comme nouvelle candidate' if ok else 'NON RETENUE'} "
-          f"(nouveaux marches: {v1.sum():+.1f}R a 1pt-eq, {v3.sum():+.1f}R a 3pt-eq, "
-          f"base {b1.sum():+.1f}/{b3.sum():+.1f}R, marches positifs {pos}/5)")
+    ok = (
+        v1.sum() > 0
+        and v3.sum() > 0
+        and v1.sum() > b1.sum()
+        and v3.sum() > b3.sum()
+        and pos >= 3
+    )
+    print(
+        f"\nRegle fixee avant: v2 {'RETENUE comme nouvelle candidate' if ok else 'NON RETENUE'} "
+        f"(nouveaux marches: {v1.sum():+.1f}R a 1pt-eq, {v3.sum():+.1f}R a 3pt-eq, "
+        f"base {b1.sum():+.1f}/{b3.sum():+.1f}R, marches positifs {pos}/5)"
+    )
 
 
 if __name__ == "__main__":

@@ -51,7 +51,9 @@ US = {"ES1!", "NQ1!", "YM1!", "RTY1!"}
 
 def session(symbol):
     """(timezone, cash open hour, session end hour) in local time."""
-    return ("America/New_York", 9.5, 16.0) if symbol in US else ("Europe/Paris", 9.0, 17.5)
+    return (
+        ("America/New_York", 9.5, 16.0) if symbol in US else ("Europe/Paris", 9.0, 17.5)
+    )
 
 
 def local_clock(symbol, d):
@@ -65,15 +67,23 @@ def daily_ref(symbol, d):
     """Previous official close and daily ATR(14) known at each 15m bar."""
     daily = bt.cache.load(symbol, "1D")
     daily.index = pd.to_datetime(daily.index, utc=True)
-    tr = pd.concat([daily.High - daily.Low, (daily.High - daily.Close.shift()).abs(),
-                    (daily.Low - daily.Close.shift()).abs()], axis=1).max(axis=1)
+    tr = pd.concat(
+        [
+            daily.High - daily.Low,
+            (daily.High - daily.Close.shift()).abs(),
+            (daily.Low - daily.Close.shift()).abs(),
+        ],
+        axis=1,
+    ).max(axis=1)
     atr = tr.rolling(14).mean().to_numpy()
     pos = np.searchsorted(daily.index.to_numpy(), d.index.to_numpy(), side="right") - 1
     ok = pos >= 1
     prev = np.where(ok, daily.Close.to_numpy()[np.clip(pos - 1, 0, None)], np.nan)
     patr = np.where(ok, atr[np.clip(pos - 1, 0, None)], np.nan)
     # the matching daily bar must have started less than a day before the 15m bar
-    fresh = (d.index.to_numpy() - daily.index.to_numpy()[np.clip(pos, 0, None)]) < np.timedelta64(1, "D")
+    fresh = (
+        d.index.to_numpy() - daily.index.to_numpy()[np.clip(pos, 0, None)]
+    ) < np.timedelta64(1, "D")
     return np.where(fresh, prev, np.nan), np.where(fresh, patr, np.nan)
 
 
@@ -83,14 +93,21 @@ def days(symbol, d):
     h, date = local_clock(symbol, d)
     out = []
     for i in np.flatnonzero(np.isclose(h, open_h + 0.25)):
-        same = np.flatnonzero((date == date[i]) & (h <= open_h + 3.0) & (np.arange(len(d)) > i))
+        same = np.flatnonzero(
+            (date == date[i]) & (h <= open_h + 3.0) & (np.arange(len(d)) > i)
+        )
         if len(same):
             out.append((i, same[-1]))
     return out
 
 
 def walk(d, i, last, side, stop, target):
-    o, hi, lo, c = d.Open.to_numpy(), d.High.to_numpy(), d.Low.to_numpy(), d.Close.to_numpy()
+    o, hi, lo, c = (
+        d.Open.to_numpy(),
+        d.High.to_numpy(),
+        d.Low.to_numpy(),
+        d.Close.to_numpy(),
+    )
     for j in range(i + 1, last + 1):
         if (side == 1 and lo[j] <= stop) or (side == -1 and hi[j] >= stop):
             beyond = (o[j] <= stop) if side == 1 else (o[j] >= stop)
@@ -118,8 +135,14 @@ def real_trades(symbol, d, cost):
         touched = d.High.iat[i] >= r if side == 1 else d.Low.iat[i] <= r
         if not (0.25 * a <= abs(gap) <= 1.0 * a) or touched:
             continue
-        rows.append({"time": d.index[i], "side": side, "dist_atr": abs(gap) / a,
-                     "net_r": trade(d, i, last, side, abs(gap), cost)})
+        rows.append(
+            {
+                "time": d.index[i],
+                "side": side,
+                "dist_atr": abs(gap) / a,
+                "net_r": trade(d, i, last, side, abs(gap), cost),
+            }
+        )
     return pd.DataFrame(rows, columns=["time", "side", "dist_atr", "net_r"])
 
 
@@ -136,7 +159,9 @@ def main():
             t = real_trades(symbol, d, cost * k)
             r = t.net_r.to_numpy()
             pooled[cost].append(r)
-            line[cost] = f"n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} net={r.sum():+6.1f}R"
+            line[cost] = (
+                f"n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} net={r.sum():+6.1f}R"
+            )
             if cost == 1.0:
                 halves[0] += t[t.time < half].net_r.sum()
                 halves[1] += t[t.time >= half].net_r.sum()
@@ -148,17 +173,34 @@ def main():
             tot = 0.0
             for x in real_t.itertuples():
                 i, last = pool[rng.integers(len(pool))]
-                tot += trade(d, i, last, int(rng.choice((1, -1))), x.dist_atr * datr[i], 1.0 * k)
+                tot += trade(
+                    d, i, last, int(rng.choice((1, -1))), x.dist_atr * datr[i], 1.0 * k
+                )
             rand_totals[s] += tot
-        calls, puts = real_t[real_t.side == 1].net_r.sum(), real_t[real_t.side == -1].net_r.sum()
-        print(f"{name:14s} 1pt-eq: {line[1.0]} (achats {calls:+.1f}R, ventes {puts:+.1f}R) | 3pt-eq: {line[3.0]}")
+        calls, puts = (
+            real_t[real_t.side == 1].net_r.sum(),
+            real_t[real_t.side == -1].net_r.sum(),
+        )
+        print(
+            f"{name:14s} 1pt-eq: {line[1.0]} (achats {calls:+.1f}R, ventes {puts:+.1f}R) | 3pt-eq: {line[3.0]}"
+        )
     r1, r3 = np.concatenate(pooled[1.0]), np.concatenate(pooled[3.0])
     p95 = np.percentile(rand_totals, 95)
-    print(f"\n10 marches ensemble: 1pt-eq n={len(r1)} gagnants={(r1 > 0).mean():.0%} net={r1.sum():+.1f}R moy={r1.mean():+.3f}R "
-          f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+.1f}R")
-    print(f"  moities {halves[0]:+.1f}/{halves[1]:+.1f}R | marches positifs {positive}/10 | "
-          f"hasard (jour et sens au hasard): mediane {np.median(rand_totals):+.1f}R, 95e centile {p95:+.1f}R")
-    ok = r1.sum() > 0 and r3.sum() > 0 and min(halves) > 0 and positive >= 6 and r1.sum() > p95
+    print(
+        f"\n10 marches ensemble: 1pt-eq n={len(r1)} gagnants={(r1 > 0).mean():.0%} net={r1.sum():+.1f}R moy={r1.mean():+.3f}R "
+        f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+.1f}R"
+    )
+    print(
+        f"  moities {halves[0]:+.1f}/{halves[1]:+.1f}R | marches positifs {positive}/10 | "
+        f"hasard (jour et sens au hasard): mediane {np.median(rand_totals):+.1f}R, 95e centile {p95:+.1f}R"
+    )
+    ok = (
+        r1.sum() > 0
+        and r3.sum() > 0
+        and min(halves) > 0
+        and positive >= 6
+        and r1.sum() > p95
+    )
     print(f"\nRegle fixee avant: {'A SUIVRE EN REEL' if ok else 'REJETEE'}")
 
 

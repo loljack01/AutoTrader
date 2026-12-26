@@ -26,7 +26,9 @@ def build_profile(data: pd.DataFrame, bin_size: float) -> pd.Series:
     edges = low + np.arange(n_bins + 1) * bin_size
     volume_by_bin = np.zeros(n_bins)
 
-    for bar_low, bar_high, vol in zip(data.Low.to_numpy(), data.High.to_numpy(), data.Volume.to_numpy()):
+    for bar_low, bar_high, vol in zip(
+        data.Low.to_numpy(), data.High.to_numpy(), data.Volume.to_numpy()
+    ):
         if vol <= 0:
             continue
         span = bar_high - bar_low

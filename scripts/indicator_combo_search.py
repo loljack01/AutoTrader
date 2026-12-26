@@ -48,7 +48,17 @@ SWING_N = 2
 WINDOW = pd.Timedelta(hours=4)
 STOP_ATR = 1.5
 TARGET_ATR = 3.0
-NAMES = ("choch", "bos_confirm", "sweep", "discount", "vwap_reclaim", "volume", "fvg", "ob", "ema_trend")
+NAMES = (
+    "choch",
+    "bos_confirm",
+    "sweep",
+    "discount",
+    "vwap_reclaim",
+    "volume",
+    "fvg",
+    "ob",
+    "ema_trend",
+)
 
 
 def _recent(index, event, window=WINDOW):
@@ -70,7 +80,9 @@ def _zone_mask(d, zones, kind):
         start = idx.searchsorted(z["start"])
         end = idx.searchsorted(z["start"] + WINDOW, side="right")
         for j in range(start, min(end, len(d))):
-            broken = close[j] < z["bottom"] if kind == "bullish" else close[j] > z["top"]
+            broken = (
+                close[j] < z["bottom"] if kind == "bullish" else close[j] > z["top"]
+            )
             if broken:
                 break
             if z["bottom"] <= close[j] <= z["top"]:
@@ -91,8 +103,12 @@ def conditions(d):
 
     t_bull_choch, bull_choch_recent = _recent(idx, bull_choch)
     t_bear_choch, bear_choch_recent = _recent(idx, bear_choch)
-    last_is_bull = t_bull_choch.fillna(pd.Timestamp.min.tz_localize("UTC")) > t_bear_choch.fillna(pd.Timestamp.min.tz_localize("UTC"))
-    last_is_bear = t_bear_choch.fillna(pd.Timestamp.min.tz_localize("UTC")) > t_bull_choch.fillna(pd.Timestamp.min.tz_localize("UTC"))
+    last_is_bull = t_bull_choch.fillna(
+        pd.Timestamp.min.tz_localize("UTC")
+    ) > t_bear_choch.fillna(pd.Timestamp.min.tz_localize("UTC"))
+    last_is_bear = t_bear_choch.fillna(
+        pd.Timestamp.min.tz_localize("UTC")
+    ) > t_bull_choch.fillna(pd.Timestamp.min.tz_localize("UTC"))
     choch_buy = (bull_choch_recent & last_is_bull).to_numpy()
     choch_sell = (bear_choch_recent & last_is_bear).to_numpy()
 
@@ -123,27 +139,57 @@ def conditions(d):
     vwap_buy = _reclaim(d.Close, vw, "buy", bars_per_hour)
     vwap_sell = _reclaim(d.Close, vw, "sell", bars_per_hour)
 
-    vol_spike = (d.Volume >= 1.5 * d.Volume.shift(1).rolling(20, min_periods=1).mean()).to_numpy()
+    vol_spike = (
+        d.Volume >= 1.5 * d.Volume.shift(1).rolling(20, min_periods=1).mean()
+    ).to_numpy()
     volume_buy = vol_spike & (d.Close > d.Open).to_numpy()
     volume_sell = vol_spike & (d.Close < d.Open).to_numpy()
 
     gaps = fvg.find_fvgs(d)
-    fvg_zones = [{"type": g["type"], "top": g["top"], "bottom": g["bottom"], "start": g["created_at"]} for g in gaps]
+    fvg_zones = [
+        {
+            "type": g["type"],
+            "top": g["top"],
+            "bottom": g["bottom"],
+            "start": g["created_at"],
+        }
+        for g in gaps
+    ]
     obs = order_blocks.find_order_blocks(d, bull_bos, bear_bos)
-    ob_zones = [{"type": o["type"], "top": o["top"], "bottom": o["bottom"], "start": o["confirmed_at"]} for o in obs]
+    ob_zones = [
+        {
+            "type": o["type"],
+            "top": o["top"],
+            "bottom": o["bottom"],
+            "start": o["confirmed_at"],
+        }
+        for o in obs
+    ]
 
     ema = d.Close.ewm(span=50, adjust=False).mean().to_numpy()
 
     return {
         "buy": {
-            "choch": choch_buy, "bos_confirm": bos_buy, "sweep": sweep_buy, "discount": discount,
-            "vwap_reclaim": vwap_buy, "volume": volume_buy, "fvg": _zone_mask(d, fvg_zones, "bullish"),
-            "ob": _zone_mask(d, ob_zones, "bullish"), "ema_trend": close > ema,
+            "choch": choch_buy,
+            "bos_confirm": bos_buy,
+            "sweep": sweep_buy,
+            "discount": discount,
+            "vwap_reclaim": vwap_buy,
+            "volume": volume_buy,
+            "fvg": _zone_mask(d, fvg_zones, "bullish"),
+            "ob": _zone_mask(d, ob_zones, "bullish"),
+            "ema_trend": close > ema,
         },
         "sell": {
-            "choch": choch_sell, "bos_confirm": bos_sell, "sweep": sweep_sell, "discount": premium,
-            "vwap_reclaim": vwap_sell, "volume": volume_sell, "fvg": _zone_mask(d, fvg_zones, "bearish"),
-            "ob": _zone_mask(d, ob_zones, "bearish"), "ema_trend": close < ema,
+            "choch": choch_sell,
+            "bos_confirm": bos_sell,
+            "sweep": sweep_sell,
+            "discount": premium,
+            "vwap_reclaim": vwap_sell,
+            "volume": volume_sell,
+            "fvg": _zone_mask(d, fvg_zones, "bearish"),
+            "ob": _zone_mask(d, ob_zones, "bearish"),
+            "ema_trend": close < ema,
         },
     }
 
@@ -151,7 +197,14 @@ def conditions(d):
 def _reclaim(close, level, direction, lookback):
     above = (close > level).to_numpy()
     on_side = above if direction == "buy" else ~above
-    other = pd.Series(~on_side).shift(1, fill_value=False).rolling(lookback, min_periods=1).max().astype(bool).to_numpy()
+    other = (
+        pd.Series(~on_side)
+        .shift(1, fill_value=False)
+        .rolling(lookback, min_periods=1)
+        .max()
+        .astype(bool)
+        .to_numpy()
+    )
     return on_side & other
 
 
@@ -207,26 +260,47 @@ def main():
     for interval in INTERVALS:
         d = cache.closed_bars(cache.load(SYMBOL, interval), interval, now)
         split = int(len(d) * 2 / 3)
-        allowed = np.array([session.entry_allowed(session.session_window(t)) for t in d.index.tz_convert("Europe/Paris")])
+        allowed = np.array(
+            [
+                session.entry_allowed(session.session_window(t))
+                for t in d.index.tz_convert("Europe/Paris")
+            ]
+        )
         conds = conditions(d)
         for direction in ("buy", "sell"):
             exit_idx, net = outcomes(d, direction, args.cost)
             ok = allowed & (exit_idx >= 0)
-            baselines.append({
-                "interval": interval, "direction": direction,
-                "sel_avg": np.nanmean(net[:split][ok[:split]]), "chk_avg": np.nanmean(net[split:][ok[split:]]),
-            })
+            baselines.append(
+                {
+                    "interval": interval,
+                    "direction": direction,
+                    "sel_avg": np.nanmean(net[:split][ok[:split]]),
+                    "chk_avg": np.nanmean(net[split:][ok[split:]]),
+                }
+            )
             for k in range(1, len(NAMES) + 1):
                 for combo in itertools.combinations(NAMES, k):
                     state = np.logical_and.reduce([conds[direction][c] for c in combo])
                     signal = state & ~np.concatenate(([False], state[:-1]))
                     sel, chk = simulate(signal, allowed, exit_idx, net, split)
-                    rows.append({
-                        "interval": interval, "direction": direction, "k": k, "combo": "+".join(combo),
-                        "sel_n": len(sel), "sel_net": float(np.sum(sel)), "sel_avg": float(np.mean(sel)) if sel else np.nan,
-                        "chk_n": len(chk), "chk_net": float(np.sum(chk)), "chk_avg": float(np.mean(chk)) if chk else np.nan,
-                    })
-        print(f"{interval}: {d.index[0]} -> {d.index[-1]}, selection jusqu'a {d.index[split - 1]}", file=sys.stderr)
+                    rows.append(
+                        {
+                            "interval": interval,
+                            "direction": direction,
+                            "k": k,
+                            "combo": "+".join(combo),
+                            "sel_n": len(sel),
+                            "sel_net": float(np.sum(sel)),
+                            "sel_avg": float(np.mean(sel)) if sel else np.nan,
+                            "chk_n": len(chk),
+                            "chk_net": float(np.sum(chk)),
+                            "chk_avg": float(np.mean(chk)) if chk else np.nan,
+                        }
+                    )
+        print(
+            f"{interval}: {d.index[0]} -> {d.index[-1]}, selection jusqu'a {d.index[split - 1]}",
+            file=sys.stderr,
+        )
 
     res = pd.DataFrame(rows)
     base = pd.DataFrame(baselines)
@@ -241,18 +315,71 @@ if __name__ == "__main__":
     print(base.round(3).to_string(index=False))
 
     ranked = res[res.sel_n >= args.min_trades]
-    print(f"\n{len(res)} combinaisons x sens testees, {len(ranked)} avec >= {args.min_trades} trades en selection")
-    print(f"positives en selection: {(ranked.sel_net > 0).sum()} ({(ranked.sel_net > 0).mean():.0%})")
+    print(
+        f"\n{len(res)} combinaisons x sens testees, {len(ranked)} avec >= {args.min_trades} trades en selection"
+    )
+    print(
+        f"positives en selection: {(ranked.sel_net > 0).sum()} ({(ranked.sel_net > 0).mean():.0%})"
+    )
     both = ranked[ranked.chk_n >= 10]
     rho = both.sel_avg.rank().corr(both.chk_avg.rank())
-    print(f"correlation des rangs selection -> verification (n={len(both)}): {rho:+.2f}")
+    print(
+        f"correlation des rangs selection -> verification (n={len(both)}): {rho:+.2f}"
+    )
 
-    print("\nMeilleure combinaison par nombre d'indicateurs (classee sur la selection):")
-    best_k = ranked.sort_values("sel_net", ascending=False).groupby("k").head(1).sort_values("k")
-    print(best_k[["k", "interval", "direction", "combo", "sel_n", "sel_net", "chk_n", "chk_net", "chk_avg"]].round(2).to_string(index=False))
+    print(
+        "\nMeilleure combinaison par nombre d'indicateurs (classee sur la selection):"
+    )
+    best_k = (
+        ranked.sort_values("sel_net", ascending=False)
+        .groupby("k")
+        .head(1)
+        .sort_values("k")
+    )
+    print(
+        best_k[
+            [
+                "k",
+                "interval",
+                "direction",
+                "combo",
+                "sel_n",
+                "sel_net",
+                "chk_n",
+                "chk_net",
+                "chk_avg",
+            ]
+        ]
+        .round(2)
+        .to_string(index=False)
+    )
 
     print("\nTop 10 global en selection, puis leur verification:")
     top = ranked.sort_values("sel_net", ascending=False).head(10)
-    print(top[["interval", "direction", "combo", "sel_n", "sel_net", "sel_avg", "chk_n", "chk_net", "chk_avg"]].round(2).to_string(index=False))
-    print(f"\nTop 10 positifs en verification: {(top.chk_net > 0).sum()}/10, net verification cumule {top.chk_net.sum():+.1f}R")
-    res.to_csv(Path(__file__).resolve().parent.parent / "data" / "backtests" / f"combo_search_cost{args.cost:g}.csv", index=False)
+    print(
+        top[
+            [
+                "interval",
+                "direction",
+                "combo",
+                "sel_n",
+                "sel_net",
+                "sel_avg",
+                "chk_n",
+                "chk_net",
+                "chk_avg",
+            ]
+        ]
+        .round(2)
+        .to_string(index=False)
+    )
+    print(
+        f"\nTop 10 positifs en verification: {(top.chk_net > 0).sum()}/10, net verification cumule {top.chk_net.sum():+.1f}R"
+    )
+    res.to_csv(
+        Path(__file__).resolve().parent.parent
+        / "data"
+        / "backtests"
+        / f"combo_search_cost{args.cost:g}.csv",
+        index=False,
+    )

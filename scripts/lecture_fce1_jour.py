@@ -97,7 +97,9 @@ def second_pass(m, day):
     for t, r in m.iterrows():
         ts = dt.datetime.fromtimestamp(int(t), P)
         if ts.date() == day and 8 <= ts.hour < 22:
-            rows.append((ts, float(r.o), float(r.h), float(r.l), float(r.c), float(r.v)))
+            rows.append(
+                (ts, float(r.o), float(r.h), float(r.l), float(r.c), float(r.v))
+            )
     b = {}
     s = n = 0.0
     for ts, o, h, l, c, v in rows:
@@ -111,7 +113,12 @@ def second_pass(m, day):
         n += v
     hi = max(rows, key=lambda x: x[2])
     lo = min(rows, key=lambda x: x[3])
-    return b, (hi[2], hi[0].strftime("%H:%M")), (lo[3], lo[0].strftime("%H:%M")), round(s / n, 1)
+    return (
+        b,
+        (hi[2], hi[0].strftime("%H:%M")),
+        (lo[3], lo[0].strftime("%H:%M")),
+        round(s / n, 1),
+    )
 
 
 def main():
@@ -126,13 +133,21 @@ def main():
     t = m[(m.index.date == day) & (m.index.hour >= 8) & (m.index.hour < 22)]
     if t.empty:
         sys.exit(f"aucune barre 1m le {day}")
-    print(f"FCE1! {day} : {len(t)} minutes de {t.index[0]:%H:%M} a {t.index[-1]:%H:%M} "
-          f"(la derniere barre peut etre en formation)")
-    print(f"ouverture {t.o.iloc[0]} | plus haut {t.h.max()} a {t.h.idxmax():%H:%M} | plus bas {t.l.min()} a "
-          f"{t.l.idxmin():%H:%M} | dernier {t.c.iloc[-1]}")
+    print(
+        f"FCE1! {day} : {len(t)} minutes de {t.index[0]:%H:%M} a {t.index[-1]:%H:%M} "
+        f"(la derniere barre peut etre en formation)"
+    )
+    print(
+        f"ouverture {t.o.iloc[0]} | plus haut {t.h.max()} a {t.h.idxmax():%H:%M} | plus bas {t.l.min()} a "
+        f"{t.l.idxmin():%H:%M} | dernier {t.c.iloc[-1]}"
+    )
     tp = (t.h + t.l + t.c) / 3
     vwap = (tp * t.v).cumsum() / t.v.cumsum()
-    q = t.resample("15min").agg({"o": "first", "h": "max", "l": "min", "c": "last", "v": "sum"}).dropna()
+    q = (
+        t.resample("15min")
+        .agg({"o": "first", "h": "max", "l": "min", "c": "last", "v": "sum"})
+        .dropna()
+    )
     c15 = cache.load("FCE1!", "15m")[["Open", "High", "Low", "Close", "Volume"]]
     c15.columns = ["o", "h", "l", "c", "v"]
     c15.index = c15.index.tz_convert(TZ)
@@ -148,13 +163,15 @@ def main():
     print("\nBougies 15m (heure de debut) :")
     for ts in q.index:
         r = x.loc[ts]
-        vw = vwap[:ts + pd.Timedelta(minutes=14)].iloc[-1]
-        print(f"{ts:%H:%M} O{r.o:.1f} H{r.h:.1f} B{r.l:.1f} C{r.c:.1f} v{int(r.v)} ({r.v / r.vavg:.1f}x) "
-              f"RSI {r.rsi:.0f} EMA20 {r.ema20:.1f} SMA50 {r.sma50:.1f} VWAP {vw:.1f} | {candle(r, prev.loc[ts])}")
+        vw = vwap[: ts + pd.Timedelta(minutes=14)].iloc[-1]
+        print(
+            f"{ts:%H:%M} O{r.o:.1f} H{r.h:.1f} B{r.l:.1f} C{r.c:.1f} v{int(r.v)} ({r.v / r.vavg:.1f}x) "
+            f"RSI {r.rsi:.0f} EMA20 {r.ema20:.1f} SMA50 {r.sma50:.1f} VWAP {vw:.1f} | {candle(r, prev.loc[ts])}"
+        )
     # regle 96 (lecture seule) : regime 30 minutes par efficacite du mouvement, a chaque cloture 15m
     reg = []
     for ts in q.index:
-        cl = t.c[:ts + pd.Timedelta(minutes=14)].tolist()
+        cl = t.c[: ts + pd.Timedelta(minutes=14)].tolist()
         if len(cl) < 31:
             reg.append(f"{ts + pd.Timedelta(minutes=15):%H:%M} indetermine")
             continue
@@ -164,22 +181,35 @@ def main():
         sens = "hausse" if w[-1] > w[0] else "baisse"
         lab = "/".join(sens if er >= s_ else "range" for s_ in (0.30, 0.20))
         fin = ts + pd.Timedelta(minutes=15)
-        reg.append(f"{fin:%H:%M} {lab} {er:.2f}" if fin <= t.index[-1] + pd.Timedelta(minutes=1)
-                   else f"{t.index[-1]:%H:%M} (en cours) {lab} {er:.2f}")
-    print("\nRegime 30 min a chaque cloture 15m (regle 96, lecture seule ; seuil 0,30 / seuil 0,20 ; hausse ou baisse = tendance) :")
+        reg.append(
+            f"{fin:%H:%M} {lab} {er:.2f}"
+            if fin <= t.index[-1] + pd.Timedelta(minutes=1)
+            else f"{t.index[-1]:%H:%M} (en cours) {lab} {er:.2f}"
+        )
+    print(
+        "\nRegime 30 min a chaque cloture 15m (regle 96, lecture seule ; seuil 0,30 / seuil 0,20 ; hausse ou baisse = tendance) :"
+    )
     print("  " + " ; ".join(reg))
     print("\nSommets et creux 1m (zigzag 12 points) :")
     print("  " + " ; ".join(f"{k} {v} {ts:%H:%M}" for k, v, ts in zigzag(t, 12)))
     qq = q.reset_index()
     sw = []
     for j in range(2, len(qq) - 2):
-        if qq.h[j] > max(qq.h[j - 2:j]) and qq.h[j] >= max(qq.h[j + 1:j + 3]):
+        if qq.h[j] > max(qq.h[j - 2 : j]) and qq.h[j] >= max(qq.h[j + 1 : j + 3]):
             sw.append(f"S {qq.h[j]} {qq.iloc[j, 0]:%H:%M}")
-        if qq.l[j] < min(qq.l[j - 2:j]) and qq.l[j] <= min(qq.l[j + 1:j + 3]):
+        if qq.l[j] < min(qq.l[j - 2 : j]) and qq.l[j] <= min(qq.l[j + 1 : j + 3]):
             sw.append(f"C {qq.l[j]} {qq.iloc[j, 0]:%H:%M}")
     print("Sommets (S) et creux (C) 15m : " + " ; ".join(sw))
-    for name, f, th in (("15m", q, 0.0), ("5m", t.resample("5min").agg(
-            {"o": "first", "h": "max", "l": "min", "c": "last"}).dropna(), 3.0)):
+    for name, f, th in (
+        ("15m", q, 0.0),
+        (
+            "5m",
+            t.resample("5min")
+            .agg({"o": "first", "h": "max", "l": "min", "c": "last"})
+            .dropna(),
+            3.0,
+        ),
+    ):
         out = []
         for i in range(2, len(f)):
             b0, b2 = f.iloc[i - 2], f.iloc[i]
@@ -188,14 +218,27 @@ def main():
             if b0.l - b2.h > th or (th and b0.l - b2.h >= th):
                 out.append(f"baissier {f.index[i - 1]:%H:%M} {b2.h}-{b0.l}")
         print(f"Trous de cotation {name} : " + " ; ".join(out))
-    print("\nTop volumes 1m : " + ", ".join(f"{ts:%H:%M} {int(v)}" for ts, v in t.v.nlargest(6).items()))
+    print(
+        "\nTop volumes 1m : "
+        + ", ".join(f"{ts:%H:%M} {int(v)}" for ts, v in t.v.nlargest(6).items())
+    )
     # double controle
     b, hi2, lo2, vw2 = second_pass(raw, day)
-    ok = (hi2[0] == t.h.max() and lo2[0] == t.l.min() and abs(vw2 - round(vwap.iloc[-1], 1)) < 0.06
-          and all(abs(b[k][i] - q.loc[pd.Timestamp(k)].iloc[i]) < 1e-9 for k in b for i in range(4))
-          and len(b) == len(q))
-    print(f"\nDOUBLE CONTROLE (second calcul independant) : {'CONCORDE' if ok else 'DIFFERENT, verifier'} "
-          f"(plus haut {hi2[0]} a {hi2[1]}, plus bas {lo2[0]} a {lo2[1]}, VWAP {vw2}, {len(b)} bougies 15m)")
+    ok = (
+        hi2[0] == t.h.max()
+        and lo2[0] == t.l.min()
+        and abs(vw2 - round(vwap.iloc[-1], 1)) < 0.06
+        and all(
+            abs(b[k][i] - q.loc[pd.Timestamp(k)].iloc[i]) < 1e-9
+            for k in b
+            for i in range(4)
+        )
+        and len(b) == len(q)
+    )
+    print(
+        f"\nDOUBLE CONTROLE (second calcul independant) : {'CONCORDE' if ok else 'DIFFERENT, verifier'} "
+        f"(plus haut {hi2[0]} a {hi2[1]}, plus bas {lo2[0]} a {lo2[1]}, VWAP {vw2}, {len(b)} bougies 15m)"
+    )
 
 
 if __name__ == "__main__":

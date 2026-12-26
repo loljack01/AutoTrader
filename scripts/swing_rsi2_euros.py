@@ -53,18 +53,31 @@ def main():
     t = pd.concat(rows, ignore_index=True).sort_values("exit").reset_index(drop=True)
     days = (t.exit - t.entry).dt.days
     gross = t.move_r.clip(lower=KO_R)
-    var = (SPREAD + FIN_YEAR * days / 365) * t.cost_frac  # % costs in R (exposure = 10 EUR x cost_frac)
+    var = (
+        SPREAD + FIN_YEAR * days / 365
+    ) * t.cost_frac  # % costs in R (exposure = 10 EUR x cost_frac)
     years = (t.exit.max() - t.entry.min()).days / 365.25
-    print(f"Swing repli en tendance (calls), {len(t)} trades, {t.entry.min():%m/%Y} -> {t.exit.max():%m/%Y} "
-          f"({years:.1f} ans), detention moyenne {days.mean():.1f} jours calendaires")
-    print(f"Hypotheses : risque {RISK_EUR:.0f} EUR/trade, mise dans le turbo 14 EUR, ecart {SPREAD:.2%}, "
-          f"financement {FIN_YEAR:.1%}/an, perte max 1,4R si ouverture sous la barriere "
-          f"({(t.move_r < KO_R).sum()} cas)")
+    print(
+        f"Swing repli en tendance (calls), {len(t)} trades, {t.entry.min():%m/%Y} -> {t.exit.max():%m/%Y} "
+        f"({years:.1f} ans), detention moyenne {days.mean():.1f} jours calendaires"
+    )
+    print(
+        f"Hypotheses : risque {RISK_EUR:.0f} EUR/trade, mise dans le turbo 14 EUR, ecart {SPREAD:.2%}, "
+        f"financement {FIN_YEAR:.1%}/an, perte max 1,4R si ouverture sous la barriere "
+        f"({(t.move_r < KO_R).sum()} cas)"
+    )
     # capital immobilise : positions ouvertes en meme temps
-    ev = pd.concat([pd.Series(1, index=t.entry), pd.Series(-1, index=t.exit)]).sort_index()
-    print(f"Positions simultanees : max {int(ev.groupby(level=0).sum().cumsum().max())}, "
-          f"soit au plus {14 * int(ev.groupby(level=0).sum().cumsum().max())} EUR places en turbos")
-    for scope, m in (("10 indices", np.ones(len(t), bool)), ("6 indices a turbos courants", t.market.isin(BOURSO))):
+    ev = pd.concat(
+        [pd.Series(1, index=t.entry), pd.Series(-1, index=t.exit)]
+    ).sort_index()
+    print(
+        f"Positions simultanees : max {int(ev.groupby(level=0).sum().cumsum().max())}, "
+        f"soit au plus {14 * int(ev.groupby(level=0).sum().cumsum().max())} EUR places en turbos"
+    )
+    for scope, m in (
+        ("10 indices", np.ones(len(t), bool)),
+        ("6 indices a turbos courants", t.market.isin(BOURSO)),
+    ):
         print(f"\n=== {scope} ({m.sum()} trades, {m.sum() / years:.0f} par an)")
         for fee in FEES:
             r = (gross - var - 2 * fee / RISK_EUR)[m]
@@ -72,12 +85,16 @@ def main():
             eq = eur.cumsum()
             dd = (eq - eq.cummax()).min()
             per_year = eur.groupby(t.exit[m].dt.year).sum()
-            print(f"  courtage {fee:.0f} EUR/ordre : net {r.mean():+.3f}R/trade, total {eur.sum():+7.0f} EUR, "
-                  f"{eur.sum() / years:+5.0f} EUR/an ({eur.sum() / years / 10:+.1f} % du capital/an), "
-                  f"pire baisse {dd:+.0f} EUR, annees positives {(per_year > 0).sum()}/{len(per_year)}")
+            print(
+                f"  courtage {fee:.0f} EUR/ordre : net {r.mean():+.3f}R/trade, total {eur.sum():+7.0f} EUR, "
+                f"{eur.sum() / years:+5.0f} EUR/an ({eur.sum() / years / 10:+.1f} % du capital/an), "
+                f"pire baisse {dd:+.0f} EUR, annees positives {(per_year > 0).sum()}/{len(per_year)}"
+            )
     r = gross - var
     last = t.exit >= t.exit.max() - pd.Timedelta(days=365)
-    print(f"\n12 derniers mois (courtage 0) : {last.sum()} trades, {(r[last] * RISK_EUR).sum():+.0f} EUR")
+    print(
+        f"\n12 derniers mois (courtage 0) : {last.sum()} trades, {(r[last] * RISK_EUR).sum():+.0f} EUR"
+    )
 
 
 if __name__ == "__main__":

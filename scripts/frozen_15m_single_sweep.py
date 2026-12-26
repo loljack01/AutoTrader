@@ -52,10 +52,24 @@ from other_markets_test import ingest
 FREEZE_START = "2026-10-30"
 REFERENCE_END = "2026-10-29"
 GO_LIVE_TRADES = 100
-REFERENCE = {"FCE1!": (66, -0.9), "FDAX1!": (72, 10.4), "FESX1!": (47, 9.5), "ES1!": (60, 23.1), "NQ1!": (46, 1.0),
-             "ICEEUR:Z1!": (69, 16.2), "FSMI1!": (90, -16.7), "YM1!": (54, -6.2), "RTY1!": (37, 13.1),
-             "FIB1!": (65, 20.6)}
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "frozen_15m_single_sweep_trades.csv"
+REFERENCE = {
+    "FCE1!": (66, -0.9),
+    "FDAX1!": (72, 10.4),
+    "FESX1!": (47, 9.5),
+    "ES1!": (60, 23.1),
+    "NQ1!": (46, 1.0),
+    "ICEEUR:Z1!": (69, 16.2),
+    "FSMI1!": (90, -16.7),
+    "YM1!": (54, -6.2),
+    "RTY1!": (37, 13.1),
+    "FIB1!": (65, 20.6),
+}
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "frozen_15m_single_sweep_trades.csv"
+)
 
 
 def run(symbol, d, cost):
@@ -68,8 +82,15 @@ def run(symbol, d, cost):
     bt.MIN_NET_RR = 1.3
     bt.CHOCH_WINDOW = pd.Timedelta(hours=4)
     up = trend_up(symbol, d, "SMA", 20)
-    t = pd.concat([bt.backtest(d, True, False, direction="buy", entry_mask=up, single_swing_sweeps=True),
-                   bt.backtest(d, True, False, direction="sell", single_swing_sweeps=True)], ignore_index=True)
+    t = pd.concat(
+        [
+            bt.backtest(
+                d, True, False, direction="buy", entry_mask=up, single_swing_sweeps=True
+            ),
+            bt.backtest(d, True, False, direction="sell", single_swing_sweeps=True),
+        ],
+        ignore_index=True,
+    )
     return t.sort_values("entry_time").reset_index(drop=True)
 
 
@@ -79,7 +100,11 @@ def main():
     now = pd.Timestamp.now(tz="UTC")
     paris = lambda ts: ts.tz_convert("Europe/Paris").strftime("%d/%m %H:%M")
     rows, r1s, r3s, sides, mains = [], [], [], {"call": [], "put": []}, []
-    ex1, ex3, exm = [], [], []  # (exit_time, net_r) of closed live trades, for the verdict frozen at the 100th
+    ex1, ex3, exm = (
+        [],
+        [],
+        [],
+    )  # (exit_time, net_r) of closed live trades, for the verdict frozen at the 100th
     for symbol, (name, _) in MARKETS.items():
         d = bt.cache.closed_bars(bt.cache.load(symbol, "15m"), "15m", now)
         ref = run(symbol, d[d.index < REFERENCE_END], 1.0)
@@ -103,22 +128,41 @@ def main():
         cm = m[(m.entry_time >= FREEZE_START) & (m.result != "open")]
         mains.append(cm.net_r.to_numpy())
         exm += list(zip(cm.exit_time, cm.net_r))
-        print(f"{name:14s} controle reference {got[0]} trades {got[1]:+.1f}R (information) -> {status} | depuis le "
-              f"{FREEZE_START}: {len(r)} trades clos, {(r > 0).sum()} gagnants, net {r.sum():+.2f}R")
+        print(
+            f"{name:14s} controle reference {got[0]} trades {got[1]:+.1f}R (information) -> {status} | depuis le "
+            f"{FREEZE_START}: {len(r)} trades clos, {(r > 0).sum()} gagnants, net {r.sum():+.2f}R"
+        )
         for x in live.itertuples():
             side = "call" if x.take > x.entry else "put"
-            end = "OUVERT" if x.result == "open" else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
-            print(f"     {paris(x.entry_time)} {side:4s} entree {x.entry:.2f} stop {x.stop:.2f} cible {x.take:.2f} -> {end}")
-            rows.append({"marche": name, "sens": side, "entree_paris": paris(x.entry_time), "entree": x.entry,
-                         "stop": round(x.stop, 2), "cible": round(x.take, 2),
-                         "sortie_paris": "" if x.result == "open" else paris(x.exit_time),
-                         "resultat": x.result, "net_r": None if x.result == "open" else round(x.net_r, 3)})
+            end = (
+                "OUVERT"
+                if x.result == "open"
+                else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
+            )
+            print(
+                f"     {paris(x.entry_time)} {side:4s} entree {x.entry:.2f} stop {x.stop:.2f} cible {x.take:.2f} -> {end}"
+            )
+            rows.append(
+                {
+                    "marche": name,
+                    "sens": side,
+                    "entree_paris": paris(x.entry_time),
+                    "entree": x.entry,
+                    "stop": round(x.stop, 2),
+                    "cible": round(x.take, 2),
+                    "sortie_paris": "" if x.result == "open" else paris(x.exit_time),
+                    "resultat": x.result,
+                    "net_r": None if x.result == "open" else round(x.net_r, 3),
+                }
+            )
     r1, r3, mr = np.concatenate(r1s), np.concatenate(r3s), np.concatenate(mains)
     cap = np.minimum(r1, 5.0).sum()
-    print(f"\n10 marches ensemble depuis le {FREEZE_START}: {len(r1)} trades clos, {(r1 > 0).sum()} gagnants, "
-          f"net {r1.sum():+.2f}R (3pt-eq {r3.sum():+.2f}R, gains plafonnes a 5R {cap:+.2f}R) | calls "
-          f"{sum(sides['call']):+.2f}R ({len(sides['call'])}), puts {sum(sides['put']):+.2f}R ({len(sides['put'])}) | "
-          f"principale sur la meme periode {mr.sum():+.2f}R ({len(mr)} trades)")
+    print(
+        f"\n10 marches ensemble depuis le {FREEZE_START}: {len(r1)} trades clos, {(r1 > 0).sum()} gagnants, "
+        f"net {r1.sum():+.2f}R (3pt-eq {r3.sum():+.2f}R, gains plafonnes a 5R {cap:+.2f}R) | calls "
+        f"{sum(sides['call']):+.2f}R ({len(sides['call'])}), puts {sum(sides['put']):+.2f}R ({len(sides['put'])}) | "
+        f"principale sur la meme periode {mr.sum():+.2f}R ({len(mr)} trades)"
+    )
     if len(r1) >= GO_LIVE_TRADES:
         ex1.sort(key=lambda x: x[0])
         cut = ex1[GO_LIVE_TRADES - 1][0]
@@ -126,16 +170,34 @@ def main():
         a3 = np.array([v for t_, v in ex3 if t_ <= cut])
         am = np.array([v for t_, v in exm if t_ <= cut])
         ok = a3.sum() > 0 and np.minimum(a1, 5.0).sum() > 0 and a1.sum() > am.sum()
-        print(f"Verdict FIGE au {GO_LIVE_TRADES}e trade clos (le {paris(cut)}) : {'CANDIDATE AU REEL' if ok else 'ABANDONNEE'} "
-              f"({len(a1)} trades : net {a1.sum():+.2f}R, 3pt {a3.sum():+.2f}R, plafond 5R {np.minimum(a1, 5.0).sum():+.2f}R, "
-              f"principale {am.sum():+.2f}R)")
+        print(
+            f"Verdict FIGE au {GO_LIVE_TRADES}e trade clos (le {paris(cut)}) : {'CANDIDATE AU REEL' if ok else 'ABANDONNEE'} "
+            f"({len(a1)} trades : net {a1.sum():+.2f}R, 3pt {a3.sum():+.2f}R, plafond 5R {np.minimum(a1, 5.0).sum():+.2f}R, "
+            f"principale {am.sum():+.2f}R)"
+        )
         ok_now = r3.sum() > 0 and cap > 0 and r1.sum() > mr.sum()
-        print(f"  (information, ne change pas le verdict) critere recalcule sur les {len(r1)} trades : "
-              f"{'rempli' if ok_now else 'non rempli'}")
+        print(
+            f"  (information, ne change pas le verdict) critere recalcule sur les {len(r1)} trades : "
+            f"{'rempli' if ok_now else 'non rempli'}"
+        )
     else:
-        print(f"Verdict a {GO_LIVE_TRADES} trades clos (encore {GO_LIVE_TRADES - len(r1)})")
-    pd.DataFrame(rows, columns=["marche", "sens", "entree_paris", "entree", "stop", "cible", "sortie_paris",
-                                "resultat", "net_r"]).to_csv(OUT, index=False)
+        print(
+            f"Verdict a {GO_LIVE_TRADES} trades clos (encore {GO_LIVE_TRADES - len(r1)})"
+        )
+    pd.DataFrame(
+        rows,
+        columns=[
+            "marche",
+            "sens",
+            "entree_paris",
+            "entree",
+            "stop",
+            "cible",
+            "sortie_paris",
+            "resultat",
+            "net_r",
+        ],
+    ).to_csv(OUT, index=False)
 
 
 if __name__ == "__main__":

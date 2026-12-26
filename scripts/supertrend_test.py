@@ -100,7 +100,13 @@ def st_trades(d, cost, with_adx):
     flips = [i for i in range(max(1, WARMUP), len(d)) if dirn[i] != dirn[i - 1]]
     rows = []
     for f, nxt in zip(flips, flips[1:]):
-        legal = [f] if not with_adx else [i for i in range(f, nxt) if not np.isnan(adx[i]) and adx[i] >= ADX_MIN]
+        legal = (
+            [f]
+            if not with_adx
+            else [
+                i for i in range(f, nxt) if not np.isnan(adx[i]) and adx[i] >= ADX_MIN
+            ]
+        )
         if not legal:
             continue
         i = legal[0]
@@ -108,16 +114,31 @@ def st_trades(d, cost, with_adx):
         risk = abs(c[i] - line[i])
         if risk <= 0:
             continue
-        rows.append({"time": d.index[i], "side": side, "entry": c[i], "risk_atr": risk / atr[i], "bars": nxt - i,
-                     "net_r": side * (c[nxt] - c[i]) / risk - cost / risk})
-    return pd.DataFrame(rows, columns=["time", "side", "entry", "risk_atr", "bars", "net_r"])
+        rows.append(
+            {
+                "time": d.index[i],
+                "side": side,
+                "entry": c[i],
+                "risk_atr": risk / atr[i],
+                "bars": nxt - i,
+                "net_r": side * (c[nxt] - c[i]) / risk - cost / risk,
+            }
+        )
+    return pd.DataFrame(
+        rows, columns=["time", "side", "entry", "risk_atr", "bars", "net_r"]
+    )
 
 
 def main_with_st_exit(symbol, d, cost):
     """Frozen main (sma20) entries and stops, Supertrend-flip exit."""
     t = ct.run(symbol, d, 20, cost)
     dirn, _, _ = supertrend(d)
-    o, hi, lo, c = d.Open.to_numpy(), d.High.to_numpy(), d.Low.to_numpy(), d.Close.to_numpy()
+    o, hi, lo, c = (
+        d.Open.to_numpy(),
+        d.High.to_numpy(),
+        d.Low.to_numpy(),
+        d.Close.to_numpy(),
+    )
     pos = {ts: i for i, ts in enumerate(d.index)}
     k = MARKETS[symbol][1]
     rows = []
@@ -136,7 +157,13 @@ def main_with_st_exit(symbol, d, cost):
                 break
         if px is None:
             continue
-        rows.append({"time": x.entry_time, "side": side, "net_r": side * (px - x.entry) / risk - cost * k / risk})
+        rows.append(
+            {
+                "time": x.entry_time,
+                "side": side,
+                "net_r": side * (px - x.entry) / risk - cost * k / risk,
+            }
+        )
     return pd.DataFrame(rows, columns=["time", "side", "net_r"])
 
 
@@ -170,19 +197,29 @@ def main():
                             tot += side * (c[b + x.bars] - c[b]) / dist - 1.0 * k / dist
                         rand[v][s] += tot
             r1, r3 = res[(v, 1.0)][symbol], res[(v, 3.0)][symbol]
-            parts.append(f"{v} n={len(r1):3d} {(r1 > 0).mean() if len(r1) else 0:4.0%} {r1.sum():+6.1f}R (3pt {r3.sum():+6.1f}R)")
+            parts.append(
+                f"{v} n={len(r1):3d} {(r1 > 0).mean() if len(r1) else 0:4.0%} {r1.sum():+6.1f}R (3pt {r3.sum():+6.1f}R)"
+            )
         for cost in (1.0, 3.0):
-            res[("B", cost)][symbol] = main_with_st_exit(symbol, d, cost).net_r.to_numpy()
+            res[("B", cost)][symbol] = main_with_st_exit(
+                symbol, d, cost
+            ).net_r.to_numpy()
             g = ct.run(symbol, d, 20, cost)
-            res[("gel", cost)][symbol] = g[g.result.isin(["stop", "take"])].net_r.to_numpy()
+            res[("gel", cost)][symbol] = g[
+                g.result.isin(["stop", "take"])
+            ].net_r.to_numpy()
         b1, g1 = res[("B", 1.0)][symbol], res[("gel", 1.0)][symbol]
-        parts.append(f"B n={len(b1):3d} {b1.sum():+6.1f}R (fige {len(g1)} trades {g1.sum():+6.1f}R)")
+        parts.append(
+            f"B n={len(b1):3d} {b1.sum():+6.1f}R (fige {len(g1)} trades {g1.sum():+6.1f}R)"
+        )
         print(f"{name:14s} " + " | ".join(parts))
         if symbol == "FCE1!":
             t = st_trades(full, 1.0 * k, False)
             dirn, line, _ = supertrend(full)
-            today.append(f"  CAC 40 maintenant: Supertrend {'acheteur' if dirn[-1] == 1 else 'vendeur'}, ligne {line[-1]:.1f}, "
-                         f"dernier retournement {t.time.iloc[-1].tz_convert('Europe/Paris'):%d/%m %H:%M} si clos, sinon en cours")
+            today.append(
+                f"  CAC 40 maintenant: Supertrend {'acheteur' if dirn[-1] == 1 else 'vendeur'}, ligne {line[-1]:.1f}, "
+                f"dernier retournement {t.time.iloc[-1].tz_convert('Europe/Paris'):%d/%m %H:%M} si clos, sinon en cours"
+            )
     print("\n## 10 marches ensemble, avant le 29/10")
     verdict = {}
     for v in ("A1", "A2"):
@@ -190,11 +227,19 @@ def main():
         r3 = np.concatenate(list(res[(v, 3.0)].values()))
         pos = sum(x.sum() > 0 for x in res[(v, 1.0)].values())
         p99 = np.percentile(rand[v], 99)
-        print(f"  {v}: n={len(r1)} gagnants={(r1 > 0).mean():.0%} net={r1.sum():+.1f}R t={tstat(r1):+.2f} | 3pt {r3.sum():+.1f}R | "
-              f"moities {halves[v][0]:+.1f}/{halves[v][1]:+.1f}R | marches positifs {pos}/10 | "
-              f"hasard mediane {np.median(rand[v]):+.1f}R, 99e centile {p99:+.1f}R")
-        verdict[v] = (r1.sum() > 0 and r3.sum() > 0 and min(halves[v]) > 0 and pos >= 6 and tstat(r1) >= 2.0
-                      and r1.sum() > p99)
+        print(
+            f"  {v}: n={len(r1)} gagnants={(r1 > 0).mean():.0%} net={r1.sum():+.1f}R t={tstat(r1):+.2f} | 3pt {r3.sum():+.1f}R | "
+            f"moities {halves[v][0]:+.1f}/{halves[v][1]:+.1f}R | marches positifs {pos}/10 | "
+            f"hasard mediane {np.median(rand[v]):+.1f}R, 99e centile {p99:+.1f}R"
+        )
+        verdict[v] = (
+            r1.sum() > 0
+            and r3.sum() > 0
+            and min(halves[v]) > 0
+            and pos >= 6
+            and tstat(r1) >= 2.0
+            and r1.sum() > p99
+        )
     b1 = np.concatenate(list(res[("B", 1.0)].values()))
     b3 = np.concatenate(list(res[("B", 3.0)].values()))
     g1 = np.concatenate(list(res[("gel", 1.0)].values()))
@@ -202,15 +247,31 @@ def main():
     s = np.sort(b1)[::-1]
     top3, cap = s[3:].sum(), np.minimum(b1, 5.0).sum()
     pos = sum(x.sum() > 0 for x in res[("B", 1.0)].values())
-    print(f"  B : n={len(b1)} gagnants={(b1 > 0).mean():.0%} net={b1.sum():+.1f}R t={tstat(b1):+.2f} | 3pt {b3.sum():+.1f}R | "
-          f"sans top 3 {top3:+.1f}R | plafond 5R {cap:+.1f}R | marches positifs {pos}/10")
-    print(f"      principale figee (memes barres): n={len(g1)} net={g1.sum():+.1f}R | 3pt {g3.sum():+.1f}R")
-    verdict["B"] = (b1.sum() > g1.sum() and b3.sum() > g3.sum() and b3.sum() > 0 and top3 > 0 and cap > 0 and pos >= 6
-                    and tstat(b1) >= 2.0)
+    print(
+        f"  B : n={len(b1)} gagnants={(b1 > 0).mean():.0%} net={b1.sum():+.1f}R t={tstat(b1):+.2f} | 3pt {b3.sum():+.1f}R | "
+        f"sans top 3 {top3:+.1f}R | plafond 5R {cap:+.1f}R | marches positifs {pos}/10"
+    )
+    print(
+        f"      principale figee (memes barres): n={len(g1)} net={g1.sum():+.1f}R | 3pt {g3.sum():+.1f}R"
+    )
+    verdict["B"] = (
+        b1.sum() > g1.sum()
+        and b3.sum() > g3.sum()
+        and b3.sum() > 0
+        and top3 > 0
+        and cap > 0
+        and pos >= 6
+        and tstat(b1) >= 2.0
+    )
     print("\nRegles fixees avant:")
-    for v, label in (("A1", "Supertrend seul"), ("A2", "Supertrend + rien en range (ADX < 20)"),
-                     ("B", "principale + sortie Supertrend")):
-        print(f"  {v} {label}: {'A SUIVRE EN REEL (sans argent)' if verdict[v] else 'REJETEE'}")
+    for v, label in (
+        ("A1", "Supertrend seul"),
+        ("A2", "Supertrend + rien en range (ADX < 20)"),
+        ("B", "principale + sortie Supertrend"),
+    ):
+        print(
+            f"  {v} {label}: {'A SUIVRE EN REEL (sans argent)' if verdict[v] else 'REJETEE'}"
+        )
     print("\n29/10 (information, hors decision):")
     print("\n".join(today))
 

@@ -54,8 +54,10 @@ def frame(path):
     b = j["bars"]
     if isinstance(b, list):
         b = {k: [x[k] for x in b] for k in ("t", "o", "h", "l", "c")}
-    d = pd.DataFrame({"Open": b["o"], "High": b["h"], "Low": b["l"], "Close": b["c"]},
-                     index=pd.to_datetime(b["t"], unit="s", utc=True))
+    d = pd.DataFrame(
+        {"Open": b["o"], "High": b["h"], "Low": b["l"], "Close": b["c"]},
+        index=pd.to_datetime(b["t"], unit="s", utc=True),
+    )
     d = d[~d.index.duplicated(keep="last")].sort_index()
     c = d.Close
     delta = c.diff()
@@ -64,7 +66,9 @@ def frame(path):
     d["rsi2"] = 100 - 100 / (1 + up / dn)
     d["sma200"] = c.rolling(200).mean()
     d["sma5"] = c.rolling(5).mean()
-    tr = pd.concat([d.High - d.Low, (d.High - c.shift()).abs(), (d.Low - c.shift()).abs()], axis=1).max(axis=1)
+    tr = pd.concat(
+        [d.High - d.Low, (d.High - c.shift()).abs(), (d.Low - c.shift()).abs()], axis=1
+    ).max(axis=1)
     d["atr"] = tr.ewm(alpha=1 / 14, adjust=False).mean()
     return j["symbol"], d[d.index < END]
 
@@ -75,25 +79,39 @@ def main():
         sym, d = frame(f)
         name = sw.INDICES.get(sym, sym)
         c, rsi = d.Close.to_numpy(), d.rsi2.to_numpy()
-        sig = np.flatnonzero((c > d.sma200.to_numpy()) & (rsi < 10) & (d.index >= START))
+        sig = np.flatnonzero(
+            (c > d.sma200.to_numpy()) & (rsi < 10) & (d.index >= START)
+        )
         t = sw.run(d, 1, sig)
         r1 = sw.net(t, sw.COSTS[0])
         per[name] = r1.sum()
         rows.append(t.assign(market=name, r1=r1, r2=sw.net(t, sw.COSTS[1])))
-        print(f"  {name:14s} {d.index[0]:%Y} -> {d.index[-1]:%Y} : {len(t):4d} trades, {(r1 > 0).mean():4.0%} gagnants, "
-              f"net {r1.sum():+6.1f}R a 0,05 %")
+        print(
+            f"  {name:14s} {d.index[0]:%Y} -> {d.index[-1]:%Y} : {len(t):4d} trades, {(r1 > 0).mean():4.0%} gagnants, "
+            f"net {r1.sum():+6.1f}R a 0,05 %"
+        )
     t = pd.concat(rows, ignore_index=True)
     wk = t.groupby(t.exit.dt.to_period("W")).r1.sum()
     tw = wk.mean() / (wk.std(ddof=1) / np.sqrt(len(wk)))
     pos = sum(v > 0 for v in per.values())
-    print(f"\nTotal {START[:4]}-2011 : {len(t)} trades, {(t.r1 > 0).mean():.0%} gagnants, net {t.r1.sum():+.1f}R a 0,05 % "
-          f"({t.r1.mean():+.3f}R/trade), {t.r2.sum():+.1f}R a 0,10 % | {len(wk)} semaines, t par semaine {tw:+.2f} | "
-          f"indices positifs {pos}/{len(per)}")
+    print(
+        f"\nTotal {START[:4]}-2011 : {len(t)} trades, {(t.r1 > 0).mean():.0%} gagnants, net {t.r1.sum():+.1f}R a 0,05 % "
+        f"({t.r1.mean():+.3f}R/trade), {t.r2.sum():+.1f}R a 0,10 % | {len(wk)} semaines, t par semaine {tw:+.2f} | "
+        f"indices positifs {pos}/{len(per)}"
+    )
     for a, b in (("1991", "1998"), ("1998", "2005"), ("2005", "2012")):
         m = (t.entry >= a) & (t.entry < b)
         print(f"  {a}-{int(b) - 1} : {m.sum()} trades, net {t.r1[m].sum():+.1f}R")
-    ok = tw >= 2.0 and t.r1.sum() > 0 and t.r2.sum() > 0 and pos >= 7 and t.r1.mean() >= 0.037
-    print(f"\nRegle fixee avant : swing repli en tendance {'CONFIRME EN DEHORS DE LA PERIODE' if ok else 'NON CONFIRME'}")
+    ok = (
+        tw >= 2.0
+        and t.r1.sum() > 0
+        and t.r2.sum() > 0
+        and pos >= 7
+        and t.r1.mean() >= 0.037
+    )
+    print(
+        f"\nRegle fixee avant : swing repli en tendance {'CONFIRME EN DEHORS DE LA PERIODE' if ok else 'NON CONFIRME'}"
+    )
 
 
 if __name__ == "__main__":

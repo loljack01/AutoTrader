@@ -61,10 +61,32 @@ import numpy as np
 import pandas as pd
 
 DIR = Path(__file__).resolve().parent.parent / "data" / "sectors"
-SECTORS = ["S5INFT", "SPN", "SPF", "S5HLTH", "S5COND", "S5CONS", "S5INDU", "S5UTIL", "S5MATR", "S5REAS", "S5TELS"]
-NAMES = {"S5INFT": "Technologie", "SPN": "Energie", "SPF": "Finance", "S5HLTH": "Sante",
-         "S5COND": "Conso. discretionnaire", "S5CONS": "Conso. de base", "S5INDU": "Industrie",
-         "S5UTIL": "Services publics", "S5MATR": "Materiaux", "S5REAS": "Immobilier", "S5TELS": "Communication"}
+SECTORS = [
+    "S5INFT",
+    "SPN",
+    "SPF",
+    "S5HLTH",
+    "S5COND",
+    "S5CONS",
+    "S5INDU",
+    "S5UTIL",
+    "S5MATR",
+    "S5REAS",
+    "S5TELS",
+]
+NAMES = {
+    "S5INFT": "Technologie",
+    "SPN": "Energie",
+    "SPF": "Finance",
+    "S5HLTH": "Sante",
+    "S5COND": "Conso. discretionnaire",
+    "S5CONS": "Conso. de base",
+    "S5INDU": "Industrie",
+    "S5UTIL": "Services publics",
+    "S5MATR": "Materiaux",
+    "S5REAS": "Immobilier",
+    "S5TELS": "Communication",
+}
 END = "2026-10-31"
 TOP, LOOK, MIN_SECTORS, MIN_MONTHS = 3, 3, 9, 120
 
@@ -115,13 +137,21 @@ def main():
     bench = bench[bench.index > start]
     n = len(s2)
     print(f"Periode : signal fin {start:%m/%Y} -> {px.index[-1]:%m/%Y}, {n} mois")
-    rows = {"rotation top 3, cout 0,2 %": s2.r, "rotation top 3, cout 0,5 %": s5.r,
-            "panier des secteurs": basket, "S&P 500": bench}
+    rows = {
+        "rotation top 3, cout 0,2 %": s2.r,
+        "rotation top 3, cout 0,5 %": s5.r,
+        "panier des secteurs": basket,
+        "S&P 500": bench,
+    }
     for k, r in rows.items():
         tot, ann, dd = stats(r)
-        print(f"  {k:28s} total {tot:+8.1%} | annualise {ann:+6.2%} | pire baisse {dd:+6.1%}")
+        print(
+            f"  {k:28s} total {tot:+8.1%} | annualise {ann:+6.2%} | pire baisse {dd:+6.1%}"
+        )
     rng = np.random.default_rng(0)
-    finals = np.array([(1 + strategy(px, 0.002, start, rng).r).prod() - 1 for _ in range(2000)])
+    finals = np.array(
+        [(1 + strategy(px, 0.002, start, rng).r).prod() - 1 for _ in range(2000)]
+    )
     p95 = np.percentile(finals, 95)
     half = n // 2
     ex1 = (1 + s2.r.iloc[:half]).prod() - (1 + basket.iloc[:half]).prod()
@@ -130,16 +160,38 @@ def main():
     tot5, ann5, dd5 = stats(s5.r)
     totb, annb, ddb = stats(basket)
     tots, anns, dds = stats(bench)
-    print(f"\nMoities (coupure {s2.index[half]:%m/%Y}) : ecart sur le panier {ex1:+.1%} / {ex2:+.1%} (cout 0,2 %)")
-    print(f"Hasard (3 secteurs tires au sort chaque mois) : mediane {np.median(finals):+.1%}, 95e centile {p95:+.1%} "
-          f"contre {tot2:+.1%} pour la rotation")
+    print(
+        f"\nMoities (coupure {s2.index[half]:%m/%Y}) : ecart sur le panier {ex1:+.1%} / {ex2:+.1%} (cout 0,2 %)"
+    )
+    print(
+        f"Hasard (3 secteurs tires au sort chaque mois) : mediane {np.median(finals):+.1%}, 95e centile {p95:+.1%} "
+        f"contre {tot2:+.1%} pour la rotation"
+    )
     last12 = s2.r.iloc[-12:]
-    print(f"12 derniers mois : rotation {(1 + last12).prod() - 1:+.1%}, panier {(1 + basket.iloc[-12:]).prod() - 1:+.1%}, "
-          f"S&P 500 {(1 + bench.iloc[-12:]).prod() - 1:+.1%}")
-    nov = (px.iloc[-1] / px.iloc[-1 - LOOK] - 1).dropna().sort_values(ascending=False).index[:TOP]
-    print(f"Secteurs a detenir en novembre 2026 (signal fin octobre) : {', '.join(NAMES[c] for c in nov)}")
-    ok = (n >= MIN_MONTHS and ann5 > annb and ex1 > 0 and ex2 > 0 and tot2 > p95 and dd2 >= dds - 0.05)
-    print(f"\nRegle fixee avant : rotation sectorielle 3 mois {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}")
+    print(
+        f"12 derniers mois : rotation {(1 + last12).prod() - 1:+.1%}, panier {(1 + basket.iloc[-12:]).prod() - 1:+.1%}, "
+        f"S&P 500 {(1 + bench.iloc[-12:]).prod() - 1:+.1%}"
+    )
+    nov = (
+        (px.iloc[-1] / px.iloc[-1 - LOOK] - 1)
+        .dropna()
+        .sort_values(ascending=False)
+        .index[:TOP]
+    )
+    print(
+        f"Secteurs a detenir en novembre 2026 (signal fin octobre) : {', '.join(NAMES[c] for c in nov)}"
+    )
+    ok = (
+        n >= MIN_MONTHS
+        and ann5 > annb
+        and ex1 > 0
+        and ex2 > 0
+        and tot2 > p95
+        and dd2 >= dds - 0.05
+    )
+    print(
+        f"\nRegle fixee avant : rotation sectorielle 3 mois {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}"
+    )
 
 
 if __name__ == "__main__":

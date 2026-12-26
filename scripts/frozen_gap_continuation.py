@@ -54,9 +54,24 @@ FREEZE_START = "2026-10-28"
 REFERENCE_END = "2026-10-27"
 MIN_LIVE_TRADES = 100
 PERIOD2_START = "2026-11-30"
-REFERENCE = {"FCE1!": (45, -0.8), "FDAX1!": (41, 7.1), "FESX1!": (39, 5.8), "ES1!": (35, 3.7), "NQ1!": (31, 2.8),
-             "ICEEUR:Z1!": (33, -1.5), "FSMI1!": (37, -4.5), "YM1!": (26, -1.5), "RTY1!": (34, 6.4), "FIB1!": (57, 9.5)}
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "frozen_gap_continuation_trades.csv"
+REFERENCE = {
+    "FCE1!": (45, -0.8),
+    "FDAX1!": (41, 7.1),
+    "FESX1!": (39, 5.8),
+    "ES1!": (35, 3.7),
+    "NQ1!": (31, 2.8),
+    "ICEEUR:Z1!": (33, -1.5),
+    "FSMI1!": (37, -4.5),
+    "YM1!": (26, -1.5),
+    "RTY1!": (34, 6.4),
+    "FIB1!": (57, 9.5),
+}
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "frozen_gap_continuation_trades.csv"
+)
 
 
 def trades(symbol, d, cost):
@@ -76,16 +91,34 @@ def trades(symbol, d, cost):
             continue
         dist = abs(gap)
         stop, take = c0 - side * dist, c0 + side * dist
-        window = np.flatnonzero((date == date[i]) & (h <= open_h + 3.0) & (np.arange(len(d)) > i))
+        window = np.flatnonzero(
+            (date == date[i]) & (h <= open_h + 3.0) & (np.arange(len(d)) > i)
+        )
         complete = len(window) and np.isclose(h[window[-1]], open_h + 3.0)
-        row = {"entry_time": d.index[i], "side": side, "entry": c0, "stop": stop, "take": take}
+        row = {
+            "entry_time": d.index[i],
+            "side": side,
+            "entry": c0,
+            "stop": stop,
+            "take": take,
+        }
         px, result, j = None, "open", None
-        for j in window:  # same fills as gap_fill_test.walk, but knowing which exit happened
-            if (side == 1 and d.Low.iat[j] <= stop) or (side == -1 and d.High.iat[j] >= stop):
-                beyond = (d.Open.iat[j] <= stop) if side == 1 else (d.Open.iat[j] >= stop)
+        for (
+            j
+        ) in (
+            window
+        ):  # same fills as gap_fill_test.walk, but knowing which exit happened
+            if (side == 1 and d.Low.iat[j] <= stop) or (
+                side == -1 and d.High.iat[j] >= stop
+            ):
+                beyond = (
+                    (d.Open.iat[j] <= stop) if side == 1 else (d.Open.iat[j] >= stop)
+                )
                 px, result = (d.Open.iat[j] if beyond else stop), "stop"
                 break
-            if (side == 1 and d.High.iat[j] >= take) or (side == -1 and d.Low.iat[j] <= take):
+            if (side == 1 and d.High.iat[j] >= take) or (
+                side == -1 and d.Low.iat[j] <= take
+            ):
                 px, result = take, "target"
                 break
         else:
@@ -95,16 +128,39 @@ def trades(symbol, d, cost):
         if result == "open":
             rows.append({**row, "result": "open", "exit_time": pd.NaT, "net_r": np.nan})
             continue
-        rows.append({**row, "result": result, "exit_time": d.index[j] + pd.Timedelta(minutes=15),
-                     "net_r": side * (px - c0) / dist - cost / dist})
-    return pd.DataFrame(rows, columns=["entry_time", "side", "entry", "stop", "take", "result", "exit_time", "net_r"])
+        rows.append(
+            {
+                **row,
+                "result": result,
+                "exit_time": d.index[j] + pd.Timedelta(minutes=15),
+                "net_r": side * (px - c0) / dist - cost / dist,
+            }
+        )
+    return pd.DataFrame(
+        rows,
+        columns=[
+            "entry_time",
+            "side",
+            "entry",
+            "stop",
+            "take",
+            "result",
+            "exit_time",
+            "net_r",
+        ],
+    )
 
 
 def main():
     now = pd.Timestamp.now(tz="UTC")
     paris = lambda ts: ts.tz_convert("Europe/Paris").strftime("%d/%m %H:%M")
     rows, live1, live3 = [], [], []
-    ex1, ex3, n1, n3 = [], [], [], []  # (exit_time, net_r) live, and the new period from PERIOD2_START
+    ex1, ex3, n1, n3 = (
+        [],
+        [],
+        [],
+        [],
+    )  # (exit_time, net_r) live, and the new period from PERIOD2_START
     for symbol, (name, k) in MARKETS.items():
         d = bt.cache.closed_bars(bt.cache.load(symbol, "15m"), "15m", now)
         ref = trades(symbol, d[d.index < REFERENCE_END], 1.0 * k)
@@ -118,45 +174,93 @@ def main():
         r = cl.net_r.to_numpy()
         live1.append(r)
         ex1 += list(zip(cl.exit_time, cl.net_r))
-        n1 += list(zip(cl[cl.entry_time >= PERIOD2_START].exit_time, cl[cl.entry_time >= PERIOD2_START].net_r))
+        n1 += list(
+            zip(
+                cl[cl.entry_time >= PERIOD2_START].exit_time,
+                cl[cl.entry_time >= PERIOD2_START].net_r,
+            )
+        )
         t3 = trades(symbol, d, 3.0 * k)
         c3 = t3[(t3.entry_time >= FREEZE_START) & (t3.result != "open")]
         live3.append(c3.net_r.to_numpy())
         ex3 += list(zip(c3.exit_time, c3.net_r))
-        n3 += list(zip(c3[c3.entry_time >= PERIOD2_START].exit_time, c3[c3.entry_time >= PERIOD2_START].net_r))
-        print(f"{name:14s} controle reference {got[0]} trades {got[1]:+.1f}R -> {status} | depuis le {FREEZE_START}: "
-              f"{len(r)} trades clos, {(r > 0).sum()} gagnants, net {r.sum():+.2f}R")
+        n3 += list(
+            zip(
+                c3[c3.entry_time >= PERIOD2_START].exit_time,
+                c3[c3.entry_time >= PERIOD2_START].net_r,
+            )
+        )
+        print(
+            f"{name:14s} controle reference {got[0]} trades {got[1]:+.1f}R -> {status} | depuis le {FREEZE_START}: "
+            f"{len(r)} trades clos, {(r > 0).sum()} gagnants, net {r.sum():+.2f}R"
+        )
         for x in live.itertuples():
             side = "achat" if x.side == 1 else "vente"
-            end = "OUVERT" if x.result == "open" else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
-            print(f"     {paris(x.entry_time)} {side:5s} entree {x.entry:.2f} stop {x.stop:.2f} cible {x.take:.2f} -> {end}")
-            rows.append({"marche": name, "sens": side, "entree_paris": paris(x.entry_time), "entree": x.entry,
-                         "stop": round(x.stop, 2), "cible": round(x.take, 2),
-                         "sortie_paris": "" if x.result == "open" else paris(x.exit_time),
-                         "resultat": x.result, "net_r": None if x.result == "open" else round(x.net_r, 3)})
+            end = (
+                "OUVERT"
+                if x.result == "open"
+                else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
+            )
+            print(
+                f"     {paris(x.entry_time)} {side:5s} entree {x.entry:.2f} stop {x.stop:.2f} cible {x.take:.2f} -> {end}"
+            )
+            rows.append(
+                {
+                    "marche": name,
+                    "sens": side,
+                    "entree_paris": paris(x.entry_time),
+                    "entree": x.entry,
+                    "stop": round(x.stop, 2),
+                    "cible": round(x.take, 2),
+                    "sortie_paris": "" if x.result == "open" else paris(x.exit_time),
+                    "resultat": x.result,
+                    "net_r": None if x.result == "open" else round(x.net_r, 3),
+                }
+            )
     r1, r3 = np.concatenate(live1), np.concatenate(live3)
-    print(f"\n10 marches ensemble depuis le {FREEZE_START}: {len(r1)} trades clos, {(r1 > 0).sum()} gagnants, "
-          f"net {r1.sum():+.2f}R (3pt-eq {r3.sum():+.2f}R)")
+    print(
+        f"\n10 marches ensemble depuis le {FREEZE_START}: {len(r1)} trades clos, {(r1 > 0).sum()} gagnants, "
+        f"net {r1.sum():+.2f}R (3pt-eq {r3.sum():+.2f}R)"
+    )
+
     def frozen(e1, e3, label):
         e1, e3 = sorted(e1, key=lambda x: x[0]), sorted(e3, key=lambda x: x[0])
         if len(e1) < MIN_LIVE_TRADES:
             a = np.array([v for _, v in e1])
-            print(f"{label} : {len(a)} trades clos, net {a.sum():+.2f}R ; verdict a {MIN_LIVE_TRADES} trades clos "
-                  f"(encore {MIN_LIVE_TRADES - len(a)})")
+            print(
+                f"{label} : {len(a)} trades clos, net {a.sum():+.2f}R ; verdict a {MIN_LIVE_TRADES} trades clos "
+                f"(encore {MIN_LIVE_TRADES - len(a)})"
+            )
             return
         cut = e1[MIN_LIVE_TRADES - 1][0]
         a1 = np.array([v for t_, v in e1 if t_ <= cut])
         a3 = np.array([v for t_, v in e3 if t_ <= cut])
         ok = a1.sum() > 0 and a3.sum() > 0 and tstat(a1) >= 1.65
-        print(f"{label} : verdict FIGE au {MIN_LIVE_TRADES}e trade clos (le {paris(cut)}) : "
-              f"{'CONFIRMEE' if ok else 'ABANDONNEE'} ({len(a1)} trades, net {a1.sum():+.2f}R, 3pt {a3.sum():+.2f}R, "
-              f"t={tstat(a1):+.2f})")
+        print(
+            f"{label} : verdict FIGE au {MIN_LIVE_TRADES}e trade clos (le {paris(cut)}) : "
+            f"{'CONFIRMEE' if ok else 'ABANDONNEE'} ({len(a1)} trades, net {a1.sum():+.2f}R, 3pt {a3.sum():+.2f}R, "
+            f"t={tstat(a1):+.2f})"
+        )
 
     frozen(ex1, ex3, "Verdict (periode 1, depuis le " + FREEZE_START + ")")
-    print(f"  (information) toute la periode : {len(r1)} trades, t={tstat(r1):+.2f} ; aucun argent reel (regle 58)")
+    print(
+        f"  (information) toute la periode : {len(r1)} trades, t={tstat(r1):+.2f} ; aucun argent reel (regle 58)"
+    )
     frozen(n1, n3, "Suivi prolonge (periode 2, depuis le " + PERIOD2_START + ")")
-    pd.DataFrame(rows, columns=["marche", "sens", "entree_paris", "entree", "stop", "cible", "sortie_paris",
-                                "resultat", "net_r"]).to_csv(OUT, index=False)
+    pd.DataFrame(
+        rows,
+        columns=[
+            "marche",
+            "sens",
+            "entree_paris",
+            "entree",
+            "stop",
+            "cible",
+            "sortie_paris",
+            "resultat",
+            "net_r",
+        ],
+    ).to_csv(OUT, index=False)
 
 
 if __name__ == "__main__":

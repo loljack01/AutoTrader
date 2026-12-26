@@ -84,7 +84,11 @@ def session_delta(symbol, d15, now):
     sess15 = np.searchsorted(starts.asi8, t15.asi8, side="right") - 1
     last = np.searchsorted(t1.asi8, (t15 + BAR).asi8, side="left") - 1
     out = np.full(len(d15), np.nan)
-    ok = (last >= 0) & (t15 >= first_full[0]) & (t15 + BAR <= t1[-1] + pd.Timedelta(minutes=1))
+    ok = (
+        (last >= 0)
+        & (t15 >= first_full[0])
+        & (t15 + BAR <= t1[-1] + pd.Timedelta(minutes=1))
+    )
     for i in np.flatnonzero(ok):
         j = last[i]
         if sess1[j] != sess15[i]:
@@ -103,9 +107,17 @@ def run(symbol, d, cost, call_mask, put_mask):
     bt.SWING_N = 2
     bt.MIN_NET_RR = 1.3
     bt.CHOCH_WINDOW = pd.Timedelta(hours=4)
-    t = pd.concat([bt.backtest(d, True, False, direction="buy", entry_mask=call_mask).assign(side="call"),
-                   bt.backtest(d, True, False, direction="sell", entry_mask=put_mask).assign(side="put")],
-                  ignore_index=True)
+    t = pd.concat(
+        [
+            bt.backtest(d, True, False, direction="buy", entry_mask=call_mask).assign(
+                side="call"
+            ),
+            bt.backtest(d, True, False, direction="sell", entry_mask=put_mask).assign(
+                side="put"
+            ),
+        ],
+        ignore_index=True,
+    )
     return t[t.result.isin(["stop", "take"])].assign(market=MARKETS[symbol][0])
 
 
@@ -127,16 +139,22 @@ def main():
         base1.append(b1), base3.append(b3), f1s.append(f1), f3s.append(f3)
         first = d.index[elig.argmax()]
         spans.append(first)
-        print(f"  {MARKETS[s][0]:14s} barres eligibles depuis {first:%d/%m/%Y} : principale {len(b1)} trades clos, "
-              f"avec filtre delta {len(f1)}")
+        print(
+            f"  {MARKETS[s][0]:14s} barres eligibles depuis {first:%d/%m/%Y} : principale {len(b1)} trades clos, "
+            f"avec filtre delta {len(f1)}"
+        )
     if not f1s:
         print("\nAucun marche n'a encore de donnees 1 minute : test en attente.")
         return
     B1, F1, F3 = pd.concat(base1), pd.concat(f1s), pd.concat(f3s)
-    print(f"\nTotal : principale {len(B1)} trades, avec filtre delta {len(F1)} (seuil de decision : {MIN_TRADES})")
+    print(
+        f"\nTotal : principale {len(B1)} trades, avec filtre delta {len(F1)} (seuil de decision : {MIN_TRADES})"
+    )
     if len(F1) < MIN_TRADES:
-        print(f"Test EN ATTENTE : encore {MIN_TRADES - len(F1)} trades filtres a accumuler. "
-              "Aucun resultat affiche avant le seuil (regle fixee le " + FROZEN_ON + ").")
+        print(
+            f"Test EN ATTENTE : encore {MIN_TRADES - len(F1)} trades filtres a accumuler. "
+            "Aucun resultat affiche avant le seuil (regle fixee le " + FROZEN_ON + ")."
+        )
         return
     r, base = F1.net_r.to_numpy(), B1.net_r.to_numpy()
     start, end = min(spans), now
@@ -144,17 +162,38 @@ def main():
     h1, h2 = F1[F1.entry_time < mid].net_r.sum(), F1[F1.entry_time >= mid].net_r.sum()
     cap = np.minimum(r, 5).sum()
     rng = np.random.default_rng(0)
-    rand = np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)]) if len(r) <= len(base) else np.array([np.inf])
+    rand = (
+        np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)])
+        if len(r) <= len(base)
+        else np.array([np.inf])
+    )
     p95 = np.percentile(rand, 95)
-    for lab, t in (("principale, 1pt", B1), ("principale + delta, 1pt", F1), ("principale + delta, 3pt", F3)):
+    for lab, t in (
+        ("principale, 1pt", B1),
+        ("principale + delta, 1pt", F1),
+        ("principale + delta, 3pt", F3),
+    ):
         x = t.net_r.to_numpy()
-        print(f"  {lab:26s} {len(x):3d} trades, {(x > 0).mean():4.0%} gagnants, net {x.sum():+6.1f}R ({x.mean():+.2f}R/trade) | "
-              f"calls {t[t.side == 'call'].net_r.sum():+.1f}R ({(t.side == 'call').sum()}), "
-              f"puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()})")
-    print(f"  plafond 5R {cap:+.1f}R | moities (coupure {mid:%d/%m}) {h1:+.1f}R / {h2:+.1f}R | "
-          f"95e centile du hasard {p95:+.1f}R")
-    ok = F3.net_r.sum() > 0 and cap > 0 and h1 > 0 and h2 > 0 and r.mean() > base.mean() and r.sum() > p95
-    print(f"\nRegle fixee le {FROZEN_ON} : filtre delta {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}")
+        print(
+            f"  {lab:26s} {len(x):3d} trades, {(x > 0).mean():4.0%} gagnants, net {x.sum():+6.1f}R ({x.mean():+.2f}R/trade) | "
+            f"calls {t[t.side == 'call'].net_r.sum():+.1f}R ({(t.side == 'call').sum()}), "
+            f"puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()})"
+        )
+    print(
+        f"  plafond 5R {cap:+.1f}R | moities (coupure {mid:%d/%m}) {h1:+.1f}R / {h2:+.1f}R | "
+        f"95e centile du hasard {p95:+.1f}R"
+    )
+    ok = (
+        F3.net_r.sum() > 0
+        and cap > 0
+        and h1 > 0
+        and h2 > 0
+        and r.mean() > base.mean()
+        and r.sum() > p95
+    )
+    print(
+        f"\nRegle fixee le {FROZEN_ON} : filtre delta {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}"
+    )
 
 
 if __name__ == "__main__":

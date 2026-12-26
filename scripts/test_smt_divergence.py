@@ -69,7 +69,9 @@ WINDOW, MIN_BARS, MIN_TRADES = 16, 12, 30
 
 
 def load(symbol):
-    d = bt.cache.closed_bars(bt.cache.load(symbol, "15m"), "15m", pd.Timestamp.now(tz="UTC"))
+    d = bt.cache.closed_bars(
+        bt.cache.load(symbol, "15m"), "15m", pd.Timestamp.now(tz="UTC")
+    )
     return d[d.index < REFERENCE_END]
 
 
@@ -98,9 +100,17 @@ def run(symbol, d, cost, masks=None):
     bt.CHOCH_WINDOW = pd.Timedelta(hours=4)
     up = trend_up(symbol, d, "SMA", 20)
     low_ok, high_ok = masks if masks is not None else (None, None)
-    t = pd.concat([bt.backtest(d, True, False, direction="buy", entry_mask=up, sweep_mask=low_ok).assign(side="call"),
-                   bt.backtest(d, True, False, direction="sell", sweep_mask=high_ok).assign(side="put")],
-                  ignore_index=True)
+    t = pd.concat(
+        [
+            bt.backtest(
+                d, True, False, direction="buy", entry_mask=up, sweep_mask=low_ok
+            ).assign(side="call"),
+            bt.backtest(d, True, False, direction="sell", sweep_mask=high_ok).assign(
+                side="put"
+            ),
+        ],
+        ignore_index=True,
+    )
     t = t[t.result.isin(["stop", "take"]) & (t.entry_time >= START)]
     return t.assign(market=MARKETS[symbol][0])
 
@@ -109,10 +119,12 @@ def line(label, t):
     r = t.net_r.to_numpy()
     if not len(r):
         return f"  {label:30s} 0 trade"
-    return (f"  {label:30s} {len(r):3d} trades, {(r > 0).mean():4.0%} gagnants, net {r.sum():+6.1f}R "
-            f"({r.mean():+.2f}R/trade), plafond 5R {np.minimum(r, 5).sum():+6.1f}R | "
-            f"calls {t[t.side == 'call'].net_r.sum():+.1f}R ({(t.side == 'call').sum()}), "
-            f"puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()})")
+    return (
+        f"  {label:30s} {len(r):3d} trades, {(r > 0).mean():4.0%} gagnants, net {r.sum():+6.1f}R "
+        f"({r.mean():+.2f}R/trade), plafond 5R {np.minimum(r, 5).sum():+6.1f}R | "
+        f"calls {t[t.side == 'call'].net_r.sum():+.1f}R ({(t.side == 'call').sum()}), "
+        f"puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()})"
+    )
 
 
 def main():
@@ -125,8 +137,12 @@ def main():
         f1, f3 = run(s, d, 1.0, masks), run(s, d, 3.0, masks)
         pos = d.index.get_indexer(b1.sweep_time)
         keep = np.where(b1.side == "call", masks[0][pos], masks[1][pos])
-        base1.append(b1), base3.append(b3), smt1.append(f1), smt3.append(f3), removed.append(b1[~keep])
-        print(f"{MARKETS[s][0]} (barres 15m {d.index[0]:%d/%m} -> {d.index[-1]:%d/%m}) :")
+        base1.append(b1), base3.append(b3), smt1.append(f1), smt3.append(
+            f3
+        ), removed.append(b1[~keep])
+        print(
+            f"{MARKETS[s][0]} (barres 15m {d.index[0]:%d/%m} -> {d.index[-1]:%d/%m}) :"
+        )
         print(line("principale, 1pt", b1))
         print(line("principale + SMT, 1pt", f1))
         print(line("principale + SMT, 3pt", f3))
@@ -139,17 +155,35 @@ def main():
     print(line("principale + SMT, 3pt", F3))
     print(line("ecartes par le filtre (info)", pd.concat(removed)))
     r, base = F1.net_r.to_numpy(), B1.net_r.to_numpy()
-    mid = pd.Timestamp(START, tz="UTC") + (pd.Timestamp(REFERENCE_END, tz="UTC") - pd.Timestamp(START, tz="UTC")) / 2
+    mid = (
+        pd.Timestamp(START, tz="UTC")
+        + (pd.Timestamp(REFERENCE_END, tz="UTC") - pd.Timestamp(START, tz="UTC")) / 2
+    )
     h1, h2 = F1[F1.entry_time < mid].net_r.sum(), F1[F1.entry_time >= mid].net_r.sum()
     rng = np.random.default_rng(0)
-    rand = np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)]) if 0 < len(r) <= len(base) else np.array([np.inf])
+    rand = (
+        np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)])
+        if 0 < len(r) <= len(base)
+        else np.array([np.inf])
+    )
     p95 = np.percentile(rand, 95)
     cap = np.minimum(r, 5).sum()
-    print(f"\nSMT : moities (coupure {mid:%d/%m}) {h1:+.1f}R / {h2:+.1f}R | R/trade {r.mean() if len(r) else 0:+.2f} contre "
-          f"{base.mean():+.2f} sans filtre | 95e centile de 2000 tirages au hasard de {len(r)} trades : {p95:+.1f}R")
-    ok = (len(r) >= MIN_TRADES and F3.net_r.sum() > 0 and cap > 0 and h1 > 0 and h2 > 0
-          and r.mean() > base.mean() and r.sum() > p95)
-    print(f"\nRegle fixee avant : filtre de divergence SMT {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}")
+    print(
+        f"\nSMT : moities (coupure {mid:%d/%m}) {h1:+.1f}R / {h2:+.1f}R | R/trade {r.mean() if len(r) else 0:+.2f} contre "
+        f"{base.mean():+.2f} sans filtre | 95e centile de 2000 tirages au hasard de {len(r)} trades : {p95:+.1f}R"
+    )
+    ok = (
+        len(r) >= MIN_TRADES
+        and F3.net_r.sum() > 0
+        and cap > 0
+        and h1 > 0
+        and h2 > 0
+        and r.mean() > base.mean()
+        and r.sum() > p95
+    )
+    print(
+        f"\nRegle fixee avant : filtre de divergence SMT {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}"
+    )
 
 
 if __name__ == "__main__":

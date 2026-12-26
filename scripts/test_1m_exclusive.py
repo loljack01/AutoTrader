@@ -60,7 +60,9 @@ SIDES = ("buy", "sell")
 def side_run(d, cost, side, sweep_mask, entry_mask=None):
     set_rules()
     bt.ROUND_TRIP_COST = cost
-    return bt.backtest(d, True, False, direction=side, sweep_mask=sweep_mask, entry_mask=entry_mask)
+    return bt.backtest(
+        d, True, False, direction=side, sweep_mask=sweep_mask, entry_mask=entry_mask
+    )
 
 
 def exclusive(d, cost, ctx):
@@ -74,7 +76,11 @@ def exclusive(d, cost, ctx):
             o = "sell" if s == "buy" else "buy"
             for x in trades[s].itertuples():
                 for y in trades[o].itertuples():
-                    end = y.exit_time if y.exit_time is not None and not pd.isna(y.exit_time) else idx[-1] + pd.Timedelta(minutes=1)
+                    end = (
+                        y.exit_time
+                        if y.exit_time is not None and not pd.isna(y.exit_time)
+                        else idx[-1] + pd.Timedelta(minutes=1)
+                    )
                     if y.entry_time <= x.entry_time < end:
                         if first is None or x.entry_time < first[1]:
                             first = (s, x.entry_time, y.entry_time, end)
@@ -112,19 +118,38 @@ def main():
     mid = d.index[0] + (d.index[-1] - d.index[0]) / 2
     h1, h2 = f1[f1.entry_time < mid].net_r.sum(), f1[f1.entry_time >= mid].net_r.sum()
     rng = np.random.default_rng(0)
-    rand = np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)]) if 0 < len(r) <= len(base) else np.array([np.inf])
+    rand = (
+        np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)])
+        if 0 < len(r) <= len(base)
+        else np.array([np.inf])
+    )
     p95 = np.percentile(rand, 95)
-    print(f"  sans filtre (reference)   1pt: {len(base)} trades, net {base.sum():+.1f}R")
+    print(
+        f"  sans filtre (reference)   1pt: {len(base)} trades, net {base.sum():+.1f}R"
+    )
     print(f"  C contexte seul           1pt: net {c_only:+.1f}R")
-    print(f"  C + un seul sens (DECISION) 1pt: {len(r)} trades, {(r > 0).mean() if len(r) else 0:.0%} gagnants, net {r.sum():+.1f}R, "
-          f"plafond 5R {cap:+.1f}R | 3pt: {len(f3)} trades, net {f3.net_r.sum():+.1f}R | "
-          f"calls {f1[f1.side == 'call'].net_r.sum():+.1f}R ({(f1.side == 'call').sum()}), "
-          f"puts {f1[f1.side == 'put'].net_r.sum():+.1f}R ({(f1.side == 'put').sum()})")
-    print(f"  moities (coupure {mid.tz_convert('Europe/Paris'):%d/%m %H:%M}) {h1:+.1f}R / {h2:+.1f}R | "
-          f"95e centile de 2000 tirages au hasard de {len(r)} trades sans filtre : {p95:+.1f}R")
-    ok = (len(r) >= MIN_TRADES and f3.net_r.sum() > 0 and cap > 0 and h1 > 0 and h2 > 0 and r.sum() > p95
-          and r.sum() > c_only)
-    print(f"\nRegle fixee avant : 1m contexte + un seul sens {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETEE'}")
+    print(
+        f"  C + un seul sens (DECISION) 1pt: {len(r)} trades, {(r > 0).mean() if len(r) else 0:.0%} gagnants, net {r.sum():+.1f}R, "
+        f"plafond 5R {cap:+.1f}R | 3pt: {len(f3)} trades, net {f3.net_r.sum():+.1f}R | "
+        f"calls {f1[f1.side == 'call'].net_r.sum():+.1f}R ({(f1.side == 'call').sum()}), "
+        f"puts {f1[f1.side == 'put'].net_r.sum():+.1f}R ({(f1.side == 'put').sum()})"
+    )
+    print(
+        f"  moities (coupure {mid.tz_convert('Europe/Paris'):%d/%m %H:%M}) {h1:+.1f}R / {h2:+.1f}R | "
+        f"95e centile de 2000 tirages au hasard de {len(r)} trades sans filtre : {p95:+.1f}R"
+    )
+    ok = (
+        len(r) >= MIN_TRADES
+        and f3.net_r.sum() > 0
+        and cap > 0
+        and h1 > 0
+        and h2 > 0
+        and r.sum() > p95
+        and r.sum() > c_only
+    )
+    print(
+        f"\nRegle fixee avant : 1m contexte + un seul sens {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETEE'}"
+    )
 
 
 if __name__ == "__main__":

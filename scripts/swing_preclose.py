@@ -61,16 +61,33 @@ import pandas as pd
 
 from test_swing_rsi2 import INDICES, MAX_DAYS, STOP_ATR, load
 
-RISK_EUR, CAP, NEAR = 25.0, 3, 0.003  # CAP 3 depuis le 30/11/2026 (regle 56 ; avant : 5)
-MIN_ORDER, LEV_TURBO = 500.0, 2.8  # user's choice of 07/11: 500 EUR per order, lowest-leverage turbo (~2.8 at Boursomarkets)
+RISK_EUR, CAP, NEAR = (
+    25.0,
+    3,
+    0.003,
+)  # CAP 3 depuis le 30/11/2026 (regle 56 ; avant : 5)
+MIN_ORDER, LEV_TURBO = (
+    500.0,
+    2.8,
+)  # user's choice of 07/11: 500 EUR per order, lowest-leverage turbo (~2.8 at Boursomarkets)
 # lowest REAL leverage (index / (index - strike), checked on the turbo price) found by the user per index
 # (Boursomarkets tab, captures of 08/11/2026; on US indices Goldman Sachs displays index in USD / turbo
 # price in EUR, i.e. too high by the EUR/USD rate): Russell SG 1 440.56 -> 2.09, S&P GS ~4 588 -> 2.65,
 # Dow GS 35 121 -> 3.17, DAX GS 14 724 -> 2.33, Euro Stoxx 50 GS 4 449 -> 3.58,
 # Nasdaq 100 GS 19 641.59 -> 3.67, FTSE 100 GS 7 626.69 GBP -> 3.50 (GS displays 2.93: GBP index / EUR
 # price), FTSE MIB SG 36 958.91 -> 3.82, SMI SG 7 798.17 CHF -> 2.11; CAC 40 Boursomarkets 5 250 -> 2.79
-LEV_BY_INDEX = {"Russell 2000": 2.09, "S&P 500": 2.65, "Dow Jones": 3.17, "DAX": 2.33, "Euro Stoxx 50": 3.58, "Nasdaq 100": 3.67,
-                "FTSE 100": 3.50, "FTSE MIB": 3.82, "SMI": 2.11, "CAC 40": 2.79}
+LEV_BY_INDEX = {
+    "Russell 2000": 2.09,
+    "S&P 500": 2.65,
+    "Dow Jones": 3.17,
+    "DAX": 2.33,
+    "Euro Stoxx 50": 3.58,
+    "Nasdaq 100": 3.67,
+    "FTSE 100": 3.50,
+    "FTSE MIB": 3.82,
+    "SMI": 2.11,
+    "CAC 40": 2.79,
+}
 ROOT = Path(__file__).resolve().parent.parent
 TRADES = ROOT / "data" / "backtests" / "frozen_swing_rsi2_trades.csv"
 JOURNAL = ROOT / "data" / "journal_swing.csv"
@@ -121,36 +138,67 @@ def main():
         busy_rows = t[t.sortie.isna()]
         opened = t[(t.pris == True) & t.sortie.isna()]  # noqa: E712
     else:
-        busy_rows = opened = pd.DataFrame(columns=["marche", "entree", "prix_entree", "stop", "pris", "sortie"])
+        busy_rows = opened = pd.DataFrame(
+            columns=["marche", "entree", "prix_entree", "stop", "pris", "sortie"]
+        )
     j = read_csv(JOURNAL)
-    today_fills = j[(j.entree.astype(str) == str(today.date()))] if len(j) and "entree" in j.columns else pd.DataFrame()
-    names_busy = set(busy_rows.marche) | set(today_fills.marche if len(today_fills) else [])
-    n_open = len(opened) + len([m for m in (today_fills.marche if len(today_fills) else []) if m not in set(opened.marche)])
+    today_fills = (
+        j[(j.entree.astype(str) == str(today.date()))]
+        if len(j) and "entree" in j.columns
+        else pd.DataFrame()
+    )
+    names_busy = set(busy_rows.marche) | set(
+        today_fills.marche if len(today_fills) else []
+    )
+    n_open = len(opened) + len(
+        [
+            m
+            for m in (today_fills.marche if len(today_fills) else [])
+            if m not in set(opened.marche)
+        ]
+    )
     signals, lines, exits = [], [], 0
     for sym, p in prices.items():
         p = float(p)
         d = load(sym)
         d = d[d.index.tz_convert("Europe/Paris").normalize() < today]
         c = pd.concat([d.Close, pd.Series([p])], ignore_index=True)
-        r, s200, s5 = rsi2(c).iloc[-1], c.rolling(200).mean().iloc[-1], c.rolling(5).mean().iloc[-1]
+        r, s200, s5 = (
+            rsi2(c).iloc[-1],
+            c.rolling(200).mean().iloc[-1],
+            c.rolling(5).mean().iloc[-1],
+        )
         name = INDICES[sym]
         atr = d.atr.iloc[-1]
         pos = opened[opened.marche == name]
         if len(pos):
             x = pos.iloc[0]
             days = int(np.busday_count(pd.Timestamp(x.entree).date(), today.date()))
-            why = "cours > SMA5" if p > s5 else (f"{MAX_DAYS}e jour" if days >= MAX_DAYS else "")
+            why = (
+                "cours > SMA5"
+                if p > s5
+                else (f"{MAX_DAYS}e jour" if days >= MAX_DAYS else "")
+            )
             near = not final and abs(p - s5) / p < NEAR
             if why:
                 exits += 1
-            lines.append(f"  {name}: position ouverte (entree {x.prix_entree}), cours {p:.2f}, SMA5 {s5:.2f} -> "
-                         + (f"SORTIE {when} ({why})" if why else "garder") + f", stop {x.stop}"
-                         + (" -- A CONFIRMER (cours a moins de 0,3 % de la SMA5)" if near and why != f"{MAX_DAYS}e jour" else ""))
+            lines.append(
+                f"  {name}: position ouverte (entree {x.prix_entree}), cours {p:.2f}, SMA5 {s5:.2f} -> "
+                + (f"SORTIE {when} ({why})" if why else "garder")
+                + f", stop {x.stop}"
+                + (
+                    " -- A CONFIRMER (cours a moins de 0,3 % de la SMA5)"
+                    if near and why != f"{MAX_DAYS}e jour"
+                    else ""
+                )
+            )
             continue
         if name in names_busy:
             if p > s200 and r < 10:
-                lines.append(f"  {name}: signal RSI(2) {r:.1f} mais indice OCCUPE (trade du modele en cours, pris ou "
-                             f"ignore, ou entree deja faite aujourd'hui) -> pas d'entree")
+                lines.append(
+                    f"  {name}: signal RSI(2) {r:.1f} mais indice OCCUPE (trade du modele en cours, pris ou "
+                    f"ignore, ou entree deja faite aujourd'hui) -> pas d'entree"
+                )
             continue
         p_rsi = rsi_threshold_price(d.Close)
         near = not final and (abs(p - p_rsi) / p < NEAR or abs(p - s200) / p < NEAR)
@@ -159,10 +207,19 @@ def main():
         elif final:
             continue
         elif p > s200 and r < 20:
-            lines.append(f"  {name}: a surveiller, RSI(2) {r:.1f} (signal sous 10 a la cloture, soit un cours sous "
-                         f"{p_rsi:.2f})" + (f" -- A CONFIRMER (SMA200 a {s200:.2f})" if abs(p - s200) / p < NEAR else ""))
+            lines.append(
+                f"  {name}: a surveiller, RSI(2) {r:.1f} (signal sous 10 a la cloture, soit un cours sous "
+                f"{p_rsi:.2f})"
+                + (
+                    f" -- A CONFIRMER (SMA200 a {s200:.2f})"
+                    if abs(p - s200) / p < NEAR
+                    else ""
+                )
+            )
         elif near and r < 20:
-            lines.append(f"  {name}: RSI(2) {r:.1f}, cours a moins de 0,3 % de la SMA200 ({s200:.2f}) -- A CONFIRMER a la cloture")
+            lines.append(
+                f"  {name}: RSI(2) {r:.1f}, cours a moins de 0,3 % de la SMA200 ({s200:.2f}) -- A CONFIRMER a la cloture"
+            )
     free = CAP - n_open + exits
     for k, (r, name, p, atr, near, p_rsi, s200) in enumerate(sorted(signals)):
         risk = STOP_ATR * atr
@@ -170,14 +227,27 @@ def main():
         take = k < free
         lev = LEV_BY_INDEX.get(name, LEV_TURBO)
         loss = MIN_ORDER * lev * risk / p
-        lines.append(f"  {name}: ENTREE {'a prendre' if take else f'ignoree ({CAP} positions)'} {when}, RSI(2) {r:.1f}, "
-                     f"cours {p:.2f}, stop {p - risk:.2f} ({risk / p:.1%}) -> ordre {MIN_ORDER:.0f} EUR en turbo call au levier "
-                     f"le plus bas disponible (~{lev:.1f}, barriere ~{1 / lev:.0%} sous le cours) : exposition "
-                     f"~{MIN_ORDER * lev:.0f} EUR, perte au stop ~{loss:.0f} EUR (= 1R ; moins si un turbo de levier plus "
-                     f"bas existe)" + (f" -- A CONFIRMER (seuil RSI a {p_rsi:.2f}, SMA200 {s200:.2f})" if near else ""))
-    head = "APRES la cloture europeenne, cours definitifs, stop provisoire (ATR de la veille)" if final else "avant la cloture"
-    print(f"Swing, verification {head} ({n_open} position(s) ouverte(s), {exits} sortie(s) du jour, "
-          f"{max(free, 0)} place(s) libre(s)) ; cloture US aujourd'hui a {us_close_paris(today)} (heure de Paris) :")
+        lines.append(
+            f"  {name}: ENTREE {'a prendre' if take else f'ignoree ({CAP} positions)'} {when}, RSI(2) {r:.1f}, "
+            f"cours {p:.2f}, stop {p - risk:.2f} ({risk / p:.1%}) -> ordre {MIN_ORDER:.0f} EUR en turbo call au levier "
+            f"le plus bas disponible (~{lev:.1f}, barriere ~{1 / lev:.0%} sous le cours) : exposition "
+            f"~{MIN_ORDER * lev:.0f} EUR, perte au stop ~{loss:.0f} EUR (= 1R ; moins si un turbo de levier plus "
+            f"bas existe)"
+            + (
+                f" -- A CONFIRMER (seuil RSI a {p_rsi:.2f}, SMA200 {s200:.2f})"
+                if near
+                else ""
+            )
+        )
+    head = (
+        "APRES la cloture europeenne, cours definitifs, stop provisoire (ATR de la veille)"
+        if final
+        else "avant la cloture"
+    )
+    print(
+        f"Swing, verification {head} ({n_open} position(s) ouverte(s), {exits} sortie(s) du jour, "
+        f"{max(free, 0)} place(s) libre(s)) ; cloture US aujourd'hui a {us_close_paris(today)} (heure de Paris) :"
+    )
     print("\n".join(lines) if lines else "  rien a faire")
 
 

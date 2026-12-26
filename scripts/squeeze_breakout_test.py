@@ -58,7 +58,9 @@ def prepare(symbol, d):
     p["mid"], p["up"], p["lo"] = mid, mid + 2 * sd, mid - 2 * sd
     width = (4 * sd / mid).to_numpy()
     q20 = pd.Series(width).shift(1).rolling(100).quantile(0.2).to_numpy()
-    p["squeeze"] = np.append(False, (width[:-1] <= q20[1:]))  # previous bar's width vs the 100 before it
+    p["squeeze"] = np.append(
+        False, (width[:-1] <= q20[1:])
+    )  # previous bar's width vs the 100 before it
     p["atr"] = TA.ATR(d, 14).to_numpy()
     p["vwap"] = session_vwap(d).to_numpy()
     p["in_hours"] = (h >= open_h + 0.25) & (h <= end_h - 1.0)
@@ -67,7 +69,12 @@ def prepare(symbol, d):
 
 
 def exit_trade(d, p, i, side, stop):
-    o, hi, lo, c = d.Open.to_numpy(), d.High.to_numpy(), d.Low.to_numpy(), d.Close.to_numpy()
+    o, hi, lo, c = (
+        d.Open.to_numpy(),
+        d.High.to_numpy(),
+        d.Low.to_numpy(),
+        d.Close.to_numpy(),
+    )
     mid, end = p.mid.to_numpy(), p.end.to_numpy()
     for j in range(i + 1, len(d)):
         if (side == 1 and lo[j] <= stop) or (side == -1 and hi[j] >= stop):
@@ -79,8 +86,18 @@ def exit_trade(d, p, i, side, stop):
 
 
 def real_entries(d, p):
-    c, up, lo, vw = d.Close.to_numpy(), p.up.to_numpy(), p.lo.to_numpy(), p.vwap.to_numpy()
-    mid, atr, sq, ok = p.mid.to_numpy(), p.atr.to_numpy(), p["squeeze"].to_numpy(), p.in_hours.to_numpy()
+    c, up, lo, vw = (
+        d.Close.to_numpy(),
+        p.up.to_numpy(),
+        p.lo.to_numpy(),
+        p.vwap.to_numpy(),
+    )
+    mid, atr, sq, ok = (
+        p.mid.to_numpy(),
+        p.atr.to_numpy(),
+        p["squeeze"].to_numpy(),
+        p.in_hours.to_numpy(),
+    )
     out = []
     for i in range(1, len(d)):
         if not (ok[i] and sq[i]) or np.isnan(atr[i]) or np.isnan(up[i - 1]):
@@ -101,8 +118,14 @@ def simulate(d, p, entries, cost):
             continue
         entry = c[i]
         j, px = exit_trade(d, p, i, side, entry - side * risk)
-        trades.append({"time": d.index[i], "side": side, "risk_atr": risk / p.atr.iat[i],
-                       "net_r": side * (px - entry) / risk - cost / risk})
+        trades.append(
+            {
+                "time": d.index[i],
+                "side": side,
+                "risk_atr": risk / p.atr.iat[i],
+                "net_r": side * (px - entry) / risk - cost / risk,
+            }
+        )
         busy_until, per_day[day[i]] = j, per_day.get(day[i], 0) + 1
     return pd.DataFrame(trades, columns=["time", "side", "risk_atr", "net_r"])
 
@@ -122,7 +145,9 @@ def main():
             t = simulate(d, p, ent, cost * k)
             r = t.net_r.to_numpy()
             pooled[cost].append(r)
-            line[cost] = f"n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} net={r.sum():+6.1f}R"
+            line[cost] = (
+                f"n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} net={r.sum():+6.1f}R"
+            )
             if cost == 1.0:
                 halves[0] += t[t.time < half].net_r.sum()
                 halves[1] += t[t.time >= half].net_r.sum()
@@ -138,15 +163,30 @@ def main():
                     i = int(rng.choice(pools[x.side]))
                     ent_r.append((i, x.side, x.risk_atr * atr[i]))
             rand_totals[s] += simulate(d, p, ent_r, 1.0 * k).net_r.sum()
-        calls, puts = real_t[real_t.side == 1].net_r.sum(), real_t[real_t.side == -1].net_r.sum()
-        print(f"{name:14s} 1pt-eq: {line[1.0]} (achats {calls:+.1f}R, ventes {puts:+.1f}R) | 3pt-eq: {line[3.0]}")
+        calls, puts = (
+            real_t[real_t.side == 1].net_r.sum(),
+            real_t[real_t.side == -1].net_r.sum(),
+        )
+        print(
+            f"{name:14s} 1pt-eq: {line[1.0]} (achats {calls:+.1f}R, ventes {puts:+.1f}R) | 3pt-eq: {line[3.0]}"
+        )
     r1, r3 = np.concatenate(pooled[1.0]), np.concatenate(pooled[3.0])
     p95 = np.percentile(rand_totals, 95)
-    print(f"\n10 marches ensemble: 1pt-eq n={len(r1)} gagnants={(r1 > 0).mean():.0%} net={r1.sum():+.1f}R moy={r1.mean():+.3f}R "
-          f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+.1f}R")
-    print(f"  moities {halves[0]:+.1f}/{halves[1]:+.1f}R | marches positifs {positive}/10 | "
-          f"hasard (meme cote de la VWAP): mediane {np.median(rand_totals):+.1f}R, 95e centile {p95:+.1f}R")
-    ok = r1.sum() > 0 and r3.sum() > 0 and min(halves) > 0 and positive >= 6 and r1.sum() > p95
+    print(
+        f"\n10 marches ensemble: 1pt-eq n={len(r1)} gagnants={(r1 > 0).mean():.0%} net={r1.sum():+.1f}R moy={r1.mean():+.3f}R "
+        f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+.1f}R"
+    )
+    print(
+        f"  moities {halves[0]:+.1f}/{halves[1]:+.1f}R | marches positifs {positive}/10 | "
+        f"hasard (meme cote de la VWAP): mediane {np.median(rand_totals):+.1f}R, 95e centile {p95:+.1f}R"
+    )
+    ok = (
+        r1.sum() > 0
+        and r3.sum() > 0
+        and min(halves) > 0
+        and positive >= 6
+        and r1.sum() > p95
+    )
     print(f"\nRegle fixee avant: {'A SUIVRE EN REEL' if ok else 'REJETEE'}")
 
 

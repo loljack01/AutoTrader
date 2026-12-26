@@ -79,7 +79,12 @@ def signals(d, macd_confirm=False):
         buy = (c > emah) & (c.shift(1) <= emah.shift(1)) & h_up
         sell = (c < emal) & (c.shift(1) >= emal.shift(1)) & l_dn
     warm = np.arange(len(d)) >= EMA_LEN + LOOKBACK
-    return emah.to_numpy(), emal.to_numpy(), (buy & warm).to_numpy(), (sell & warm).to_numpy()
+    return (
+        emah.to_numpy(),
+        emal.to_numpy(),
+        (buy & warm).to_numpy(),
+        (sell & warm).to_numpy(),
+    )
 
 
 def backtest(d, k, cost, macd_confirm=False):
@@ -94,9 +99,15 @@ def backtest(d, k, cost, macd_confirm=False):
             out = cl[i] < emal[i] if s == 1 else cl[i] > emah[i]
             if hit or out:
                 px = pos["stop"] if hit else cl[i]
-                trades.append({"side": "call" if s == 1 else "put", "entry_time": idx[pos["i"]],
-                               "exit_time": idx[i], "result": "stop" if hit else "sortie",
-                               "net_r": (s * (px - pos["entry"]) - c) / pos["risk"]})
+                trades.append(
+                    {
+                        "side": "call" if s == 1 else "put",
+                        "entry_time": idx[pos["i"]],
+                        "exit_time": idx[i],
+                        "result": "stop" if hit else "sortie",
+                        "net_r": (s * (px - pos["entry"]) - c) / pos["risk"],
+                    }
+                )
                 pos = None
         if pos is None and (buy[i] or sell[i]):
             s = 1 if buy[i] else -1
@@ -104,17 +115,21 @@ def backtest(d, k, cost, macd_confirm=False):
             risk = (cl[i] - stop) * s
             if risk > 0:
                 pos = {"i": i, "side": s, "entry": cl[i], "stop": stop, "risk": risk}
-    return pd.DataFrame(trades, columns=["side", "entry_time", "exit_time", "result", "net_r"])
+    return pd.DataFrame(
+        trades, columns=["side", "entry_time", "exit_time", "result", "net_r"]
+    )
 
 
 def line(label, t):
     r = t.net_r.to_numpy()
     if not len(r):
         return f"  {label:28s} 0 trade"
-    return (f"  {label:28s} {len(r):4d} trades, {(r > 0).mean():4.0%} gagnants, net {r.sum():+7.1f}R "
-            f"({r.mean():+.3f}R/trade), plafond 5R {np.minimum(r, 5).sum():+7.1f}R | "
-            f"calls {t[t.side == 'call'].net_r.sum():+.1f}R ({(t.side == 'call').sum()}), "
-            f"puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()})")
+    return (
+        f"  {label:28s} {len(r):4d} trades, {(r > 0).mean():4.0%} gagnants, net {r.sum():+7.1f}R "
+        f"({r.mean():+.3f}R/trade), plafond 5R {np.minimum(r, 5).sum():+7.1f}R | "
+        f"calls {t[t.side == 'call'].net_r.sum():+.1f}R ({(t.side == 'call').sum()}), "
+        f"puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()})"
+    )
 
 
 def main():
@@ -142,10 +157,21 @@ def main():
     h1, h2 = T1[T1.entry_time < mid].net_r.sum(), T1[T1.entry_time >= mid].net_r.sum()
     pos = sum(v > 0 for v in per.values())
     cap = np.minimum(T1.net_r.to_numpy(), 5).sum()
-    print(f"  moities (coupure {mid:%d/%m}) {h1:+.1f}R / {h2:+.1f}R | marches positifs {pos}/10 | "
-          f"sorties : stop {(T1.result == 'stop').sum()}, retour dans le canal {(T1.result == 'sortie').sum()}")
-    ok = len(T1) >= 30 and T3.net_r.sum() > 0 and cap > 0 and h1 > 0 and h2 > 0 and pos >= 6
-    print(f"\nRegle fixee avant : indicateur papamallis {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}")
+    print(
+        f"  moities (coupure {mid:%d/%m}) {h1:+.1f}R / {h2:+.1f}R | marches positifs {pos}/10 | "
+        f"sorties : stop {(T1.result == 'stop').sum()}, retour dans le canal {(T1.result == 'sortie').sum()}"
+    )
+    ok = (
+        len(T1) >= 30
+        and T3.net_r.sum() > 0
+        and cap > 0
+        and h1 > 0
+        and h2 > 0
+        and pos >= 6
+    )
+    print(
+        f"\nRegle fixee avant : indicateur papamallis {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}"
+    )
 
 
 if __name__ == "__main__":

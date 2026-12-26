@@ -30,7 +30,11 @@ import pandas as pd
 
 import backtest_liquidity_sweep_buy as bt
 
-VARIANTS = {"base": {}, "A cible 80%": {"take_frac": 0.8}, "B stop a l'entree a +1R": {"breakeven_r": 1.0}}
+VARIANTS = {
+    "base": {},
+    "A cible 80%": {"take_frac": 0.8},
+    "B stop a l'entree a +1R": {"breakeven_r": 1.0},
+}
 
 
 def set_rules(cost):
@@ -44,7 +48,10 @@ def set_rules(cost):
 
 def run(d, cost, kwargs):
     set_rules(cost)
-    parts = [bt.backtest(d, True, False, direction=direction, **kwargs) for direction in ("buy", "sell")]
+    parts = [
+        bt.backtest(d, True, False, direction=direction, **kwargs)
+        for direction in ("buy", "sell")
+    ]
     t = pd.concat(parts, ignore_index=True)
     return t[t.result != "open"].sort_values("entry_time").reset_index(drop=True)
 
@@ -58,24 +65,35 @@ def main():
     for iv in ("1m", "5m", "15m"):
         d = bt.cache.closed_bars(bt.cache.load(bt.SYMBOL, iv), iv, now)
         half = d.index[len(d) // 2]
-        print(f"\n######## {iv}: {d.index[0].date()} -> {d.index[-1].date()} (moitie au {half.date()})")
+        print(
+            f"\n######## {iv}: {d.index[0].date()} -> {d.index[-1].date()} (moitie au {half.date()})"
+        )
         for cost in (1.0, 3.0):
             res = {}
             for name, kwargs in VARIANTS.items():
                 t = run(d, cost, kwargs)
                 r = t.net_r.to_numpy()
-                h1, h2 = t[t.entry_time < half].net_r.sum(), t[t.entry_time >= half].net_r.sum()
+                h1, h2 = (
+                    t[t.entry_time < half].net_r.sum(),
+                    t[t.entry_time >= half].net_r.sum(),
+                )
                 res[name] = (h1, h2)
                 wins = (r > 0).mean() if len(r) else 0
-                print(f"  cout {cost:.0f}pt {name:24s} n={len(t):3d} gagnants={wins:4.0%} net={r.sum():+6.1f}R moy={r.mean() if len(r) else 0:+.3f}R | moities {h1:+.1f}/{h2:+.1f}R")
+                print(
+                    f"  cout {cost:.0f}pt {name:24s} n={len(t):3d} gagnants={wins:4.0%} net={r.sum():+6.1f}R moy={r.mean() if len(r) else 0:+.3f}R | moities {h1:+.1f}/{h2:+.1f}R"
+                )
             if iv in ("5m", "15m"):
                 b1, b2 = res["base"]
                 for name in verdict:
                     v1, v2 = res[name]
                     verdict[name].append(v1 > b1 and v2 > b2)
-    print("\nRegle fixee avant (bat la base sur les 2 moities, en 5m ET 15m, a 1pt ET 3pt):")
+    print(
+        "\nRegle fixee avant (bat la base sur les 2 moities, en 5m ET 15m, a 1pt ET 3pt):"
+    )
     for name, v in verdict.items():
-        print(f"  {name}: {'RETENU comme nouvelle candidate' if all(v) else 'NON RETENU'} ({sum(v)}/{len(v)} cas gagnes)")
+        print(
+            f"  {name}: {'RETENU comme nouvelle candidate' if all(v) else 'NON RETENU'} ({sum(v)}/{len(v)} cas gagnes)"
+        )
 
 
 if __name__ == "__main__":

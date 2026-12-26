@@ -39,7 +39,12 @@ import pandas as pd
 
 import backtest_liquidity_sweep_buy as bt
 
-MARKETS = {"FDAX1!": "DAX", "FESX1!": "Euro Stoxx 50", "ES1!": "S&P 500", "NQ1!": "Nasdaq 100"}
+MARKETS = {
+    "FDAX1!": "DAX",
+    "FESX1!": "Euro Stoxx 50",
+    "ES1!": "S&P 500",
+    "NQ1!": "Nasdaq 100",
+}
 CAC_LEVEL = 7900.0
 BAR = pd.Timedelta(minutes=15)
 
@@ -76,7 +81,10 @@ def run(symbol, d, version, cost_cac):
     else:
         up = trend_up(symbol, d)
         masks = (("buy", up), ("sell", ~up))
-    parts = [bt.backtest(d, True, False, direction=direction, entry_mask=mask) for direction, mask in masks]
+    parts = [
+        bt.backtest(d, True, False, direction=direction, entry_mask=mask)
+        for direction, mask in masks
+    ]
     t = pd.concat(parts, ignore_index=True)
     return t[t.result != "open"].sort_values("entry_time").reset_index(drop=True)
 
@@ -95,25 +103,41 @@ def main():
         d = bt.cache.closed_bars(bt.cache.load(symbol, "15m"), "15m", now)
         half = d.index[len(d) // 2]
         k = float(d.Close.median()) / CAC_LEVEL
-        print(f"\n######## {name} ({symbol}) 15m: {d.index[0].date()} -> {d.index[-1].date()}, "
-              f"facteur {k:.2f} (marge {8 * k:.1f} pts, cout {k:.1f}/{3 * k:.1f} pts)")
+        print(
+            f"\n######## {name} ({symbol}) 15m: {d.index[0].date()} -> {d.index[-1].date()}, "
+            f"facteur {k:.2f} (marge {8 * k:.1f} pts, cout {k:.1f}/{3 * k:.1f} pts)"
+        )
         for version in ("none", "sma20"):
             for cost in (1.0, 3.0):
                 t = run(symbol, d, version, cost)
                 r = t.net_r.to_numpy()
                 pooled[(version, cost)].append(r)
-                h1, h2 = t[t.entry_time < half].net_r.sum(), t[t.entry_time >= half].net_r.sum()
+                h1, h2 = (
+                    t[t.entry_time < half].net_r.sum(),
+                    t[t.entry_time >= half].net_r.sum(),
+                )
                 if cost == 1.0 and r.sum() > 0:
                     positive[version] += 1
-                print(f"  {version:5s} cout {cost:.0f}pt-eq: n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} "
-                      f"net={r.sum():+6.1f}R moy={r.mean() if len(r) else 0:+.3f}R t={tstat(r):+.2f} | moities {h1:+.1f}/{h2:+.1f}R")
+                print(
+                    f"  {version:5s} cout {cost:.0f}pt-eq: n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} "
+                    f"net={r.sum():+6.1f}R moy={r.mean() if len(r) else 0:+.3f}R t={tstat(r):+.2f} | moities {h1:+.1f}/{h2:+.1f}R"
+                )
     print("\n######## Les 4 marches ensemble")
     for version in ("none", "sma20"):
-        r1, r3 = np.concatenate(pooled[(version, 1.0)]), np.concatenate(pooled[(version, 3.0)])
-        ok = r1.sum() > 0 and r3.sum() > 0 and tstat(r1) >= 2.0 and positive[version] >= 3
-        print(f"  {version:5s}: 1pt-eq n={len(r1)} net={r1.sum():+.1f}R moy={r1.mean():+.3f}R t={tstat(r1):+.2f} | "
-              f"3pt-eq net={r3.sum():+.1f}R | marches positifs a 1pt-eq: {positive[version]}/4 -> "
-              f"{'AVANTAGE CONFIRME hors CAC' if ok else 'NON CONFIRME'}")
+        r1, r3 = np.concatenate(pooled[(version, 1.0)]), np.concatenate(
+            pooled[(version, 3.0)]
+        )
+        ok = (
+            r1.sum() > 0
+            and r3.sum() > 0
+            and tstat(r1) >= 2.0
+            and positive[version] >= 3
+        )
+        print(
+            f"  {version:5s}: 1pt-eq n={len(r1)} net={r1.sum():+.1f}R moy={r1.mean():+.3f}R t={tstat(r1):+.2f} | "
+            f"3pt-eq net={r3.sum():+.1f}R | marches positifs a 1pt-eq: {positive[version]}/4 -> "
+            f"{'AVANTAGE CONFIRME hors CAC' if ok else 'NON CONFIRME'}"
+        )
 
 
 if __name__ == "__main__":

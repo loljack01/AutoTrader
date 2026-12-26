@@ -46,10 +46,26 @@ CHOCH_WINDOW = pd.Timedelta(hours=4)
 INTERVALS = ("1m", "5m", "15m", "1h")
 
 
-def backtest(d, one_trade_per_sweep=True, discount_only=False, since=None, entry_mask=None, direction="buy",
-             gap_fill=False, breakeven_r=None, session_exit=False, entry_hours=None, consumed_pools=False,
-             sweep_mask=None, take_frac=None, choch_max_age=None, choch_invalidation=False,
-             limit_frac=None, limit_bars=4, single_swing_sweeps=False):
+def backtest(
+    d,
+    one_trade_per_sweep=True,
+    discount_only=False,
+    since=None,
+    entry_mask=None,
+    direction="buy",
+    gap_fill=False,
+    breakeven_r=None,
+    session_exit=False,
+    entry_hours=None,
+    consumed_pools=False,
+    sweep_mask=None,
+    take_frac=None,
+    choch_max_age=None,
+    choch_invalidation=False,
+    limit_frac=None,
+    limit_bars=4,
+    single_swing_sweeps=False,
+):
     """`entry_mask`: optional bool array aligned with `d`; entries are only
     allowed on bars where it is True (e.g. a higher-timeframe trend filter).
     `direction="sell"` runs the exact mirror: EQH sweep, bearish CHoCH,
@@ -107,8 +123,12 @@ def backtest(d, one_trade_per_sweep=True, discount_only=False, since=None, entry
         if not consumed_pools:
             return None
         c = pos[p["members"][1][0]]
-        after = close_np[c + 1:]
-        hit = np.flatnonzero(after > p["level"]) if pool_type == "high" else np.flatnonzero(after < p["level"])
+        after = close_np[c + 1 :]
+        hit = (
+            np.flatnonzero(after > p["level"])
+            if pool_type == "high"
+            else np.flatnonzero(after < p["level"])
+        )
         return c + 1 + hit[0] if len(hit) else None
 
     for pools, kind in ((eqh, "high"), (eql, "low")):
@@ -121,7 +141,10 @@ def backtest(d, one_trade_per_sweep=True, discount_only=False, since=None, entry
     swept_pools, target_pools = (eql, eqh) if side == 1 else (eqh, eql)
     if single_swing_sweeps:
         marks = lo_marks if side == 1 else hi_marks
-        singles = [{"level": v, "members": [(ts, v), (ts, v)]} for ts, v in marks.dropna().items()]
+        singles = [
+            {"level": v, "members": [(ts, v), (ts, v)]}
+            for ts, v in marks.dropna().items()
+        ]
         swept_pools = liquidity.find_sweeps(singles, d, "low" if side == 1 else "high")
     fallback_target = (hi_marks if side == 1 else lo_marks).ffill()
     extreme = d.Low if side == 1 else d.High
@@ -133,11 +156,16 @@ def backtest(d, one_trade_per_sweep=True, discount_only=False, since=None, entry
             if sweep_mask is not None and not sweep_mask[i]:
                 continue
             v = extreme.iloc[i]
-            sweeps[i] = min(sweeps.get(i, np.inf), v) if side == 1 else max(sweeps.get(i, -np.inf), v)
+            sweeps[i] = (
+                min(sweeps.get(i, np.inf), v)
+                if side == 1
+                else max(sweeps.get(i, -np.inf), v)
+            )
 
     def nearest_unswept_target(i, entry):
         levels = [
-            p["level"] for p in target_pools
+            p["level"]
+            for p in target_pools
             if pos[p["members"][1][0]] <= i
             and not (p["swept_at"] is not None and p["swept_at"] <= d.index[i])
             and not (p["broken_i"] is not None and p["broken_i"] <= i)
@@ -190,53 +218,104 @@ def backtest(d, one_trade_per_sweep=True, discount_only=False, since=None, entry
             if (side == 1 and bar.Low <= lim) or (side == -1 and bar.High >= lim):
                 open_trade, pending = {**pending, "entry_time": d.index[i]}, None
                 just_filled = True
-                if (side == 1 and bar.Low <= stop_lvl) or (side == -1 and bar.High >= stop_lvl):
+                if (side == 1 and bar.Low <= stop_lvl) or (
+                    side == -1 and bar.High >= stop_lvl
+                ):
                     close_trade(i, stop_lvl, "stop")
                     open_trade = None
-            elif (side == 1 and bar.High >= take_lvl) or (side == -1 and bar.Low <= take_lvl) or i >= pending["expires"]:
-                trades.append({**pending, "stop": pending["initial_stop"], "exit_time": d.index[i],
-                               "result": "missed", "net_r": np.nan})
+            elif (
+                (side == 1 and bar.High >= take_lvl)
+                or (side == -1 and bar.Low <= take_lvl)
+                or i >= pending["expires"]
+            ):
+                trades.append(
+                    {
+                        **pending,
+                        "stop": pending["initial_stop"],
+                        "exit_time": d.index[i],
+                        "result": "missed",
+                        "net_r": np.nan,
+                    }
+                )
                 pending = None
 
         if open_trade is not None and not just_filled:
             bar = d.iloc[i]
             stop_lvl, take_lvl = open_trade["stop"], open_trade["take"]
             if side == 1:
-                hit = "stop" if bar.Low <= stop_lvl else ("take" if bar.High >= take_lvl else None)
-                gapped = (bar.Open <= stop_lvl) if hit == "stop" else (bar.Open >= take_lvl) if hit == "take" else False
+                hit = (
+                    "stop"
+                    if bar.Low <= stop_lvl
+                    else ("take" if bar.High >= take_lvl else None)
+                )
+                gapped = (
+                    (bar.Open <= stop_lvl)
+                    if hit == "stop"
+                    else (bar.Open >= take_lvl) if hit == "take" else False
+                )
             else:
-                hit = "stop" if bar.High >= stop_lvl else ("take" if bar.Low <= take_lvl else None)
-                gapped = (bar.Open >= stop_lvl) if hit == "stop" else (bar.Open <= take_lvl) if hit == "take" else False
+                hit = (
+                    "stop"
+                    if bar.High >= stop_lvl
+                    else ("take" if bar.Low <= take_lvl else None)
+                )
+                gapped = (
+                    (bar.Open >= stop_lvl)
+                    if hit == "stop"
+                    else (bar.Open <= take_lvl) if hit == "take" else False
+                )
             if hit:
-                price = bar.Open if (gap_fill and gapped) else (stop_lvl if hit == "stop" else take_lvl)
+                price = (
+                    bar.Open
+                    if (gap_fill and gapped)
+                    else (stop_lvl if hit == "stop" else take_lvl)
+                )
                 close_trade(i, price, hit)
                 open_trade = None
             else:
                 if breakeven_r is not None:
                     risk = abs(open_trade["entry"] - open_trade["initial_stop"])
-                    fav = (bar.High - open_trade["entry"]) if side == 1 else (open_trade["entry"] - bar.Low)
+                    fav = (
+                        (bar.High - open_trade["entry"])
+                        if side == 1
+                        else (open_trade["entry"] - bar.Low)
+                    )
                     if fav >= breakeven_r * risk:
                         open_trade["stop"] = open_trade["entry"]
                 if session_exit and last_of_day[i]:
                     close_trade(i, close_np[i], "eod")
                     open_trade = None
 
-        if i < start or open_trade is not None or pending is not None or last_sweep is None:
+        if (
+            i < start
+            or open_trade is not None
+            or pending is not None
+            or last_sweep is None
+        ):
             continue
         sweep_i, sweep_extreme = last_sweep
-        if d.index[i] - d.index[sweep_i] > CHOCH_WINDOW or (one_trade_per_sweep and sweep_i in used_sweeps):
+        if d.index[i] - d.index[sweep_i] > CHOCH_WINDOW or (
+            one_trade_per_sweep and sweep_i in used_sweeps
+        ):
             continue
-        if not trigger_choch[sweep_i:i + 1].any():
+        if not trigger_choch[sweep_i : i + 1].any():
             continue
         c = last_trig[i]
         if choch_max_age is not None and i - c > choch_max_age:
             continue
-        if choch_invalidation and ((close_np[c + 1:i + 1] - choch_level[c]) * side < 0).any():
+        if (
+            choch_invalidation
+            and ((close_np[c + 1 : i + 1] - choch_level[c]) * side < 0).any()
+        ):
             continue
         dt = d.index[i]
-        if not session.entry_allowed(session.session_window(dt.tz_convert("Europe/Paris"))):
+        if not session.entry_allowed(
+            session.session_window(dt.tz_convert("Europe/Paris"))
+        ):
             continue
-        if entry_hours is not None and not (entry_hours[0] <= paris_hour[i] < entry_hours[1]):
+        if entry_hours is not None and not (
+            entry_hours[0] <= paris_hour[i] < entry_hours[1]
+        ):
             continue
         if session_exit and last_of_day[i]:
             continue
@@ -247,7 +326,10 @@ def backtest(d, one_trade_per_sweep=True, discount_only=False, since=None, entry
             continue
 
         atr_val = atr.iloc[i]
-        risk = max((close - (sweep_extreme - side * STOP_MARGIN)) * side, MIN_RISK_ATR_MULT * atr_val if not np.isnan(atr_val) else 0.0)
+        risk = max(
+            (close - (sweep_extreme - side * STOP_MARGIN)) * side,
+            MIN_RISK_ATR_MULT * atr_val if not np.isnan(atr_val) else 0.0,
+        )
         stop = close - side * risk
         take = nearest_unswept_target(i, close)
         if take is None:
@@ -259,8 +341,14 @@ def backtest(d, one_trade_per_sweep=True, discount_only=False, since=None, entry
         if take_frac is not None:
             take = close + take_frac * (take - close)
 
-        open_trade = {"entry_time": dt, "sweep_time": d.index[sweep_i], "entry": close, "stop": float(stop),
-                      "initial_stop": float(stop), "take": float(take)}
+        open_trade = {
+            "entry_time": dt,
+            "sweep_time": d.index[sweep_i],
+            "entry": close,
+            "stop": float(stop),
+            "initial_stop": float(stop),
+            "take": float(take),
+        }
         if limit_frac is not None:
             open_trade["entry"] = float(close + limit_frac * (stop - close))
             open_trade["expires"] = i + limit_bars
@@ -272,8 +360,28 @@ def backtest(d, one_trade_per_sweep=True, discount_only=False, since=None, entry
         rec["stop"] = open_trade["initial_stop"]
         trades.append({**rec, "exit_time": None, "result": "open", "net_r": np.nan})
     if pending is not None:
-        trades.append({**pending, "stop": pending["initial_stop"], "exit_time": None, "result": "pending", "net_r": np.nan})
-    return pd.DataFrame(trades, columns=["entry_time", "sweep_time", "entry", "stop", "take", "exit_time", "result", "net_r"])
+        trades.append(
+            {
+                **pending,
+                "stop": pending["initial_stop"],
+                "exit_time": None,
+                "result": "pending",
+                "net_r": np.nan,
+            }
+        )
+    return pd.DataFrame(
+        trades,
+        columns=[
+            "entry_time",
+            "sweep_time",
+            "entry",
+            "stop",
+            "take",
+            "exit_time",
+            "result",
+            "net_r",
+        ],
+    )
 
 
 def summarize(label, t):
@@ -282,20 +390,31 @@ def summarize(label, t):
         print(f"  {label:34s} 0 trade")
         return
     wins = (t.result == "take").mean()
-    print(f"  {label:34s} n={len(t):3d}  WR={wins:5.1%}  net={t.net_r.sum():+6.1f}R  moy={t.net_r.mean():+.2f}R")
+    print(
+        f"  {label:34s} n={len(t):3d}  WR={wins:5.1%}  net={t.net_r.sum():+6.1f}R  moy={t.net_r.mean():+.2f}R"
+    )
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("interval", nargs="?", default="5m", choices=INTERVALS)
-    parser.add_argument("--since", help="only open trades on bars at or after this UTC date")
+    parser.add_argument(
+        "--since", help="only open trades on bars at or after this UTC date"
+    )
     args = parser.parse_args()
 
-    d = cache.closed_bars(cache.load(SYMBOL, args.interval), args.interval, pd.Timestamp.now(tz="UTC"))
-    print(f"{SYMBOL} {args.interval}: {d.index[0]} -> {d.index[-1]} ({len(d)} bars)" + (f", trades since {args.since}" if args.since else ""))
+    d = cache.closed_bars(
+        cache.load(SYMBOL, args.interval), args.interval, pd.Timestamp.now(tz="UTC")
+    )
+    print(
+        f"{SYMBOL} {args.interval}: {d.index[0]} -> {d.index[-1]} ({len(d)} bars)"
+        + (f", trades since {args.since}" if args.since else "")
+    )
     for discount_only in (False, True):
         for one_per_sweep in (False, True):
-            label = ("discount" if discount_only else "sans filtre") + (", 1 trade/balayage" if one_per_sweep else ", re-entrees")
+            label = ("discount" if discount_only else "sans filtre") + (
+                ", 1 trade/balayage" if one_per_sweep else ", re-entrees"
+            )
             summarize(label, backtest(d, one_per_sweep, discount_only, args.since))
 
 

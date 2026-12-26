@@ -40,18 +40,29 @@ import backtest_liquidity_sweep_buy as bt
 FREEZE_START = "2026-10-12"
 REFERENCE_END = "2026-10-10"
 REFERENCE = {"sma20": (20, 10.0), "ema20": (18, 12.0), "none": (41, 2.5)}
-LABELS = {"sma20": "(principal)", "ema20": "(candidate)", "none": "(sans filtre, comparaison)"}
+LABELS = {
+    "sma20": "(principal)",
+    "ema20": "(candidate)",
+    "none": "(sans filtre, comparaison)",
+}
 INTERVAL = "15m"
 BAR = pd.Timedelta(minutes=15)
 RISK_PCT = 0.01
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "frozen_15m_daily_trades.csv"
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "frozen_15m_daily_trades.csv"
+)
 
 
 def trend_up(d, kind):
     daily = bt.cache.load(bt.SYMBOL, "1D")
     daily.index = pd.to_datetime(daily.index, utc=True)
     c = daily.Close
-    ma = c.rolling(20).mean() if kind == "sma20" else c.ewm(span=20, adjust=False).mean()
+    ma = (
+        c.rolling(20).mean() if kind == "sma20" else c.ewm(span=20, adjust=False).mean()
+    )
     up = (c > ma).to_numpy() & ma.notna().to_numpy()
     done_at = (daily.index + pd.Timedelta(days=1)).to_numpy()
     pos = np.searchsorted(done_at, (d.index + BAR).to_numpy(), side="right") - 1
@@ -72,10 +83,20 @@ def run(d, kind, cost):
         masks = (("buy", up), ("sell", ~up))
     parts = []
     for direction, mask in masks:
-        t = bt.backtest(d, one_trade_per_sweep=True, discount_only=False, entry_mask=mask, direction=direction)
+        t = bt.backtest(
+            d,
+            one_trade_per_sweep=True,
+            discount_only=False,
+            entry_mask=mask,
+            direction=direction,
+        )
         t["side"] = "call" if direction == "buy" else "put"
         parts.append(t)
-    return pd.concat(parts, ignore_index=True).sort_values("entry_time").reset_index(drop=True)
+    return (
+        pd.concat(parts, ignore_index=True)
+        .sort_values("entry_time")
+        .reset_index(drop=True)
+    )
 
 
 def capital(trades, start):
@@ -100,15 +121,21 @@ def main():
     parser.add_argument("--since", default=FREEZE_START)
     args = parser.parse_args()
 
-    d = bt.cache.closed_bars(bt.cache.load(bt.SYMBOL, INTERVAL), INTERVAL, pd.Timestamp.now(tz="UTC"))
+    d = bt.cache.closed_bars(
+        bt.cache.load(bt.SYMBOL, INTERVAL), INTERVAL, pd.Timestamp.now(tz="UTC")
+    )
     paris = lambda ts: ts.tz_convert("Europe/Paris").strftime("%d/%m/%y %H:%M")
-    print(f"FCE1! {INTERVAL} {paris(d.index[0])} -> {paris(d.index[-1])} (Paris), marche {d.Close.iloc[0]:.0f} -> {d.Close.iloc[-1]:.0f}")
+    print(
+        f"FCE1! {INTERVAL} {paris(d.index[0])} -> {paris(d.index[-1])} (Paris), marche {d.Close.iloc[0]:.0f} -> {d.Close.iloc[-1]:.0f}"
+    )
 
     for kind, (n_ref, r_ref) in REFERENCE.items():
         ref = run(d[d.index < REFERENCE_END], kind, 1.0)
         ref = ref[ref.result != "open"]
         ok = len(ref) == n_ref and round(ref.net_r.sum(), 1) == r_ref
-        print(f"Controle reference {kind}: {len(ref)} trades, {ref.net_r.sum():+.1f}R -> {'OK' if ok else 'DIFFERENT, le code a change'}")
+        print(
+            f"Controle reference {kind}: {len(ref)} trades, {ref.net_r.sum():+.1f}R -> {'OK' if ok else 'DIFFERENT, le code a change'}"
+        )
 
     since = None if args.since == "debut" else args.since
     logs = []
@@ -122,13 +149,21 @@ def main():
             wins = (closed.result == "take").sum()
             c, p = closed[closed.side == "call"], closed[closed.side == "put"]
             label = "depuis le debut" if not since else f"depuis le {since}"
-            print(f"\n=== {kind} {LABELS[kind]}, {label}, cout {cost:.0f}pt: {len(closed)} trades clos "
-                  f"({len(c)} calls {c.net_r.sum():+.1f}R, {len(p)} puts {p.net_r.sum():+.1f}R), {wins} gagnants, net {closed.net_r.sum():+.2f}R | "
-                  f"capital {args.capital:,.0f} -> {eq:,.0f} EUR ({eq / args.capital - 1:+.1%}), plus bas {low:,.0f}, baisse max {dd:.0%} ===")
+            print(
+                f"\n=== {kind} {LABELS[kind]}, {label}, cout {cost:.0f}pt: {len(closed)} trades clos "
+                f"({len(c)} calls {c.net_r.sum():+.1f}R, {len(p)} puts {p.net_r.sum():+.1f}R), {wins} gagnants, net {closed.net_r.sum():+.2f}R | "
+                f"capital {args.capital:,.0f} -> {eq:,.0f} EUR ({eq / args.capital - 1:+.1%}), plus bas {low:,.0f}, baisse max {dd:.0%} ==="
+            )
             if cost == 1.0:
                 for _, r in t.iterrows():
-                    exit_txt = "OUVERT" if r.result == "open" else f"{r.result} {paris(r.exit_time)} {r.net_r:+.2f}R"
-                    print(f"  {paris(r.entry_time)}  {r.side:4s} entree {r.entry:.1f}  stop {r.stop:.1f}  cible {r['take']:.1f}  -> {exit_txt}")
+                    exit_txt = (
+                        "OUVERT"
+                        if r.result == "open"
+                        else f"{r.result} {paris(r.exit_time)} {r.net_r:+.2f}R"
+                    )
+                    print(
+                        f"  {paris(r.entry_time)}  {r.side:4s} entree {r.entry:.1f}  stop {r.stop:.1f}  cible {r['take']:.1f}  -> {exit_txt}"
+                    )
                 logs.append(t.assign(version=kind))
     if since == FREEZE_START:
         OUT.parent.mkdir(parents=True, exist_ok=True)

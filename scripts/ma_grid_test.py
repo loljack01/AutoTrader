@@ -58,8 +58,13 @@ def run(d, k, cost, up, variant):
     bt.MIN_NET_RR = 1.3
     bt.CHOCH_WINDOW = pd.Timedelta(hours=4)
     sell = ~up if variant == "both" else None
-    t = pd.concat([bt.backtest(d, True, False, direction="buy", entry_mask=up),
-                   bt.backtest(d, True, False, direction="sell", entry_mask=sell)], ignore_index=True)
+    t = pd.concat(
+        [
+            bt.backtest(d, True, False, direction="buy", entry_mask=up),
+            bt.backtest(d, True, False, direction="sell", entry_mask=sell),
+        ],
+        ignore_index=True,
+    )
     return t[t.result != "open"].net_r.sum()
 
 
@@ -75,7 +80,9 @@ def grid(markets, now):
             ups = {s: trend_up(s, d, kind, n) for s, (d, k) in data.items()}
             for variant in ("calls", "both"):
                 for cost in (1.0, 3.0):
-                    out[(variant, kind, n, cost)] = sum(run(d, k, cost, ups[s], variant) for s, (d, k) in data.items())
+                    out[(variant, kind, n, cost)] = sum(
+                        run(d, k, cost, ups[s], variant) for s, (d, k) in data.items()
+                    )
     return out
 
 
@@ -84,7 +91,10 @@ def show(title, g):
     for variant in ("calls", "both"):
         print(f"  variante {variant}:")
         for kind in ("SMA", "EMA"):
-            cells = "  ".join(f"{n:>3d}j {g[(variant, kind, n, 1.0)]:+6.1f}/{g[(variant, kind, n, 3.0)]:+6.1f}" for n in LENGTHS)
+            cells = "  ".join(
+                f"{n:>3d}j {g[(variant, kind, n, 1.0)]:+6.1f}/{g[(variant, kind, n, 3.0)]:+6.1f}"
+                for n in LENGTHS
+            )
             print(f"    {kind}: {cells}")
 
 
@@ -95,13 +105,18 @@ def main():
     show("5 nouveaux marches (verification)", test)
     print("\nRegle fixee avant:")
     for variant in ("calls", "both"):
-        best = max(((k, n) for k in ("SMA", "EMA") for n in LENGTHS), key=lambda x: train[(variant, x[0], x[1], 1.0)])
+        best = max(
+            ((k, n) for k in ("SMA", "EMA") for n in LENGTHS),
+            key=lambda x: train[(variant, x[0], x[1], 1.0)],
+        )
         b1, b3 = test[(variant, *best, 1.0)], test[(variant, *best, 3.0)]
         r1, r3 = test[(variant, "SMA", 20, 1.0)], test[(variant, "SMA", 20, 3.0)]
         keep = b1 > r1 and b3 > r3 and best != ("SMA", 20)
-        print(f"  {variant}: meilleure sur les marches d'origine = {best[0]} {best[1]} jours "
-              f"({train[(variant, *best, 1.0)]:+.1f}R) ; sur les nouveaux {b1:+.1f}/{b3:+.1f}R contre SMA 20 {r1:+.1f}/{r3:+.1f}R "
-              f"-> {'REMPLACE la SMA 20' if keep else 'la SMA 20 reste'}")
+        print(
+            f"  {variant}: meilleure sur les marches d'origine = {best[0]} {best[1]} jours "
+            f"({train[(variant, *best, 1.0)]:+.1f}R) ; sur les nouveaux {b1:+.1f}/{b3:+.1f}R contre SMA 20 {r1:+.1f}/{r3:+.1f}R "
+            f"-> {'REMPLACE la SMA 20' if keep else 'la SMA 20 reste'}"
+        )
 
 
 if __name__ == "__main__":

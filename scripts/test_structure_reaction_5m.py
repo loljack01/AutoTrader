@@ -102,9 +102,9 @@ def structure(d):
     for t in range(n):
         i = t - N  # swing candidate confirmed at the close of bar t
         if i - N >= 0:
-            if h[i] >= h[i - N:i + N + 1].max():
+            if h[i] >= h[i - N : i + N + 1].max():
                 sh.append(h[i])
-            if l[i] <= l[i - N:i + N + 1].min():
+            if l[i] <= l[i - N : i + N + 1].min():
                 sl.append(l[i])
         hl = len(sl) >= 2 and sl[-1] > sl[-2]
         lh = len(sh) >= 2 and sh[-1] < sh[-2]
@@ -113,13 +113,18 @@ def structure(d):
 
 
 def day_levels(day, prev):
-    early = day[(day.index.strftime("%H:%M") >= "08:00") & (day.index.strftime("%H:%M") < "09:15")]
+    early = day[
+        (day.index.strftime("%H:%M") >= "08:00")
+        & (day.index.strftime("%H:%M") < "09:15")
+    ]
     at915 = day[day.index.strftime("%H:%M") == "09:15"]
     if early.empty or at915.empty:
         return None
     o = at915.Open.iloc[0]
     lv = {prev.High, prev.Low, prev.Close, early.High.max(), early.Low.min()}
-    lv |= {float(x) for x in np.arange(np.ceil((o - 150) / 50) * 50, o + 150 + 1e-9, 50)}
+    lv |= {
+        float(x) for x in np.arange(np.ceil((o - 150) / 50) * 50, o + 150 + 1e-9, 50)
+    }
     return np.array(sorted(lv))
 
 
@@ -147,13 +152,35 @@ def run(d, daily, cost, use_structure):
                 s = pos["s"]
                 hit_stop = b.Low <= pos["stop"] if s == 1 else b.High >= pos["stop"]
                 hit_take = b.High >= pos["take"] if s == 1 else b.Low <= pos["take"]
-                px = pos["stop"] if hit_stop else pos["take"] if hit_take else (b.Close if hm[j] == "17:25" or j == len(day) - 1 else None)
+                px = (
+                    pos["stop"]
+                    if hit_stop
+                    else (
+                        pos["take"]
+                        if hit_take
+                        else (
+                            b.Close if hm[j] == "17:25" or j == len(day) - 1 else None
+                        )
+                    )
+                )
                 if px is not None:
                     res = "stop" if hit_stop else "take" if hit_take else "1730"
-                    trades.append({"date": date, "side": "call" if s == 1 else "put", "entry_time": pos["t"],
-                                   "result": res, "net_r": (s * (px - pos["e"]) - cost) / pos["risk"]})
+                    trades.append(
+                        {
+                            "date": date,
+                            "side": "call" if s == 1 else "put",
+                            "entry_time": pos["t"],
+                            "result": res,
+                            "net_r": (s * (px - pos["e"]) - cost) / pos["risk"],
+                        }
+                    )
                     pos, closed_now = None, True
-            if pos is not None or closed_now or not ("09:15" <= hm[j] <= "17:00") or hm[j] in ("15:30", "15:35"):
+            if (
+                pos is not None
+                or closed_now
+                or not ("09:15" <= hm[j] <= "17:00")
+                or hm[j] in ("15:30", "15:35")
+            ):
                 continue
             for s, ok in ((1, call_ok[k]), (-1, put_ok[k])):
                 if not ok:
@@ -173,20 +200,31 @@ def run(d, daily, cost, use_structure):
                 risk, reward = abs(e - stop), abs(take - e)
                 if (reward - cost) / (risk + cost) < MIN_RR:
                     continue
-                pos = {"s": s, "e": e, "stop": stop, "take": take, "risk": risk, "t": ts}
+                pos = {
+                    "s": s,
+                    "e": e,
+                    "stop": stop,
+                    "take": take,
+                    "risk": risk,
+                    "t": ts,
+                }
                 break
-    return pd.DataFrame(trades, columns=["date", "side", "entry_time", "result", "net_r"])
+    return pd.DataFrame(
+        trades, columns=["date", "side", "entry_time", "result", "net_r"]
+    )
 
 
 def line(label, t):
     r = t.net_r.to_numpy()
     if not len(r):
         return f"  {label:24s} 0 trade"
-    return (f"  {label:24s} {len(r):3d} trades, {(r > 0).mean():4.0%} gagnants, net {r.sum():+6.1f}R "
-            f"({r.mean():+.3f}R/trade), plafond 5R {np.minimum(r, 5).sum():+6.1f}R | "
-            f"calls {t[t.side == 'call'].net_r.sum():+.1f}R ({(t.side == 'call').sum()}), "
-            f"puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()}) | "
-            f"cible {(t.result == 'take').sum()}, stop {(t.result == 'stop').sum()}, 17h30 {(t.result == '1730').sum()}")
+    return (
+        f"  {label:24s} {len(r):3d} trades, {(r > 0).mean():4.0%} gagnants, net {r.sum():+6.1f}R "
+        f"({r.mean():+.3f}R/trade), plafond 5R {np.minimum(r, 5).sum():+6.1f}R | "
+        f"calls {t[t.side == 'call'].net_r.sum():+.1f}R ({(t.side == 'call').sum()}), "
+        f"puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()}) | "
+        f"cible {(t.result == 'take').sum()}, stop {(t.result == 'stop').sum()}, 17h30 {(t.result == '1730').sum()}"
+    )
 
 
 def main():
@@ -203,16 +241,30 @@ def main():
     h1, h2 = s1[s1.date < mid].net_r.sum(), s1[s1.date >= mid].net_r.sum()
     r, base = s1.net_r.to_numpy(), u1.net_r.to_numpy()
     rng = np.random.default_rng(0)
-    rand = (np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)])
-            if 0 < len(r) <= len(base) else np.array([np.inf]))
+    rand = (
+        np.array([rng.choice(base, len(r), replace=False).sum() for _ in range(2000)])
+        if 0 < len(r) <= len(base)
+        else np.array([np.inf])
+    )
     p95 = np.percentile(rand, 95)
     cap = np.minimum(r, 5).sum()
     rpt, upt = (r.mean() if len(r) else 0.0), (base.mean() if len(base) else 0.0)
-    print(f"\nStructure : moities (coupure {mid}) {h1:+.1f}R / {h2:+.1f}R | R/trade {rpt:+.3f} contre {upt:+.3f} sans filtre "
-          f"| 95e centile du hasard {p95:+.1f}R")
-    ok = (len(r) >= MIN_TRADES and s3.net_r.sum() > 0 and cap > 0 and h1 > 0 and h2 > 0
-          and rpt > upt and r.sum() > p95)
-    print(f"\nRegle fixee avant : reaction dans le sens de la structure 5m {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}")
+    print(
+        f"\nStructure : moities (coupure {mid}) {h1:+.1f}R / {h2:+.1f}R | R/trade {rpt:+.3f} contre {upt:+.3f} sans filtre "
+        f"| 95e centile du hasard {p95:+.1f}R"
+    )
+    ok = (
+        len(r) >= MIN_TRADES
+        and s3.net_r.sum() > 0
+        and cap > 0
+        and h1 > 0
+        and h2 > 0
+        and rpt > upt
+        and r.sum() > p95
+    )
+    print(
+        f"\nRegle fixee avant : reaction dans le sens de la structure 5m {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}"
+    )
 
 
 if __name__ == "__main__":

@@ -45,16 +45,21 @@ LOOK = 16
 CONFIRM = 2
 NO_ENTRY = {"09:00", "15:30", "15:45", "17:15", "17:30"}
 LAST_DAY = pd.Timestamp("2026-11-25").date()
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "test_12_retournement_bornes_trades.csv"
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "test_12_retournement_bornes_trades.csv"
+)
 
 
 def swings(d):
     h, l = d.High.to_numpy(), d.Low.to_numpy()
     hi, lo = [], []
     for j in range(2, len(d) - 2):
-        if h[j] > max(h[j - 2:j]) and h[j] > max(h[j + 1:j + 3]):
+        if h[j] > max(h[j - 2 : j]) and h[j] > max(h[j + 1 : j + 3]):
             hi.append(h[j])
-        if l[j] < min(l[j - 2:j]) and l[j] < min(l[j + 1:j + 3]):
+        if l[j] < min(l[j - 2 : j]) and l[j] < min(l[j + 1 : j + 3]):
             lo.append(l[j])
     return hi + lo
 
@@ -64,8 +69,14 @@ def day_levels(daily, d15, day):
     if len(done) < 21:
         return None
     prev = done.iloc[-1]
-    tr = pd.concat([done.High - done.Low, (done.High - done.Close.shift()).abs(),
-                    (done.Low - done.Close.shift()).abs()], axis=1).max(axis=1)
+    tr = pd.concat(
+        [
+            done.High - done.Low,
+            (done.High - done.Close.shift()).abs(),
+            (done.Low - done.Close.shift()).abs(),
+        ],
+        axis=1,
+    ).max(axis=1)
     atr = tr.rolling(14).mean().iloc[-1]
     sma20 = done.Close.rolling(20).mean().iloc[-1]
     monday = day - pd.Timedelta(days=day.weekday())
@@ -104,9 +115,24 @@ def run_day(bars, hist, levels):
                 why = "stop" if hit_stop else "objectif" if hit_tgt else "fin 22h"
                 risk = abs(entry - stop)
                 pnl = (px - entry) if side == "call" else (entry - px)
-                trades.append(dict(entree=t_in, sortie=close_hm if why == "fin 22h" else t.tz_convert(TZ).strftime("%H:%M"),
-                                   sens=side, prix_entree=entry, stop=stop, objectif=target, prix_sortie=px,
-                                   raison=why, points=pnl, r=(pnl - COST) / risk))
+                trades.append(
+                    dict(
+                        entree=t_in,
+                        sortie=(
+                            close_hm
+                            if why == "fin 22h"
+                            else t.tz_convert(TZ).strftime("%H:%M")
+                        ),
+                        sens=side,
+                        prix_entree=entry,
+                        stop=stop,
+                        objectif=target,
+                        prix_sortie=px,
+                        raison=why,
+                        points=pnl,
+                        r=(pnl - COST) / risk,
+                    )
+                )
                 pos = None
             continue
         if close_hm < "08:15" or close_hm > "21:30" or close_hm in NO_ENTRY:
@@ -115,13 +141,16 @@ def run_day(bars, hist, levels):
         k = hist.index.get_loc(t)
         for back in range(0, CONFIRM + 1):
             s = k - back
-            if s < LOOK or hist.index[s].tz_convert(TZ).date() != t.tz_convert(TZ).date():
+            if (
+                s < LOOK
+                or hist.index[s].tz_convert(TZ).date() != t.tz_convert(TZ).date()
+            ):
                 continue
             sb = hist.iloc[s]
-            win = hist.iloc[s - LOOK + 1:s + 1]
+            win = hist.iloc[s - LOOK + 1 : s + 1]
             if sb.Low <= win.Low.min():
                 swept = [L for L in levels if sb.Low < L < b.Close]
-                ext = hist.iloc[s:k + 1].Low.min()
+                ext = hist.iloc[s : k + 1].Low.min()
                 if swept:
                     entry, stop = b.Close, ext - MARGIN
                     risk = entry - stop
@@ -131,7 +160,7 @@ def run_day(bars, hist, levels):
                         break
             if sb.High >= win.High.max():
                 swept = [L for L in levels if b.Close < L < sb.High]
-                ext = hist.iloc[s:k + 1].High.max()
+                ext = hist.iloc[s : k + 1].High.max()
                 if swept:
                     entry, stop = b.Close, ext + MARGIN
                     risk = stop - entry
@@ -167,24 +196,33 @@ def main():
     t_stat = r.mean() / r.std(ddof=1) * np.sqrt(n) if n > 1 else float("nan")
     cum = np.cumsum(r)
     dd = (cum - np.maximum.accumulate(cum)).min() if n else 0
-    print(f"Test 12, FCE1! 15m, {j.jour.min()} au {j.jour.max()} ({len(set(j.jour))} jours avec trade) : "
-          f"{n} trades, {int((r > 0).sum())} gagnants, net {r.sum():+.2f}R a 3 pts, moyenne {r.mean():+.3f}R, "
-          f"t {t_stat:.2f}, pire ecart {dd:+.2f}R")
+    print(
+        f"Test 12, FCE1! 15m, {j.jour.min()} au {j.jour.max()} ({len(set(j.jour))} jours avec trade) : "
+        f"{n} trades, {int((r > 0).sum())} gagnants, net {r.sum():+.2f}R a 3 pts, moyenne {r.mean():+.3f}R, "
+        f"t {t_stat:.2f}, pire ecart {dd:+.2f}R"
+    )
     for s in ("call", "put"):
         x = j[j.sens == s].r
         print(f"  {s}s : {len(x)} trades, {x.sum():+.2f}R, moyenne {x.mean():+.3f}R")
     srt = np.sort(r)[::-1]
-    print(f"  sans les 3 meilleurs : {srt[3:].sum():+.2f}R | avant le 28/10 : "
-          f"{j[j.jour < pd.Timestamp('2026-10-28').date()].r.sum():+.2f}R "
-          f"({(j.jour < pd.Timestamp('2026-10-28').date()).sum()} trades), depuis : "
-          f"{j[j.jour >= pd.Timestamp('2026-10-28').date()].r.sum():+.2f}R")
-    print(f"  sorties : " + ", ".join(f"{k} {v}" for k, v in j.raison.value_counts().items()))
+    print(
+        f"  sans les 3 meilleurs : {srt[3:].sum():+.2f}R | avant le 28/10 : "
+        f"{j[j.jour < pd.Timestamp('2026-10-28').date()].r.sum():+.2f}R "
+        f"({(j.jour < pd.Timestamp('2026-10-28').date()).sum()} trades), depuis : "
+        f"{j[j.jour >= pd.Timestamp('2026-10-28').date()].r.sum():+.2f}R"
+    )
+    print(
+        f"  sorties : "
+        + ", ".join(f"{k} {v}" for k, v in j.raison.value_counts().items())
+    )
     if n < 30:
         verdict = "NON CONCLUANT (moins de 30 trades)"
     elif r.sum() > 0 and t_stat >= 3.24:
         verdict = "RETENUE pour un suivi en avant sans argent"
     elif r.sum() > 0 and t_stat >= 2.0:
-        verdict = "PROMETTEUSE, NON PROUVEE (t entre 2 et 3,24) : decision de l'utilisateur"
+        verdict = (
+            "PROMETTEUSE, NON PROUVEE (t entre 2 et 3,24) : decision de l'utilisateur"
+        )
     else:
         verdict = "REJETEE"
     print(f"VERDICT (fixe avant calcul) : {verdict}")
@@ -192,8 +230,10 @@ def main():
     if len(extra):
         print("Hors verdict (jour de l'idee et apres) :")
         for x in extra.itertuples():
-            print(f"  {x.jour} {x.entree} {x.sens} {x.prix_entree} stop {x.stop} obj {x.objectif} -> {x.raison} "
-                  f"{x.sortie} {x.prix_sortie} {x.r:+.2f}R")
+            print(
+                f"  {x.jour} {x.entree} {x.sens} {x.prix_entree} stop {x.stop} obj {x.objectif} -> {x.raison} "
+                f"{x.sortie} {x.prix_sortie} {x.r:+.2f}R"
+            )
 
 
 if __name__ == "__main__":

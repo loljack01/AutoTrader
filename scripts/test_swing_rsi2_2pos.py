@@ -54,8 +54,10 @@ import test_swing_rsi2 as sw
 
 SIX = ["EURONEXT:PX1", "XETR:DAX", "TVC:SX5E", "SP:SPX", "NASDAQ:NDX", "TVC:DJI"]
 CAP, N_RANDOM = 2, 200
-PERIODS = (("DEVELOPPEMENT 2012-2021", "2012-01-01", "2022-01-01"),
-           ("CONFIRMATION 2022 -> fin (periode reservee)", "2022-01-01", "2100-01-01"))
+PERIODS = (
+    ("DEVELOPPEMENT 2012-2021", "2012-01-01", "2022-01-01"),
+    ("CONFIRMATION 2022 -> fin (periode reservee)", "2022-01-01", "2100-01-01"),
+)
 
 
 def candidates(symbol, d, entries, prio):
@@ -67,12 +69,24 @@ def candidates(symbol, d, entries, prio):
         if j is None or not risk > 0:
             continue
         c = a[3][i]
-        out.append((d.index[i].normalize(), d.index[j].normalize(), prio[i], symbol, (px - c) / risk, c / risk))
+        out.append(
+            (
+                d.index[i].normalize(),
+                d.index[j].normalize(),
+                prio[i],
+                symbol,
+                (px - c) / risk,
+                c / risk,
+            )
+        )
     return out
 
 
 def simulate(cands, a, b):
-    cands = sorted((x for x in cands if a <= x[0] < pd.Timestamp(b, tz="UTC")), key=lambda x: (x[0], x[2]))
+    cands = sorted(
+        (x for x in cands if a <= x[0] < pd.Timestamp(b, tz="UTC")),
+        key=lambda x: (x[0], x[2]),
+    )
     open_, taken = [], []
     for day, exit_day, _, sym, move, frac in cands:
         open_ = [p for p in open_ if p[0] > day]
@@ -108,20 +122,34 @@ def main():
         r1, r2 = simulate(real, a, b)
         rnd = np.array([simulate(cs, a, b)[0].sum() for cs in rand_c])
         p50, p95 = np.median(rnd), np.percentile(rnd, 95)
-        years = (min(pd.Timestamp(b, tz="UTC"), max(d.index[-1] for d in data.values())) - a).days / 365.25
+        years = (
+            min(pd.Timestamp(b, tz="UTC"), max(d.index[-1] for d in data.values())) - a
+        ).days / 365.25
         print(f"\n=== {label}")
-        print(f"  {len(r1)} trades ({len(r1) / years:.0f}/an), {(r1 > 0).mean():.0%} gagnants, net {r1.sum():+.1f}R a 0,05 % "
-              f"({r1.mean():+.3f}R/trade), {r2.sum():+.1f}R a 0,10 % | hasard mediane {p50:+.1f}R, 95e centile {p95:+.1f}R")
+        print(
+            f"  {len(r1)} trades ({len(r1) / years:.0f}/an), {(r1 > 0).mean():.0%} gagnants, net {r1.sum():+.1f}R a 0,05 % "
+            f"({r1.mean():+.3f}R/trade), {r2.sum():+.1f}R a 0,10 % | hasard mediane {p50:+.1f}R, 95e centile {p95:+.1f}R"
+        )
         if label.startswith("DEV"):
-            ok["dev"] = len(r1) >= 300 and r1.sum() > 0 and r2.sum() > 0 and r1.mean() >= 0.037 and r1.sum() > p95
+            ok["dev"] = (
+                len(r1) >= 300
+                and r1.sum() > 0
+                and r2.sum() > 0
+                and r1.mean() >= 0.037
+                and r1.sum() > p95
+            )
             print(f"  Developpement : {'PASSE' if ok['dev'] else 'ECHOUE'}")
         else:
             ok["conf"] = r1.sum() > 0 and r1.sum() > p50
             print(f"  Confirmation : {'PASSE' if ok['conf'] else 'ECHOUE'}")
             eq = np.cumsum(r1)
-            print(f"  En euros (10 EUR de risque) : {r1.sum() * 10:+.0f} EUR, pire baisse {(eq - np.maximum.accumulate(eq)).min() * 10:+.0f} EUR")
-    print(f"\nRegle fixee avant : swing 2 positions (compte 1000 EUR) "
-          f"{'A SUIVRE EN REEL SANS ARGENT' if ok['dev'] and ok['conf'] else 'REJETE'}")
+            print(
+                f"  En euros (10 EUR de risque) : {r1.sum() * 10:+.0f} EUR, pire baisse {(eq - np.maximum.accumulate(eq)).min() * 10:+.0f} EUR"
+            )
+    print(
+        f"\nRegle fixee avant : swing 2 positions (compte 1000 EUR) "
+        f"{'A SUIVRE EN REEL SANS ARGENT' if ok['dev'] and ok['conf'] else 'REJETE'}"
+    )
 
 
 if __name__ == "__main__":

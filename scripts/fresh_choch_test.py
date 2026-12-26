@@ -45,9 +45,12 @@ import backtest_liquidity_sweep_buy as bt
 from frozen_15m_calls_trend import MARKETS
 from other_markets_test import tstat
 
-VERSIONS = {"base": {}, "A fresh (3 barres)": {"choch_max_age": 3},
-            "B invalidation": {"choch_invalidation": True},
-            "fix (A+B)": {"choch_max_age": 3, "choch_invalidation": True}}
+VERSIONS = {
+    "base": {},
+    "A fresh (3 barres)": {"choch_max_age": 3},
+    "B invalidation": {"choch_invalidation": True},
+    "fix (A+B)": {"choch_max_age": 3, "choch_invalidation": True},
+}
 
 
 def run(d, k, cost, opts):
@@ -57,8 +60,13 @@ def run(d, k, cost, opts):
     bt.SWING_N = 2
     bt.MIN_NET_RR = 1.3
     bt.CHOCH_WINDOW = pd.Timedelta(hours=4)
-    t = pd.concat([bt.backtest(d, True, False, direction=dr, **opts).assign(side=dr) for dr in ("buy", "sell")],
-                  ignore_index=True)
+    t = pd.concat(
+        [
+            bt.backtest(d, True, False, direction=dr, **opts).assign(side=dr)
+            for dr in ("buy", "sell")
+        ],
+        ignore_index=True,
+    )
     return t[t.result != "open"]
 
 
@@ -76,8 +84,13 @@ def main():
                 r = t.net_r.to_numpy()
                 res[(v, cost)][symbol] = r
                 if cost == 1.0 and v in ("base", "fix (A+B)"):
-                    sides[(v, symbol)] = (t[t.side == "buy"].net_r.sum(), t[t.side == "sell"].net_r.sum())
-                line.append(f"{len(r):3d} trades {(r > 0).mean() if len(r) else 0:4.0%} {r.sum():+6.1f}R")
+                    sides[(v, symbol)] = (
+                        t[t.side == "buy"].net_r.sum(),
+                        t[t.side == "sell"].net_r.sum(),
+                    )
+                line.append(
+                    f"{len(r):3d} trades {(r > 0).mean() if len(r) else 0:4.0%} {r.sum():+6.1f}R"
+                )
             print(f"  {v:20s} 1pt-eq: {line[0]} | 3pt-eq: {line[1]}")
     others = [s for s in MARKETS if s != "FCE1!"]
     print("\n## 9 autres marches ensemble (decision)")
@@ -85,19 +98,29 @@ def main():
         r1 = np.concatenate([res[(v, 1.0)][s] for s in others])
         r3 = np.concatenate([res[(v, 3.0)][s] for s in others])
         pos = sum(res[(v, 1.0)][s].sum() > 0 for s in others)
-        calls = sum(sides[(v, s)][0] for s in others) if (v, others[0]) in sides else np.nan
-        puts = sum(sides[(v, s)][1] for s in others) if (v, others[0]) in sides else np.nan
-        extra = f" | calls {calls:+.1f}R puts {puts:+.1f}R" if not np.isnan(calls) else ""
-        print(f"  {v:20s} 1pt-eq: n={len(r1):3d} gagnants={(r1 > 0).mean():4.0%} net={r1.sum():+6.1f}R moy={r1.mean():+.3f}R "
-              f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+6.1f}R | marches positifs {pos}/9{extra}")
+        calls = (
+            sum(sides[(v, s)][0] for s in others) if (v, others[0]) in sides else np.nan
+        )
+        puts = (
+            sum(sides[(v, s)][1] for s in others) if (v, others[0]) in sides else np.nan
+        )
+        extra = (
+            f" | calls {calls:+.1f}R puts {puts:+.1f}R" if not np.isnan(calls) else ""
+        )
+        print(
+            f"  {v:20s} 1pt-eq: n={len(r1):3d} gagnants={(r1 > 0).mean():4.0%} net={r1.sum():+6.1f}R moy={r1.mean():+.3f}R "
+            f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+6.1f}R | marches positifs {pos}/9{extra}"
+        )
     f1 = sum(res[("fix (A+B)", 1.0)][s].sum() for s in others)
     f3 = sum(res[("fix (A+B)", 3.0)][s].sum() for s in others)
     b1 = sum(res[("base", 1.0)][s].sum() for s in others)
     b3 = sum(res[("base", 3.0)][s].sum() for s in others)
     pos = sum(res[("fix (A+B)", 1.0)][s].sum() > 0 for s in others)
     ok = f1 > 0 and f3 > 0 and f1 > b1 and f3 > b3 and pos >= 5
-    print(f"\nRegle fixee avant: fix {'RETENU comme nouvelle candidate' if ok else 'NON RETENU'} "
-          f"(9 marches: {f1:+.1f}R a 1pt-eq, {f3:+.1f}R a 3pt-eq ; base {b1:+.1f}/{b3:+.1f}R ; marches positifs {pos}/9)")
+    print(
+        f"\nRegle fixee avant: fix {'RETENU comme nouvelle candidate' if ok else 'NON RETENU'} "
+        f"(9 marches: {f1:+.1f}R a 1pt-eq, {f3:+.1f}R a 3pt-eq ; base {b1:+.1f}/{b3:+.1f}R ; marches positifs {pos}/9)"
+    )
 
 
 if __name__ == "__main__":

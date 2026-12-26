@@ -27,12 +27,6 @@ except ImportError:
 from . import package_data as pkgdata
 
 
-# Ignore Bokeh warnings
-import warnings
-
-warnings.filterwarnings(action="ignore")
-
-
 class AutoPlot:
     """Automated trading chart generator.
 
@@ -94,7 +88,11 @@ class AutoPlot:
 
         # Load JavaScript code for auto-scaling
         self.autoscale_args = {}
-        self._autoscale_code = pkg_resources.read_text(pkgdata, "autoscale.js")
+        self._autoscale_code = (
+            pkg_resources.files(pkgdata)
+            .joinpath("autoscale.js")
+            .read_text(encoding="utf-8")
+        )
 
     def add_tool(self, tool_name: str) -> None:
         """Adds a tool to the plot.

@@ -37,7 +37,9 @@ def main():
     which = sys.argv[1] if len(sys.argv) > 1 else "dev"
     period = sp.DEV if which == "dev" else sp.RESERVED
     data = sp.load_all()
-    print(f"Reference identique a test_swing_rsi2_cap5 : {'OK' if sp.check_reference(data) else 'DIFFERENT'}")
+    print(
+        f"Reference identique a test_swing_rsi2_cap5 : {'OK' if sp.check_reference(data) else 'DIFFERENT'}"
+    )
     v = cache.load("TVC:VIX", "1D")
     v.index = pd.to_datetime(v.index, utc=True)
     v = v[~v.index.duplicated(keep="last")].sort_index()
@@ -49,11 +51,17 @@ def main():
     hi = t[t.vix_prev > LEVEL]
     lo = t[t.vix_prev <= LEVEL]
     print(f"Periode {which} : {len(t)} trades du swing (5 places)")
-    print(f"  VIX veille > {LEVEL:.0f} : {len(hi)} trades, net {hi.r.sum():+.1f}R ({hi.r.mean() if len(hi) else 0:+.3f}R/trade)")
-    print(f"  VIX veille <= {LEVEL:.0f} : {len(lo)} trades, net {lo.r.sum():+.1f}R ({lo.r.mean():+.3f}R/trade)")
+    print(
+        f"  VIX veille > {LEVEL:.0f} : {len(hi)} trades, net {hi.r.sum():+.1f}R ({hi.r.mean() if len(hi) else 0:+.3f}R/trade)"
+    )
+    print(
+        f"  VIX veille <= {LEVEL:.0f} : {len(lo)} trades, net {lo.r.sum():+.1f}R ({lo.r.mean():+.3f}R/trade)"
+    )
     ok = len(hi) >= MIN_N and hi.r.sum() <= 0
-    print(f"Regle fixee avant ({which}) : demi-taille si VIX > 30 "
-          f"{'PASSE' if ok else 'NON ADOPTEE'} (il faut au moins {MIN_N} trades et un net <= 0)")
+    print(
+        f"Regle fixee avant ({which}) : demi-taille si VIX > 30 "
+        f"{'PASSE' if ok else 'NON ADOPTEE'} (il faut au moins {MIN_N} trades et un net <= 0)"
+    )
 
 
 if __name__ == "__main__":

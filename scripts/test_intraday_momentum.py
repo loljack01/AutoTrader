@@ -96,8 +96,16 @@ def trades(symbol, k):
             if (side == 1 and lo[j] <= stop) or (side == -1 and hi[j] >= stop):
                 px = o[j] if ((o[j] <= stop) if side == 1 else (o[j] >= stop)) else stop
                 break
-        rows.append({"day": day, "side": side, "r1": c[a] / ref[a] - 1, "move": side * (px - entry) / risk,
-                     "cost1": 1.0 * k / risk, "stopped": px == stop})
+        rows.append(
+            {
+                "day": day,
+                "side": side,
+                "r1": c[a] / ref[a] - 1,
+                "move": side * (px - entry) / risk,
+                "cost1": 1.0 * k / risk,
+                "stopped": px == stop,
+            }
+        )
     return pd.DataFrame(rows, columns=["day", "side", "r1", "move", "cost1", "stopped"])
 
 
@@ -116,24 +124,38 @@ def main():
         halves[0] += r1.iloc[:mid].sum()
         halves[1] += r1.iloc[mid:].sum()
         allt.append(t.assign(market=name))
-        print(f"  {name:14s} {t.day.iloc[0]} -> {t.day.iloc[-1]} : {len(t):3d} trades, {(r1 > 0).mean():4.0%} gagnants, "
-              f"net {r1.sum():+6.2f}R a 1pt, {(t.move - 3 * t.cost1).sum():+6.2f}R a 3pt, stops {t.stopped.sum()}")
+        print(
+            f"  {name:14s} {t.day.iloc[0]} -> {t.day.iloc[-1]} : {len(t):3d} trades, {(r1 > 0).mean():4.0%} gagnants, "
+            f"net {r1.sum():+6.2f}R a 1pt, {(t.move - 3 * t.cost1).sum():+6.2f}R a 3pt, stops {t.stopped.sum()}"
+        )
     t = pd.concat(allt, ignore_index=True)
     n1, n3 = (t.move - t.cost1), (t.move - 3 * t.cost1)
     signs = rng.choice([-1.0, 1.0], size=(N_RANDOM, len(t)))
     rand = (signs * t.move.to_numpy()).sum(axis=1) - t.cost1.sum()
     p95 = np.percentile(rand, 95)
     pos = sum(v > 0 for v in per.values())
-    print(f"\nTotal : {len(t)} trades, {(n1 > 0).mean():.0%} gagnants, net {n1.sum():+.2f}R a 1pt ({n1.mean():+.4f}R/trade), "
-          f"{n3.sum():+.2f}R a 3pt")
+    print(
+        f"\nTotal : {len(t)} trades, {(n1 > 0).mean():.0%} gagnants, net {n1.sum():+.2f}R a 1pt ({n1.mean():+.4f}R/trade), "
+        f"{n3.sum():+.2f}R a 3pt"
+    )
     for s, lab in ((1, "calls (r1 > 0)"), (-1, "puts (r1 < 0)")):
         m = t.side == s
         print(f"  {lab:15s} {m.sum():4d} trades, net {n1[m].sum():+.2f}R a 1pt")
-    print(f"Moities : {halves[0]:+.2f}R / {halves[1]:+.2f}R | marches positifs {pos}/10 | "
-          f"hasard (sens tire au sort) 95e centile {p95:+.2f}R, mediane {np.median(rand):+.2f}R")
-    ok = (len(t) >= MIN_TRADES and n1.sum() > 0 and n3.sum() > 0 and min(halves) > 0
-          and pos >= MIN_MARKETS and n1.sum() > p95)
-    print(f"\nRegle fixee avant : momentum de fin de seance {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}")
+    print(
+        f"Moities : {halves[0]:+.2f}R / {halves[1]:+.2f}R | marches positifs {pos}/10 | "
+        f"hasard (sens tire au sort) 95e centile {p95:+.2f}R, mediane {np.median(rand):+.2f}R"
+    )
+    ok = (
+        len(t) >= MIN_TRADES
+        and n1.sum() > 0
+        and n3.sum() > 0
+        and min(halves) > 0
+        and pos >= MIN_MARKETS
+        and n1.sum() > p95
+    )
+    print(
+        f"\nRegle fixee avant : momentum de fin de seance {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}"
+    )
 
 
 if __name__ == "__main__":

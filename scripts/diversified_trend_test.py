@@ -56,9 +56,16 @@ VOL_TARGET, MAX_EXPO, FINANCING, DURATION = 0.10, 2.0, 0.025, 8.5
 CLASSES = {
     "actions": {s: ("price", None) for s in CASH},
     "taux": {s: ("yield", 0.0003) for s in ("TVC:US10Y", "TVC:DE10Y", "TVC:GB10Y")},
-    "matieres": {"OANDA:XAUUSD": ("price", 0.0004), "OANDA:XAGUSD": ("price", 0.0008),
-                 "TVC:UKOIL": ("price", 0.0008), "COMEX:HG1!": ("price", 0.0008)},
-    "devises": {s: ("price", 0.0002) for s in ("FX:EURUSD", "FX:USDJPY", "FX:GBPUSD", "FX:AUDUSD")},
+    "matieres": {
+        "OANDA:XAUUSD": ("price", 0.0004),
+        "OANDA:XAGUSD": ("price", 0.0008),
+        "TVC:UKOIL": ("price", 0.0008),
+        "COMEX:HG1!": ("price", 0.0008),
+    },
+    "devises": {
+        s: ("price", 0.0002)
+        for s in ("FX:EURUSD", "FX:USDJPY", "FX:GBPUSD", "FX:AUDUSD")
+    },
 }
 
 
@@ -82,14 +89,19 @@ def monthly(symbol, kind, cost, rule, now):
             continue
         size = min(VOL_TARGET / vol.iloc[i], MAX_EXPO)
         if rule == "tsmom":
-            past = np.prod(1 + r.iloc[i - 251:i + 1].to_numpy()) - 1
+            past = np.prod(1 + r.iloc[i - 251 : i + 1].to_numpy()) - 1
             e = size * (1 if past > 0 else -1)
         else:
             e = size
         m = month[i + 1]
-        days = r.iloc[i + 1:][month[i + 1:] == m].to_numpy()
+        days = r.iloc[i + 1 :][month[i + 1 :] == m].to_numpy()
         unit = cost if cost is not None else 2.0 * MARKETS[CASH[symbol]][1] / c.iloc[i]
-        g = np.prod(1 + e * days) - 1 - abs(e - prev_e) * unit - abs(e) * FINANCING * len(days) / 252
+        g = (
+            np.prod(1 + e * days)
+            - 1
+            - abs(e - prev_e) * unit
+            - abs(e) * FINANCING * len(days) / 252
+        )
         out[m] = g
         prev_e = e
     return pd.Series(out)
@@ -120,23 +132,46 @@ def main():
         print(f"  {cl:9s} {ann:+6.1%}/an, Sharpe {sh:+.2f}, baisse max {dd:6.1%}")
     port = pd.concat(classes, axis=1).mean(axis=1).sort_index()
     ann, sh, dd, m = stats(port)
-    no_eq = stats(pd.concat({k: v for k, v in classes.items() if k != "actions"}, axis=1).mean(axis=1).sort_index())
-    bh = stats(pd.concat({s: monthly(s, "price", None, "buyhold", now) for s in CASH}, axis=1).mean(axis=1).sort_index())
+    no_eq = stats(
+        pd.concat({k: v for k, v in classes.items() if k != "actions"}, axis=1)
+        .mean(axis=1)
+        .sort_index()
+    )
+    bh = stats(
+        pd.concat({s: monthly(s, "price", None, "buyhold", now) for s in CASH}, axis=1)
+        .mean(axis=1)
+        .sort_index()
+    )
     half = len(m) // 2
     h1, h2 = (1 + m.iloc[:half]).prod() - 1, (1 + m.iloc[half:]).prod() - 1
-    print(f"\nPortefeuille TSMOM 12m diversifie (net) : {ann:+.1%}/an, Sharpe {sh:+.2f}, baisse max {dd:.1%}")
-    print(f"  moities {m.index[0]}-{m.index[half - 1]} {h1:+.1%} / {m.index[half]}-{m.index[-1]} {h2:+.1%} | "
-          f"classes positives {pos}/4")
-    print(f"  (info) sans les actions : {no_eq[0]:+.1%}/an, Sharpe {no_eq[1]:+.2f}, baisse max {no_eq[2]:.1%}")
-    print(f"  achat-conservation des 10 indices (net) : {bh[0]:+.1%}/an, Sharpe {bh[1]:+.2f}, baisse max {bh[2]:.1%}")
-    for label, months in (("T4 2018", ["2018-10", "2018-11", "2018-12"]), ("fev-mars 2020", ["2020-02", "2020-03"]),
-                          ("2022", [f"2022-{x:02d}" for x in range(1, 13)])):
+    print(
+        f"\nPortefeuille TSMOM 12m diversifie (net) : {ann:+.1%}/an, Sharpe {sh:+.2f}, baisse max {dd:.1%}"
+    )
+    print(
+        f"  moities {m.index[0]}-{m.index[half - 1]} {h1:+.1%} / {m.index[half]}-{m.index[-1]} {h2:+.1%} | "
+        f"classes positives {pos}/4"
+    )
+    print(
+        f"  (info) sans les actions : {no_eq[0]:+.1%}/an, Sharpe {no_eq[1]:+.2f}, baisse max {no_eq[2]:.1%}"
+    )
+    print(
+        f"  achat-conservation des 10 indices (net) : {bh[0]:+.1%}/an, Sharpe {bh[1]:+.2f}, baisse max {bh[2]:.1%}"
+    )
+    for label, months in (
+        ("T4 2018", ["2018-10", "2018-11", "2018-12"]),
+        ("fev-mars 2020", ["2020-02", "2020-03"]),
+        ("2022", [f"2022-{x:02d}" for x in range(1, 13)]),
+    ):
         p = [pd.Period(x, "M") for x in months]
         t = (1 + m.reindex(p).fillna(0)).prod() - 1
         b = (1 + bh[3].reindex(p).fillna(0)).prod() - 1
-        print(f"  crise {label:13s}: TSMOM diversifie {t:+6.1%} | achat-conservation actions {b:+6.1%}")
+        print(
+            f"  crise {label:13s}: TSMOM diversifie {t:+6.1%} | achat-conservation actions {b:+6.1%}"
+        )
     ok = ann > 0 and sh >= 0.4 and h1 > 0 and h2 > 0 and pos >= 3 and sh > bh[1]
-    print(f"\nRegle fixee avant: TSMOM 12m diversifie {'A SUIVRE EN REEL (sans argent, revue mensuelle)' if ok else 'REJETEE'}")
+    print(
+        f"\nRegle fixee avant: TSMOM 12m diversifie {'A SUIVRE EN REEL (sans argent, revue mensuelle)' if ok else 'REJETEE'}"
+    )
 
 
 if __name__ == "__main__":

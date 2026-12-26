@@ -56,11 +56,17 @@ def run(d, cost, filtered):
     low_ok, high_ok = session_extreme_masks(d)
     parts = []
     for direction, mask in (("buy", low_ok), ("sell", high_ok)):
-        t = bt.backtest(d, True, False, direction=direction, sweep_mask=mask if filtered else None)
+        t = bt.backtest(
+            d, True, False, direction=direction, sweep_mask=mask if filtered else None
+        )
         t = t[t.result != "open"].copy()
         t["side"] = "call" if direction == "buy" else "put"
         parts.append(t)
-    return pd.concat(parts, ignore_index=True).sort_values("entry_time").reset_index(drop=True)
+    return (
+        pd.concat(parts, ignore_index=True)
+        .sort_values("entry_time")
+        .reset_index(drop=True)
+    )
 
 
 def capital(t, start=1000.0, risk=0.01):
@@ -75,8 +81,10 @@ def describe(t, half):
     tstat = r.mean() / (r.std(ddof=1) / np.sqrt(len(r))) if len(r) > 1 else float("nan")
     h1, h2 = t[t.entry_time < half].net_r.sum(), t[t.entry_time >= half].net_r.sum()
     c, p = t[t.side == "call"], t[t.side == "put"]
-    txt = (f"n={len(t):3d} gagnants={(t.result == 'take').mean():4.0%} net={r.sum():+6.1f}R moy={r.mean() if len(r) else 0:+.2f}R t={tstat:+.2f} "
-           f"| calls {len(c)} {c.net_r.sum():+.1f}R, puts {len(p)} {p.net_r.sum():+.1f}R | moities {h1:+.1f}/{h2:+.1f}R | 1000 -> {capital(t):,.0f} EUR")
+    txt = (
+        f"n={len(t):3d} gagnants={(t.result == 'take').mean():4.0%} net={r.sum():+6.1f}R moy={r.mean() if len(r) else 0:+.2f}R t={tstat:+.2f} "
+        f"| calls {len(c)} {c.net_r.sum():+.1f}R, puts {len(p)} {p.net_r.sum():+.1f}R | moities {h1:+.1f}/{h2:+.1f}R | 1000 -> {capital(t):,.0f} EUR"
+    )
     return txt, (h1, h2), r.sum()
 
 
@@ -87,22 +95,36 @@ def main():
         full = bt.cache.closed_bars(bt.cache.load(bt.SYMBOL, iv), iv, now)
         d = full[full.index < TEST_END]
         half = d.index[len(d) // 2]
-        print(f"\n######## {iv}: {d.index[0].date()} -> {d.index[-1].date()} (moitie au {half.date()})")
+        print(
+            f"\n######## {iv}: {d.index[0].date()} -> {d.index[-1].date()} (moitie au {half.date()})"
+        )
         res = {}
         for cost in (1.0, 3.0):
             for filtered in (False, True):
                 t = run(d, cost, filtered)
                 txt, halves, total = describe(t, half)
                 res[(cost, filtered)] = (halves, total)
-                print(f"  cout {cost:.0f}pt {'extreme de seance' if filtered else 'tous balayages  '}: {txt}")
+                print(
+                    f"  cout {cost:.0f}pt {'extreme de seance' if filtered else 'tous balayages  '}: {txt}"
+                )
         (b_h, _), (f_h, _) = res[(1.0, False)], res[(1.0, True)]
-        ok = f_h[0] > b_h[0] and f_h[1] > b_h[1] and res[(3.0, True)][1] > res[(3.0, False)][1]
+        ok = (
+            f_h[0] > b_h[0]
+            and f_h[1] > b_h[1]
+            and res[(3.0, True)][1] > res[(3.0, False)][1]
+        )
         verdict.append(ok)
-        print(f"  -> {iv}: {'meilleur sur les 2 moities a 1pt et au total a 3pt' if ok else 'pas meilleur partout'}")
+        print(
+            f"  -> {iv}: {'meilleur sur les 2 moities a 1pt et au total a 3pt' if ok else 'pas meilleur partout'}"
+        )
         t = run(full, 1.0, True)
         t = t[t.entry_time >= TEST_END]
-        print(f"  (info, 22/10 seulement, cout 1pt: {len(t)} trades, {t.net_r.sum():+.2f}R)")
-    print(f"\nRegle fixee avant: {'RETENU comme nouvelle candidate' if all(verdict) else 'NON RETENU'}")
+        print(
+            f"  (info, 22/10 seulement, cout 1pt: {len(t)} trades, {t.net_r.sum():+.2f}R)"
+        )
+    print(
+        f"\nRegle fixee avant: {'RETENU comme nouvelle candidate' if all(verdict) else 'NON RETENU'}"
+    )
 
 
 if __name__ == "__main__":

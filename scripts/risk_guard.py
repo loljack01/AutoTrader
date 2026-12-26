@@ -43,7 +43,11 @@ JOURNAL = ROOT / "data" / "journal_swing.csv"
 OUTSIDE = ROOT / "data" / "journal_hors_systeme.csv"
 DAILY_STOP, PAUSE = -3.0, -15.0
 MAIN_EUR_PER_R = 10.0  # hypothetical size of the main strategy if it ever trades (8-10 EUR per trade): euro display only
-CAPITAL, RISK_EUR, GLOBAL_STOP_EUR = 10000.0, 45.0, -500.0  # 1R ~45 EUR since 07/11 (500 EUR orders); -500 EUR = total real loss (user, 07/11)
+CAPITAL, RISK_EUR, GLOBAL_STOP_EUR = (
+    10000.0,
+    45.0,
+    -500.0,
+)  # 1R ~45 EUR since 07/11 (500 EUR orders); -500 EUR = total real loss (user, 07/11)
 
 
 def read_csv(path, **kw):
@@ -57,7 +61,9 @@ def with_year(ddmm_hhmm, now):
     """'dd/mm HH:MM' (no year) -> Timestamp, taking the latest year that is not in the future."""
     out = []
     for s in ddmm_hhmm:
-        ts = pd.to_datetime(f"{now.year}/{s[3:5]}/{s[:2]} {s[6:]}", format="%Y/%m/%d %H:%M")
+        ts = pd.to_datetime(
+            f"{now.year}/{s[3:5]}/{s[:2]} {s[6:]}", format="%Y/%m/%d %H:%M"
+        )
         if ts > now + pd.Timedelta(days=1):
             ts = ts.replace(year=now.year - 1)
         out.append(ts)
@@ -78,11 +84,19 @@ def main_strategy(now):
     day = t.groupby("day", sort=False).net_r.sum()
     bad = day[day <= DAILY_STOP]
     e = MAIN_EUR_PER_R
-    cum, gap, worst = (eq[-1] if len(eq) else 0), (dd[-1] if len(dd) else 0), (dd.min() if len(dd) else 0)
-    print(f"Garde-fous (principale, sans argent, suivi depuis le 28/10) : cumul {cum:+.2f}R ({cum * e:+.0f} EUR a {e:.0f} EUR par R, hypothetique), "
-          f"ecart au plus haut {gap:+.2f}R ({gap * e:+.0f} EUR) (pause a {PAUSE:+.0f}R = {PAUSE * e:+.0f} EUR), pire ecart {worst:+.2f}R ({worst * e:+.0f} EUR)")
-    print(f"  journees a {DAILY_STOP:+.0f}R ({DAILY_STOP * e:+.0f} EUR) ou pire (arret du jour) : "
-          f"{', '.join(f'{d[:5]} {v:+.1f}R ({v * e:+.0f} EUR)' for d, v in bad.items()) if len(bad) else 'aucune'}")
+    cum, gap, worst = (
+        (eq[-1] if len(eq) else 0),
+        (dd[-1] if len(dd) else 0),
+        (dd.min() if len(dd) else 0),
+    )
+    print(
+        f"Garde-fous (principale, sans argent, suivi depuis le 28/10) : cumul {cum:+.2f}R ({cum * e:+.0f} EUR a {e:.0f} EUR par R, hypothetique), "
+        f"ecart au plus haut {gap:+.2f}R ({gap * e:+.0f} EUR) (pause a {PAUSE:+.0f}R = {PAUSE * e:+.0f} EUR), pire ecart {worst:+.2f}R ({worst * e:+.0f} EUR)"
+    )
+    print(
+        f"  journees a {DAILY_STOP:+.0f}R ({DAILY_STOP * e:+.0f} EUR) ou pire (arret du jour) : "
+        f"{', '.join(f'{d[:5]} {v:+.1f}R ({v * e:+.0f} EUR)' for d, v in bad.items()) if len(bad) else 'aucune'}"
+    )
     if len(dd) and dd[-1] <= PAUSE:
         # regle 99 : revision le dimanche qui suit le declenchement (debut de la serie actuelle sous -15R)
         k = len(dd) - 1
@@ -90,8 +104,10 @@ def main_strategy(now):
             k -= 1
         debut = t.order.iloc[k]
         dim = (debut + pd.Timedelta(days=(6 - debut.weekday()) or 7)).normalize()
-        print(f"  PAUSE : ecart de -15R atteint, pas d'argent avant revision ; declenchee le {debut:%d/%m/%Y %H:%M} ; "
-              f"revision par relecture des trades le dimanche {dim:%d/%m/%Y} (regle 99), decision ecrite de l'utilisateur")
+        print(
+            f"  PAUSE : ecart de -15R atteint, pas d'argent avant revision ; declenchee le {debut:%d/%m/%Y %H:%M} ; "
+            f"revision par relecture des trades le dimanche {dim:%d/%m/%Y} (regle 99), decision ecrite de l'utilisateur"
+        )
 
 
 def real_money(now):
@@ -101,13 +117,19 @@ def real_money(now):
     if len(j):
         j = j[j.prix_sortie.notna()].copy()
         if len(s):
-            j = j.merge(s[["marche", "entree", "stop"]], on=["marche", "entree"], how="left")
+            j = j.merge(
+                s[["marche", "entree", "stop"]], on=["marche", "entree"], how="left"
+            )
         else:
             j["stop"] = np.nan
         for x in j.itertuples():
             eur = getattr(x, "resultat_eur", np.nan)
             if pd.isna(eur) and pd.notna(x.stop) and x.prix_entree > x.stop:
-                eur = (x.prix_sortie - x.prix_entree) / (x.prix_entree - x.stop) * RISK_EUR
+                eur = (
+                    (x.prix_sortie - x.prix_entree)
+                    / (x.prix_entree - x.stop)
+                    * RISK_EUR
+                )
             rows.append((pd.Timestamp(x.sortie), "swing", eur))
     o = read_csv(OUTSIDE)
     for x in o.itertuples() if len(o) else []:
@@ -117,16 +139,26 @@ def real_money(now):
     missing = int(win.eur.isna().sum())
     total = win.eur.sum()
     today = r[r.date == now.normalize()].eur.sum()
-    print(f"Argent reel (capital {CAPITAL:,.0f} EUR) : total depuis le debut {total:+.0f} EUR "
-          f"(arret global a {GLOBAL_STOP_EUR:+.0f} EUR) | aujourd'hui {today:+.0f} EUR soit {today / RISK_EUR:+.1f}R "
-          f"(arret du jour a {DAILY_STOP:+.0f}R) | trades reels : {len(r)}"
-          + (f" | {missing} sans resultat calculable (stop du modele introuvable : remplir resultat_eur)" if missing else ""))
+    print(
+        f"Argent reel (capital {CAPITAL:,.0f} EUR) : total depuis le debut {total:+.0f} EUR "
+        f"(arret global a {GLOBAL_STOP_EUR:+.0f} EUR) | aujourd'hui {today:+.0f} EUR soit {today / RISK_EUR:+.1f}R "
+        f"(arret du jour a {DAILY_STOP:+.0f}R) | trades reels : {len(r)}"
+        + (
+            f" | {missing} sans resultat calculable (stop du modele introuvable : remplir resultat_eur)"
+            if missing
+            else ""
+        )
+    )
     if total <= GLOBAL_STOP_EUR:
-        print("  ARRET GLOBAL : perte totale de 500 EUR atteinte, tout s'arrete, revision avant toute reprise")
+        print(
+            "  ARRET GLOBAL : perte totale de 500 EUR atteinte, tout s'arrete, revision avant toute reprise"
+        )
     if today / RISK_EUR <= DAILY_STOP:
         print("  ARRET DU JOUR : -3R realises aujourd'hui, plus aucun nouvel ordre")
     if len(o):
-        print(f"  dont hors systeme : {len(o)} ordre(s), {o.resultat_eur.sum():+.0f} EUR (objectif : 0 ordre)")
+        print(
+            f"  dont hors systeme : {len(o)} ordre(s), {o.resultat_eur.sum():+.0f} EUR (objectif : 0 ordre)"
+        )
 
 
 def main():

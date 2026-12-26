@@ -85,9 +85,16 @@ def all_trades(d):
     return move, frac
 
 
-TZ = {"ASX:XJO": "Australia/Sydney", "TVC:NI225": "Asia/Tokyo", "HSI:HSI": "Asia/Hong_Kong",
-      "SP:SPX": "America/New_York", "NASDAQ:NDX": "America/New_York", "TVC:DJI": "America/New_York",
-      "TVC:RUT": "America/New_York", "TSX:TSX": "America/Toronto"}
+TZ = {
+    "ASX:XJO": "Australia/Sydney",
+    "TVC:NI225": "Asia/Tokyo",
+    "HSI:HSI": "Asia/Hong_Kong",
+    "SP:SPX": "America/New_York",
+    "NASDAQ:NDX": "America/New_York",
+    "TVC:DJI": "America/New_York",
+    "TVC:RUT": "America/New_York",
+    "TSX:TSX": "America/Toronto",
+}
 
 
 def tom_entries(d, symbol):
@@ -106,7 +113,10 @@ def main():
         e = tom_entries(d, s)
         e = e[(e >= 0) & ~np.isnan(move[e])]
         res[name] = (d.index, move, frac, e)
-    for label, (a, b) in (("DEVELOPPEMENT 2012-2021", DEV), ("CONFIRMATION 2022 -> fin (periode reservee)", (CONF_START, "2100"))):
+    for label, (a, b) in (
+        ("DEVELOPPEMENT 2012-2021", DEV),
+        ("CONFIRMATION 2022 -> fin (periode reservee)", (CONF_START, "2100")),
+    ):
         print(f"\n=== {label}")
         tot1, tot2, n, pos, rand = 0.0, 0.0, 0, 0, np.zeros(N_RANDOM)
         for name, (idx, move, frac, e) in res.items():
@@ -118,12 +128,21 @@ def main():
             if len(ee) and len(other):
                 pick = rng.choice(other, size=(N_RANDOM, len(ee)), replace=True)
                 rand += (move[pick] - COSTS[0] * frac[pick]).sum(axis=1)
-            tot1, tot2, n, pos = tot1 + r1.sum(), tot2 + r2.sum(), n + len(ee), pos + (r1.sum() > 0)
-            print(f"  {name:14s} {len(ee):4d} trades, {(r1 > 0).mean() if len(r1) else 0:4.0%} gagnants, "
-                  f"net {r1.sum():+6.1f}R a 0,05 %")
+            tot1, tot2, n, pos = (
+                tot1 + r1.sum(),
+                tot2 + r2.sum(),
+                n + len(ee),
+                pos + (r1.sum() > 0),
+            )
+            print(
+                f"  {name:14s} {len(ee):4d} trades, {(r1 > 0).mean() if len(r1) else 0:4.0%} gagnants, "
+                f"net {r1.sum():+6.1f}R a 0,05 %"
+            )
         p50, p95 = np.median(rand), np.percentile(rand, 95)
-        print(f"  Total : {n} trades, net {tot1:+.1f}R a 0,05 % ({tot1 / max(n, 1):+.3f}R/trade), {tot2:+.1f}R a 0,10 % | "
-              f"indices positifs {pos}/18 | hasard (4 jours ordinaires) mediane {p50:+.1f}R, 95e centile {p95:+.1f}R")
+        print(
+            f"  Total : {n} trades, net {tot1:+.1f}R a 0,05 % ({tot1 / max(n, 1):+.3f}R/trade), {tot2:+.1f}R a 0,10 % | "
+            f"indices positifs {pos}/18 | hasard (4 jours ordinaires) mediane {p50:+.1f}R, 95e centile {p95:+.1f}R"
+        )
         if a == DEV[0]:
             ok_dev = n >= 1000 and tot1 > 0 and tot2 > 0 and pos >= 14 and tot1 > p95
             print(f"  Developpement : {'PASSE' if ok_dev else 'ECHOUE'}")
@@ -131,7 +150,9 @@ def main():
             ok_conf = tot1 > 0 and pos >= 9 and tot1 > p50
             print(f"  Confirmation : {'PASSE' if ok_conf else 'ECHOUE'}")
     ok = ok_dev and ok_conf
-    print(f"\nRegle fixee avant : fin de mois {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}")
+    print(
+        f"\nRegle fixee avant : fin de mois {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}"
+    )
 
 
 if __name__ == "__main__":

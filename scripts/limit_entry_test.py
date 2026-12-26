@@ -55,8 +55,13 @@ def run(d, k, cost, opts):
     bt.SWING_N = 2
     bt.MIN_NET_RR = 1.3
     bt.CHOCH_WINDOW = pd.Timedelta(hours=4)
-    return pd.concat([bt.backtest(d, True, False, direction=dr, **opts).assign(side=dr) for dr in ("buy", "sell")],
-                     ignore_index=True)
+    return pd.concat(
+        [
+            bt.backtest(d, True, False, direction=dr, **opts).assign(side=dr)
+            for dr in ("buy", "sell")
+        ],
+        ignore_index=True,
+    )
 
 
 def main():
@@ -74,34 +79,46 @@ def main():
                 closed = t[t.result.isin(["stop", "take"])]
                 r = closed.net_r.to_numpy()
                 res[(v, cost)][symbol] = r
-                parts.append(f"{len(r):3d} trades {(r > 0).mean() if len(r) else 0:4.0%} {r.sum():+6.1f}R")
+                parts.append(
+                    f"{len(r):3d} trades {(r > 0).mean() if len(r) else 0:4.0%} {r.sum():+6.1f}R"
+                )
                 if cost == 1.0 and v == "base":
                     base_t = closed
                 if cost == 1.0 and v == "limit":
                     m = t[t.result == "missed"]
                     fills += len(closed)
                     missed += len(m)
-                    missed_base.append(base_t[base_t.sweep_time.isin(m.sweep_time)].net_r.to_numpy())
+                    missed_base.append(
+                        base_t[base_t.sweep_time.isin(m.sweep_time)].net_r.to_numpy()
+                    )
             line[v] = " | 3pt-eq: ".join(parts)
-        print(f"{name:14s} base 1pt-eq: {line['base']}\n{'':14s} limit 1pt-eq: {line['limit']}")
+        print(
+            f"{name:14s} base 1pt-eq: {line['base']}\n{'':14s} limit 1pt-eq: {line['limit']}"
+        )
     print("\n## 10 marches ensemble")
     for v in VERSIONS:
         r1 = np.concatenate(list(res[(v, 1.0)].values()))
         r3 = np.concatenate(list(res[(v, 3.0)].values()))
         pos = sum(x.sum() > 0 for x in res[(v, 1.0)].values())
-        print(f"  {v:6s} 1pt-eq: n={len(r1):3d} gagnants={(r1 > 0).mean():4.0%} net={r1.sum():+6.1f}R moy={r1.mean():+.3f}R "
-              f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+6.1f}R | marches positifs {pos}/10")
+        print(
+            f"  {v:6s} 1pt-eq: n={len(r1):3d} gagnants={(r1 > 0).mean():4.0%} net={r1.sum():+6.1f}R moy={r1.mean():+.3f}R "
+            f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+6.1f}R | marches positifs {pos}/10"
+        )
     mb = np.concatenate(missed_base)
-    print(f"\n  ordres limites: {fills} executes, {missed} rates ({missed / max(fills + missed, 1):.0%}) ; "
-          f"les setups rates faisaient en base: {len(mb)} trades, {(mb > 0).mean() if len(mb) else 0:.0%} gagnants, {mb.sum():+.1f}R")
+    print(
+        f"\n  ordres limites: {fills} executes, {missed} rates ({missed / max(fills + missed, 1):.0%}) ; "
+        f"les setups rates faisaient en base: {len(mb)} trades, {(mb > 0).mean() if len(mb) else 0:.0%} gagnants, {mb.sum():+.1f}R"
+    )
     l1 = sum(x.sum() for x in res[("limit", 1.0)].values())
     l3 = sum(x.sum() for x in res[("limit", 3.0)].values())
     b1 = sum(x.sum() for x in res[("base", 1.0)].values())
     b3 = sum(x.sum() for x in res[("base", 3.0)].values())
     pos = sum(x.sum() > 0 for x in res[("limit", 1.0)].values())
     ok = l1 > 0 and l3 > 0 and l1 > b1 and l3 > b3 and pos >= 6
-    print(f"\nRegle fixee avant: limit {'RETENU comme nouvelle candidate' if ok else 'REJETE'} "
-          f"({l1:+.1f}R a 1pt-eq, {l3:+.1f}R a 3pt-eq ; base {b1:+.1f}/{b3:+.1f}R ; marches positifs {pos}/10)")
+    print(
+        f"\nRegle fixee avant: limit {'RETENU comme nouvelle candidate' if ok else 'REJETE'} "
+        f"({l1:+.1f}R a 1pt-eq, {l3:+.1f}R a 3pt-eq ; base {b1:+.1f}/{b3:+.1f}R ; marches positifs {pos}/10)"
+    )
 
 
 if __name__ == "__main__":

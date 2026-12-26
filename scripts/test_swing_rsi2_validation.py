@@ -54,8 +54,16 @@ import test_swing_rsi2 as sw
 from data import cache
 from other_markets_test import ingest
 
-NEW = {"EURONEXT:AEX": "AEX", "BME:IBC": "IBEX 35", "OMXSTO:OMXS30": "OMX 30", "TVC:NI225": "Nikkei 225",
-       "HSI:HSI": "Hang Seng", "ASX:XJO": "ASX 200", "TSX:TSX": "TSX", "EURONEXT:BEL20": "BEL 20"}
+NEW = {
+    "EURONEXT:AEX": "AEX",
+    "BME:IBC": "IBEX 35",
+    "OMXSTO:OMXS30": "OMX 30",
+    "TVC:NI225": "Nikkei 225",
+    "HSI:HSI": "Hang Seng",
+    "ASX:XJO": "ASX 200",
+    "TSX:TSX": "TSX",
+    "EURONEXT:BEL20": "BEL 20",
+}
 MIN_TRADES, MEAN_MIN, PLATEAU_MIN = 300, 0.037, 22
 
 
@@ -92,17 +100,27 @@ def main():
         r1, r2 = sw.net(t, sw.COSTS[0]), sw.net(t, sw.COSTS[1])
         per[name] = r1.sum()
         tots.append((r1, r2))
-        print(f"  {name:12s} {d.index[0]:%Y} -> {d.index[-1]:%d/%m/%Y} : {len(t):4d} trades, "
-              f"{(r1 > 0).mean():4.0%} gagnants, net {r1.sum():+6.1f}R a 0,05 %, {r2.sum():+6.1f}R a 0,10 %")
+        print(
+            f"  {name:12s} {d.index[0]:%Y} -> {d.index[-1]:%d/%m/%Y} : {len(t):4d} trades, "
+            f"{(r1 > 0).mean():4.0%} gagnants, net {r1.sum():+6.1f}R a 0,05 %, {r2.sum():+6.1f}R a 0,10 %"
+        )
     r1 = pd.concat([a for a, _ in tots]) if tots else pd.Series(dtype=float)
     r2 = pd.concat([b for _, b in tots]) if tots else pd.Series(dtype=float)
     need = math.ceil(0.75 * len(per))
     pos = sum(v > 0 for v in per.values())
-    okA = (len(r1) >= MIN_TRADES and r1.sum() > 0 and r2.sum() > 0 and pos >= need
-           and len(r1) and r1.mean() >= MEAN_MIN)
-    print(f"  Total : {len(r1)} trades, net {r1.sum():+.1f}R a 0,05 % ({r1.mean() if len(r1) else 0:+.3f}R/trade), "
-          f"{r2.sum():+.1f}R a 0,10 % | indices positifs {pos}/{len(per)} (il en faut {need}) -> "
-          f"{'PASSE' if okA else 'ECHOUE'}")
+    okA = (
+        len(r1) >= MIN_TRADES
+        and r1.sum() > 0
+        and r2.sum() > 0
+        and pos >= need
+        and len(r1)
+        and r1.mean() >= MEAN_MIN
+    )
+    print(
+        f"  Total : {len(r1)} trades, net {r1.sum():+.1f}R a 0,05 % ({r1.mean() if len(r1) else 0:+.3f}R/trade), "
+        f"{r2.sum():+.1f}R a 0,10 % | indices positifs {pos}/{len(per)} (il en faut {need}) -> "
+        f"{'PASSE' if okA else 'ECHOUE'}"
+    )
 
     print("\nB. Plateau (10 indices d'origine, 27 versions voisines, net a 0,10 %)")
     good, lines = 0, []
@@ -111,13 +129,17 @@ def main():
             data = {s: load(s, trend, exit_n) for s in sw.INDICES}
             row = []
             for thr in (5, 10, 15):
-                tot = sum(sw.net(calls(d, thr), sw.COSTS[1]).sum() for d in data.values())
+                tot = sum(
+                    sw.net(calls(d, thr), sw.COSTS[1]).sum() for d in data.values()
+                )
                 good += tot > 0
                 row.append(f"RSI<{thr:2d} {tot:+7.1f}R")
             lines.append(f"  SMA{trend} sortie SMA{exit_n} : " + " | ".join(row))
     print("\n".join(lines))
     okB = good >= PLATEAU_MIN
-    print(f"  {good}/27 versions positives (il en faut {PLATEAU_MIN}) -> {'PASSE' if okB else 'ECHOUE'}")
+    print(
+        f"  {good}/27 versions positives (il en faut {PLATEAU_MIN}) -> {'PASSE' if okB else 'ECHOUE'}"
+    )
     verdict = "CONFIRME" if okA and okB else "FRAGILE" if okA or okB else "DOUTEUX"
     print(f"\nRegle fixee avant : swing repli en tendance {verdict}")
 
