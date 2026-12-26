@@ -13,7 +13,7 @@ demandent une action de ma part à chaque session :
 - **Élimination (règle 105, 26/12/2026)** : depuis le 28/12, la principale et sa famille (variantes A à D, tests 8 à 11,
   filtre delta, pétrole, PAUSE et risk_guard), le simple balayage, les versions rejetées du test 16, V2, union,
   zonestops + tendance, capitulation, I2, zscible, lentetv et les versions d'information en perte ne sont plus lancées
-  ni commentées. Restent : bornes, zonestops, M1, I1, sansexcl, tests 20, 29 et 30, versions d'information positives,
+  ni commentées. Restent : bornes, zonestops, M1, I1, sansexcl, tests 20, 29, 30, 31 et 32 (règle 106), versions d'information positives,
   écart continue, swing sans argent, scénarios de l'analyste.
 - **Demande ambiguë** : je pose la question avant de calculer, au lieu de deviner.
 
