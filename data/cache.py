@@ -18,6 +18,8 @@ kept separate from storage.
 """
 
 import re
+import os
+import tempfile
 from pathlib import Path
 
 import pandas as pd
@@ -64,7 +66,12 @@ def _safe_name(symbol: str) -> str:
 
 
 def cache_path(symbol: str, interval: str) -> Path:
-    return CACHE_DIR / f"{_safe_name(canonical(symbol))}_{interval}.csv"
+    if interval not in _INTERVAL_DURATIONS:
+        raise ValueError(f"Unsupported cache interval: {interval!r}")
+    name = _safe_name(canonical(symbol))
+    if not name:
+        raise ValueError("Cache symbol must contain an alphanumeric character")
+    return CACHE_DIR / f"{name}_{interval}.csv"
 
 
 def _bars_to_frame(bars) -> pd.DataFrame:
@@ -111,7 +118,21 @@ def ingest(symbol: str, interval: str, bars) -> pd.DataFrame:
 
     path = cache_path(symbol, interval)
     path.parent.mkdir(parents=True, exist_ok=True)
-    merged.to_csv(path)
+    # Commit a complete CSV atomically; an interrupted write must not damage
+    # the last valid cache. This does not serialize concurrent writers.
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="", dir=path.parent, delete=False
+        ) as handle:
+            temporary = Path(handle.name)
+            merged.to_csv(handle)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
     return merged
 
 

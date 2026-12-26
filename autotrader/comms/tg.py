@@ -45,9 +45,13 @@ class Telegram(Notifier):
         self.chat_id = chat_id
 
     def get_chat_id(self):
-        response = requests.get(f"https://api.telegram.org/bot{self.token}/getUpdates")
         try:
-            chat = response.json()["result"][-1]["message"]["chat"]
+            with requests.get(
+                f"https://api.telegram.org/bot{self.token}/getUpdates",
+                timeout=(5, 15),
+            ) as response:
+                response.raise_for_status()
+                chat = response.json()["result"][-1]["message"]["chat"]
             chat_id = chat["id"]
             name = chat["first_name"]
             self.logger.info(f"Found chat ID for {name}: {chat_id}.")
@@ -79,8 +83,9 @@ class Telegram(Notifier):
 
             return name, chat_id
 
-        except IndexError:
-            # No updates to read from
+        except (requests.RequestException, ValueError, KeyError, TypeError, IndexError):
+            # Do not log request exceptions: Telegram credentials are in the URL.
+            # No updates to read from, or the API was unavailable.
             self.logger.error(
                 "Cannot find chat ID - please make sure you have recently messaged the bot."
             )
@@ -89,11 +94,19 @@ class Telegram(Notifier):
     def send_message(self, message: str, chat_id: str = None, *args, **kwargs):
         if chat_id is None:
             chat_id = self.chat_id
-        self.logger.debug(f"Sending message to {chat_id}: {message}")
-        url_req = f"https://api.telegram.org/bot{self.token}/sendMessage?chat_id={chat_id}&text={message}"
-        response = requests.get(url_req)
-        if response.status_code != 200:
-            self.logger.error(f"Failed to send message to {chat_id}: {response.reason}")
+        if chat_id is None:
+            self.logger.error("Cannot send Telegram message without a chat ID.")
+            return
+        try:
+            with requests.post(
+                f"https://api.telegram.org/bot{self.token}/sendMessage",
+                data={"chat_id": chat_id, "text": message},
+                timeout=(5, 15),
+            ) as response:
+                response.raise_for_status()
+        except requests.RequestException:
+            # The exception can contain the API token; never log it.
+            self.logger.error("Telegram message delivery failed.")
 
     def send_order(self, order: Order, *args, **kwargs) -> None:
         side = "long" if order.direction > 0 else "short"

@@ -6,12 +6,14 @@ on:
       - ci/pytest-supervised
       - ci/black-format-supervised
       - ci/hardening-supervised
+      - ci/security-audit-supervised
   pull_request:
     branches:
       - main
       - claude/trading-environment-4w4s95
       - docs/coding-agent-supervised
       - ci/black-format-supervised
+      - ci/hardening-supervised
 
 permissions:
   contents: read
@@ -38,7 +40,7 @@ jobs:
           WORKDIR /app
           ENV PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
           COPY . /app
-          RUN python -m pip install --no-cache-dir --constraint .github/ci/pytest-constraints.txt '.[ib,rl,ccxt]' 'pytest==8.4.2' && python -m pip check
+          RUN python -m pip install --no-cache-dir --constraint .github/ci/pytest-constraints.txt '.[ib,rl,ccxt]' 'pytest==9.0.3' 'coverage==7.18.0' && python -m pip check
           DOCKERFILE
 
       - name: Run existing technical tests with network disabled
@@ -50,4 +52,8 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges \
             --user 10001:10001 --env HOME=/tmp \
             autotrader-ci:local \
-            python -m pytest -ra -W error -p no:cacheprovider tests/ --ignore=tests/test_luxalgo_iofsc.py
+            sh -ec '
+              export COVERAGE_FILE=/tmp/.coverage
+              python -m coverage run --branch --source=autotrader,data,levels,setups,strategies -m pytest -ra -W error -p no:cacheprovider tests/ --ignore=tests/test_luxalgo_iofsc.py
+              python -m coverage report --precision=2 --fail-under=22.69
+            '
