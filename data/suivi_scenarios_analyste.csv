@@ -1,0 +1,19 @@
+date,heure_avis,scenario,type,bas,haut,declencheur,objectifs,invalidation,heure_limite,avis_qualitatif,texte,declenche,heure_declenchement,objectifs_atteints,invalide,resultat,evalue_le
+2026-12-22,12:01,R,range,8289,8311,,,,15:30,le plus probable,range 8289-8311 jusqu'a 15h30,-,12:26,-,oui,rate (cloture 8287.5 hors du range a 12:26),2026-12-22 21:59
+2026-12-22,12:01,H,hausse,,,8311,8320.5/8329.5/8344.5,8295,22:00,moyenne apres 15h30,cloture au-dessus de 8311 et tenue au-dessus de la VWAP ; invalide sous 8295,oui,19:41,0 (aucun),non,0/3 objectifs,2026-12-22 21:59
+2026-12-22,12:01,B,baisse,,,8289,8277.5/8263.5/8257/8234,8295,22:00,moyenne apres 15h30,cloture sous 8289 ; invalide au-dessus de 8295,oui,12:26,1 (8277.5),oui,1/4 objectifs puis invalide a 16:15,2026-12-22 21:59
+2026-12-22,12:41,R2,range,8282,8295,,,,15:30,moyenne,range 8282-8295 jusqu'a 15h30,-,13:08,-,oui,rate (cloture 8281.5 hors du range a 13:08),2026-12-22 21:59
+2026-12-22,12:41,B2,baisse,,,8282,8277.5/8272.5/8263.5/8257.5,8292,22:00,moyenne,cloture sous 8282 ; invalide au-dessus de 8292,oui,13:08,2 (8277.5/8272.5),oui,2/4 objectifs puis invalide a 16:13,2026-12-22 21:59
+2026-12-22,12:41,H2,hausse,,,8295,8300.5/8306/8311,8286,22:00,faible a moyenne,cloture au-dessus de 8295 ; invalide sous 8286,oui,16:15,1 (8300.5),oui,1/3 objectifs puis invalide a 17:21,2026-12-22 21:59
+2026-12-22,17:29,B3,baisse,,,8277,8271.5/8268/8263.5/8257.5,8292,22:00,moyen,cloture sous 8277 ; invalide au-dessus de 8292,oui,17:32,0 (aucun),oui,0/4 objectifs puis invalide a 17:51,2026-12-22 21:59
+2026-12-22,17:29,R3,range,8277,8297,,,,22:00,moyen,range 8277-8297 jusqu'a 22h,-,17:32,-,oui,rate (cloture 8274 hors du range a 17:32),2026-12-22 21:59
+2026-12-22,17:29,H3,hausse,,,8298,8304/8311/8321,8288,22:00,faible,cloture au-dessus de 8298 ; invalide sous 8288,oui,18:46,2 (8304/8311),non,2/3 objectifs,2026-12-22 21:59
+2026-12-22,18:12,R4,range,8285,8297,,,,22:00,moyen,range 8285-8297 jusqu'a 22h,-,18:46,-,oui,rate (cloture 8298.5 hors du range a 18:46),2026-12-22 21:59
+2026-12-22,18:12,H4,hausse,,,8297,8304/8311,8289,22:00,faible a moyen,cloture au-dessus de 8297 ; invalide sous 8289,oui,18:46,2 (8304/8311),non,2/2 objectifs,2026-12-22 21:59
+2026-12-22,18:12,B4,baisse,,,8285,8279/8273.5/8271.5/8268,8293,22:00,faible a moyen,cloture sous 8285 ; invalide au-dessus de 8293,non,-,0,-,non declenche,2026-12-22 21:59
+2026-12-22,20:29,B5,baisse,,,8304.5,8303/8299.5/8295.9/8292.5,8312,22:00,faible a moyen,"cloture sous 8304,5 ; invalide au-dessus de 8312 (objectif 1 = zone 8303-8299,5, haut retenu)",oui,21:08,0 (aucun),non,0/4 objectifs,2026-12-22 21:59
+2026-12-22,20:29,H5,hausse,,,8317,8321/8329.5,8305,22:00,faible,cloture au-dessus de 8317 ; invalide sous 8305 ; pas de range (regle 103 non remplie),non,-,0,-,non declenche,2026-12-22 21:59
+2026-12-23,08:26,B,baisse,,,8337.5,8329.5/8325/8321,8344,12:00,moyen,"comblement partiel : cloture sous 8337,5 ; objectifs 8329,5, 8325-8322, 8321-8316 (haut de zone retenu) ; invalide au-dessus de 8344 ; pas de range (regle 103)",oui,09:06,3 (8329.5/8325/8321),oui,3/3 objectifs puis invalide a 10:37,2026-12-23 21:59
+2026-12-23,08:26,H,hausse,,,8351,8371.5/8384,8338,12:00,faible a moyen,poursuite : cloture au-dessus de 8351 ; invalide sous 8338,oui,08:58,0 (aucun),oui,0/2 objectifs puis invalide a 09:06,2026-12-23 21:59
+2026-12-24,09:26,B,baisse,,,8374.5,8371.5/8358/8351,8384,14:05,moyen,"cloture sous 8374,5 ; objectifs pivot 8371,5-8366, 8358, 8351 ; invalide au-dessus de 8384 ; pas de range (regle 103)",non,-,0,-,non declenche,2026-12-24 13:59
+2026-12-24,09:26,H,hausse,,,8388,8398.5/8404.5,8377,14:05,faible,cloture au-dessus de 8388 ; invalide sous 8377 (scenario balayage puis reprise non enregistre : type non pris en charge par l'evaluation),oui,09:52,2 (8398.5/8404.5),non,2/2 objectifs,2026-12-24 13:59

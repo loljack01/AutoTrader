@@ -1,0 +1,369 @@
+// This work is licensed under a Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) https://creativecommons.org/licenses/by-nc-sa/4.0/
+// © LuxAlgo
+// Version modifiée de « Institutional Order Flow Strength Classifier [LuxAlgo] » (© LuxAlgo, licence Creative
+// Commons BY-NC-SA 4.0 : usage personnel non commercial, attribution, modifications partagées sous la même
+// licence). Cette version modifiée est partagée sous la même licence CC BY-NC-SA 4.0.
+//@version=6
+// Corrections et évolutions après l'audit du 01/12/2026 (docs/audit_indicateur_luxalgo_iofsc_2026-12-01.md) :
+//  1. (C1) Moyenne de volume calculée sur les 20 bougies PRÉCÉDANT la bougie de zone (volSMA[obIdx + 1]) :
+//     la bougie de zone n'entre plus dans sa propre moyenne (une bougie à 5 fois la moyenne comptait 4,2 fois).
+//  2. (C2) Hauteur de zone nulle : hauteur minimale d'un tick (syminfo.mintick). Distance de cassure négative
+//     ramenée à 0. Plus de score « NaN% », infini ou négatif.
+//  3. (C3) Instrument sans volume (indice cash PX1) : la part volume est retirée, l'éloignement compte pour
+//     100 %, l'étiquette dit « (sans volume) » et un message l'indique une fois.
+//  4. (C4) Recherche de la bougie de zone limitée (300 bougies par défaut, réglable) et max_bars_back déclaré :
+//     plus d'erreur « historical offset beyond the buffer limit » après une longue période sans cassure.
+//  5. (C5) Boîtes prolongées jusqu'à la dernière bougie, étiquettes au bord droit, et nettoyage qui supprime
+//     les boîtes et étiquettes des zones effacées ou retirées (plus d'objets orphelins).
+//  6. (C6) Le fond « zone la plus forte » est choisi parmi les zones réellement affichées.
+//  7. (E1) Mode « historique honnête » (activé) : chaque zone est dessinée à partir de la bougie de CASSURE
+//     (quand elle devient connue), jusqu'à son effacement ou la dernière bougie ; une zone effacée reste
+//     visible en gris jusqu'à sa bougie d'effacement ; un trait pointillé relie la bougie d'origine à la
+//     cassure. On voit sur tout l'historique ce qui était affiché à chaque instant (plus de zone « tirée en
+//     arrière » depuis sa bougie d'origine).
+//  8. (E2) Calcul sur bougies closes seulement (activé) : aucune zone créée ni effacée pendant la bougie. Les
+//     séries (pivots, moyenne de volume, croisements) sont calculées à chaque bougie, hors des blocs
+//     conditionnels, pour rester synchronisées.
+//  9. (E3) Priorité des zones affichées : « Score » (défaut) ou « Récence » (comportement d'origine).
+// 10. (E4) Effacement : « Mèche » (défaut, comme le vendeur) ou « Clôture ».
+// 11. (E5) Alertes (alertcondition) : nouvelle zone (avec bornes et score), zone affichée touchée, zone
+//     effacée. Aucune alerte n'est créée par ce script : l'utilisateur les crée lui-même s'il le souhaite.
+// 12. (E6) Données dans la fenêtre de données : haut, bas, score, sens et recul de la zone créée sur la
+//     bougie, score de la zone la plus forte, nombre de zones affichées et effacées.
+// 13. (E7) Mode « LuxAlgo d'origine » (un seul réglage) : affichage du vendeur (zones dessinées à la dernière
+//     bougie depuis leur bougie d'origine, calcul en cours de bougie, priorité à la récence, effacement à la
+//     mèche). Les corrections C1 à C6 restent appliquées.
+// Conventions Pine vérifiées sur EURONEXT:FCE1! en 1 minute le 01/12/2026 : ta.pivothigh demande un haut >=
+// aux bougies plus anciennes et > aux plus récentes ; 1/0 donne +infini et 0/0 donne na (d'où C2).
+// Implémentation de référence et recette : scripts/luxalgo_iofsc.py, tests/test_luxalgo_iofsc.py,
+// docs/recette_luxalgo_iofsc_2026-12-01.md.
+// Outil de lecture, AUCUN signal : le score n'a pas été testé comme filtre d'entrée (règle 29).
+indicator("IOFSC corrigé (d'après LuxAlgo)", "IOFSC corrigé", overlay = true, max_boxes_count = 500, max_labels_count = 500, max_lines_count = 500, max_bars_back = 1000)
+
+//---------------------------------------------------------------------------------------------------------------------}
+// Constantes et réglages
+//---------------------------------------------------------------------------------------------------------------------{
+color BULL_COLOR  = #089981
+color BEAR_COLOR  = #f23645
+color GREY_COLOR  = #787b86
+int   MAX_ACTIVES = 100   // zones actives gardées en mémoire (les plus anciennes au-delà sont retirées)
+
+string OB_GROUP   = "Order Block Settings"
+int pivotLenInput   = input.int(5, "Pivot Lookback", minval = 2, group = OB_GROUP, tooltip = "Défaut du vendeur : 5. Réglage de l'utilisateur : 4")
+int maxOBsInput     = input.int(5, "Max Unmitigated OBs", minval = 1, maxval = 50, group = OB_GROUP, tooltip = "Nombre maximal de zones affichées. Défaut du vendeur : 5. Réglage de l'utilisateur : 8")
+int searchMaxInput  = input.int(300, "Recherche max de la bougie de zone (bougies)", minval = 10, maxval = 900, group = OB_GROUP, tooltip = "La bougie de zone est cherchée entre le pivot et la cassure, sur au plus ce nombre de bougies")
+string mitigInput   = input.string("Mèche", "Effacement", options = ["Mèche", "Clôture"], group = OB_GROUP, tooltip = "Mèche : zone effacée dès qu'une mèche la traverse (vendeur). Clôture : seulement si une bougie clôture au-delà")
+string prioInput    = input.string("Score", "Priorité des zones affichées", options = ["Score", "Récence"], group = OB_GROUP, tooltip = "Score : les plus fortes d'abord. Récence : les plus récentes d'abord (vendeur). Une zone qui chevauche une zone déjà affichée est masquée")
+
+string MODE_GROUP   = "Mode"
+bool histInput      = input.bool(true, "Historique honnête (zones dessinées depuis leur cassure)", group = MODE_GROUP)
+bool confirmedInput = input.bool(true, "Bougies closes seulement", group = MODE_GROUP, tooltip = "Aucune zone créée ni effacée pendant la bougie en cours")
+bool vendorInput    = input.bool(false, "Mode « LuxAlgo d'origine »", group = MODE_GROUP, tooltip = "Affichage du vendeur pour comparer : zones dessinées à la dernière bougie depuis leur bougie d'origine, calcul en cours de bougie, priorité à la récence, effacement à la mèche. Les corrections de calcul restent appliquées")
+
+string VIS_GROUP   = "Visualization"
+color bullColorInput  = input.color(color.new(BULL_COLOR, 80), "Bullish OB Color", group = VIS_GROUP)
+color bearColorInput  = input.color(color.new(BEAR_COLOR, 80), "Bearish OB Color", group = VIS_GROUP)
+color mitigColorInput = input.color(color.new(GREY_COLOR, 85), "Zone effacée (historique)", group = VIS_GROUP)
+bool hideOverlappedInput = input.bool(true, "Hide Overlapped Zones", group = VIS_GROUP)
+bool showLabelsInput     = input.bool(true, "Show Strength Labels", group = VIS_GROUP)
+bool showOriginInput     = input.bool(true, "Trait vers la bougie d'origine (historique)", group = VIS_GROUP)
+bool showStrongestInput  = input.bool(true, "Show Strongest OB Plot", group = VIS_GROUP)
+int bufferSizeInput      = input.int(5, "Strongest OB Buffer Size", minval = 1, maxval = 100, group = VIS_GROUP, tooltip = "La plus forte est cherchée parmi les N premières zones affichées. Défaut du vendeur : 5. Réglage de l'utilisateur : 8")
+int maxHistInput         = input.int(400, "Boîtes historiques gardées", minval = 10, maxval = 440, group = VIS_GROUP, tooltip = "Au-delà, les plus anciennes sont supprimées (limite TradingView : 500 boîtes)")
+
+// Réglages effectifs (E7 désactive E1 à E4)
+bool useHist      = histInput and not vendorInput
+bool useConfirmed = confirmedInput and not vendorInput
+bool byScore      = prioInput == "Score" and not vendorInput
+bool closeMitig   = mitigInput == "Clôture" and not vendorInput
+
+//---------------------------------------------------------------------------------------------------------------------}
+// Types et fonctions
+//---------------------------------------------------------------------------------------------------------------------{
+type Zone
+    float top
+    float bottom
+    int   originTime
+    int   createTime
+    int   createBar
+    float strength
+    bool  isBullish
+    bool  noVol
+    bool  shown = false
+    box   boxId
+    label labelId
+    line  originLine
+
+// Score : 60 % éloignement de la clôture de cassure (en 5 hauteurs de zone) + 40 % volume relatif (2 fois la
+// moyenne des 20 bougies précédentes = plein). C2 : hauteur >= 1 tick, distance >= 0. C3 : sans volume,
+// l'éloignement compte pour 100 %.
+calculateStrength(float obRange, float breakoutDist, float obVol, float avgVol) =>
+    float h = math.max(obRange, syminfo.mintick)
+    float d = math.max(breakoutDist, 0.0)
+    float dispFactor = math.min(d / (h * 5), 1.0)
+    bool noVol = na(obVol) or na(avgVol) or avgVol <= 0
+    float score = noVol ? dispFactor * 100 : (dispFactor * 0.6 + math.min(obVol / avgVol / 2.0, 1.0) * 0.4) * 100
+    [math.round(score, 1), noVol]
+
+// Chevauchement, bornes incluses (test du vendeur)
+overlaps(Zone a, Zone b) =>
+    (a.top <= b.top and a.top >= b.bottom) or (a.bottom <= b.top and a.bottom >= b.bottom) or (a.top >= b.top and a.bottom <= b.bottom)
+
+zoneText(Zone z) =>
+    str.tostring(z.strength, "0.0") + "%" + (z.noVol ? " (sans volume)" : "")
+
+//---------------------------------------------------------------------------------------------------------------------}
+// Séries calculées à chaque bougie (hors de tout bloc conditionnel)
+//---------------------------------------------------------------------------------------------------------------------{
+var zones      = array.new<Zone>()    // zones actives, la plus récente en tête
+var histBoxes  = array.new<box>()     // boîtes terminées (historique honnête)
+var histLabels = array.new<label>()
+var histLines  = array.new<line>()
+
+float volSMA = ta.sma(volume, 20)
+float hi = ta.pivothigh(pivotLenInput, pivotLenInput)
+float lo = ta.pivotlow(pivotLenInput, pivotLenInput)
+bool calcBar = useConfirmed ? barstate.isconfirmed : true
+
+var float lastHi = na
+var float lastLo = na
+var int lastHiIdx = na
+var int lastLoIdx = na
+
+if calcBar
+    if not na(hi)
+        lastHi := hi
+        lastHiIdx := bar_index - pivotLenInput
+    if not na(lo)
+        lastLo := lo
+        lastLoIdx := bar_index - pivotLenInput
+
+// Croisements appelés à chaque bougie (et non dans un « and » qui pourrait sauter l'appel)
+bool crossUp = ta.crossover(close, lastHi)
+bool crossDn = ta.crossunder(close, lastLo)
+bool bullBOS = calcBar and crossUp
+bool bearBOS = calcBar and crossDn
+
+// Archivage des dessins d'une zone qui n'est plus affichée (C5)
+closeDrawings(Zone z, bool mitigated) =>
+    if useHist
+        if not na(z.boxId)
+            if mitigated
+                z.boxId.set_right(time)
+                z.boxId.set_bgcolor(mitigColorInput)
+                z.boxId.set_border_color(mitigColorInput)
+            histBoxes.push(z.boxId)
+            z.boxId := na
+        if not na(z.labelId)
+            if mitigated
+                z.labelId.set_x(time)
+                z.labelId.set_textcolor(GREY_COLOR)
+            histLabels.push(z.labelId)
+            z.labelId := na
+    else
+        if not na(z.boxId)
+            box.delete(z.boxId)
+            z.boxId := na
+        if not na(z.labelId)
+            label.delete(z.labelId)
+            z.labelId := na
+    true
+
+//---------------------------------------------------------------------------------------------------------------------}
+// 1. Cassure et création de la zone
+//---------------------------------------------------------------------------------------------------------------------{
+float newTop   = na
+float newBtm   = na
+float newScore = na
+float newDir   = na
+float newBack  = na
+int   nMitig   = 0
+
+if bullBOS or bearBOS
+    int searchLen = math.min(bar_index - (bullBOS ? lastHiIdx : lastLoIdx), searchMaxInput)   // C4
+    float obTop = na
+    float obBtm = na
+    int obIdx = na
+    float obVol = na
+    float ext = na
+    if searchLen >= 1
+        for i = 1 to searchLen
+            if bullBOS
+                if close[i] < open[i] and (na(ext) or low[i] < ext)
+                    ext := low[i]
+                    obTop := high[i]
+                    obBtm := low[i]
+                    obIdx := i
+                    obVol := volume[i]
+            else
+                if close[i] > open[i] and (na(ext) or high[i] > ext)
+                    ext := high[i]
+                    obTop := high[i]
+                    obBtm := low[i]
+                    obIdx := i
+                    obVol := volume[i]
+    if bullBOS
+        lastHi := na
+    else
+        lastLo := na
+
+    if not na(obIdx)
+        float breakoutDist = bullBOS ? (close - obTop) : (obBtm - close)
+        [strength, noVol] = calculateStrength(obTop - obBtm, breakoutDist, obVol, volSMA[obIdx + 1])   // C1
+        Zone newOB = Zone.new(obTop, obBtm, time[obIdx], time, bar_index, strength, bullBOS, noVol)
+        zones.unshift(newOB)
+        newTop   := obTop
+        newBtm   := obBtm
+        newScore := strength
+        newDir   := bullBOS ? 1 : -1
+        newBack  := obIdx
+
+//---------------------------------------------------------------------------------------------------------------------}
+// 2. Effacement (la zone créée sur la bougie est aussi testée) et mémoire
+//---------------------------------------------------------------------------------------------------------------------{
+if calcBar and zones.size() > 0
+    for i = zones.size() - 1 to 0
+        Zone z = zones.get(i)
+        bool isMitigated = z.isBullish ? (closeMitig ? close < z.bottom : low < z.bottom) : (closeMitig ? close > z.top : high > z.top)
+        if isMitigated
+            nMitig += 1
+            closeDrawings(z, true)
+            zones.remove(i)
+
+while zones.size() > MAX_ACTIVES
+    Zone old = zones.pop()
+    closeDrawings(old, false)
+
+//---------------------------------------------------------------------------------------------------------------------}
+// 3. Zones affichées : priorité (E3), chevauchement, maximum
+//---------------------------------------------------------------------------------------------------------------------{
+array<Zone> shown = array.new<Zone>()
+if zones.size() > 0
+    array<Zone> cand = zones.copy()
+    while cand.size() > 0 and shown.size() < maxOBsInput
+        int pick = 0
+        if byScore and cand.size() > 1
+            float best = cand.get(0).strength
+            for j = 1 to cand.size() - 1
+                if cand.get(j).strength > best
+                    best := cand.get(j).strength
+                    pick := j
+        Zone z = cand.remove(pick)
+        bool isOverlapped = false
+        if hideOverlappedInput
+            for s in shown
+                if overlaps(z, s)
+                    isOverlapped := true
+                    break
+        if not isOverlapped
+            shown.push(z)
+
+for z in zones
+    z.shown := false
+for z in shown
+    z.shown := true
+
+// 4. Zone la plus forte parmi les zones affichées (C6)
+float strongestTop = na
+float strongestBottom = na
+float strongestAvgPrice = na
+bool  strongestIsBullish = false
+float maxStrength = -1.0
+int checkedCount = 0
+for z in shown
+    if z.strength > maxStrength
+        maxStrength := z.strength
+        strongestTop := z.top
+        strongestBottom := z.bottom
+        strongestAvgPrice := (z.top + z.bottom) / 2
+        strongestIsBullish := z.isBullish
+    checkedCount += 1
+    if checkedCount >= bufferSizeInput
+        break
+
+color plotCol = na(strongestAvgPrice) ? na : (strongestIsBullish ? bullColorInput : bearColorInput)
+bool  hasChanged = strongestAvgPrice != strongestAvgPrice[1]
+
+plotTop = plot(showStrongestInput ? strongestTop : na, "Strongest OB Top", color = hasChanged ? na : color.new(plotCol, 70))
+plotBtm = plot(showStrongestInput ? strongestBottom : na, "Strongest OB Bottom", color = hasChanged ? na : color.new(plotCol, 70))
+fill(plotTop, plotBtm, hasChanged ? na : color.new(plotCol, 90), "Strongest OB Zone Fill")
+plot(showStrongestInput ? strongestAvgPrice : na, "Strongest OB Median", color = hasChanged ? na : color.new(plotCol, 40), linewidth = 2)
+
+//---------------------------------------------------------------------------------------------------------------------}
+// 5. Dessin
+//---------------------------------------------------------------------------------------------------------------------{
+if useHist
+    // E1 : chaque zone est dessinée tant qu'elle est affichée, à partir de la bougie où elle le devient
+    // (la cassure pour une zone nouvelle) ; une zone masquée termine sa boîte, qui reste dans l'historique.
+    for z in zones
+        if z.shown
+            float mid = (z.top + z.bottom) / 2
+            if na(z.boxId)
+                color col = z.isBullish ? bullColorInput : bearColorInput
+                z.boxId := box.new(time, z.top, time, z.bottom, xloc = xloc.bar_time, bgcolor = col, border_color = col, border_style = line.style_dashed)
+                if showOriginInput and na(z.originLine)
+                    z.originLine := line.new(z.originTime, mid, z.createTime, mid, xloc = xloc.bar_time, color = z.isBullish ? BULL_COLOR : BEAR_COLOR, style = line.style_dotted, width = 1)
+                    histLines.push(z.originLine)
+                if showLabelsInput
+                    z.labelId := label.new(time, mid, zoneText(z), xloc = xloc.bar_time, style = label.style_label_left, textcolor = z.isBullish ? BULL_COLOR : BEAR_COLOR, color = #00000000, size = size.small, textalign = text.align_center)
+            else
+                z.boxId.set_right(time)
+                if not na(z.labelId)
+                    z.labelId.set_x(time)
+        else if not na(z.boxId)
+            closeDrawings(z, false)
+    while histBoxes.size() > maxHistInput
+        box.delete(histBoxes.shift())
+    while histLabels.size() > maxHistInput
+        label.delete(histLabels.shift())
+    while histLines.size() > maxHistInput
+        line.delete(histLines.shift())
+else if barstate.islast
+    // E7 : affichage du vendeur, à la dernière bougie, depuis la bougie d'origine ; boîtes prolongées et
+    // étiquettes au bord droit à chaque mise à jour (C5)
+    for z in zones
+        if z.shown
+            color col = z.isBullish ? bullColorInput : bearColorInput
+            if na(z.boxId)
+                z.boxId := box.new(z.originTime, z.top, time, z.bottom, xloc = xloc.bar_time, bgcolor = col, border_color = col, border_style = line.style_dashed)
+            else
+                z.boxId.set_right(time)
+            if showLabelsInput
+                if na(z.labelId)
+                    z.labelId := label.new(time, (z.top + z.bottom) / 2, zoneText(z), xloc = xloc.bar_time, style = label.style_label_left, textcolor = z.isBullish ? BULL_COLOR : BEAR_COLOR, color = #00000000, size = size.small, textalign = text.align_center)
+                else
+                    z.labelId.set_x(time)
+        else
+            closeDrawings(z, false)
+
+// C3 : message unique si l'instrument n'a pas de volume
+var bool hasVolume = false
+if not na(volume) and volume > 0
+    hasVolume := true
+if barstate.islast and not hasVolume
+    var table msg = table.new(position.bottom_right, 1, 1)
+    table.cell(msg, 0, 0, "IOFSC : pas de volume sur cet instrument, score = éloignement seul", text_color = chart.fg_color, text_size = size.small)
+
+//---------------------------------------------------------------------------------------------------------------------}
+// 6. Fenêtre de données (E6) et alertes (E5)
+//---------------------------------------------------------------------------------------------------------------------{
+plot(newTop, "Zone créée : haut", display = display.data_window)
+plot(newBtm, "Zone créée : bas", display = display.data_window)
+plot(newScore, "Zone créée : score", display = display.data_window)
+plot(newDir, "Zone créée : sens (+1 verte, -1 rouge)", display = display.data_window)
+plot(newBack, "Zone créée : bougies depuis l'origine", display = display.data_window)
+plot(maxStrength >= 0 ? maxStrength : na, "Plus forte : score", display = display.data_window)
+plot(shown.size(), "Zones affichées", display = display.data_window)
+plot(nMitig, "Zones effacées sur la bougie", display = display.data_window)
+
+bool touched = false
+for z in shown
+    if z.createBar < bar_index and low <= z.top and high >= z.bottom
+        touched := true
+        break
+
+alertcondition(not na(newScore), "IOFSC : nouvelle zone", 'IOFSC {{ticker}} : nouvelle zone, bas {{plot("Zone créée : bas")}}, haut {{plot("Zone créée : haut")}}, score {{plot("Zone créée : score")}} %')
+alertcondition(calcBar and touched, "IOFSC : zone touchée", "IOFSC {{ticker}} : une zone affichée est touchée")
+alertcondition(nMitig > 0, "IOFSC : zone effacée", 'IOFSC {{ticker}} : {{plot("Zones effacées sur la bougie")}} zone(s) effacée(s)')
+
+//---------------------------------------------------------------------------------------------------------------------}

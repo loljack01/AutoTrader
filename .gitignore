@@ -152,3 +152,6 @@ Notes.txt
 *candlestick.html
 .vscode
 run.py
+
+# Local broker and Telegram credentials (the package template is tracked).
+/config/keys.yaml

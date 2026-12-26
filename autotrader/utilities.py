@@ -400,8 +400,9 @@ def get_logger(
     logger.setLevel(logging.DEBUG)
 
     # Check for and clear any existing handlers on this logger
-    if logger.hasHandlers():
-        logger.handlers.clear()
+    for handler in logger.handlers[:]:
+        logger.removeHandler(handler)
+        handler.close()
 
     # Create new handlers
     handlers = []
@@ -1334,23 +1335,9 @@ class Monitor:
         self.net_exposure_gauge = Gauge("net_exposure_gauge", "Total exposure gauge.")
         self.leverage_gauge = Gauge("leverage_gauge", "Total leverage gauge.")
 
-        # Start up the server to expose the metrics
-        try:
-            Monitor.start_server(self.port)
-        except OSError:
-            print(f"Server on port {self.port} already in use. Terminating to restart.")
-
-            # Kill existing server
-            from psutil import process_iter
-            from signal import SIGKILL  # or SIGTERM
-
-            for proc in process_iter():
-                for conns in proc.connections(kind="inet"):
-                    if conns.laddr.port == self.port:
-                        proc.send_signal(SIGKILL)  # or SIGKILL
-
-            # Start server
-            Monitor.start_server(self.port)
+        # Never terminate an unrelated process when a port is already in use.
+        # Let the caller handle the bind error instead.
+        Monitor.start_server(self.port)
 
     def run(
         self,
@@ -1439,7 +1426,7 @@ class Monitor:
     @staticmethod
     def start_server(port):
         """Starts the http server for Prometheus."""
-        start_http_server(port)
+        start_http_server(port, addr="127.0.0.1")
         print(f"Server started on port {port}.")
 
     def get_broker(self, broker) -> AbstractBroker:
