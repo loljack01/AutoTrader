@@ -45,7 +45,12 @@ REFERENCE_END = "2026-10-29"
 MIN_LIVE_TRADES = 50
 OIL = {"NYMEX:CL1!": ("Petrole WTI", 0.0115), "ICEEUR:BRN1!": ("Petrole Brent", 0.0125)}
 REFERENCE = {"NYMEX:CL1!": (25, -9.6), "ICEEUR:BRN1!": (29, 0.1)}
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "frozen_15m_oil_trades.csv"
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "frozen_15m_oil_trades.csv"
+)
 
 
 def run(symbol, d, cost):
@@ -58,8 +63,13 @@ def run(symbol, d, cost):
     bt.MIN_NET_RR = 1.3
     bt.CHOCH_WINDOW = pd.Timedelta(hours=4)
     up = trend_up(symbol, d, "SMA", 20)
-    t = pd.concat([bt.backtest(d, True, False, direction="buy", entry_mask=up),
-                   bt.backtest(d, True, False, direction="sell")], ignore_index=True)
+    t = pd.concat(
+        [
+            bt.backtest(d, True, False, direction="buy", entry_mask=up),
+            bt.backtest(d, True, False, direction="sell"),
+        ],
+        ignore_index=True,
+    )
     return t.sort_values("entry_time").reset_index(drop=True)
 
 
@@ -94,39 +104,78 @@ def main():
         live1.append(lc.net_r.to_numpy())
         live3.append(closed(t3[t3.entry_time >= FREEZE_START]).net_r.to_numpy())
         live_side.append(lc.assign(side=side(lc)))
-        print(f"{name:14s} controle reference {got[0]} trades {got[1]:+.1f}R -> {status} | historique depuis "
-              f"{paris(d.index[0])} | depuis le {FREEZE_START}: {len(lc)} trades clos, {(lc.net_r > 0).sum()} gagnants, "
-              f"net {lc.net_r.sum():+.2f}R")
+        print(
+            f"{name:14s} controle reference {got[0]} trades {got[1]:+.1f}R -> {status} | historique depuis "
+            f"{paris(d.index[0])} | depuis le {FREEZE_START}: {len(lc)} trades clos, {(lc.net_r > 0).sum()} gagnants, "
+            f"net {lc.net_r.sum():+.2f}R"
+        )
         for x in live.itertuples():
             s = "call" if x.take > x.entry else "put"
-            end = "OUVERT" if x.result == "open" else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
-            print(f"     {paris(x.entry_time)} {s:4s} entree {x.entry:.2f} stop {x.stop:.2f} cible {x.take:.2f} -> {end}")
-            rows.append({"marche": name, "sens": s, "entree_paris": paris(x.entry_time), "entree": x.entry,
-                         "stop": round(x.stop, 2), "cible": round(x.take, 2),
-                         "sortie_paris": "" if x.result == "open" else paris(x.exit_time),
-                         "resultat": x.result, "net_r": None if x.result == "open" else round(x.net_r, 3)})
+            end = (
+                "OUVERT"
+                if x.result == "open"
+                else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
+            )
+            print(
+                f"     {paris(x.entry_time)} {s:4s} entree {x.entry:.2f} stop {x.stop:.2f} cible {x.take:.2f} -> {end}"
+            )
+            rows.append(
+                {
+                    "marche": name,
+                    "sens": s,
+                    "entree_paris": paris(x.entry_time),
+                    "entree": x.entry,
+                    "stop": round(x.stop, 2),
+                    "cible": round(x.take, 2),
+                    "sortie_paris": "" if x.result == "open" else paris(x.exit_time),
+                    "resultat": x.result,
+                    "net_r": None if x.result == "open" else round(x.net_r, 3),
+                }
+            )
     h1 = pd.concat(hist1)
     r = h1.net_r.to_numpy()
     h3 = np.concatenate([x.net_r.to_numpy() for x in hist3])
     cap, top3 = np.minimum(r, 5).sum(), np.sort(r)[::-1][3:].sum()
     holds = h3.sum() > 0 and cap > 0
-    print(f"\nHors echantillon (avant le {REFERENCE_END}, information) : {len(r)} trades, {(r > 0).mean() if len(r) else 0:.0%} "
-          f"gagnants, net {r.sum():+.1f}R (3pt-eq {h3.sum():+.1f}R, plafond 5R {cap:+.1f}R, sans top 3 {top3:+.1f}R) | "
-          f"calls {h1[h1.side == 'call'].net_r.sum():+.1f}R ({(h1.side == 'call').sum()}), "
-          f"puts {h1[h1.side == 'put'].net_r.sum():+.1f}R ({(h1.side == 'put').sum()})")
-    print(f"Regle fixee avant : la principale {'TIENT' if holds else 'NE TIENT PAS'} sur le petrole")
+    print(
+        f"\nHors echantillon (avant le {REFERENCE_END}, information) : {len(r)} trades, {(r > 0).mean() if len(r) else 0:.0%} "
+        f"gagnants, net {r.sum():+.1f}R (3pt-eq {h3.sum():+.1f}R, plafond 5R {cap:+.1f}R, sans top 3 {top3:+.1f}R) | "
+        f"calls {h1[h1.side == 'call'].net_r.sum():+.1f}R ({(h1.side == 'call').sum()}), "
+        f"puts {h1[h1.side == 'put'].net_r.sum():+.1f}R ({(h1.side == 'put').sum()})"
+    )
+    print(
+        f"Regle fixee avant : la principale {'TIENT' if holds else 'NE TIENT PAS'} sur le petrole"
+    )
     l1, l3 = np.concatenate(live1), np.concatenate(live3)
     ls = pd.concat(live_side)
     lcap = np.minimum(l1, 5).sum()
-    print(f"\nSuivi reel sans argent depuis le {FREEZE_START} : {len(l1)} trades clos, {(l1 > 0).sum()} gagnants, "
-          f"net {l1.sum():+.2f}R (3pt-eq {l3.sum():+.2f}R, plafond 5R {lcap:+.2f}R) | calls "
-          f"{ls[ls.side == 'call'].net_r.sum():+.2f}R, puts {ls[ls.side == 'put'].net_r.sum():+.2f}R")
+    print(
+        f"\nSuivi reel sans argent depuis le {FREEZE_START} : {len(l1)} trades clos, {(l1 > 0).sum()} gagnants, "
+        f"net {l1.sum():+.2f}R (3pt-eq {l3.sum():+.2f}R, plafond 5R {lcap:+.2f}R) | calls "
+        f"{ls[ls.side == 'call'].net_r.sum():+.2f}R, puts {ls[ls.side == 'put'].net_r.sum():+.2f}R"
+    )
     if len(l1) >= MIN_LIVE_TRADES:
-        print(f"Verdict ({len(l1)} trades): {'CANDIDAT AU REEL' if l3.sum() > 0 and lcap > 0 else 'ABANDONNE'}")
+        print(
+            f"Verdict ({len(l1)} trades): {'CANDIDAT AU REEL' if l3.sum() > 0 and lcap > 0 else 'ABANDONNE'}"
+        )
     else:
-        print(f"Verdict a {MIN_LIVE_TRADES} trades clos (encore {MIN_LIVE_TRADES - len(l1)})")
-    pd.DataFrame(rows, columns=["marche", "sens", "entree_paris", "entree", "stop", "cible", "sortie_paris",
-                                "resultat", "net_r"]).to_csv(OUT, index=False)
+        print(
+            f"Verdict a {MIN_LIVE_TRADES} trades clos (encore {MIN_LIVE_TRADES - len(l1)})"
+        )
+    pd.DataFrame(
+        rows,
+        columns=[
+            "marche",
+            "sens",
+            "entree_paris",
+            "entree",
+            "stop",
+            "cible",
+            "sortie_paris",
+            "resultat",
+            "net_r",
+        ],
+    ).to_csv(OUT, index=False)
 
 
 if __name__ == "__main__":

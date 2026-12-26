@@ -24,7 +24,11 @@ import pandas as pd
 
 import backtest_liquidity_sweep_buy as bt
 
-INTERVALS = {"1m": pd.Timedelta(minutes=1), "5m": pd.Timedelta(minutes=5), "15m": pd.Timedelta(minutes=15)}
+INTERVALS = {
+    "1m": pd.Timedelta(minutes=1),
+    "5m": pd.Timedelta(minutes=5),
+    "15m": pd.Timedelta(minutes=15),
+}
 KEEP = {"1m": 3000}  # recent bars only on 1m, to keep each check fast
 
 
@@ -49,7 +53,11 @@ def main():
 
     now = pd.Timestamp.now(tz="UTC")
     state_path = Path(args.state)
-    state = json.loads(state_path.read_text()) if state_path.exists() else {"start": now.isoformat(), "checked": {}}
+    state = (
+        json.loads(state_path.read_text())
+        if state_path.exists()
+        else {"start": now.isoformat(), "checked": {}}
+    )
     start = pd.Timestamp(state["start"])
     paris = lambda ts: ts.tz_convert("Europe/Paris").strftime("%H:%M")
     set_rules()
@@ -58,25 +66,37 @@ def main():
     for iv, bar in INTERVALS.items():
         d = bt.cache.closed_bars(bt.cache.load(bt.SYMBOL, iv), iv, now)
         if iv in KEEP:
-            d = d.iloc[-KEEP[iv]:]
+            d = d.iloc[-KEEP[iv] :]
         for direction in ("buy", "sell"):
             key = f"{iv}-{direction}"
             # from the last bar already closed at the watch start, so a signal closing just before it is not missed
             first_ts = start - 2 * bar
             last = pd.Timestamp(state["checked"].get(key, (first_ts - bar).isoformat()))
             for ts in d.index[(d.index > last) & (d.index >= first_ts)]:
-                t = bt.backtest(d, True, False, since=ts.tz_convert(None), direction=direction)
+                t = bt.backtest(
+                    d, True, False, since=ts.tz_convert(None), direction=direction
+                )
                 t = t[t.entry_time == ts]
                 for _, r in t.iterrows():
                     # one trade per sweep: only the first bar that triggers on this sweep is a new signal
-                    first = bt.backtest(d, True, False, since=r.sweep_time.tz_convert(None), direction=direction)
+                    first = bt.backtest(
+                        d,
+                        True,
+                        False,
+                        since=r.sweep_time.tz_convert(None),
+                        direction=direction,
+                    )
                     if first[first.sweep_time == r.sweep_time].entry_time.min() != ts:
                         continue
                     side = "CALL" if direction == "buy" else "PUT"
-                    found.append(f"{side} {iv} a {paris(ts + bar)} : entree {r.entry:.1f}, stop {r.stop:.1f}, "
-                                 f"cible {r['take']:.1f} (balayage {paris(r.sweep_time)})")
+                    found.append(
+                        f"{side} {iv} a {paris(ts + bar)} : entree {r.entry:.1f}, stop {r.stop:.1f}, "
+                        f"cible {r['take']:.1f} (balayage {paris(r.sweep_time)})"
+                    )
                 state["checked"][key] = ts.isoformat()
-        print(f"{iv}: derniere barre close {paris(d.index[-1] + bar)}, cloture {d.Close.iloc[-1]:.1f}")
+        print(
+            f"{iv}: derniere barre close {paris(d.index[-1] + bar)}, cloture {d.Close.iloc[-1]:.1f}"
+        )
 
     state_path.write_text(json.dumps(state))
     print("\n".join(found) if found else "Aucun nouveau signal")

@@ -55,14 +55,31 @@ import backtest_liquidity_sweep_buy as bt
 from frozen_15m_calls_trend import MARKETS
 
 FORWARD_START = pd.Timestamp("2026-11-13 13:00", tz="UTC")  # 14:00 Paris
-UNITS = {"5m": ("1m", 1, 5), "30m": ("15m", 15, 30)}  # unit: (source interval, source minutes, unit minutes)
+UNITS = {
+    "5m": ("1m", 1, 5),
+    "30m": ("15m", 15, 30),
+}  # unit: (source interval, source minutes, unit minutes)
 HOURS = (1, 2, 4, 6, 8)
 REFERENCE = ("15m", 4)
 VERDICT_TRADES = 100
 T_MIN = 2.84
 AGG = {"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}
-COLS = ["entry_time", "sweep_time", "entry", "stop", "take", "exit_time", "result", "net_r"]
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "frozen_window_units_trades.csv"
+COLS = [
+    "entry_time",
+    "sweep_time",
+    "entry",
+    "stop",
+    "take",
+    "exit_time",
+    "result",
+    "net_r",
+]
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "frozen_window_units_trades.csv"
+)
 
 
 def bars(symbol, unit, now):
@@ -71,8 +88,14 @@ def bars(symbol, unit, now):
         return bt.cache.closed_bars(bt.cache.load(symbol, "15m"), "15m", now), 15
     source, src_min, minutes = UNITS[unit]
     src = bt.cache.closed_bars(bt.cache.load(symbol, source), source, now)
-    d = src.resample(f"{minutes}min", label="left", closed="left").agg(AGG).dropna(subset=["Open"])
-    covered = src.index[-1] + pd.Timedelta(minutes=src_min)  # the source data stops here
+    d = (
+        src.resample(f"{minutes}min", label="left", closed="left")
+        .agg(AGG)
+        .dropna(subset=["Open"])
+    )
+    covered = src.index[-1] + pd.Timedelta(
+        minutes=src_min
+    )  # the source data stops here
     return d[d.index + pd.Timedelta(minutes=minutes) <= covered], minutes
 
 
@@ -83,7 +106,12 @@ def trend_up(symbol, d, minutes, n=20):
     ma = daily.Close.rolling(n).mean()
     up = (daily.Close > ma).to_numpy() & ma.notna().to_numpy()
     done_at = (daily.index + pd.Timedelta(days=1)).to_numpy()
-    pos = np.searchsorted(done_at, (d.index + pd.Timedelta(minutes=minutes)).to_numpy(), side="right") - 1
+    pos = (
+        np.searchsorted(
+            done_at, (d.index + pd.Timedelta(minutes=minutes)).to_numpy(), side="right"
+        )
+        - 1
+    )
     return np.where(pos >= 0, up[np.clip(pos, 0, None)], False).astype(bool)
 
 
@@ -97,10 +125,18 @@ def job(args):
     bt.SWING_N = 2
     bt.MIN_NET_RR = 1.3
     bt.CHOCH_WINDOW = pd.Timedelta(hours=hours)
-    t = pd.concat([bt.backtest(d, True, False, direction="sell"),
-                   bt.backtest(d, True, False, direction="buy", entry_mask=trend_up(symbol, d, minutes))],
-                  ignore_index=True)
-    t = t[t.entry_time >= FORWARD_START]  # nothing before the freeze is kept, shown or summed
+    t = pd.concat(
+        [
+            bt.backtest(d, True, False, direction="sell"),
+            bt.backtest(
+                d, True, False, direction="buy", entry_mask=trend_up(symbol, d, minutes)
+            ),
+        ],
+        ignore_index=True,
+    )
+    t = t[
+        t.entry_time >= FORWARD_START
+    ]  # nothing before the freeze is kept, shown or summed
     return (unit, hours, cost), t.assign(market=MARKETS[symbol][0])
 
 
@@ -112,7 +148,10 @@ def holes(now):
         m = bt.cache.closed_bars(bt.cache.load(s, "1m"), "1m", now)
         if not len(m):
             continue
-        q = q[(q.index >= FORWARD_START) & (q.index + pd.Timedelta(minutes=15) <= m.index[-1])]
+        q = q[
+            (q.index >= FORWARD_START)
+            & (q.index + pd.Timedelta(minutes=15) <= m.index[-1])
+        ]
         n += len(q.index.difference(m.index.floor("15min")))
     return n
 
@@ -132,48 +171,106 @@ def main():
     done = len(ref) >= VERDICT_TRADES
     cutoff = ref.exit_time.iloc[VERDICT_TRADES - 1] if done else None
     upto = lambda t: closed(t)[closed(t).exit_time <= cutoff] if done else closed(t)
-    day = lambda t: t.net_r.astype(float).groupby(
-        pd.to_datetime(t.entry_time, utc=True).dt.tz_convert("Europe/Paris").dt.date).sum()
+    day = (
+        lambda t: t.net_r.astype(float)
+        .groupby(
+            pd.to_datetime(t.entry_time, utc=True).dt.tz_convert("Europe/Paris").dt.date
+        )
+        .sum()
+    )
 
-    print(f"Test 10 - durees de fenetre sur bougies de 5 et 30 minutes, suivi en avant depuis le "
-          f"{paris(FORWARD_START)} (Paris)")
-    print(f"  trous dans les bougies d'une minute depuis le debut du suivi : {holes(now)} quart(s) d'heure")
+    print(
+        f"Test 10 - durees de fenetre sur bougies de 5 et 30 minutes, suivi en avant depuis le "
+        f"{paris(FORWARD_START)} (Paris)"
+    )
+    print(
+        f"  trous dans les bougies d'une minute depuis le debut du suivi : {holes(now)} quart(s) d'heure"
+    )
     rows, stats = [], {}
     for u, h in combos:
         t1, c1, c3 = fw[u, h, 1.0], upto(fw[u, h, 1.0]), upto(fw[u, h, 3.0])
-        stats[u, h] = (len(c1), c1.net_r.sum(), c3.net_r.sum(), np.minimum(c1.net_r.astype(float), 5.0).sum(), day(c1))
+        stats[u, h] = (
+            len(c1),
+            c1.net_r.sum(),
+            c3.net_r.sum(),
+            np.minimum(c1.net_r.astype(float), 5.0).sum(),
+            day(c1),
+        )
         n, net, net3, cap, _ = stats[u, h]
         tag = " (reference = principale)" if (u, h) == REFERENCE else ""
-        print(f"  {u:>3s} {h}h{tag} : {n} trades clos, net {net:+.2f}R, 3pt {net3:+.2f}R, plafond 5R {cap:+.2f}R, "
-              f"{int((t1.result == 'open').sum())} ouverts")
+        print(
+            f"  {u:>3s} {h}h{tag} : {n} trades clos, net {net:+.2f}R, 3pt {net3:+.2f}R, plafond 5R {cap:+.2f}R, "
+            f"{int((t1.result == 'open').sum())} ouverts"
+        )
         for x in t1.sort_values("entry_time").itertuples():
-            rows.append({"unite": u, "duree_h": h, "marche": x.market, "sens": "call" if x.take > x.entry else "put",
-                         "balayage_paris": paris(x.sweep_time), "entree_paris": paris(x.entry_time), "entree": x.entry,
-                         "stop": round(x.stop, 2), "cible": round(x.take, 2), "resultat": x.result,
-                         "sortie_paris": None if x.result == "open" else paris(x.exit_time),
-                         "net_r": None if x.result == "open" else round(x.net_r, 3)})
-    pd.DataFrame(rows, columns=["unite", "duree_h", "marche", "sens", "balayage_paris", "entree_paris", "entree",
-                                "stop", "cible", "resultat", "sortie_paris", "net_r"]).to_csv(OUT, index=False)
+            rows.append(
+                {
+                    "unite": u,
+                    "duree_h": h,
+                    "marche": x.market,
+                    "sens": "call" if x.take > x.entry else "put",
+                    "balayage_paris": paris(x.sweep_time),
+                    "entree_paris": paris(x.entry_time),
+                    "entree": x.entry,
+                    "stop": round(x.stop, 2),
+                    "cible": round(x.take, 2),
+                    "resultat": x.result,
+                    "sortie_paris": None if x.result == "open" else paris(x.exit_time),
+                    "net_r": None if x.result == "open" else round(x.net_r, 3),
+                }
+            )
+    pd.DataFrame(
+        rows,
+        columns=[
+            "unite",
+            "duree_h",
+            "marche",
+            "sens",
+            "balayage_paris",
+            "entree_paris",
+            "entree",
+            "stop",
+            "cible",
+            "resultat",
+            "sortie_paris",
+            "net_r",
+        ],
+    ).to_csv(OUT, index=False)
 
     n_ref, net_ref, net3_ref, cap_ref, day_ref = stats[REFERENCE]
     if not done:
-        print(f"Verdict a {VERDICT_TRADES} trades clos de la reference 15m 4h (encore {VERDICT_TRADES - n_ref}). "
-              "Aucune combinaison n'est retenue ni ecartee avant.")
+        print(
+            f"Verdict a {VERDICT_TRADES} trades clos de la reference 15m 4h (encore {VERDICT_TRADES - n_ref}). "
+            "Aucune combinaison n'est retenue ni ecartee avant."
+        )
         return
-    print(f"VERDICT (coupure a la sortie du {VERDICT_TRADES}e trade de la reference, {paris(cutoff)}) :")
+    print(
+        f"VERDICT (coupure a la sortie du {VERDICT_TRADES}e trade de la reference, {paris(cutoff)}) :"
+    )
     kept = []
     for u, h in combos[1:]:
         n, net, net3, cap, dd = stats[u, h]
         diff = dd.sub(day_ref, fill_value=0.0)
         sd = diff.std(ddof=1)
         t = diff.mean() / (sd / np.sqrt(len(diff))) if len(diff) > 1 and sd > 0 else 0.0
-        ok = net > net_ref and net3 > net3_ref and cap > cap_ref and net3 > 0 and t >= T_MIN
-        print(f"  {u:>3s} {h}h : net {net:+.2f}R vs {net_ref:+.2f}R, 3pt {net3:+.2f}R vs {net3_ref:+.2f}R, plafond "
-              f"{cap:+.2f}R vs {cap_ref:+.2f}R, t {t:.2f} (seuil {T_MIN}) -> {'RETENUE' if ok else 'non retenue'}")
+        ok = (
+            net > net_ref
+            and net3 > net3_ref
+            and cap > cap_ref
+            and net3 > 0
+            and t >= T_MIN
+        )
+        print(
+            f"  {u:>3s} {h}h : net {net:+.2f}R vs {net_ref:+.2f}R, 3pt {net3:+.2f}R vs {net3_ref:+.2f}R, plafond "
+            f"{cap:+.2f}R vs {cap_ref:+.2f}R, t {t:.2f} (seuil {T_MIN}) -> {'RETENUE' if ok else 'non retenue'}"
+        )
         if ok:
             kept.append((cap, u, h))
-    print(f"  -> nouvelle candidate : {max(kept)[1]} {max(kept)[2]}h (la principale n'est pas modifiee)" if kept
-          else "  -> rien n'est retenu ; aucune autre unite ni duree ne sera essayee")
+    print(
+        f"  -> nouvelle candidate : {max(kept)[1]} {max(kept)[2]}h (la principale n'est pas modifiee)"
+        if kept
+        else "  -> rien n'est retenu ; aucune autre unite ni duree ne sera essayee"
+    )
 
 
 if __name__ == "__main__":

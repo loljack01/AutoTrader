@@ -78,12 +78,16 @@ def load(symbol):
     d = d[~d.index.duplicated(keep="last")].sort_index()
     rng = d.High - d.Low
     d["nr7"] = rng.shift(1) <= rng.shift(1).rolling(7).min()
-    d["stretch"] = np.minimum(d.High - d.Open, d.Open - d.Low).rolling(10).mean().shift(1)
+    d["stretch"] = (
+        np.minimum(d.High - d.Open, d.Open - d.Low).rolling(10).mean().shift(1)
+    )
     return d
 
 
 def trades(d, days):
-    o, h, l, c, s = (d[k].to_numpy() for k in ("Open", "High", "Low", "Close", "stretch"))
+    o, h, l, c, s = (
+        d[k].to_numpy() for k in ("Open", "High", "Low", "Close", "stretch")
+    )
     rows = []
     for i in days:
         if not s[i] > 0:
@@ -99,7 +103,9 @@ def trades(d, days):
             side, move = 1, (c[i] - up) / risk
         else:
             side, move = -1, (dn - c[i]) / risk
-        rows.append({"day": d.index[i], "side": side, "move": move, "cost_frac": o[i] / risk})
+        rows.append(
+            {"day": d.index[i], "side": side, "move": move, "cost_frac": o[i] / risk}
+        )
     return pd.DataFrame(rows, columns=["day", "side", "move", "cost_frac"])
 
 
@@ -122,25 +128,42 @@ def main():
         per[name] = r.sum()
         allt.append(t.assign(market=name))
         for k in range(N_RANDOM):
-            rand[k] += net(trades(d, np.sort(rng.choice(other, len(nr7), replace=False))), COSTS[0]).sum()
-        print(f"  {name:14s} {len(nr7):4d} seances NR7, {len(t):4d} trades, {(r > 0).mean():4.0%} gagnants, "
-              f"net {r.sum():+7.1f}R")
+            rand[k] += net(
+                trades(d, np.sort(rng.choice(other, len(nr7), replace=False))), COSTS[0]
+            ).sum()
+        print(
+            f"  {name:14s} {len(nr7):4d} seances NR7, {len(t):4d} trades, {(r > 0).mean():4.0%} gagnants, "
+            f"net {r.sum():+7.1f}R"
+        )
     t = pd.concat(allt, ignore_index=True)
     r1, r2 = net(t, COSTS[0]), net(t, COSTS[1])
     h1, h2 = r1[t.day < SPLIT].sum(), r1[t.day >= SPLIT].sum()
     pos = sum(v > 0 for v in per.values())
     p95 = np.percentile(rand, 95)
     print(f"\nSeances {START} -> {last:%d/%m/%Y}")
-    print(f"Total : {len(t)} trades, {(r1 > 0).mean():.0%} gagnants, net {r1.sum():+.1f}R a 0,05 % "
-          f"({r1.mean():+.3f}R/trade), {r2.sum():+.1f}R a 0,10 %")
+    print(
+        f"Total : {len(t)} trades, {(r1 > 0).mean():.0%} gagnants, net {r1.sum():+.1f}R a 0,05 % "
+        f"({r1.mean():+.3f}R/trade), {r2.sum():+.1f}R a 0,10 %"
+    )
     for sd, lab in ((1, "calls"), (-1, "puts")):
         m = t.side == sd
         print(f"  {lab:6s} {m.sum():4d} trades, net {r1[m].sum():+.1f}R a 0,05 %")
-    print(f"Moities (coupure {SPLIT[:4]}) : {h1:+.1f}R / {h2:+.1f}R | indices positifs {pos}/10 | "
-          f"meme regle sans NR7 (hasard) 95e centile {p95:+.1f}R, mediane {np.median(rand):+.1f}R")
-    ok = (len(t) >= MIN_TRADES and r1.sum() > 0 and r2.sum() > 0 and h1 > 0 and h2 > 0
-          and pos >= MIN_MARKETS and r1.sum() > p95)
-    print(f"\nRegle fixee avant : cassure apres journee etroite {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}")
+    print(
+        f"Moities (coupure {SPLIT[:4]}) : {h1:+.1f}R / {h2:+.1f}R | indices positifs {pos}/10 | "
+        f"meme regle sans NR7 (hasard) 95e centile {p95:+.1f}R, mediane {np.median(rand):+.1f}R"
+    )
+    ok = (
+        len(t) >= MIN_TRADES
+        and r1.sum() > 0
+        and r2.sum() > 0
+        and h1 > 0
+        and h2 > 0
+        and pos >= MIN_MARKETS
+        and r1.sum() > p95
+    )
+    print(
+        f"\nRegle fixee avant : cassure apres journee etroite {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}"
+    )
 
 
 if __name__ == "__main__":

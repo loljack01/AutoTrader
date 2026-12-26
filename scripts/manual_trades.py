@@ -20,7 +20,9 @@ import pandas as pd
 from data import cache
 
 SYMBOL = "FCE1!"
-FILE = Path(__file__).resolve().parent.parent / "data" / "backtests" / "manual_trades.csv"
+FILE = (
+    Path(__file__).resolve().parent.parent / "data" / "backtests" / "manual_trades.csv"
+)
 RISK_PCT = 0.01
 
 
@@ -51,15 +53,21 @@ def main():
         closed_r = 0.0
         print(f"=== Trades manuels, cout {cost:.0f}pt ===")
         for _, t in trades.iterrows():
-            d = cache.closed_bars(cache.load(SYMBOL, t.interval), t.interval, pd.Timestamp.now(tz="UTC"))
+            d = cache.closed_bars(
+                cache.load(SYMBOL, t.interval), t.interval, pd.Timestamp.now(tz="UTC")
+            )
             result, exit_time, r = evaluate(t, d, cost)
             head = f"  {paris(t.entry_time)} {t.interval} {t.side} entree {t.entry:.1f} stop {t.stop:.1f} cible {t['take']:.1f}"
             if result == "open":
-                print(f"{head} -> OUVERT, dernier {d.Close.iloc[-1]:.1f} ({paris(d.index[-1])}), latent {r:+.2f}R")
+                print(
+                    f"{head} -> OUVERT, dernier {d.Close.iloc[-1]:.1f} ({paris(d.index[-1])}), latent {r:+.2f}R"
+                )
             else:
                 closed_r += r
                 print(f"{head} -> {result} {paris(exit_time)} {r:+.2f}R")
-        print(f"  net clos {closed_r:+.2f}R, soit {closed_r * RISK_PCT * args.capital:+.0f} EUR sur {args.capital:,.0f} EUR a {RISK_PCT:.0%} de risque")
+        print(
+            f"  net clos {closed_r:+.2f}R, soit {closed_r * RISK_PCT * args.capital:+.0f} EUR sur {args.capital:,.0f} EUR a {RISK_PCT:.0%} de risque"
+        )
 
 
 if __name__ == "__main__":

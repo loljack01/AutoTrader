@@ -11,14 +11,18 @@ def _all_confirmations(**overrides):
 
 
 def test_evaluate_valid_when_score_meets_minimum():
-    confirmations = _all_confirmations(breakout_volume=False, pullback_holds=False)  # 3 of 5
+    confirmations = _all_confirmations(
+        breakout_volume=False, pullback_holds=False
+    )  # 3 of 5
     result = checklist.evaluate("buy", confirmations, min_confirmations=3)
     assert result.score == 3
     assert result.valid
 
 
 def test_evaluate_invalid_when_score_below_minimum():
-    confirmations = _all_confirmations(breakout_volume=False, pullback_holds=False)  # 3 of 5
+    confirmations = _all_confirmations(
+        breakout_volume=False, pullback_holds=False
+    )  # 3 of 5
     result = checklist.evaluate("buy", confirmations, min_confirmations=4)
     assert result.score == 3
     assert not result.valid
@@ -36,7 +40,9 @@ def test_evaluate_rejects_invalid_direction():
 
 
 def test_evaluate_rejects_incomplete_confirmations_dict():
-    incomplete = {name: True for name in checklist.CONFIRMATION_NAMES if name != "correct_side"}
+    incomplete = {
+        name: True for name in checklist.CONFIRMATION_NAMES if name != "correct_side"
+    }
     with pytest.raises(ValueError):
         checklist.evaluate("buy", incomplete)
 
@@ -54,11 +60,15 @@ def _bool_series(values):
 def test_structure_aligned_true_after_choch_then_distinct_bos():
     #                        0      1      2      3      4      5
     choch_bull = _bool_series([False, True, False, False, False, False])
-    bos_bull = _bool_series([False, True, False, True, False, False])  # bar 1 = CHoCH's own BOS, bar 3 = confirming BOS
+    bos_bull = _bool_series(
+        [False, True, False, True, False, False]
+    )  # bar 1 = CHoCH's own BOS, bar 3 = confirming BOS
     choch_bear = _bool_series([False] * 6)
     bos_bear = _bool_series([False] * 6)
 
-    bullish, bearish = checklist.structure_aligned(choch_bull, bos_bull, choch_bear, bos_bear, lookback=10)
+    bullish, bearish = checklist.structure_aligned(
+        choch_bull, bos_bull, choch_bear, bos_bear, lookback=10
+    )
     assert not bullish.iloc[2]  # CHoCH fired but no distinct confirming BOS yet
     assert bullish.iloc[3]  # confirming BOS just fired
     assert bullish.iloc[4]  # still within lookback, stays true
@@ -67,11 +77,15 @@ def test_structure_aligned_true_after_choch_then_distinct_bos():
 
 def test_structure_aligned_false_when_only_choch_no_confirming_bos():
     choch_bull = _bool_series([False, True, False, False, False])
-    bos_bull = _bool_series([False, True, False, False, False])  # only the CHoCH's own BOS bar
+    bos_bull = _bool_series(
+        [False, True, False, False, False]
+    )  # only the CHoCH's own BOS bar
     choch_bear = _bool_series([False] * 5)
     bos_bear = _bool_series([False] * 5)
 
-    bullish, _ = checklist.structure_aligned(choch_bull, bos_bull, choch_bear, bos_bear, lookback=10)
+    bullish, _ = checklist.structure_aligned(
+        choch_bull, bos_bull, choch_bear, bos_bear, lookback=10
+    )
     assert not bullish.any()
 
 
@@ -81,8 +95,12 @@ def test_structure_aligned_false_outside_lookback_window():
     choch_bear = _bool_series([False] * 6)
     bos_bear = _bool_series([False] * 6)
 
-    bullish, _ = checklist.structure_aligned(choch_bull, bos_bull, choch_bear, bos_bear, lookback=2)
-    assert not bullish.iloc[5]  # confirming BOS at bar 5 is 4 bars after CHoCH at bar 1, past lookback=2
+    bullish, _ = checklist.structure_aligned(
+        choch_bull, bos_bull, choch_bear, bos_bear, lookback=2
+    )
+    assert not bullish.iloc[
+        5
+    ]  # confirming BOS at bar 5 is 4 bars after CHoCH at bar 1, past lookback=2
 
 
 def _price_series(values):

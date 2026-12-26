@@ -41,7 +41,12 @@ COSTS = (0.0005, 0.0010)
 LAST_DAY = pd.Timestamp("2026-11-27").date()
 SPLIT = pd.Timestamp("2019-01-01", tz="UTC")
 THRESH = 3.25
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "test_14_ibs_swing_trades.csv"
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "test_14_ibs_swing_trades.csv"
+)
 
 
 def prepare(d):
@@ -82,7 +87,7 @@ def simulate(data, names):
             i = d.index.get_loc(day)
             if bool(d.sig.iloc[i]):
                 cands.append((d.ibs.iloc[i], s, i))
-        for ibs, s, i in sorted(cands)[:max(0, MAX_POS - len(open_until))]:
+        for ibs, s, i in sorted(cands)[: max(0, MAX_POS - len(open_until))]:
             d = data[s]
             j, px, risk, why = exit_trade(d, i)
             if j is None or not risk > 0:
@@ -90,15 +95,26 @@ def simulate(data, names):
             if d.index[j].date() > LAST_DAY:
                 continue  # trade not closed within the judged period
             open_until[s] = d.index[j]
-            rows.append({"indice": names[s], "entree": d.index[i].date(), "sortie": d.index[j].date(),
-                         "prix_entree": d.Close.iloc[i], "prix_sortie": px, "ibs": round(ibs, 3),
-                         "rsi2": round(d.rsi2.iloc[i], 1), "raison": why,
-                         "move_r": (px - d.Close.iloc[i]) / risk, "cost_frac": d.Close.iloc[i] / risk})
+            rows.append(
+                {
+                    "indice": names[s],
+                    "entree": d.index[i].date(),
+                    "sortie": d.index[j].date(),
+                    "prix_entree": d.Close.iloc[i],
+                    "prix_sortie": px,
+                    "ibs": round(ibs, 3),
+                    "rsi2": round(d.rsi2.iloc[i], 1),
+                    "raison": why,
+                    "move_r": (px - d.Close.iloc[i]) / risk,
+                    "cost_frac": d.Close.iloc[i] / risk,
+                }
+            )
     return pd.DataFrame(rows)
 
 
 def main():
     from test_swing_rsi2 import INDICES, load
+
     data = {s: prepare(load(s)) for s in INDICES}
     t = simulate(data, INDICES)
     for k, c in (("r_005", COSTS[0]), ("r_010", COSTS[1])):
@@ -109,19 +125,28 @@ def main():
     t_stat = r.mean() / r.std(ddof=1) * np.sqrt(n) if n > 1 else float("nan")
     cum = np.cumsum(r)
     dd = (cum - np.maximum.accumulate(cum)).min() if n else 0
-    print(f"Test 14 (IBS < {IBS_MAX}), 10 indices cash, {t.entree.min()} au {t.sortie.max()} : {n} trades, "
-          f"{(r > 0).mean():.0%} gagnants, net {r.sum():+.2f}R a 0,05 % ({r.mean():+.3f}R/trade), "
-          f"{t.r_010.sum():+.2f}R a 0,10 %, t {t_stat:.2f}, pire ecart {dd:+.2f}R")
+    print(
+        f"Test 14 (IBS < {IBS_MAX}), 10 indices cash, {t.entree.min()} au {t.sortie.max()} : {n} trades, "
+        f"{(r > 0).mean():.0%} gagnants, net {r.sum():+.2f}R a 0,05 % ({r.mean():+.3f}R/trade), "
+        f"{t.r_010.sum():+.2f}R a 0,10 %, t {t_stat:.2f}, pire ecart {dd:+.2f}R"
+    )
     ent = pd.to_datetime(t.entree)
-    print(f"  moities : avant 2019 {t.r_005[ent < '2019-01-01'].sum():+.2f}R | depuis {t.r_005[ent >= '2019-01-01'].sum():+.2f}R"
-          f" | 12 derniers mois {t.r_005[ent >= pd.Timestamp(LAST_DAY) - pd.Timedelta(days=365)].sum():+.2f}R "
-          f"({(ent >= pd.Timestamp(LAST_DAY) - pd.Timedelta(days=365)).sum()} trades)")
+    print(
+        f"  moities : avant 2019 {t.r_005[ent < '2019-01-01'].sum():+.2f}R | depuis {t.r_005[ent >= '2019-01-01'].sum():+.2f}R"
+        f" | 12 derniers mois {t.r_005[ent >= pd.Timestamp(LAST_DAY) - pd.Timedelta(days=365)].sum():+.2f}R "
+        f"({(ent >= pd.Timestamp(LAST_DAY) - pd.Timedelta(days=365)).sum()} trades)"
+    )
     for name, g in t.groupby("indice"):
         print(f"  {name:14s} {len(g):4d} trades, net {g.r_005.sum():+7.2f}R")
     ov = (t.rsi2 < 10).sum()
-    print(f"  recouvrement avec le swing RSI(2) < 10 le meme jour : {ov} trades ({ov / n:.0%}), "
-          f"net {t.r_005[t.rsi2 < 10].sum():+.2f}R ; sans recouvrement : {t.r_005[t.rsi2 >= 10].sum():+.2f}R")
-    print("  sorties : " + ", ".join(f"{k} {v}" for k, v in t.raison.value_counts().items()))
+    print(
+        f"  recouvrement avec le swing RSI(2) < 10 le meme jour : {ov} trades ({ov / n:.0%}), "
+        f"net {t.r_005[t.rsi2 < 10].sum():+.2f}R ; sans recouvrement : {t.r_005[t.rsi2 >= 10].sum():+.2f}R"
+    )
+    print(
+        "  sorties : "
+        + ", ".join(f"{k} {v}" for k, v in t.raison.value_counts().items())
+    )
     if n < 30:
         verdict = "NON CONCLUANT (moins de 30 trades)"
     elif r.sum() > 0 and t_stat >= THRESH:

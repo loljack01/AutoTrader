@@ -104,8 +104,14 @@ def day_trades(day, prev_hi, prev_lo, k, cost):
                 exit_px, res = b.Close, "eod"
             if res:
                 sign = -1 if s == "sell" else 1
-                trades.append({**pos, "exit_time": ts, "result": res,
-                               "net_r": (sign * (exit_px - pos["entry"]) - c) / pos["risk"]})
+                trades.append(
+                    {
+                        **pos,
+                        "exit_time": ts,
+                        "result": res,
+                        "net_r": (sign * (exit_px - pos["entry"]) - c) / pos["risk"],
+                    }
+                )
                 pos = None
         for s in ("sell", "buy"):
             if state[s] in ("done", "void"):
@@ -134,8 +140,16 @@ def day_trades(day, prev_hi, prev_lo, k, cost):
                 continue
             if (reward - c) / (risk + c) < MIN_NET_RR:
                 continue
-            pos = {"side": "put" if s == "sell" else "call", "entry_time": ts, "entry": entry,
-                   "stop": stop, "take": take, "risk": risk, "ibh": ibh, "ibl": ibl}
+            pos = {
+                "side": "put" if s == "sell" else "call",
+                "entry_time": ts,
+                "entry": entry,
+                "stop": stop,
+                "take": take,
+                "risk": risk,
+                "ibh": ibh,
+                "ibl": ibl,
+            }
     return inside, trades
 
 
@@ -167,10 +181,12 @@ def line(label, t):
     r = t.net_r.to_numpy()
     if not len(r):
         return f"  {label:34s} 0 trade"
-    return (f"  {label:34s} {len(r):3d} trades, {(r > 0).mean():4.0%} gagnants, net {r.sum():+6.1f}R, "
-            f"plafond 5R {np.minimum(r, 5).sum():+6.1f}R | calls {t[t.side == 'call'].net_r.sum():+.1f}R "
-            f"({(t.side == 'call').sum()}), puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()}) | "
-            f"sorties cible {(t.result == 'take').sum()}, stop {(t.result == 'stop').sum()}, 17h30 {(t.result == 'eod').sum()}")
+    return (
+        f"  {label:34s} {len(r):3d} trades, {(r > 0).mean():4.0%} gagnants, net {r.sum():+6.1f}R, "
+        f"plafond 5R {np.minimum(r, 5).sum():+6.1f}R | calls {t[t.side == 'call'].net_r.sum():+.1f}R "
+        f"({(t.side == 'call').sum()}), puts {t[t.side == 'put'].net_r.sum():+.1f}R ({(t.side == 'put').sum()}) | "
+        f"sorties cible {(t.result == 'take').sum()}, stop {(t.result == 'stop').sum()}, 17h30 {(t.result == 'eod').sum()}"
+    )
 
 
 def main():
@@ -179,8 +195,10 @@ def main():
         r1, r3 = run(s, 1.0), run(s, 3.0)
         res[s] = (r1, r3)
         days = r1.drop_duplicates("date")
-        print(f"{MARKETS[s][0]} : {len(days)} seances ({days.date.min()} -> {days.date.max()}), "
-              f"ouverture dans le range de la veille {days.inside.mean():.0%}")
+        print(
+            f"{MARKETS[s][0]} : {len(days)} seances ({days.date.min()} -> {days.date.max()}), "
+            f"ouverture dans le range de la veille {days.inside.mean():.0%}"
+        )
         print(line("tous les jours (info), 1pt", r1))
         print(line("ouverture hors range (info), 1pt", r1[~r1.inside.astype(bool)]))
         print(line("ouverture dans le range, 1pt", r1[r1.inside.astype(bool)]))
@@ -194,15 +212,30 @@ def main():
     dates = sorted(res["FCE1!"][0].date.unique())
     mid = dates[len(dates) // 2]
     h1, h2 = c1[c1.date < mid].net_r.sum(), c1[c1.date >= mid].net_r.sum()
-    rep = pd.concat([res[s][1][res[s][1].inside.astype(bool)] for s in ("FDAX1!", "FESX1!")]).net_r.sum()
+    rep = pd.concat(
+        [res[s][1][res[s][1].inside.astype(bool)] for s in ("FDAX1!", "FESX1!")]
+    ).net_r.sum()
     cap = np.minimum(r, 5).sum()
-    print(f"\nCAC, jours d'equilibre : moities (coupure {mid}) {h1:+.1f}R / {h2:+.1f}R | "
-          f"DAX + Euro Stoxx 50 a 3pt-eq {rep:+.1f}R")
+    print(
+        f"\nCAC, jours d'equilibre : moities (coupure {mid}) {h1:+.1f}R / {h2:+.1f}R | "
+        f"DAX + Euro Stoxx 50 a 3pt-eq {rep:+.1f}R"
+    )
     for x in c1.sort_values("entry_time").itertuples():
-        print(f"     {x.entry_time:%d/%m %H:%M} {x.side:4s} IB {x.ibl:.1f}-{x.ibh:.1f} entree {x.entry:.1f} "
-              f"stop {x.stop:.1f} cible {x.take:.1f} -> {x.result} {x.exit_time:%H:%M} {x.net_r:+.2f}R")
-    ok = len(r) >= MIN_TRADES and c3.net_r.sum() > 0 and cap > 0 and h1 > 0 and h2 > 0 and rep > 0
-    print(f"\nRegle fixee avant : enchere ratee a l'Initial Balance {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETEE'}")
+        print(
+            f"     {x.entry_time:%d/%m %H:%M} {x.side:4s} IB {x.ibl:.1f}-{x.ibh:.1f} entree {x.entry:.1f} "
+            f"stop {x.stop:.1f} cible {x.take:.1f} -> {x.result} {x.exit_time:%H:%M} {x.net_r:+.2f}R"
+        )
+    ok = (
+        len(r) >= MIN_TRADES
+        and c3.net_r.sum() > 0
+        and cap > 0
+        and h1 > 0
+        and h2 > 0
+        and rep > 0
+    )
+    print(
+        f"\nRegle fixee avant : enchere ratee a l'Initial Balance {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETEE'}"
+    )
 
 
 if __name__ == "__main__":

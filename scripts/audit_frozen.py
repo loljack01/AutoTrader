@@ -64,7 +64,9 @@ def run_version(name, data, cost, **opts):
         up = trend_up(d, "sma20" if name == "15m_sma20" else "ema20")
         parts = []
         for direction, mask in (("buy", up), ("sell", ~up)):
-            x = bt.backtest(d, True, False, entry_mask=mask, direction=direction, **opts)
+            x = bt.backtest(
+                d, True, False, entry_mask=mask, direction=direction, **opts
+            )
             x["side"] = "call" if direction == "buy" else "put"
             parts.append(x)
         t = pd.concat(parts, ignore_index=True)
@@ -77,12 +79,14 @@ def excursions(t, d):
     mfe, mae = [], []
     for _, r in t.iterrows():
         a, b = pos[r.entry_time] + 1, pos[r.exit_time]
-        seg = d.iloc[a:b + 1]
+        seg = d.iloc[a : b + 1]
         risk = abs(r.entry - r.stop)
         if r.side == "call":
-            mfe.append((seg.High.max() - r.entry) / risk); mae.append((r.entry - seg.Low.min()) / risk)
+            mfe.append((seg.High.max() - r.entry) / risk)
+            mae.append((r.entry - seg.Low.min()) / risk)
         else:
-            mfe.append((r.entry - seg.Low.min()) / risk); mae.append((seg.High.max() - r.entry) / risk)
+            mfe.append((r.entry - seg.Low.min()) / risk)
+            mae.append((seg.High.max() - r.entry) / risk)
     return np.array(mfe), np.array(mae)
 
 
@@ -92,29 +96,65 @@ def stats(name, t, d, rng):
     boot = rng.choice(r, size=(5000, len(r)), replace=True).mean(axis=1)
     lo, hi = np.percentile(boot, [2.5, 97.5])
     tstat = r.mean() / (r.std(ddof=1) / np.sqrt(len(r)))
-    print(f"\n######## {name}: {len(t)} trades {t.entry_time.min():%d/%m} -> {t.entry_time.max():%d/%m}")
-    print(f"  gagnants {len(w)} ({len(w)/len(t):.0%}), gain moyen {w.net_r.mean():+.2f}R, perte moyenne {l.net_r.mean():+.2f}R, "
-          f"esperance {r.mean():+.2f}R/trade, t={tstat:+.2f}, IC95% bootstrap [{lo:+.2f} ; {hi:+.2f}]R/trade")
+    print(
+        f"\n######## {name}: {len(t)} trades {t.entry_time.min():%d/%m} -> {t.entry_time.max():%d/%m}"
+    )
+    print(
+        f"  gagnants {len(w)} ({len(w)/len(t):.0%}), gain moyen {w.net_r.mean():+.2f}R, perte moyenne {l.net_r.mean():+.2f}R, "
+        f"esperance {r.mean():+.2f}R/trade, t={tstat:+.2f}, IC95% bootstrap [{lo:+.2f} ; {hi:+.2f}]R/trade"
+    )
     for side, g in t.groupby("side"):
-        print(f"  {side:4s}: n={len(g)} WR={(g.result=='take').mean():.0%} net={g.net_r.sum():+.1f}R")
-    month = t.groupby(t.entry_time.dt.tz_convert("Europe/Paris").dt.strftime("%Y-%m")).net_r.agg(["size", "sum"])
-    print("  par mois: " + ", ".join(f"{m} {int(row['size'])}tr {row['sum']:+.1f}R" for m, row in month.iterrows()))
+        print(
+            f"  {side:4s}: n={len(g)} WR={(g.result=='take').mean():.0%} net={g.net_r.sum():+.1f}R"
+        )
+    month = t.groupby(
+        t.entry_time.dt.tz_convert("Europe/Paris").dt.strftime("%Y-%m")
+    ).net_r.agg(["size", "sum"])
+    print(
+        "  par mois: "
+        + ", ".join(
+            f"{m} {int(row['size'])}tr {row['sum']:+.1f}R"
+            for m, row in month.iterrows()
+        )
+    )
     hours = t.entry_time.dt.tz_convert("Europe/Paris").dt.hour
-    bucket = pd.cut(hours, [0, 11, 14, 17.5, 24], labels=["<11h", "11-14h", "14-17h30", ">17h30"], right=False)
+    bucket = pd.cut(
+        hours,
+        [0, 11, 14, 17.5, 24],
+        labels=["<11h", "11-14h", "14-17h30", ">17h30"],
+        right=False,
+    )
     hb = t.groupby(bucket, observed=False).net_r.agg(["size", "sum"])
-    print("  par heure d'entree: " + ", ".join(f"{k} {int(v['size'])}tr {v['sum']:+.1f}R" for k, v in hb.iterrows()))
+    print(
+        "  par heure d'entree: "
+        + ", ".join(
+            f"{k} {int(v['size'])}tr {v['sum']:+.1f}R" for k, v in hb.iterrows()
+        )
+    )
     hold = (t.exit_time - t.entry_time).dt.total_seconds() / 3600
-    overnight = t.entry_time.dt.tz_convert("Europe/Paris").dt.date != t.exit_time.dt.tz_convert("Europe/Paris").dt.date
-    print(f"  duree mediane {hold.median():.1f}h, gardes la nuit {overnight.mean():.0%} (net {t[overnight].net_r.sum():+.1f}R vs journee {t[~overnight].net_r.sum():+.1f}R)")
+    overnight = (
+        t.entry_time.dt.tz_convert("Europe/Paris").dt.date
+        != t.exit_time.dt.tz_convert("Europe/Paris").dt.date
+    )
+    print(
+        f"  duree mediane {hold.median():.1f}h, gardes la nuit {overnight.mean():.0%} (net {t[overnight].net_r.sum():+.1f}R vs journee {t[~overnight].net_r.sum():+.1f}R)"
+    )
     mfe, mae = excursions(t, d)
     is_loss = (t.result != "take").to_numpy()
-    print(f"  perdants passes par +1R avant le stop: {(mfe[is_loss] >= 1).sum()}/{is_loss.sum()} ; par +0.5R: {(mfe[is_loss] >= 0.5).sum()}/{is_loss.sum()}")
-    print(f"  gagnants passes par -0.5R avant la cible: {(mae[~is_loss] >= 0.5).sum()}/{(~is_loss).sum()} ; MAE mediane gagnants {np.median(mae[~is_loss]):.2f}R")
+    print(
+        f"  perdants passes par +1R avant le stop: {(mfe[is_loss] >= 1).sum()}/{is_loss.sum()} ; par +0.5R: {(mfe[is_loss] >= 0.5).sum()}/{is_loss.sum()}"
+    )
+    print(
+        f"  gagnants passes par -0.5R avant la cible: {(mae[~is_loss] >= 0.5).sum()}/{(~is_loss).sum()} ; MAE mediane gagnants {np.median(mae[~is_loss]):.2f}R"
+    )
 
 
 def main():
     now = pd.Timestamp.now(tz="UTC")
-    data = {iv: bt.cache.closed_bars(bt.cache.load(bt.SYMBOL, iv), iv, now) for iv in ("5m", "15m")}
+    data = {
+        iv: bt.cache.closed_bars(bt.cache.load(bt.SYMBOL, iv), iv, now)
+        for iv in ("5m", "15m")
+    }
     versions = ("puts_5m", "15m_sma20", "15m_ema20")
     rng = np.random.default_rng(0)
 
@@ -127,7 +167,9 @@ def main():
         stats(v, base[(v, 1.0)], d, rng)
 
     print("\n=========== PARTIE 2 : PETITS REGLAGES ===========")
-    print("Regle: retenu seulement si meilleur sur les 3 versions aux 2 couts ET sur les 2 moities de chaque version a 1pt")
+    print(
+        "Regle: retenu seulement si meilleur sur les 3 versions aux 2 couts ET sur les 2 moities de chaque version a 1pt"
+    )
     for name, opts in ADJUSTMENTS.items():
         ok_all = True
         cells = []
@@ -140,8 +182,13 @@ def main():
                 ok_all &= better
                 txt = f"{t0.net_r.sum():+.1f}->{t1.net_r.sum():+.1f}R"
                 if cost == 1.0:
-                    h = [(t0[sel0].net_r.sum(), t1[sel1].net_r.sum()) for sel0, sel1 in
-                         (((t0.entry_time < half), (t1.entry_time < half)), ((t0.entry_time >= half), (t1.entry_time >= half)))]
+                    h = [
+                        (t0[sel0].net_r.sum(), t1[sel1].net_r.sum())
+                        for sel0, sel1 in (
+                            ((t0.entry_time < half), (t1.entry_time < half)),
+                            ((t0.entry_time >= half), (t1.entry_time >= half)),
+                        )
+                    ]
                     halves_ok = all(b > a for a, b in h)
                     ok_all &= halves_ok
                     txt += f" (n {len(t0)}->{len(t1)}, moities {h[0][0]:+.1f}->{h[0][1]:+.1f} / {h[1][0]:+.1f}->{h[1][1]:+.1f})"

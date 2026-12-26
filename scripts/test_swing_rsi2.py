@@ -67,9 +67,18 @@ import pandas as pd
 
 from data import cache
 
-INDICES = {"EURONEXT:PX1": "CAC 40", "XETR:DAX": "DAX", "TVC:SX5E": "Euro Stoxx 50", "SP:SPX": "S&P 500",
-           "NASDAQ:NDX": "Nasdaq 100", "TVC:UKX": "FTSE 100", "SIX:SMI": "SMI", "TVC:DJI": "Dow Jones",
-           "TVC:RUT": "Russell 2000", "TVC:FTMIB": "FTSE MIB"}
+INDICES = {
+    "EURONEXT:PX1": "CAC 40",
+    "XETR:DAX": "DAX",
+    "TVC:SX5E": "Euro Stoxx 50",
+    "SP:SPX": "S&P 500",
+    "NASDAQ:NDX": "Nasdaq 100",
+    "TVC:UKX": "FTSE 100",
+    "SIX:SMI": "SMI",
+    "TVC:DJI": "Dow Jones",
+    "TVC:RUT": "Russell 2000",
+    "TVC:FTMIB": "FTSE MIB",
+}
 START, SPLIT = "2012-01-01", "2019-01-01"
 COSTS = (0.0005, 0.0010)
 STOP_ATR, MAX_DAYS, N_RANDOM = 2.5, 10, 200
@@ -87,7 +96,9 @@ def load(symbol):
     d["rsi2"] = 100 - 100 / (1 + up / dn)
     d["sma200"] = c.rolling(200).mean()
     d["sma5"] = c.rolling(5).mean()
-    tr = pd.concat([d.High - d.Low, (d.High - c.shift()).abs(), (d.Low - c.shift()).abs()], axis=1).max(axis=1)
+    tr = pd.concat(
+        [d.High - d.Low, (d.High - c.shift()).abs(), (d.Low - c.shift()).abs()], axis=1
+    ).max(axis=1)
     d["atr"] = tr.ewm(alpha=1 / 14, adjust=False).mean()
     return d
 
@@ -123,10 +134,20 @@ def run(d, side, entries=None):
         j, px, risk = exit_trade(a, i, side)
         if j is None or not risk > 0:
             continue
-        rows.append({"entry": d.index[i], "exit": d.index[j], "side": side, "entry_px": c[i],
-                     "move_r": side * (px - c[i]) / risk, "cost_frac": c[i] / risk})
+        rows.append(
+            {
+                "entry": d.index[i],
+                "exit": d.index[j],
+                "side": side,
+                "entry_px": c[i],
+                "move_r": side * (px - c[i]) / risk,
+                "cost_frac": c[i] / risk,
+            }
+        )
         free = j
-    return pd.DataFrame(rows, columns=["entry", "exit", "side", "entry_px", "move_r", "cost_frac"])
+    return pd.DataFrame(
+        rows, columns=["entry", "exit", "side", "entry_px", "move_r", "cost_frac"]
+    )
 
 
 def net(t, cost):
@@ -138,7 +159,10 @@ def main():
     last = min(d.index[-1] for d in data.values())
     print(f"Indices cash journaliers, signaux du {START} au {last:%d/%m/%Y}")
     rng = np.random.default_rng(0)
-    for side, label in ((1, "CALLS (au-dessus de la SMA200, RSI(2) < 10)"), (-1, "PUTS (sous la SMA200, RSI(2) > 90)")):
+    for side, label in (
+        (1, "CALLS (au-dessus de la SMA200, RSI(2) < 10)"),
+        (-1, "PUTS (sous la SMA200, RSI(2) > 90)"),
+    ):
         print(f"\n=== {label}")
         all_t, per_mkt, rand_tot = [], {}, np.zeros(N_RANDOM)
         for s, name in INDICES.items():
@@ -148,15 +172,25 @@ def main():
             r = net(t, COSTS[0])
             per_mkt[name] = r.sum()
             c = d.Close.to_numpy()
-            trend = (c > d.sma200.to_numpy()) if side == 1 else (c < d.sma200.to_numpy())
-            pool = np.flatnonzero(trend & (d.index >= START) & (np.arange(len(d)) < len(d) - 1))
+            trend = (
+                (c > d.sma200.to_numpy()) if side == 1 else (c < d.sma200.to_numpy())
+            )
+            pool = np.flatnonzero(
+                trend & (d.index >= START) & (np.arange(len(d)) < len(d) - 1)
+            )
             for k in range(N_RANDOM):
                 if len(t) and len(pool):
-                    pick = np.sort(rng.choice(pool, min(len(pool), 3 * len(t)), replace=False))
+                    pick = np.sort(
+                        rng.choice(pool, min(len(pool), 3 * len(t)), replace=False)
+                    )
                     rt = net(run(d, side, pick), COSTS[0]).to_numpy()
                     if len(rt):
-                        rand_tot[k] += rng.choice(rt, min(len(t), len(rt)), replace=False).sum()
-            print(f"  {name:14s} {len(t):4d} trades, {(r > 0).mean() if len(r) else 0:4.0%} gagnants, net {r.sum():+7.1f}R")
+                        rand_tot[k] += rng.choice(
+                            rt, min(len(t), len(rt)), replace=False
+                        ).sum()
+            print(
+                f"  {name:14s} {len(t):4d} trades, {(r > 0).mean() if len(r) else 0:4.0%} gagnants, net {r.sum():+7.1f}R"
+            )
         t = pd.concat(all_t, ignore_index=True)
         r1, r2 = net(t, COSTS[0]), net(t, COSTS[1])
         h1 = r1[t.entry < SPLIT].sum()
@@ -164,15 +198,28 @@ def main():
         pos = sum(v > 0 for v in per_mkt.values())
         p95 = np.percentile(rand_tot, 95)
         hold = (t.exit - t.entry).dt.days.mean() if len(t) else 0
-        print(f"  Total : {len(t)} trades, {(r1 > 0).mean():.0%} gagnants, net {r1.sum():+.1f}R a 0,05 % "
-              f"({r1.mean():+.3f}R/trade), {r2.sum():+.1f}R a 0,10 % | detention moyenne {hold:.1f} jours")
-        print(f"  Moities (coupure {SPLIT[:4]}) : {h1:+.1f}R / {h2:+.1f}R | indices positifs {pos}/10 | "
-              f"hasard (tendance seule) 95e centile {p95:+.1f}R, mediane {np.median(rand_tot):+.1f}R")
+        print(
+            f"  Total : {len(t)} trades, {(r1 > 0).mean():.0%} gagnants, net {r1.sum():+.1f}R a 0,05 % "
+            f"({r1.mean():+.3f}R/trade), {r2.sum():+.1f}R a 0,10 % | detention moyenne {hold:.1f} jours"
+        )
+        print(
+            f"  Moities (coupure {SPLIT[:4]}) : {h1:+.1f}R / {h2:+.1f}R | indices positifs {pos}/10 | "
+            f"hasard (tendance seule) 95e centile {p95:+.1f}R, mediane {np.median(rand_tot):+.1f}R"
+        )
         last12 = r1[t.entry >= last - pd.Timedelta(days=365)]
         print(f"  12 derniers mois : {len(last12)} trades, net {last12.sum():+.1f}R")
-        ok = (len(t) >= MIN_TRADES and r1.sum() > 0 and r2.sum() > 0 and h1 > 0 and h2 > 0
-              and pos >= MIN_MARKETS and r1.sum() > p95)
-        print(f"  Regle fixee avant : {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}")
+        ok = (
+            len(t) >= MIN_TRADES
+            and r1.sum() > 0
+            and r2.sum() > 0
+            and h1 > 0
+            and h2 > 0
+            and pos >= MIN_MARKETS
+            and r1.sum() > p95
+        )
+        print(
+            f"  Regle fixee avant : {'A SUIVRE EN REEL SANS ARGENT' if ok else 'REJETE'}"
+        )
 
 
 if __name__ == "__main__":

@@ -52,7 +52,7 @@ def p1_signals(d):
     s200 = d.sma200.to_numpy()
     out = []
     for j in range(21, len(d)):
-        w = lo[j - 20:j]
+        w = lo[j - 20 : j]
         k = int(np.argmin(w)) + j - 20
         l20 = lo[k]
         if k <= j - 4 and lo[j] < l20 and c[j] > l20 and c[j - 1] > s200[j - 1]:
@@ -89,8 +89,16 @@ def p1_trades(sym, d, period):
         if j is None:
             continue
         move = (px - c[i]) / risk
-        out.append((d.index[i].normalize(), d.index[j].normalize(), rsi[i], sym,
-                    move - sw.COSTS[0] * c[i] / risk, move - sw.COSTS[1] * c[i] / risk))
+        out.append(
+            (
+                d.index[i].normalize(),
+                d.index[j].normalize(),
+                rsi[i],
+                sym,
+                move - sw.COSTS[0] * c[i] / risk,
+                move - sw.COSTS[1] * c[i] / risk,
+            )
+        )
     return out
 
 
@@ -109,7 +117,9 @@ def main():
     which = sys.argv[1] if len(sys.argv) > 1 else "dev"
     period = sp.DEV if which == "dev" else sp.RESERVED
     data = sp.load_all()
-    print(f"Reference identique a test_swing_rsi2_cap5 : {'OK' if sp.check_reference(data) else 'DIFFERENT'}")
+    print(
+        f"Reference identique a test_swing_rsi2_cap5 : {'OK' if sp.check_reference(data) else 'DIFFERENT'}"
+    )
     a0, b0 = sp.ts(period[0]), sp.ts(period[1])
     n_sig = same = 0
     p1 = []
@@ -121,7 +131,9 @@ def main():
         same += int(rs[sig].sum())
         p1 += p1_trades(s, d, period)
     share = same / n_sig if n_sig else 0
-    print(f"Periode {which} : {n_sig} signaux P1, dont {share:.0%} le meme jour qu'un signal RSI(2) (rejet si > 50 %)")
+    print(
+        f"Periode {which} : {n_sig} signaux P1, dont {share:.0%} le meme jour qu'un signal RSI(2) (rejet si > 50 %)"
+    )
     if share > 0.5:
         print("Regle fixee avant : P1 REJETE (doublon du RSI(2))")
         return
@@ -129,8 +141,10 @@ def main():
     tw = sp.tweek(t)
     per = t.groupby("sym").r.sum()
     pos = int((per > 0).sum())
-    print(f"  P1 seul : {len(t)} trades, {(t.r > 0).mean():.0%} gagnants, net {t.r.sum():+.1f}R a 0,05 % "
-          f"({t.r.mean():+.3f}R/trade), {t.r010.sum():+.1f}R a 0,10 %, t semaine {tw:+.2f}, indices positifs {pos}/10")
+    print(
+        f"  P1 seul : {len(t)} trades, {(t.r > 0).mean():.0%} gagnants, net {t.r.sum():+.1f}R a 0,05 % "
+        f"({t.r.mean():+.3f}R/trade), {t.r010.sum():+.1f}R a 0,10 %, t semaine {tw:+.2f}, indices positifs {pos}/10"
+    )
     for s, v in per.items():
         print(f"     {sw.INDICES[s]:14s} {v:+6.1f}R")
     rsi_c = sp.rsi2_candidates(data, period)
@@ -138,10 +152,18 @@ def main():
     comb_c = rsi_c + [x[:5] for x in p1 if (x[0], x[3]) not in keys]
     ref, comb = sp.select_book(rsi_c, 5), sp.select_book(comb_c, 5)
     y0, y1 = sp.risk_stats(ref, period)[2], sp.risk_stats(comb, period)[2]
-    print(f"  RSI(2) seul (5 places) : {len(ref)} trades {y0:+.2f}R/an | RSI(2) + P1 : {len(comb)} trades {y1:+.2f}R/an "
-          f"(ecart {y1 - y0:+.2f}R/an, seuil +1R/an)")
+    print(
+        f"  RSI(2) seul (5 places) : {len(ref)} trades {y0:+.2f}R/an | RSI(2) + P1 : {len(comb)} trades {y1:+.2f}R/an "
+        f"(ecart {y1 - y0:+.2f}R/an, seuil +1R/an)"
+    )
     if which == "dev":
-        ok = len(t) >= 100 and t.r010.sum() > 0 and tw >= T_DEV and pos >= 7 and y1 - y0 >= 1.0
+        ok = (
+            len(t) >= 100
+            and t.r010.sum() > 0
+            and tw >= T_DEV
+            and pos >= 7
+            and y1 - y0 >= 1.0
+        )
     else:
         ok = t.r.sum() > 0 and tw >= T_RES and y1 - y0 >= 1.0
     print(f"Regle fixee avant ({which}) : P1 {'PASSE' if ok else 'REJETE'}")

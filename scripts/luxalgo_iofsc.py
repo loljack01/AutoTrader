@@ -45,10 +45,15 @@ import pandas as pd
 
 TZ = "Europe/Paris"
 RACINE = Path(__file__).resolve().parent.parent
-CACHE = {"1m": RACINE / "data" / "cache" / "FCE1_1m.csv", "15m": RACINE / "data" / "cache" / "FCE1_15m.csv"}
+CACHE = {
+    "1m": RACINE / "data" / "cache" / "FCE1_1m.csv",
+    "15m": RACINE / "data" / "cache" / "FCE1_15m.csv",
+}
 # Debut de l'historique 1 minute de TradingView pour EURONEXT:FCE1! (mesure du 01/12/2026)
 DEBUT_TV_1M = pd.Timestamp("2026-10-26 07:00:00", tz="UTC")
-MEMOIRE_ACTIVES = 100  # mode corrige : nombre maximal de zones actives gardees (comme le Pine)
+MEMOIRE_ACTIVES = (
+    100  # mode corrige : nombre maximal de zones actives gardees (comme le Pine)
+)
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -80,7 +85,7 @@ def pine_round(x: float, precision: int = 1) -> float:
     """
     if _nan(x) or math.isinf(x):
         return x
-    scale = 10 ** precision
+    scale = 10**precision
     return math.copysign(math.floor(abs(x) * scale + 0.5), x) / scale
 
 
@@ -95,13 +100,15 @@ def pivots(high: np.ndarray, low: np.ndarray, n: int):
     pl = np.full(N, np.nan)
     w = 2 * n + 1
     if N >= w:
-        hw = np.lib.stride_tricks.sliding_window_view(high, w)  # hw[k] = high[k .. k+2n], confirme en k+2n
+        hw = np.lib.stride_tricks.sliding_window_view(
+            high, w
+        )  # hw[k] = high[k .. k+2n], confirme en k+2n
         lw = np.lib.stride_tricks.sliding_window_view(low, w)
         ch, cl = hw[:, n], lw[:, n]
-        okh = (ch >= hw[:, :n].max(axis=1)) & (ch > hw[:, n + 1:].max(axis=1))
-        okl = (cl <= lw[:, :n].min(axis=1)) & (cl < lw[:, n + 1:].min(axis=1))
-        ph[2 * n:][okh] = ch[okh]
-        pl[2 * n:][okl] = cl[okl]
+        okh = (ch >= hw[:, :n].max(axis=1)) & (ch > hw[:, n + 1 :].max(axis=1))
+        okl = (cl <= lw[:, :n].min(axis=1)) & (cl < lw[:, n + 1 :].min(axis=1))
+        ph[2 * n :][okh] = ch[okh]
+        pl[2 * n :][okl] = cl[okl]
     return ph, pl
 
 
@@ -120,7 +127,9 @@ def score_original(hauteur: float, distance: float, vol_rel: float) -> float:
     return pine_round((disp * 0.6 + volf * 0.4) * 100, 1)
 
 
-def score_corrige(hauteur: float, distance: float, vol_zone: float, moy_vol: float, tick: float):
+def score_corrige(
+    hauteur: float, distance: float, vol_zone: float, moy_vol: float, tick: float
+):
     """Score corrige. Renvoie (score, sans_volume).
 
     C2 : hauteur minimale d'un tick, distance negative ramenee a 0.
@@ -151,7 +160,9 @@ class Zone:
     score: float
     sans_volume: bool = False
     effacement_idx: Optional[int] = None
-    retrait_idx: Optional[int] = None  # retiree de la memoire alors qu'elle etait encore active
+    retrait_idx: Optional[int] = (
+        None  # retiree de la memoire alors qu'elle etait encore active
+    )
 
     @property
     def active(self) -> bool:
@@ -163,10 +174,16 @@ class Resultat:
     index: pd.DatetimeIndex
     zones: List[Zone]
     reglages: dict
-    barres: Optional[pd.DataFrame] = None  # suivi bougie par bougie (export E6 et affichage)
-    affichees: Optional[list] = None  # ids des zones affichees a chaque bougie (ordre d'affichage)
+    barres: Optional[pd.DataFrame] = (
+        None  # suivi bougie par bougie (export E6 et affichage)
+    )
+    affichees: Optional[list] = (
+        None  # ids des zones affichees a chaque bougie (ordre d'affichage)
+    )
     affichees_fin: tuple = ()  # ids des zones affichees a la derniere bougie
-    forte_fin: Optional[int] = None  # id de la zone « la plus forte » a la derniere bougie
+    forte_fin: Optional[int] = (
+        None  # id de la zone « la plus forte » a la derniere bougie
+    )
 
     def tableau(self) -> pd.DataFrame:
         return zones_en_tableau(self)
@@ -174,8 +191,11 @@ class Resultat:
 
 def _chevauche(z: Zone, a: Zone) -> bool:
     """Test de chevauchement du vendeur (bornes incluses)."""
-    return ((z.haut <= a.haut and z.haut >= a.bas) or (z.bas <= a.haut and z.bas >= a.bas)
-            or (z.haut >= a.haut and z.bas <= a.bas))
+    return (
+        (z.haut <= a.haut and z.haut >= a.bas)
+        or (z.bas <= a.haut and z.bas >= a.bas)
+        or (z.haut >= a.haut and z.bas <= a.bas)
+    )
 
 
 def _selection(candidats: List[Zone], max_zones: int, masquer: bool) -> List[Zone]:
@@ -189,9 +209,19 @@ def _selection(candidats: List[Zone], max_zones: int, masquer: bool) -> List[Zon
     return affichees
 
 
-def calculer(df: pd.DataFrame, mode: str = "corrige", pivot: int = 5, max_zones: int = 5, tampon: int = 5,
-             masquer_chevauchement: bool = True, priorite: str = "score", effacement: str = "meche",
-             recherche_max: int = 300, tick: float = 0.5, suivi: bool = False) -> Resultat:
+def calculer(
+    df: pd.DataFrame,
+    mode: str = "corrige",
+    pivot: int = 5,
+    max_zones: int = 5,
+    tampon: int = 5,
+    masquer_chevauchement: bool = True,
+    priorite: str = "score",
+    effacement: str = "meche",
+    recherche_max: int = 300,
+    tick: float = 0.5,
+    suivi: bool = False,
+) -> Resultat:
     """Calcule les zones sur ``df`` (index UTC, colonnes Open High Low Close Volume), bougie par bougie.
 
     ``suivi=True`` enregistre aussi, pour chaque bougie, les zones affichees, la plus forte et la zone creee
@@ -232,8 +262,18 @@ def calculer(df: pd.DataFrame, mode: str = "corrige", pivot: int = 5, max_zones:
         if not math.isnan(pl[t]):
             last_lo, last_lo_idx = pl[t], t - pivot
 
-        bull = (not math.isnan(last_hi)) and c[t] > last_hi and prev_hi is not None and prev_hi[0] <= prev_hi[1]
-        bear = (not math.isnan(last_lo)) and c[t] < last_lo and prev_lo is not None and prev_lo[0] >= prev_lo[1]
+        bull = (
+            (not math.isnan(last_hi))
+            and c[t] > last_hi
+            and prev_hi is not None
+            and prev_hi[0] <= prev_hi[1]
+        )
+        bear = (
+            (not math.isnan(last_lo))
+            and c[t] < last_lo
+            and prev_lo is not None
+            and prev_lo[0] >= prev_lo[1]
+        )
         if not math.isnan(last_hi):
             prev_hi = (c[t], last_hi)
         if not math.isnan(last_lo):
@@ -267,8 +307,12 @@ def calculer(df: pd.DataFrame, mode: str = "corrige", pivot: int = 5, max_zones:
                     score = score_original(haut - bas, distance, pine_div(v[j], moy))
                     sans_vol = False
                 else:
-                    moy = vsma[j - 1] if j - 1 >= 0 else math.nan  # C1 : volSMA[obIdx + 1]
-                    score, sans_vol = score_corrige(haut - bas, distance, v[j], moy, tick)
+                    moy = (
+                        vsma[j - 1] if j - 1 >= 0 else math.nan
+                    )  # C1 : volSMA[obIdx + 1]
+                    score, sans_vol = score_corrige(
+                        haut - bas, distance, v[j], moy, tick
+                    )
                 cree = Zone(len(toutes), j, t, haut, bas, bool(bull), score, sans_vol)
                 toutes.append(cree)
                 liste.insert(0, cree)
@@ -290,7 +334,11 @@ def calculer(df: pd.DataFrame, mode: str = "corrige", pivot: int = 5, max_zones:
             actives = [z for z in liste if z.effacement_idx is None]
             # affichage du vendeur : seulement a la derniere bougie (barstate.islast) ; calcule a chaque
             # bougie en suivi pour savoir ce que le vendeur montrerait si cette bougie etait la derniere
-            affichees = _selection(actives, max_zones, masquer_chevauchement) if (suivi or dernier) else None
+            affichees = (
+                _selection(actives, max_zones, masquer_chevauchement)
+                if (suivi or dernier)
+                else None
+            )
             fortes_cands = actives[:tampon]
         else:
             liste = [z for z in liste if z.effacement_idx is None]
@@ -311,20 +359,29 @@ def calculer(df: pd.DataFrame, mode: str = "corrige", pivot: int = 5, max_zones:
                 affichees_fin = tuple(z.id for z in affichees)
                 forte_fin = forte.id if forte else None
         if suivi:
-            lignes.append((
-                cree.haut if cree else math.nan, cree.bas if cree else math.nan,
-                cree.score if cree else math.nan, (1 if cree.haussiere else -1) if cree else math.nan,
-                (t - cree.origine_idx) if cree else math.nan,
-                forte.haut if forte else math.nan, forte.bas if forte else math.nan,
-                forte.score if forte else math.nan, len(affichees), nb_eff,
-            ))
+            lignes.append(
+                (
+                    cree.haut if cree else math.nan,
+                    cree.bas if cree else math.nan,
+                    cree.score if cree else math.nan,
+                    (1 if cree.haussiere else -1) if cree else math.nan,
+                    (t - cree.origine_idx) if cree else math.nan,
+                    forte.haut if forte else math.nan,
+                    forte.bas if forte else math.nan,
+                    forte.score if forte else math.nan,
+                    len(affichees),
+                    nb_eff,
+                )
+            )
             affichees_par_barre.append(tuple(z.id for z in affichees))
 
         if orig:  # 4. gestion memoire du vendeur, reproduite telle quelle (A12)
             if len(liste) > 100:
                 for i in range(len(liste) - 1, -1, -1):
                     if i >= len(liste):
-                        raise IndexError("le code d'origine sortirait du tableau (erreur Pine)")
+                        raise IndexError(
+                            "le code d'origine sortirait du tableau (erreur Pine)"
+                        )
                     z = liste[i]
                     if z.effacement_idx is not None and len(liste) > 50:
                         del liste[i]
@@ -333,17 +390,46 @@ def calculer(df: pd.DataFrame, mode: str = "corrige", pivot: int = 5, max_zones:
                         if sortie.effacement_idx is None:
                             sortie.retrait_idx = t
 
-    reglages = dict(mode=mode, pivot=pivot, max_zones=max_zones, tampon=tampon,
-                    masquer_chevauchement=masquer_chevauchement, priorite=priorite, effacement=effacement,
-                    recherche_max=None if orig else recherche_max, tick=tick)
+    reglages = dict(
+        mode=mode,
+        pivot=pivot,
+        max_zones=max_zones,
+        tampon=tampon,
+        masquer_chevauchement=masquer_chevauchement,
+        priorite=priorite,
+        effacement=effacement,
+        recherche_max=None if orig else recherche_max,
+        tick=tick,
+    )
     barres = None
     if suivi:
-        barres = pd.DataFrame(lignes, index=df.index, columns=[
-            "cree_haut", "cree_bas", "cree_score", "cree_sens", "cree_recul", "forte_haut", "forte_bas",
-            "forte_score", "nb_affichees", "nb_effacees"])
+        barres = pd.DataFrame(
+            lignes,
+            index=df.index,
+            columns=[
+                "cree_haut",
+                "cree_bas",
+                "cree_score",
+                "cree_sens",
+                "cree_recul",
+                "forte_haut",
+                "forte_bas",
+                "forte_score",
+                "nb_affichees",
+                "nb_effacees",
+            ],
+        )
     if N == 0:
         affichees_fin, forte_fin = (), None
-    return Resultat(df.index, toutes, reglages, barres, affichees_par_barre, affichees_fin, forte_fin)
+    return Resultat(
+        df.index,
+        toutes,
+        reglages,
+        barres,
+        affichees_par_barre,
+        affichees_fin,
+        forte_fin,
+    )
 
 
 def zones_en_tableau(res: Resultat) -> pd.DataFrame:
@@ -352,13 +438,41 @@ def zones_en_tableau(res: Resultat) -> pd.DataFrame:
     def heure(i):
         return idx[i] if i is not None else pd.NaT
 
-    lignes = [dict(id=z.id, sens="haussiere" if z.haussiere else "baissiere", origine=heure(z.origine_idx),
-                   creation=heure(z.creation_idx), bas=z.bas, haut=z.haut, score=z.score,
-                   sans_volume=z.sans_volume, effacement=heure(z.effacement_idx), retrait=heure(z.retrait_idx),
-                   origine_idx=z.origine_idx, creation_idx=z.creation_idx, effacement_idx=z.effacement_idx,
-                   retrait_idx=z.retrait_idx) for z in res.zones]
-    cols = ["id", "sens", "origine", "creation", "bas", "haut", "score", "sans_volume", "effacement", "retrait",
-            "origine_idx", "creation_idx", "effacement_idx", "retrait_idx"]
+    lignes = [
+        dict(
+            id=z.id,
+            sens="haussiere" if z.haussiere else "baissiere",
+            origine=heure(z.origine_idx),
+            creation=heure(z.creation_idx),
+            bas=z.bas,
+            haut=z.haut,
+            score=z.score,
+            sans_volume=z.sans_volume,
+            effacement=heure(z.effacement_idx),
+            retrait=heure(z.retrait_idx),
+            origine_idx=z.origine_idx,
+            creation_idx=z.creation_idx,
+            effacement_idx=z.effacement_idx,
+            retrait_idx=z.retrait_idx,
+        )
+        for z in res.zones
+    ]
+    cols = [
+        "id",
+        "sens",
+        "origine",
+        "creation",
+        "bas",
+        "haut",
+        "score",
+        "sans_volume",
+        "effacement",
+        "retrait",
+        "origine_idx",
+        "creation_idx",
+        "effacement_idx",
+        "retrait_idx",
+    ]
     return pd.DataFrame(lignes, columns=cols)
 
 
@@ -369,9 +483,13 @@ def zones_iofsc(df: pd.DataFrame, **options) -> pd.DataFrame:
 
 def actives_a(res: Resultat, t: int) -> List[Zone]:
     """Zones que le calcul declare actives a la bougie t (creees <= t, ni effacees ni retirees <= t)."""
-    return [z for z in res.zones if z.creation_idx <= t
-            and (z.effacement_idx is None or z.effacement_idx > t)
-            and (z.retrait_idx is None or z.retrait_idx > t)]
+    return [
+        z
+        for z in res.zones
+        if z.creation_idx <= t
+        and (z.effacement_idx is None or z.effacement_idx > t)
+        and (z.retrait_idx is None or z.retrait_idx > t)
+    ]
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -386,8 +504,15 @@ def _lire(chemin: Path) -> pd.DataFrame:
 def en_15m(df1: pd.DataFrame) -> pd.DataFrame:
     """Bougies 15 minutes (quarts d'heure ronds, comme TradingView) construites a partir des bougies 1 minute."""
     r = df1.resample("15min", label="left", closed="left")
-    out = pd.DataFrame({"Open": r["Open"].first(), "High": r["High"].max(), "Low": r["Low"].min(),
-                        "Close": r["Close"].last(), "Volume": r["Volume"].sum()})
+    out = pd.DataFrame(
+        {
+            "Open": r["Open"].first(),
+            "High": r["High"].max(),
+            "Low": r["Low"].min(),
+            "Close": r["Close"].last(),
+            "Volume": r["Volume"].sum(),
+        }
+    )
     return out.dropna(subset=["Open"])
 
 
@@ -413,7 +538,9 @@ def _fmt(ts) -> str:
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Zones IOFSC (d'apres LuxAlgo) d'une seance du FCE1, heures de Paris")
+    p = argparse.ArgumentParser(
+        description="Zones IOFSC (d'apres LuxAlgo) d'une seance du FCE1, heures de Paris"
+    )
     p.add_argument("--date", required=True, help="AAAA-MM-JJ")
     p.add_argument("--tf", default="1m", choices=["1m", "15m"])
     p.add_argument("--pivot", type=int, default=5)
@@ -423,7 +550,11 @@ def main(argv=None):
     p.add_argument("--priorite", default="score", choices=["score", "recence"])
     p.add_argument("--effacement", default="meche", choices=["meche", "cloture"])
     p.add_argument("--recherche-max", type=int, default=300)
-    p.add_argument("--depuis", default=None, help="debut du calcul (AAAA-MM-JJ), defaut : debut TradingView 1m")
+    p.add_argument(
+        "--depuis",
+        default=None,
+        help="debut du calcul (AAAA-MM-JJ), defaut : debut TradingView 1m",
+    )
     a = p.parse_args(argv)
 
     df = charger(a.tf, a.depuis)
@@ -433,33 +564,55 @@ def main(argv=None):
     if not (df.index >= debut).any():
         print(f"Aucune bougie {a.tf} le {a.date} dans le cache.")
         return 1
-    res = calculer(df, mode=a.mode, pivot=a.pivot, max_zones=a.max_zones, tampon=a.tampon,
-                   priorite=a.priorite, effacement=a.effacement, recherche_max=a.recherche_max, suivi=True)
+    res = calculer(
+        df,
+        mode=a.mode,
+        pivot=a.pivot,
+        max_zones=a.max_zones,
+        tampon=a.tampon,
+        priorite=a.priorite,
+        effacement=a.effacement,
+        recherche_max=a.recherche_max,
+        suivi=True,
+    )
     tab = res.tableau()
     i0 = int(np.searchsorted(df.index.values, debut.to_datetime64()))
     seance = tab[tab.creation_idx >= i0]
-    anciennes = tab[(tab.creation_idx < i0) & (tab.effacement_idx.isna() | (tab.effacement_idx >= i0))
-                    & (tab.retrait_idx.isna() | (tab.retrait_idx >= i0))]
+    anciennes = tab[
+        (tab.creation_idx < i0)
+        & (tab.effacement_idx.isna() | (tab.effacement_idx >= i0))
+        & (tab.retrait_idx.isna() | (tab.retrait_idx >= i0))
+    ]
     r = res.reglages
-    print(f"IOFSC {a.mode} {a.tf} le {a.date} : pivot {r['pivot']}, max zones {r['max_zones']}, tampon "
-          f"{r['tampon']}, priorite {r['priorite']}, effacement {r['effacement']} "
-          f"(calcul depuis {_fmt(df.index[0])}, {len(df)} bougies)")
-    print("Heures : ouverture de la bougie (Paris). Une zone est connue a la CLOTURE de sa bougie de creation.")
+    print(
+        f"IOFSC {a.mode} {a.tf} le {a.date} : pivot {r['pivot']}, max zones {r['max_zones']}, tampon "
+        f"{r['tampon']}, priorite {r['priorite']}, effacement {r['effacement']} "
+        f"(calcul depuis {_fmt(df.index[0])}, {len(df)} bougies)"
+    )
+    print(
+        "Heures : ouverture de la bougie (Paris). Une zone est connue a la CLOTURE de sa bougie de creation."
+    )
     print(f"Zones plus anciennes encore actives a l'ouverture : {len(anciennes)}")
-    entete = (f"{'id':>5} {'sens':<10} {'origine':<12} {'creation':<12} {'bas':>8} {'haut':>8} {'score':>7}  "
-              f"{'effacement':<12} retrait")
+    entete = (
+        f"{'id':>5} {'sens':<10} {'origine':<12} {'creation':<12} {'bas':>8} {'haut':>8} {'score':>7}  "
+        f"{'effacement':<12} retrait"
+    )
 
     def ligne(z):
         sv = " (sans volume)" if z.sans_volume else ""
-        return (f"{z.id:>5} {z.sens:<10} {_fmt(z.origine):<12} {_fmt(z.creation):<12} {z.bas:>8.1f} "
-                f"{z.haut:>8.1f} {z.score:>6.1f}%  {_fmt(z.effacement):<12} {_fmt(z.retrait)}{sv}")
+        return (
+            f"{z.id:>5} {z.sens:<10} {_fmt(z.origine):<12} {_fmt(z.creation):<12} {z.bas:>8.1f} "
+            f"{z.haut:>8.1f} {z.score:>6.1f}%  {_fmt(z.effacement):<12} {_fmt(z.retrait)}{sv}"
+        )
 
     print(f"Zones creees pendant la seance ({len(seance)}) :")
     print(entete)
     for _, z in seance.iterrows():
         print(ligne(z))
     der = res.affichees[-1]
-    print(f"Zones affichees a la derniere bougie ({_fmt(df.index[-1])}), ordre d'affichage :")
+    print(
+        f"Zones affichees a la derniere bougie ({_fmt(df.index[-1])}), ordre d'affichage :"
+    )
     print(entete)
     par_id = tab.set_index("id", drop=False)
     for i in der:

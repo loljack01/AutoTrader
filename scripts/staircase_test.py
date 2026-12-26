@@ -75,7 +75,12 @@ def prepare(d):
 
 def exit_trade(d, p, i, side, stop, cost):
     """Walk forward from the bar after entry i; returns (exit index, exit price)."""
-    o, hi, lo, c = d.Open.to_numpy(), d.High.to_numpy(), d.Low.to_numpy(), d.Close.to_numpy()
+    o, hi, lo, c = (
+        d.Open.to_numpy(),
+        d.High.to_numpy(),
+        d.Low.to_numpy(),
+        d.Close.to_numpy(),
+    )
     vw, h, last = p.vwap.to_numpy(), p.h.to_numpy(), p.last_of_day.to_numpy()
     trail = p.lo_mark.to_numpy() if side == 1 else p.hi_mark.to_numpy()
     for j in range(i + 1, len(d)):
@@ -116,13 +121,29 @@ def signals(d, p):
             above_since_high = True
         if not (10.0 <= h[i] <= 16.5) or i == 0:
             continue
-        if (p.up_day.iat[i] and c[i] > vw[i] and len(lows) >= 2 and lows[-1][0] > lows[-2][0]
-                and day[lows[-1][1]] == day[i] and not below_since_low
-                and not np.isnan(prev_hi) and c[i] > prev_hi and c[i - 1] <= prev_hi):
+        if (
+            p.up_day.iat[i]
+            and c[i] > vw[i]
+            and len(lows) >= 2
+            and lows[-1][0] > lows[-2][0]
+            and day[lows[-1][1]] == day[i]
+            and not below_since_low
+            and not np.isnan(prev_hi)
+            and c[i] > prev_hi
+            and c[i - 1] <= prev_hi
+        ):
             out.append((i, 1, lows[-1][0]))
-        if (p.dn_day.iat[i] and c[i] < vw[i] and len(highs) >= 2 and highs[-1][0] < highs[-2][0]
-                and day[highs[-1][1]] == day[i] and not above_since_high
-                and not np.isnan(prev_lo) and c[i] < prev_lo and c[i - 1] >= prev_lo):
+        if (
+            p.dn_day.iat[i]
+            and c[i] < vw[i]
+            and len(highs) >= 2
+            and highs[-1][0] < highs[-2][0]
+            and day[highs[-1][1]] == day[i]
+            and not above_since_high
+            and not np.isnan(prev_lo)
+            and c[i] < prev_lo
+            and c[i - 1] >= prev_lo
+        ):
             out.append((i, -1, highs[-1][0]))
     return out
 
@@ -136,8 +157,14 @@ def simulate(d, p, entries, cost):
             continue
         entry = c[i]
         j, px = exit_trade(d, p, i, side, entry - side * risk, cost)
-        trades.append({"time": d.index[i], "side": side, "risk_atr": risk / p.atr.iat[i],
-                       "net_r": side * (px - entry) / risk - cost / risk})
+        trades.append(
+            {
+                "time": d.index[i],
+                "side": side,
+                "risk_atr": risk / p.atr.iat[i],
+                "net_r": side * (px - entry) / risk - cost / risk,
+            }
+        )
         busy_until, per_day[day[i]] = j, per_day.get(day[i], 0) + 1
     return pd.DataFrame(trades, columns=["time", "side", "risk_atr", "net_r"])
 
@@ -167,7 +194,9 @@ def main():
             t = simulate(d, p, ent, cost * k)
             r = t.net_r.to_numpy()
             pooled[cost].append(r)
-            line.append(f"n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} net={r.sum():+6.1f}R")
+            line.append(
+                f"n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} net={r.sum():+6.1f}R"
+            )
             if cost == 1.0:
                 h1, h2 = t[t.time < half].net_r.sum(), t[t.time >= half].net_r.sum()
                 halves[0] += h1
@@ -176,9 +205,17 @@ def main():
                 calls, puts = t[t.side == 1].net_r.sum(), t[t.side == -1].net_r.sum()
                 real_t = t
         # random baseline, 1pt
-        c, vw, h, atr = d.Close.to_numpy(), p.vwap.to_numpy(), p.h.to_numpy(), p.atr.to_numpy()
+        c, vw, h, atr = (
+            d.Close.to_numpy(),
+            p.vwap.to_numpy(),
+            p.h.to_numpy(),
+            p.atr.to_numpy(),
+        )
         ok_hours = (h >= 10.0) & (h <= 16.5) & ~np.isnan(atr)
-        pools = {1: np.flatnonzero(ok_hours & (c > vw)), -1: np.flatnonzero(ok_hours & (c < vw))}
+        pools = {
+            1: np.flatnonzero(ok_hours & (c > vw)),
+            -1: np.flatnonzero(ok_hours & (c < vw)),
+        }
         for s in range(200):
             ent_r = []
             for x in real_t.itertuples():
@@ -187,14 +224,26 @@ def main():
                     i = int(rng.choice(cand))
                     ent_r.append((i, x.side, x.risk_atr * atr[i]))
             rand_totals[s] += simulate(d, p, ent_r, 1.0 * k).net_r.sum()
-        print(f"{name:14s} 1pt-eq: {line[0]} (calls {calls:+.1f}R, puts {puts:+.1f}R) | 3pt-eq: {line[1]}")
+        print(
+            f"{name:14s} 1pt-eq: {line[0]} (calls {calls:+.1f}R, puts {puts:+.1f}R) | 3pt-eq: {line[1]}"
+        )
     r1, r3 = np.concatenate(pooled[1.0]), np.concatenate(pooled[3.0])
     p95 = np.percentile(rand_totals, 95)
-    print(f"\n10 marches ensemble: 1pt-eq n={len(r1)} gagnants={(r1 > 0).mean():.0%} net={r1.sum():+.1f}R moy={r1.mean():+.3f}R "
-          f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+.1f}R")
-    print(f"  moities {halves[0]:+.1f}/{halves[1]:+.1f}R | marches positifs {positive}/10 | "
-          f"hasard (meme cote de la VWAP): mediane {np.median(rand_totals):+.1f}R, 95e centile {p95:+.1f}R")
-    ok = r1.sum() > 0 and r3.sum() > 0 and min(halves) > 0 and positive >= 6 and r1.sum() > p95
+    print(
+        f"\n10 marches ensemble: 1pt-eq n={len(r1)} gagnants={(r1 > 0).mean():.0%} net={r1.sum():+.1f}R moy={r1.mean():+.3f}R "
+        f"t={tstat(r1):+.2f} | 3pt-eq net={r3.sum():+.1f}R"
+    )
+    print(
+        f"  moities {halves[0]:+.1f}/{halves[1]:+.1f}R | marches positifs {positive}/10 | "
+        f"hasard (meme cote de la VWAP): mediane {np.median(rand_totals):+.1f}R, 95e centile {p95:+.1f}R"
+    )
+    ok = (
+        r1.sum() > 0
+        and r3.sum() > 0
+        and min(halves) > 0
+        and positive >= 6
+        and r1.sum() > p95
+    )
     print(f"\nRegle fixee avant: {'A SUIVRE EN REEL' if ok else 'REJETEE'}")
 
 

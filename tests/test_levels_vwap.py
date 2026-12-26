@@ -13,7 +13,7 @@ def _bars(rows, tz="UTC", freq="1h", start="2026-01-01 00:00"):
 def test_session_vwap_matches_manual_calculation():
     # typical price per bar: (H+L+C)/3
     rows = [
-        [102, 98, 100, 10],   # typical = 100
+        [102, 98, 100, 10],  # typical = 100
         [104, 100, 102, 20],  # typical = 102
     ]
     data = _bars(rows)

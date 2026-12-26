@@ -68,7 +68,11 @@ def next_contract(day):
 def excluded_minute(ts):
     """Rule 31.3 minutes (Paris time), plus the final settlement window on an expiry day."""
     hm = ts.hour * 60 + ts.minute
-    if hm == 9 * 60 or 15 * 60 + 30 <= hm < 15 * 60 + 45 or 17 * 60 + 30 <= hm <= 17 * 60 + 35:
+    if (
+        hm == 9 * 60
+        or 15 * 60 + 30 <= hm < 15 * 60 + 45
+        or 17 * 60 + 30 <= hm <= 17 * 60 + 35
+    ):
         return True
     return ts.date() == front_expiry(ts.date()) and 15 * 60 + 40 <= hm < 16 * 60
 
@@ -79,7 +83,8 @@ def _paris(df):
 
 def combined_volume(interval, day):
     """Bars of FCE1! on `day` with the volume of the most traded contract: in an expiry week, FCE1! plus the
-    next contract if its bars are cached and differ from FCE1! (not rolled yet). Returns (frame, note)."""
+    next contract if its bars are cached and differ from FCE1! (not rolled yet). Returns (frame, note).
+    """
     front = cache.load(FRONT, interval)
     front = front[_paris(front).date == day].copy()
     front["Volume_front"] = front.Volume
@@ -91,11 +96,16 @@ def combined_volume(interval, day):
     nxt = cache.load(sym, interval)
     nxt = nxt[_paris(nxt).date == day] if len(nxt) else nxt
     if not len(nxt):
-        return front, (f"semaine d'echeance : volume du seul contrat sortant, LECTURE NON FIABLE "
-                       f"(recuperer {sym} en {interval} et l'ingerer sous ce nom)")
+        return front, (
+            f"semaine d'echeance : volume du seul contrat sortant, LECTURE NON FIABLE "
+            f"(recuperer {sym} en {interval} et l'ingerer sous ce nom)"
+        )
     common = front.index.intersection(nxt.index)
     if len(common) and (front.Close[common] - nxt.Close[common]).abs().median() < 1.0:
-        return front, f"semaine d'echeance : FCE1! suit deja {sym} (meme prix), volume non double"
+        return (
+            front,
+            f"semaine d'echeance : FCE1! suit deja {sym} (meme prix), volume non double",
+        )
     front.loc[common, "Volume_next"] = nxt.Volume[common].astype(float)
     front.loc[common, "Close_next"] = nxt.Close[common]
     front["Volume"] = front.Volume_front + front.Volume_next
@@ -105,7 +115,9 @@ def combined_volume(interval, day):
 def reference(interval, before_day, sessions=60):
     """FCE1! bars of the `sessions` previous sessions outside expiry weeks, with a Paris 'slot' column."""
     allb = cache.load(FRONT, interval)
-    days = sorted({d for d in _paris(allb).date if d < before_day and not in_expiry_week(d)})[-sessions:]
+    days = sorted(
+        {d for d in _paris(allb).date if d < before_day and not in_expiry_week(d)}
+    )[-sessions:]
     ref = allb[pd.Index(_paris(allb).date).isin(days)].copy()
     ref["slot"] = _paris(ref).strftime("%H:%M")
     return ref, len(days)
@@ -142,8 +154,10 @@ def main():
     day = dt.date.fromisoformat(a.date)
     bars, note = combined_volume(a.interval, day)
     ref, nref = reference(a.interval, day, a.sessions)
-    print(f"FCE1! {a.interval} du {day:%d/%m/%Y} ; normale = mediane du meme creneau sur {nref} seances hors semaines "
-          f"d'echeance (prochaine echeance {front_expiry(day):%d/%m}, contrat suivant {next_contract(day)})")
+    print(
+        f"FCE1! {a.interval} du {day:%d/%m/%Y} ; normale = mediane du meme creneau sur {nref} seances hors semaines "
+        f"d'echeance (prochaine echeance {front_expiry(day):%d/%m}, contrat suivant {next_contract(day)})"
+    )
     if note:
         print(note)
     p = _paris(bars)
@@ -151,10 +165,16 @@ def main():
     bars = bars[(hm >= a.start) & (hm < a.end)]
     for ts, r in zip(_paris(bars), bars.itertuples()):
         med, rk, n = rank_bar(ref, ts, r.Volume)
-        split = f" (sortant {r.Volume_front:.0f} + suivant {r.Volume_next:.0f})" if r.Volume_next else ""
+        split = (
+            f" (sortant {r.Volume_front:.0f} + suivant {r.Volume_next:.0f})"
+            if r.Volume_next
+            else ""
+        )
         nxt = f" | suivant {r.Close_next:.1f}" if r.Close_next == r.Close_next else ""
-        print(f"{ts:%H:%M} O {r.Open:.1f} H {r.High:.1f} B {r.Low:.1f} C {r.Close:.1f}{nxt} | vol {r.Volume:.0f}{split} "
-              f"normale {med:.0f} rang {rk:.0f} : {verdict(ts, rk, n)}")
+        print(
+            f"{ts:%H:%M} O {r.Open:.1f} H {r.High:.1f} B {r.Low:.1f} C {r.Close:.1f}{nxt} | vol {r.Volume:.0f}{split} "
+            f"normale {med:.0f} rang {rk:.0f} : {verdict(ts, rk, n)}"
+        )
 
 
 if __name__ == "__main__":

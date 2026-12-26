@@ -58,11 +58,20 @@ from ma_grid_test import trend_up
 
 FORWARD_START = pd.Timestamp("2026-11-06", tz="UTC")
 VERDICT_TRADES = 100
-VARIANTS = {"principale": {}, "A sortie le jour meme": {"session_exit": True},
-            "B entrees 8h-22h": {"entry_hours": (8, 22)}, "C puts seulement": {"puts_only": True},
-            "D executable turbo": {"entry_hours": (8, 21.5), "session_exit": 21.75}}
+VARIANTS = {
+    "principale": {},
+    "A sortie le jour meme": {"session_exit": True},
+    "B entrees 8h-22h": {"entry_hours": (8, 22)},
+    "C puts seulement": {"puts_only": True},
+    "D executable turbo": {"entry_hours": (8, 21.5), "session_exit": 21.75},
+}
 SEQ_PASS, SEQ_BRAKE, SEQ_MAX = 72.0, -15.0, 600
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "frozen_15m_variants_trades.csv"
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "frozen_15m_variants_trades.csv"
+)
 
 
 def run(symbol, d, cost, puts_only=False, **kw):
@@ -75,14 +84,25 @@ def run(symbol, d, cost, puts_only=False, **kw):
     bt.CHOCH_WINDOW = pd.Timedelta(hours=4)
     parts = [bt.backtest(d, True, False, direction="sell", **kw)]
     if not puts_only:
-        parts.append(bt.backtest(d, True, False, direction="buy", entry_mask=trend_up(symbol, d, "SMA", 20), **kw))
+        parts.append(
+            bt.backtest(
+                d,
+                True,
+                False,
+                direction="buy",
+                entry_mask=trend_up(symbol, d, "SMA", 20),
+                **kw,
+            )
+        )
     return pd.concat(parts, ignore_index=True)
 
 
 def main():
     now = pd.Timestamp.now(tz="UTC")
     paris = lambda ts: ts.tz_convert("Europe/Paris").strftime("%d/%m %H:%M")
-    data = {s: bt.cache.closed_bars(bt.cache.load(s, "15m"), "15m", now) for s in MARKETS}
+    data = {
+        s: bt.cache.closed_bars(bt.cache.load(s, "15m"), "15m", now) for s in MARKETS
+    }
     rows, summary = [], {}
     for name, kw in VARIANTS.items():
         res = {}
@@ -96,11 +116,15 @@ def main():
         hist = t1[(t1.entry_time < FORWARD_START) & (t1.result != "open")].net_r
         fw = t1[t1.entry_time >= FORWARD_START]
         closed = fw[fw.result != "open"].net_r.to_numpy()
-        c3 = t3[(t3.entry_time >= FORWARD_START) & (t3.result != "open")].net_r.to_numpy()
+        c3 = t3[
+            (t3.entry_time >= FORWARD_START) & (t3.result != "open")
+        ].net_r.to_numpy()
         cap = np.minimum(closed, 5.0).sum()
         summary[name] = (len(closed), closed.sum(), c3.sum(), cap)
         if name.startswith("D "):
-            fw3 = t3[(t3.entry_time >= FORWARD_START) & (t3.result != "open")].sort_values("exit_time")
+            fw3 = t3[
+                (t3.entry_time >= FORWARD_START) & (t3.result != "open")
+            ].sort_values("exit_time")
             seq = np.minimum(fw3.net_r.to_numpy(), 5.0).cumsum()
             state = "en cours"
             for k in range(1, len(seq) + 1):
@@ -115,37 +139,67 @@ def main():
                         state = f"ABANDON au trade {k}"
                         break
             summary["_seqD"] = (len(seq), seq[-1] if len(seq) else 0.0, state)
-        print(f"{name:22s} historique (info) {len(hist):3d} trades {hist.sum():+7.1f}R (plafond 5R "
-              f"{np.minimum(hist, 5).sum():+6.1f}R) | depuis le 06/11 : {len(closed)} trades clos, net {closed.sum():+.2f}R, "
-              f"3pt {c3.sum():+.2f}R, plafond 5R {cap:+.2f}R")
+        print(
+            f"{name:22s} historique (info) {len(hist):3d} trades {hist.sum():+7.1f}R (plafond 5R "
+            f"{np.minimum(hist, 5).sum():+6.1f}R) | depuis le 06/11 : {len(closed)} trades clos, net {closed.sum():+.2f}R, "
+            f"3pt {c3.sum():+.2f}R, plafond 5R {cap:+.2f}R"
+        )
         for x in fw.itertuples():
             side = "call" if x.take > x.entry else "put"
-            end = "OUVERT" if x.result == "open" else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
+            end = (
+                "OUVERT"
+                if x.result == "open"
+                else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
+            )
             if name != "principale":
-                print(f"     {x.market:14s} {paris(x.entry_time)} {side:4s} entree {x.entry:.2f} stop {x.stop:.2f} "
-                      f"cible {x.take:.2f} -> {end}")
-            rows.append({"variante": name, "marche": x.market, "sens": side, "entree_paris": paris(x.entry_time),
-                         "entree": x.entry, "stop": round(x.stop, 2), "cible": round(x.take, 2), "resultat": x.result,
-                         "net_r": None if x.result == "open" else round(x.net_r, 3)})
+                print(
+                    f"     {x.market:14s} {paris(x.entry_time)} {side:4s} entree {x.entry:.2f} stop {x.stop:.2f} "
+                    f"cible {x.take:.2f} -> {end}"
+                )
+            rows.append(
+                {
+                    "variante": name,
+                    "marche": x.market,
+                    "sens": side,
+                    "entree_paris": paris(x.entry_time),
+                    "entree": x.entry,
+                    "stop": round(x.stop, 2),
+                    "cible": round(x.take, 2),
+                    "resultat": x.result,
+                    "net_r": None if x.result == "open" else round(x.net_r, 3),
+                }
+            )
     pd.DataFrame(rows).to_csv(OUT, index=False)
     base = summary["principale"]
-    for name, (n, net, net3, cap) in ((k, v) for k, v in summary.items() if not k.startswith("_")):
+    for name, (n, net, net3, cap) in (
+        (k, v) for k, v in summary.items() if not k.startswith("_")
+    ):
         if name == "principale":
             continue
         if name.startswith("D "):
             sn, scum, state = summary["_seqD"]
-            print(f"Condition du passage en reel (D, regle sequentielle a 3pt) : {sn} trades, cumul plafonne 5R "
-                  f"{scum:+.1f}R, objectif +{SEQ_PASS:.0f}R aux controles de 100 en 100, frein {SEQ_BRAKE:+.0f}R -> {state}")
-            if state.startswith("ABANDON"):  # tooling only, user's decision of 15/11/2026 (rule 30)
-                print("REGLE 30 (15/11) : la condition D est abandonnee -> ARRET de la famille de la principale "
-                      "(principale SMA20 et SMA10, variantes A a D, tests 8 a 11, filtre delta, petrole). "
-                      "Le swing, l'ecart continue, P2 et le simple balayage ne sont pas concernes.")
+            print(
+                f"Condition du passage en reel (D, regle sequentielle a 3pt) : {sn} trades, cumul plafonne 5R "
+                f"{scum:+.1f}R, objectif +{SEQ_PASS:.0f}R aux controles de 100 en 100, frein {SEQ_BRAKE:+.0f}R -> {state}"
+            )
+            if state.startswith(
+                "ABANDON"
+            ):  # tooling only, user's decision of 15/11/2026 (rule 30)
+                print(
+                    "REGLE 30 (15/11) : la condition D est abandonnee -> ARRET de la famille de la principale "
+                    "(principale SMA20 et SMA10, variantes A a D, tests 8 a 11, filtre delta, petrole). "
+                    "Le swing, l'ecart continue, P2 et le simple balayage ne sont pas concernes."
+                )
             continue
         if n >= VERDICT_TRADES:
             better = cap > base[3] and net3 > 0
-            print(f"Verdict {name} ({n} trades) : {'MEILLEURE que la principale' if better else 'pas meilleure'}")
+            print(
+                f"Verdict {name} ({n} trades) : {'MEILLEURE que la principale' if better else 'pas meilleure'}"
+            )
         else:
-            print(f"{name} : verdict a {VERDICT_TRADES} trades clos (encore {VERDICT_TRADES - n})")
+            print(
+                f"{name} : verdict a {VERDICT_TRADES} trades clos (encore {VERDICT_TRADES - n})"
+            )
 
 
 if __name__ == "__main__":

@@ -26,7 +26,6 @@ except ImportError:
     import importlib_resources as pkg_resources
 from . import package_data as pkgdata
 
-
 # Ignore Bokeh warnings
 import warnings
 

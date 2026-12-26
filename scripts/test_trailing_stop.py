@@ -92,13 +92,27 @@ def walk(d, pos, x, cost, margin, trailing):
             armed = True
         p = j - 2  # pivot confirmed at the close of bar j
         if p > e:
-            if side == 1 and l[p] < l[p - 1] and l[p] < l[p - 2] and l[p] <= l[p + 1] and l[p] <= l[p + 2]:
+            if (
+                side == 1
+                and l[p] < l[p - 1]
+                and l[p] < l[p - 2]
+                and l[p] <= l[p + 1]
+                and l[p] <= l[p + 2]
+            ):
                 swing = l[p]
-            if side == -1 and h[p] > h[p - 1] and h[p] > h[p - 2] and h[p] >= h[p + 1] and h[p] >= h[p + 2]:
+            if (
+                side == -1
+                and h[p] > h[p - 1]
+                and h[p] > h[p - 2]
+                and h[p] >= h[p + 1]
+                and h[p] >= h[p + 2]
+            ):
                 swing = h[p]
         if armed and swing is not None:
             cand = swing - side * margin
-            if (side == 1 and stop < cand < c[j]) or (side == -1 and c[j] < cand < stop):
+            if (side == 1 and stop < cand < c[j]) or (
+                side == -1 and c[j] < cand < stop
+            ):
                 stop, moved = cand, True
     return None
 
@@ -113,10 +127,17 @@ def collect(cost, trailing):
         half = d.index[len(d) // 2]
         for x in t.itertuples():
             w = walk(d, pos, x, cost * k, 8.0 * k, trailing)
-            rows.append({"market": name, "entry_time": x.entry_time, "base_result": x.result,
-                         "base": x.net_r if x.result != "open" else np.nan,
-                         "var_result": w[0] if w else "open", "var": w[1] if w else np.nan,
-                         "second_half": x.entry_time >= half})
+            rows.append(
+                {
+                    "market": name,
+                    "entry_time": x.entry_time,
+                    "base_result": x.result,
+                    "base": x.net_r if x.result != "open" else np.nan,
+                    "var_result": w[0] if w else "open",
+                    "var": w[1] if w else np.nan,
+                    "second_half": x.entry_time >= half,
+                }
+            )
     return pd.DataFrame(rows)
 
 
@@ -124,10 +145,15 @@ def controle():
     ok = True
     for cost in (1.0, 3.0):
         r = collect(cost, trailing=False)
-        same = ((r.base_result == r.var_result) & (np.isclose(r.base, r["var"]) | (r.base.isna() & r["var"].isna()))).all()
+        same = (
+            (r.base_result == r.var_result)
+            & (np.isclose(r.base, r["var"]) | (r.base.isna() & r["var"].isna()))
+        ).all()
         ok &= bool(same)
-        print(f"Controle a {cost:.0f}pt : {len(r)} trades de la base re-parcourus sans stop suiveur -> "
-              f"{'IDENTIQUE' if same else 'DIFFERENT'}")
+        print(
+            f"Controle a {cost:.0f}pt : {len(r)} trades de la base re-parcourus sans stop suiveur -> "
+            f"{'IDENTIQUE' if same else 'DIFFERENT'}"
+        )
     return ok
 
 
@@ -144,22 +170,34 @@ def main():
         r = r[(r.base_result != "open") & (r.var_result != "open")]
         hist, fw = r[r.entry_time < CUT], r[r.entry_time >= CUT]
         out[cost] = hist
-        print(f"\nCout {cost:.0f}pt, trades entres avant le 28/10 : {len(hist)} | base {hist.base.sum():+.1f}R, variante "
-              f"{hist['var'].sum():+.1f}R | plafonne 5R : base {np.minimum(hist.base, CAP).sum():+.1f}R, variante "
-              f"{np.minimum(hist['var'], CAP).sum():+.1f}R | sorties au stop suiveur : {(hist.var_result == 'trail').sum()}")
-        print(f"  (information, depuis le 28/10 : {len(fw)} trades, base {fw.base.sum():+.1f}R, variante {fw['var'].sum():+.1f}R)")
+        print(
+            f"\nCout {cost:.0f}pt, trades entres avant le 28/10 : {len(hist)} | base {hist.base.sum():+.1f}R, variante "
+            f"{hist['var'].sum():+.1f}R | plafonne 5R : base {np.minimum(hist.base, CAP).sum():+.1f}R, variante "
+            f"{np.minimum(hist['var'], CAP).sum():+.1f}R | sorties au stop suiveur : {(hist.var_result == 'trail').sum()}"
+        )
+        print(
+            f"  (information, depuis le 28/10 : {len(fw)} trades, base {fw.base.sum():+.1f}R, variante {fw['var'].sum():+.1f}R)"
+        )
     h1, h3 = out[1.0], out[3.0]
     a = h1["var"].sum() > h1.base.sum() and h3["var"].sum() > h3.base.sum()
     halves = [(g["var"].sum(), g.base.sum()) for _, g in h1.groupby("second_half")]
     b = len(halves) == 2 and all(v > x for v, x in halves)
     c = np.minimum(h1["var"], CAP).sum() > np.minimum(h1.base, CAP).sum()
     mk = h1.groupby("market").apply(lambda g: g["var"].sum() >= g.base.sum())
-    dd = (h1["var"] - h1.base).groupby(h1.entry_time.dt.tz_convert("Europe/Paris").dt.date).sum()
+    dd = (
+        (h1["var"] - h1.base)
+        .groupby(h1.entry_time.dt.tz_convert("Europe/Paris").dt.date)
+        .sum()
+    )
     t = dd.mean() / (dd.std(ddof=1) / np.sqrt(len(dd))) if len(dd) > 2 else float("nan")
-    print(f"\n  moities (variante/base) : {' ; '.join(f'{v:+.1f}/{x:+.1f}R' for v, x in halves)} | marches ou la variante "
-          f">= la base : {int(mk.sum())}/10 | t par jour d'entree de (variante - base) : {t:+.2f}")
+    print(
+        f"\n  moities (variante/base) : {' ; '.join(f'{v:+.1f}/{x:+.1f}R' for v, x in halves)} | marches ou la variante "
+        f">= la base : {int(mk.sum())}/10 | t par jour d'entree de (variante - base) : {t:+.2f}"
+    )
     print(f"  (a) {a} | (b) {b} | (c) {c} | (d) {mk.sum() >= 6} | (e) {t >= T_MIN}")
-    print(f"Regle fixee avant : {'NOUVELLE CANDIDATE A SUIVRE SANS ARGENT' if all((a, b, c, mk.sum() >= 6, t >= T_MIN)) else 'REJETEE'}")
+    print(
+        f"Regle fixee avant : {'NOUVELLE CANDIDATE A SUIVRE SANS ARGENT' if all((a, b, c, mk.sum() >= 6, t >= T_MIN)) else 'REJETEE'}"
+    )
 
 
 if __name__ == "__main__":

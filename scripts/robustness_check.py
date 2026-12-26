@@ -61,7 +61,9 @@ def cut_48h(d, t, cost):
 
 
 def closed(t):
-    return t[(t.result.isin(["stop", "take"])) & (t.entry_time < END)].reset_index(drop=True)
+    return t[(t.result.isin(["stop", "take"])) & (t.entry_time < END)].reset_index(
+        drop=True
+    )
 
 
 def families(now):
@@ -74,20 +76,32 @@ def families(now):
     for kind in ("sma20", "ema20", "none"):
         fam[f"CAC 15m {kind}"] = [(d15, closed(cac15.run(d15, kind, 1.0)), 1.0)]
     for version in ("none", "sma20"):
-        fam[f"4 marches {version}"] = [(load(s, "15m"), closed(fm.run(s, load(s, "15m"), version, 1.0)), fm.SCALE[s])
-                                       for s in fm.SCALE]
+        fam[f"4 marches {version}"] = [
+            (
+                load(s, "15m"),
+                closed(fm.run(s, load(s, "15m"), version, 1.0)),
+                fm.SCALE[s],
+            )
+            for s in fm.SCALE
+        ]
     for version, n in ct.VERSIONS.items():
-        fam[f"calls tendance {version}"] = [(load(s, "15m"), closed(ct.run(s, load(s, "15m"), n, 1.0)), k)
-                                            for s, (_, k) in ct.MARKETS.items()]
-    fam["CHoCH frais"] = [(load(s, "15m"), closed(fc.run(s, load(s, "15m"), fc.VERSIONS["fix"], 1.0)), k)
-                          for s, (_, k) in ct.MARKETS.items()]
+        fam[f"calls tendance {version}"] = [
+            (load(s, "15m"), closed(ct.run(s, load(s, "15m"), n, 1.0)), k)
+            for s, (_, k) in ct.MARKETS.items()
+        ]
+    fam["CHoCH frais"] = [
+        (load(s, "15m"), closed(fc.run(s, load(s, "15m"), fc.VERSIONS["fix"], 1.0)), k)
+        for s, (_, k) in ct.MARKETS.items()
+    ]
     return fam
 
 
 def main():
     now = pd.Timestamp.now(tz="UTC")
-    print(f"{'famille':24s} {'n':>4s} {'brut':>7s} {'sans top1':>9s} {'sans top3':>9s} {'plaf. 5R':>8s} {'coupe 48h':>9s}  "
-          f"meilleur trade   verdict")
+    print(
+        f"{'famille':24s} {'n':>4s} {'brut':>7s} {'sans top1':>9s} {'sans top3':>9s} {'plaf. 5R':>8s} {'coupe 48h':>9s}  "
+        f"meilleur trade   verdict"
+    )
     for name, parts in families(now).items():
         r = np.concatenate([t.net_r.to_numpy() for _, t, _ in parts])
         c48 = np.concatenate([cut_48h(d, t, cost) for d, t, cost in parts])
@@ -95,8 +109,10 @@ def main():
         top1, top3 = s[1:].sum(), s[3:].sum()
         cap = np.minimum(r, 5.0).sum()
         ok = top3 > 0 and cap > 0 and c48.sum() > 0
-        print(f"{name:24s} {len(r):4d} {r.sum():+7.1f} {top1:+9.1f} {top3:+9.1f} {cap:+8.1f} {c48.sum():+9.1f}  "
-              f"{s[0] if len(s) else 0:+6.1f}R         {'ROBUSTE' if ok else 'fragile'}")
+        print(
+            f"{name:24s} {len(r):4d} {r.sum():+7.1f} {top1:+9.1f} {top3:+9.1f} {cap:+8.1f} {c48.sum():+9.1f}  "
+            f"{s[0] if len(s) else 0:+6.1f}R         {'ROBUSTE' if ok else 'fragile'}"
+        )
 
 
 if __name__ == "__main__":

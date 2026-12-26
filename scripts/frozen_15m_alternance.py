@@ -75,12 +75,20 @@ FORWARD_START = pd.Timestamp("2026-11-15 22:00", tz="UTC")  # Sunday 23:00 Paris
 VERDICT_TRADES = 100
 BRAKE = -15.0
 # name: (alternate, reverse, filter: "calls" = calls above the SMA20 / "none" / "both" = puts below it too, turbo form)
-VERSIONS = {"principale": (None, False, "calls", False), "E1 avec filtre": ("strict", True, "calls", False),
-            "E1 turbo": ("strict", True, "calls", True), "E2 sans filtre": ("strict", True, "none", False),
-            "E2 turbo": ("strict", True, "none", True), "E3 double filtre": ("strict", True, "both", False),
-            "E3 turbo": ("strict", True, "both", True)}
+VERSIONS = {
+    "principale": (None, False, "calls", False),
+    "E1 avec filtre": ("strict", True, "calls", False),
+    "E1 turbo": ("strict", True, "calls", True),
+    "E2 sans filtre": ("strict", True, "none", False),
+    "E2 turbo": ("strict", True, "none", True),
+    "E3 double filtre": ("strict", True, "both", False),
+    "E3 turbo": ("strict", True, "both", True),
+}
 FULL = {"E1": "E1 avec filtre", "E2": "E2 sans filtre", "E3": "E3 double filtre"}
-STOPPED = {"E1", "E3"}  # regle 57 (decision de l'utilisateur du 29/11/2026) : suivis arretes, trop lents ; E2 continue
+STOPPED = {
+    "E1",
+    "E3",
+}  # regle 57 (decision de l'utilisateur du 29/11/2026) : suivis arretes, trop lents ; E2 continue
 OUT = ROOT / "data" / "backtests" / "frozen_15m_alternance_trades.csv"
 
 
@@ -93,19 +101,49 @@ def job(symbol):
     out = {}
     for name, (alt, rev, filt, turbo) in VERSIONS.items():
         for cost in (1.0, 3.0):
-            t = simulate_joint(P, None if filt == "none" else up, k, cost, alt, rev,
-                               mask_put=~up if filt == "both" else None, **(D_KW if turbo else {}))
+            t = simulate_joint(
+                P,
+                None if filt == "none" else up,
+                k,
+                cost,
+                alt,
+                rev,
+                mask_put=~up if filt == "both" else None,
+                **(D_KW if turbo else {}),
+            )
             if name == "principale" and cost == 1.0:
                 set_engine(k, cost)
-                ref = pd.concat([bt.backtest(d, True, False, direction="buy", entry_mask=up).assign(side=1),
-                                 bt.backtest(d, True, False, direction="sell").assign(side=-1)])
+                ref = pd.concat(
+                    [
+                        bt.backtest(
+                            d, True, False, direction="buy", entry_mask=up
+                        ).assign(side=1),
+                        bt.backtest(d, True, False, direction="sell").assign(side=-1),
+                    ]
+                )
                 ref = ref.sort_values(["entry_time", "side"]).reset_index(drop=True)
-                when = lambda x, c: pd.to_datetime(x[c], utc=True).fillna(pd.Timestamp(0, tz="UTC")).to_numpy()
-                out["_ok"] = bool(len(ref) == len(t) and (ref.side.to_numpy() == t.side.to_numpy()).all()
-                                  and (ref.result.to_numpy() == t.result.to_numpy()).all()
-                                  and all((when(ref, c) == when(t, c)).all() for c in ("entry_time", "exit_time"))
-                                  and np.allclose(ref.net_r.to_numpy(float), t.net_r.to_numpy(float), equal_nan=True))
-            out[name, cost] = t[t.entry_time >= FORWARD_START].assign(marche=MARKETS[symbol][0])  # forward only
+                when = (
+                    lambda x, c: pd.to_datetime(x[c], utc=True)
+                    .fillna(pd.Timestamp(0, tz="UTC"))
+                    .to_numpy()
+                )
+                out["_ok"] = bool(
+                    len(ref) == len(t)
+                    and (ref.side.to_numpy() == t.side.to_numpy()).all()
+                    and (ref.result.to_numpy() == t.result.to_numpy()).all()
+                    and all(
+                        (when(ref, c) == when(t, c)).all()
+                        for c in ("entry_time", "exit_time")
+                    )
+                    and np.allclose(
+                        ref.net_r.to_numpy(float),
+                        t.net_r.to_numpy(float),
+                        equal_nan=True,
+                    )
+                )
+            out[name, cost] = t[t.entry_time >= FORWARD_START].assign(
+                marche=MARKETS[symbol][0]
+            )  # forward only
     return symbol, out
 
 
@@ -118,9 +156,13 @@ def main():
             for key, t in out.items():
                 fw.setdefault(key, []).append(t)
     fw = {key: pd.concat(v, ignore_index=True) for key, v in fw.items()}
-    print(f"Test 11 - alternance (apres un call un put, apres un put un call), suivi en avant depuis le "
-          f"{paris(FORWARD_START)} (Paris)")
-    print(f"  controle : simulateur sans alternance identique au moteur sur les 10 marches -> {'OK' if ok else 'DIFFERENT'}")
+    print(
+        f"Test 11 - alternance (apres un call un put, apres un put un call), suivi en avant depuis le "
+        f"{paris(FORWARD_START)} (Paris)"
+    )
+    print(
+        f"  controle : simulateur sans alternance identique au moteur sur les 10 marches -> {'OK' if ok else 'DIFFERENT'}"
+    )
     closed = lambda t: t[t.result != "open"].sort_values("exit_time")
     capped = lambda t: np.minimum(t.net_r.to_numpy(float), 5.0)
 
@@ -128,37 +170,80 @@ def main():
         c1, c3 = closed(fw[name, 1.0]), closed(fw[name, 3.0])
         if cutoff is not None:
             c1, c3 = c1[c1.exit_time <= cutoff], c3[c3.exit_time <= cutoff]
-        return len(c1), float(c1.net_r.sum()), float(c3.net_r.sum()), float(capped(c1).sum())
+        return (
+            len(c1),
+            float(c1.net_r.sum()),
+            float(c3.net_r.sum()),
+            float(capped(c1).sum()),
+        )
 
     rows = []
     for name in VERSIONS:
         n, net, net3, cap = line(name)
         t1 = fw[name, 1.0]
         cum = capped(closed(t1)).cumsum()
-        brake = f" | FREIN atteint ({cum.min():+.1f}R) : version abandonnee" if len(cum) and cum.min() <= BRAKE and name != "principale" else ""
-        print(f"  {name:16s} : {n} trades clos, net {net:+.2f}R, 3pt {net3:+.2f}R, plafond 5R {cap:+.2f}R, "
-              f"{int((t1.result == 'open').sum())} ouverts{brake}")
+        brake = (
+            f" | FREIN atteint ({cum.min():+.1f}R) : version abandonnee"
+            if len(cum) and cum.min() <= BRAKE and name != "principale"
+            else ""
+        )
+        print(
+            f"  {name:16s} : {n} trades clos, net {net:+.2f}R, 3pt {net3:+.2f}R, plafond 5R {cap:+.2f}R, "
+            f"{int((t1.result == 'open').sum())} ouverts{brake}"
+        )
         for x in t1.sort_values("entry_time").itertuples():
-            end = "OUVERT" if x.result == "open" else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
+            end = (
+                "OUVERT"
+                if x.result == "open"
+                else f"{x.result} {paris(x.exit_time)} {x.net_r:+.2f}R"
+            )
             if name != "principale":
-                print(f"     {x.marche:14s} {paris(x.entry_time)} {'call' if x.side == 1 else 'put ':4s} entree {x.entry:.2f} "
-                      f"stop {x.stop:.2f} cible {x.take:.2f} -> {end}")
-            rows.append({"version": name, "marche": x.marche, "sens": "call" if x.side == 1 else "put",
-                         "entree_paris": paris(x.entry_time), "entree": x.entry, "stop": round(x.stop, 2),
-                         "cible": round(x.take, 2), "resultat": x.result,
-                         "sortie_paris": None if x.result == "open" else paris(x.exit_time),
-                         "net_r": None if x.result == "open" else round(x.net_r, 3)})
-    pd.DataFrame(rows, columns=["version", "marche", "sens", "entree_paris", "entree", "stop", "cible", "resultat",
-                                "sortie_paris", "net_r"]).to_csv(OUT, index=False)
+                print(
+                    f"     {x.marche:14s} {paris(x.entry_time)} {'call' if x.side == 1 else 'put ':4s} entree {x.entry:.2f} "
+                    f"stop {x.stop:.2f} cible {x.take:.2f} -> {end}"
+                )
+            rows.append(
+                {
+                    "version": name,
+                    "marche": x.marche,
+                    "sens": "call" if x.side == 1 else "put",
+                    "entree_paris": paris(x.entry_time),
+                    "entree": x.entry,
+                    "stop": round(x.stop, 2),
+                    "cible": round(x.take, 2),
+                    "resultat": x.result,
+                    "sortie_paris": None if x.result == "open" else paris(x.exit_time),
+                    "net_r": None if x.result == "open" else round(x.net_r, 3),
+                }
+            )
+    pd.DataFrame(
+        rows,
+        columns=[
+            "version",
+            "marche",
+            "sens",
+            "entree_paris",
+            "entree",
+            "stop",
+            "cible",
+            "resultat",
+            "sortie_paris",
+            "net_r",
+        ],
+    ).to_csv(OUT, index=False)
 
     passed = {}
     for v, name in FULL.items():
         c = closed(fw[name, 1.0])
         if v in STOPPED:
-            print(f"{name} : ARRETEE le 29/11/2026 (regle 57, trop lente : {len(c)} trades clos) ; pas de verdict")
+            print(
+                f"{name} : ARRETEE le 29/11/2026 (regle 57, trop lente : {len(c)} trades clos) ; pas de verdict"
+            )
             continue
         if len(c) < VERDICT_TRADES:
-            print(f"{name} : verdict a {VERDICT_TRADES} trades clos (encore {VERDICT_TRADES - len(c)})")
+            print(
+                f"{name} : verdict a {VERDICT_TRADES} trades clos (encore {VERDICT_TRADES - len(c)})"
+            )
             continue
         cutoff = c.exit_time.iloc[VERDICT_TRADES - 1]
         n, net, net3, cap = line(name, cutoff)
@@ -167,8 +252,10 @@ def main():
         cum = capped(c[c.exit_time <= cutoff]).cumsum()
         good = cap > cap_ref and net3 > 0 and turbo3 > 0 and cum.min() > BRAKE
         passed[v] = (good, cutoff)
-        print(f"VERDICT {name} (coupure {paris(cutoff)}) : plafond 5R {cap:+.2f}R contre {cap_ref:+.2f}R pour la principale, "
-              f"3pt {net3:+.2f}R, forme turbo a 3pt {turbo3:+.2f}R -> {'PASSE' if good else 'ne passe pas'}")
+        print(
+            f"VERDICT {name} (coupure {paris(cutoff)}) : plafond 5R {cap:+.2f}R contre {cap_ref:+.2f}R pour la principale, "
+            f"3pt {net3:+.2f}R, forme turbo a 3pt {turbo3:+.2f}R -> {'PASSE' if good else 'ne passe pas'}"
+        )
     if len(passed) == len(FULL):
         ok = [v for v in FULL if passed[v][0]]
         own = {v: line(FULL[v], passed[v][1]) for v in ok}  # each at its own cut-off
@@ -180,9 +267,18 @@ def main():
             return own[v][3] > e1_cap and own[v][2] > e1_3
 
         better = [v for v in ok if v != "E1" and beats_e1(v)]
-        winner = max(better, key=lambda v: own[v][3]) if better else ("E1" if "E1" in ok else None)
-        print(f"  -> nouvelle candidate : {FULL[winner]} (la principale n'est pas modifiee ; test sequentiel a zero avant "
-              "tout argent reel)" if winner else "  -> aucune version ne passe ; l'alternance est abandonnee")
+        winner = (
+            max(better, key=lambda v: own[v][3])
+            if better
+            else ("E1" if "E1" in ok else None)
+        )
+        print(
+            f"  -> nouvelle candidate : {FULL[winner]} (la principale n'est pas modifiee ; test sequentiel a zero avant "
+            "tout argent reel)"
+            if winner
+            else "  -> aucune version ne passe ; l'alternance est abandonnee"
+        )
+
 
 if __name__ == "__main__":
     main()

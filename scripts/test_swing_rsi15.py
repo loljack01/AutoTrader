@@ -60,14 +60,23 @@ def candidates_thr(sym, d, start, end, thr):
     """Same as test_swing_rsi2_cap5.candidates with a configurable RSI(2) threshold."""
     a = tuple(d[k].to_numpy() for k in ("Open", "High", "Low", "Close", "sma5", "atr"))
     c, rsi = a[3], d.rsi2.to_numpy()
-    sig = np.flatnonzero((c > d.sma200.to_numpy()) & (rsi < thr) & (d.index >= start) & (d.index < end))
+    sig = np.flatnonzero(
+        (c > d.sma200.to_numpy()) & (rsi < thr) & (d.index >= start) & (d.index < end)
+    )
     out = []
     for i in sig:
         j, px, risk = sw.exit_trade(a, i, 1)
         if j is None or not risk > 0:
             continue
-        out.append((d.index[i].normalize(), d.index[j].normalize(), rsi[i], sym,
-                    (px - c[i]) / risk - sw.COSTS[0] * c[i] / risk))
+        out.append(
+            (
+                d.index[i].normalize(),
+                d.index[j].normalize(),
+                rsi[i],
+                sym,
+                (px - c[i]) / risk - sw.COSTS[0] * c[i] / risk,
+            )
+        )
     return out
 
 
@@ -90,7 +99,9 @@ def main():
     ref_all = sp.select_book(sp.rsi2_candidates(data, ("2012-01-01", "2100-01-01")), 5)
     chk = book(data, ("2012-01-01", "2100-01-01"), THR_REF)
     ok = len(ref_all) == len(chk) and abs(ref_all.r.sum() - chk.r.sum()) < 1e-9
-    print(f"Reference seuil {THR_REF} identique a swing_portfolio : {'OK' if ok else 'DIFFERENT'}")
+    print(
+        f"Reference seuil {THR_REF} identique a swing_portfolio : {'OK' if ok else 'DIFFERENT'}"
+    )
     if not ok:
         return
     ref, new = book(data, period, THR_REF), book(data, period, THR_NEW)
@@ -99,15 +110,27 @@ def main():
     dd0, w0, ry0 = sp.risk_stats(ref, period)
     dd1, w1, ry1 = sp.risk_stats(new, period)
     na, ta = len(added), weekly_t(added)
-    print(f"Periode {which} : seuil {THR_REF} : {len(ref)} trades, {ry0:+.2f}R/an, pire baisse {dd0:+.1f}R, pire 3 mois {w0:+.1f}R")
-    print(f"               seuil {THR_NEW} : {len(new)} trades, {ry1:+.2f}R/an, pire baisse {dd1:+.1f}R, pire 3 mois {w1:+.1f}R")
-    print(f"  trades ajoutes : {na}, net {added.r.sum():+.1f}R ({added.r.mean() if na else 0:+.3f}R/trade), t hebdomadaire {ta:+.2f}")
+    print(
+        f"Periode {which} : seuil {THR_REF} : {len(ref)} trades, {ry0:+.2f}R/an, pire baisse {dd0:+.1f}R, pire 3 mois {w0:+.1f}R"
+    )
+    print(
+        f"               seuil {THR_NEW} : {len(new)} trades, {ry1:+.2f}R/an, pire baisse {dd1:+.1f}R, pire 3 mois {w1:+.1f}R"
+    )
+    print(
+        f"  trades ajoutes : {na}, net {added.r.sum():+.1f}R ({added.r.mean() if na else 0:+.3f}R/trade), t hebdomadaire {ta:+.2f}"
+    )
     a_ok = ry1 >= 1.2 * ry0
-    b_ok = dd1 >= 1.25 * dd0  # drawdowns are negative: no deeper than 125 % of the reference
+    b_ok = (
+        dd1 >= 1.25 * dd0
+    )  # drawdowns are negative: no deeper than 125 % of the reference
     c_ok = na >= (MIN_ADDED_DEV if which == "dev" else MIN_ADDED_RES)
     d_ok = ta >= (T_DEV if which == "dev" else T_RES)
-    print(f"  (a) R/an >= 120 % : {a_ok} | (b) baisse <= 125 % : {b_ok} | (c) trades ajoutes suffisants : {c_ok} | (d) t : {d_ok}")
-    print(f"Regle fixee avant ({which}) : {'PASSE' if all((a_ok, b_ok, c_ok, d_ok)) else 'NON ADOPTEE'}")
+    print(
+        f"  (a) R/an >= 120 % : {a_ok} | (b) baisse <= 125 % : {b_ok} | (c) trades ajoutes suffisants : {c_ok} | (d) t : {d_ok}"
+    )
+    print(
+        f"Regle fixee avant ({which}) : {'PASSE' if all((a_ok, b_ok, c_ok, d_ok)) else 'NON ADOPTEE'}"
+    )
 
 
 if __name__ == "__main__":

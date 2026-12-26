@@ -48,8 +48,18 @@ import pandas as pd
 from data import cache
 from frozen_15m_calls_trend import MARKETS
 
-CASH = {"EURONEXT:PX1": "FCE1!", "XETR:DAX": "FDAX1!", "TVC:SX5E": "FESX1!", "SP:SPX": "ES1!", "NASDAQ:NDX": "NQ1!",
-        "TVC:UKX": "ICEEUR:Z1!", "SIX:SMI": "FSMI1!", "TVC:DJI": "YM1!", "TVC:RUT": "RTY1!", "TVC:FTMIB": "FIB1!"}
+CASH = {
+    "EURONEXT:PX1": "FCE1!",
+    "XETR:DAX": "FDAX1!",
+    "TVC:SX5E": "FESX1!",
+    "SP:SPX": "ES1!",
+    "NASDAQ:NDX": "NQ1!",
+    "TVC:UKX": "ICEEUR:Z1!",
+    "SIX:SMI": "FSMI1!",
+    "TVC:DJI": "YM1!",
+    "TVC:RUT": "RTY1!",
+    "TVC:FTMIB": "FIB1!",
+}
 START = "2012-01-01"
 VOL_TARGET, MAX_EXPO = 0.10, 2.0
 COST_PTS, FINANCING = 2.0, 0.025
@@ -74,16 +84,19 @@ def monthly(symbol, rule, now, net=True):
         if rule == "tsmom":
             e = size * (1 if c.iloc[i] / c.iloc[i - 252] - 1 > 0 else -1)
         elif rule == "sma200":
-            e = size * (1 if c.iloc[i] > c.iloc[i - 199:i + 1].mean() else 0)
+            e = size * (1 if c.iloc[i] > c.iloc[i - 199 : i + 1].mean() else 0)
         else:
             e = size
-        nxt = month[i + 1:] == m + 1 if i + 1 < len(c) else []
-        days = r.iloc[i + 1:][nxt] if len(nxt) else r.iloc[0:0]
+        nxt = month[i + 1 :] == m + 1 if i + 1 < len(c) else []
+        days = r.iloc[i + 1 :][nxt] if len(nxt) else r.iloc[0:0]
         if not len(days):
             continue
         g = np.prod(1 + e * days.to_numpy()) - 1
         if net:
-            g -= abs(e - prev_e) * COST_PTS * k / c.iloc[i] + abs(e) * FINANCING * len(days) / 252
+            g -= (
+                abs(e - prev_e) * COST_PTS * k / c.iloc[i]
+                + abs(e) * FINANCING * len(days) / 252
+            )
         out[m + 1] = g
         prev_e = e
     return pd.Series(out)
@@ -108,31 +121,50 @@ def main():
     print("Par marche (rendement annualise net, depuis 2012) :")
     pos = 0
     for s in CASH:
-        a = {rule: stats(rows[(rule, True)][s])[0] for rule in ("tsmom", "sma200", "buyhold")}
+        a = {
+            rule: stats(rows[(rule, True)][s])[0]
+            for rule in ("tsmom", "sma200", "buyhold")
+        }
         pos += a["tsmom"] > 0
-        print(f"  {s:14s} TSMOM {a['tsmom']:+6.1%} | SMA200 {a['sma200']:+6.1%} | achat-conservation {a['buyhold']:+6.1%}")
+        print(
+            f"  {s:14s} TSMOM {a['tsmom']:+6.1%} | SMA200 {a['sma200']:+6.1%} | achat-conservation {a['buyhold']:+6.1%}"
+        )
     print("\nPortefeuille egal des 10 marches :")
     res = {}
-    for rule, label in (("tsmom", "TSMOM 12m (decision)"), ("sma200", "SMA 200 (info)"), ("buyhold", "Achat-conservation")):
+    for rule, label in (
+        ("tsmom", "TSMOM 12m (decision)"),
+        ("sma200", "SMA 200 (info)"),
+        ("buyhold", "Achat-conservation"),
+    ):
         for net in (True, False):
             port = pd.concat(rows[(rule, net)], axis=1).mean(axis=1).sort_index()
             ann, sh, dd, m = stats(port)
             res[(rule, net)] = (ann, sh, dd, m)
-            print(f"  {label:22s} {'net ' if net else 'brut'}: {ann:+6.1%}/an, Sharpe {sh:+.2f}, baisse max {dd:6.1%}")
+            print(
+                f"  {label:22s} {'net ' if net else 'brut'}: {ann:+6.1%}/an, Sharpe {sh:+.2f}, baisse max {dd:6.1%}"
+            )
     ann, sh, dd, m = res[("tsmom", True)]
     half = len(m) // 2
     h1, h2 = (1 + m.iloc[:half]).prod() - 1, (1 + m.iloc[half:]).prod() - 1
     bh = res[("buyhold", True)]
-    print(f"\nTSMOM net : moities {m.index[0]}-{m.index[half - 1]} {h1:+.1%} / {m.index[half]}-{m.index[-1]} {h2:+.1%} | "
-          f"marches positifs {pos}/10 | Sharpe achat-conservation {bh[1]:+.2f}")
-    for label, months in (("aout 2015", ["2015-08"]), ("T4 2018", ["2018-10", "2018-11", "2018-12"]),
-                          ("fev-mars 2020", ["2020-02", "2020-03"]), ("2022", [f"2022-{x:02d}" for x in range(1, 13)])):
+    print(
+        f"\nTSMOM net : moities {m.index[0]}-{m.index[half - 1]} {h1:+.1%} / {m.index[half]}-{m.index[-1]} {h2:+.1%} | "
+        f"marches positifs {pos}/10 | Sharpe achat-conservation {bh[1]:+.2f}"
+    )
+    for label, months in (
+        ("aout 2015", ["2015-08"]),
+        ("T4 2018", ["2018-10", "2018-11", "2018-12"]),
+        ("fev-mars 2020", ["2020-02", "2020-03"]),
+        ("2022", [f"2022-{x:02d}" for x in range(1, 13)]),
+    ):
         p = [pd.Period(x, "M") for x in months]
         t = (1 + m.reindex(p).fillna(0)).prod() - 1
         b = (1 + bh[3].reindex(p).fillna(0)).prod() - 1
         print(f"  crise {label:13s}: TSMOM {t:+6.1%} | achat-conservation {b:+6.1%}")
     ok = ann > 0 and sh >= 0.3 and h1 > 0 and h2 > 0 and pos >= 6 and sh > bh[1]
-    print(f"\nRegle fixee avant: TSMOM 12m {'A SUIVRE EN REEL (sans argent, revue mensuelle)' if ok else 'REJETEE'}")
+    print(
+        f"\nRegle fixee avant: TSMOM 12m {'A SUIVRE EN REEL (sans argent, revue mensuelle)' if ok else 'REJETEE'}"
+    )
 
 
 if __name__ == "__main__":

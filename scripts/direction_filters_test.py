@@ -40,7 +40,11 @@ from levels import structure
 from levels.vwap import session_vwap
 
 BARS = {"5m": pd.Timedelta(minutes=5), "15m": pd.Timedelta(minutes=15)}
-FILTERS = {"D tendance journaliere": "daily", "S structure 1h": "h1", "V VWAP de seance": "vwap"}
+FILTERS = {
+    "D tendance journaliere": "daily",
+    "S structure 1h": "h1",
+    "V VWAP de seance": "vwap",
+}
 
 
 def as_of(d, bar, times, values):
@@ -63,7 +67,9 @@ def up_down(d, bar, kind):
         sh = structure.confirmed_level(is_hi, h.High, 2)
         sl = structure.confirmed_level(is_lo, h.Low, 2)
         bull, bear = structure.bos_events(h.Close, sh, sl)
-        state = pd.Series(np.where(bull, 1.0, np.where(bear, -1.0, np.nan)), index=h.index).ffill()
+        state = pd.Series(
+            np.where(bull, 1.0, np.where(bear, -1.0, np.nan)), index=h.index
+        ).ffill()
         done_at = (h.index + pd.Timedelta(hours=1)).to_numpy()
         s = as_of(d, bar, done_at, state.to_numpy())
     else:
@@ -74,7 +80,10 @@ def up_down(d, bar, kind):
 def run(d, cost, masks=None):
     set_rules(cost)
     parts = []
-    for direction, mask in (("buy", None if masks is None else masks[0]), ("sell", None if masks is None else masks[1])):
+    for direction, mask in (
+        ("buy", None if masks is None else masks[0]),
+        ("sell", None if masks is None else masks[1]),
+    ):
         parts.append(bt.backtest(d, True, False, direction=direction, entry_mask=mask))
     t = pd.concat(parts, ignore_index=True)
     return t[t.result != "open"].sort_values("entry_time").reset_index(drop=True)
@@ -90,25 +99,46 @@ def main():
     for iv, bar in BARS.items():
         d = bt.cache.closed_bars(bt.cache.load(bt.SYMBOL, iv), iv, now)
         half = d.index[len(d) // 2]
-        print(f"\n######## {iv}: {d.index[0].date()} -> {d.index[-1].date()} (moitie au {half.date()})")
+        print(
+            f"\n######## {iv}: {d.index[0].date()} -> {d.index[-1].date()} (moitie au {half.date()})"
+        )
         for cost in (1.0, 3.0):
             base = run(d, cost)
-            b1, b2 = base[base.entry_time < half].net_r.sum(), base[base.entry_time >= half].net_r.sum()
-            print(f"  cout {cost:.0f}pt {'base (sans filtre)':24s} n={len(base):3d} gagnants={(base.net_r > 0).mean():4.0%} "
-                  f"net={base.net_r.sum():+6.1f}R | moities {b1:+.1f}/{b2:+.1f}R")
+            b1, b2 = (
+                base[base.entry_time < half].net_r.sum(),
+                base[base.entry_time >= half].net_r.sum(),
+            )
+            print(
+                f"  cout {cost:.0f}pt {'base (sans filtre)':24s} n={len(base):3d} gagnants={(base.net_r > 0).mean():4.0%} "
+                f"net={base.net_r.sum():+6.1f}R | moities {b1:+.1f}/{b2:+.1f}R"
+            )
             for name, kind in FILTERS.items():
                 t = run(d, cost, up_down(d, bar, kind))
-                v1, v2 = t[t.entry_time < half].net_r.sum(), t[t.entry_time >= half].net_r.sum()
+                v1, v2 = (
+                    t[t.entry_time < half].net_r.sum(),
+                    t[t.entry_time >= half].net_r.sum(),
+                )
                 k = max(len(base) - len(t), 0)
-                rand = [np.delete(base.net_r.to_numpy(), rng.choice(len(base), k, replace=False)).sum() for _ in range(1000)]
+                rand = [
+                    np.delete(
+                        base.net_r.to_numpy(), rng.choice(len(base), k, replace=False)
+                    ).sum()
+                    for _ in range(1000)
+                ]
                 p95 = np.percentile(rand, 95)
                 ok = v1 > b1 and v2 > b2 and t.net_r.sum() > p95
                 verdict[name].append(ok)
-                print(f"  cout {cost:.0f}pt {name:24s} n={len(t):3d} gagnants={(t.net_r > 0).mean():4.0%} net={t.net_r.sum():+6.1f}R "
-                      f"| moities {v1:+.1f}/{v2:+.1f}R | hasard 95e {p95:+.1f}R | {'OK' if ok else '--'}")
-    print("\nRegle fixee avant (2 moities > base ET > 95e centile du hasard, en 5m ET 15m, a 1pt ET 3pt):")
+                print(
+                    f"  cout {cost:.0f}pt {name:24s} n={len(t):3d} gagnants={(t.net_r > 0).mean():4.0%} net={t.net_r.sum():+6.1f}R "
+                    f"| moities {v1:+.1f}/{v2:+.1f}R | hasard 95e {p95:+.1f}R | {'OK' if ok else '--'}"
+                )
+    print(
+        "\nRegle fixee avant (2 moities > base ET > 95e centile du hasard, en 5m ET 15m, a 1pt ET 3pt):"
+    )
     for name, v in verdict.items():
-        print(f"  {name}: {'RETENU comme nouvelle candidate' if all(v) else 'NON RETENU'} ({sum(v)}/{len(v)} cas)")
+        print(
+            f"  {name}: {'RETENU comme nouvelle candidate' if all(v) else 'NON RETENU'} ({sum(v)}/{len(v)} cas)"
+        )
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - ci/pytest-supervised
+      - ci/black-format-supervised
   pull_request:
     branches:
       - main

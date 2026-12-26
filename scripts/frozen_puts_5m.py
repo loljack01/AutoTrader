@@ -38,7 +38,12 @@ REFERENCE = {"n": 36, "net_r": 8.9}
 INTERVAL = "5m"
 START_CAPITAL = 1000.0
 RISK_PCT = 0.01
-OUT = Path(__file__).resolve().parent.parent / "data" / "backtests" / "frozen_puts_5m_trades.csv"
+OUT = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "backtests"
+    / "frozen_puts_5m_trades.csv"
+)
 
 
 def run(d, cost):
@@ -48,7 +53,9 @@ def run(d, cost):
     bt.SWING_N = 2
     bt.MIN_NET_RR = 1.3
     bt.CHOCH_WINDOW = pd.Timedelta(hours=4)
-    return bt.backtest(d, one_trade_per_sweep=True, discount_only=False, direction="sell")
+    return bt.backtest(
+        d, one_trade_per_sweep=True, discount_only=False, direction="sell"
+    )
 
 
 def capital(trades, start=START_CAPITAL):
@@ -70,14 +77,18 @@ def main():
     parser.add_argument("--since", default=FREEZE_START)
     args = parser.parse_args()
     since = None if args.since == "debut" else args.since
-    d = bt.cache.closed_bars(bt.cache.load(bt.SYMBOL, INTERVAL), INTERVAL, pd.Timestamp.now(tz="UTC"))
+    d = bt.cache.closed_bars(
+        bt.cache.load(bt.SYMBOL, INTERVAL), INTERVAL, pd.Timestamp.now(tz="UTC")
+    )
     paris = lambda ts: ts.tz_convert("Europe/Paris").strftime("%d/%m %H:%M")
     print(f"FCE1! {INTERVAL} jusqu'au {paris(d.index[-1])} (Paris)")
 
     ref = run(d[d.index < REFERENCE_END], 1.0)
     ref = ref[ref.result != "open"]
     ok = len(ref) == REFERENCE["n"] and round(ref.net_r.sum(), 1) == REFERENCE["net_r"]
-    print(f"Controle reference avant gel: {len(ref)} puts, {ref.net_r.sum():+.1f}R -> {'OK' if ok else 'DIFFERENT, le code a change'}")
+    print(
+        f"Controle reference avant gel: {len(ref)} puts, {ref.net_r.sum():+.1f}R -> {'OK' if ok else 'DIFFERENT, le code a change'}"
+    )
 
     for cost in (1.0, 3.0):
         t = run(d, cost)
@@ -87,11 +98,19 @@ def main():
         opened = t[t.result == "open"]
         wins = (closed.result == "take").sum()
         label = f"Depuis le {since}" if since else "Depuis le debut"
-        print(f"\n=== {label}, cout {cost:.0f}pt: {len(closed)} puts clos, {wins} gagnants, net {closed.net_r.sum():+.2f}R, "
-              f"capital {capital(closed, args.capital):,.0f} EUR (depart {args.capital:,.0f}, risque {RISK_PCT:.0%}) ===")
+        print(
+            f"\n=== {label}, cout {cost:.0f}pt: {len(closed)} puts clos, {wins} gagnants, net {closed.net_r.sum():+.2f}R, "
+            f"capital {capital(closed, args.capital):,.0f} EUR (depart {args.capital:,.0f}, risque {RISK_PCT:.0%}) ==="
+        )
         for _, r in t.iterrows():
-            exit_txt = "OUVERT" if r.result == "open" else f"{r.result} {paris(r.exit_time)} {r.net_r:+.2f}R"
-            print(f"  {paris(r.entry_time)}  put entree {r.entry:.1f}  stop {r.stop:.1f}  cible {r['take']:.1f}  -> {exit_txt}")
+            exit_txt = (
+                "OUVERT"
+                if r.result == "open"
+                else f"{r.result} {paris(r.exit_time)} {r.net_r:+.2f}R"
+            )
+            print(
+                f"  {paris(r.entry_time)}  put entree {r.entry:.1f}  stop {r.stop:.1f}  cible {r['take']:.1f}  -> {exit_txt}"
+            )
         if cost == 1.0 and since == FREEZE_START:
             OUT.parent.mkdir(parents=True, exist_ok=True)
             t.to_csv(OUT, index=False)

@@ -80,8 +80,13 @@ def real_trades(symbol, d, cost):
         if np.isnan(r) or np.isnan(a) or not abs(c0 - r) < ZONE_ATR * a:
             continue
         side = 1 if up[i] else -1
-        rows.append({"time": d.index[i], "side": side,
-                     "net_r": gf.trade(d, i, last, side, DIST_ATR * a, cost)})
+        rows.append(
+            {
+                "time": d.index[i],
+                "side": side,
+                "net_r": gf.trade(d, i, last, side, DIST_ATR * a, cost),
+            }
+        )
     return pd.DataFrame(rows, columns=["time", "side", "net_r"])
 
 
@@ -98,7 +103,9 @@ def main():
             t = real_trades(symbol, d, cost * k)
             r = t.net_r.to_numpy()
             pooled[cost].append(r)
-            line[cost] = f"n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} net={r.sum():+6.1f}R"
+            line[cost] = (
+                f"n={len(t):3d} gagnants={(r > 0).mean() if len(r) else 0:4.0%} net={r.sum():+6.1f}R"
+            )
             if cost == 1.0:
                 halves[0] += t[t.time < half].net_r.sum()
                 halves[1] += t[t.time >= half].net_r.sum()
@@ -110,18 +117,31 @@ def main():
             tot = 0.0
             for _ in range(n_real):
                 i, last = pool[rng.integers(len(pool))]
-                tot += gf.trade(d, i, last, int(rng.choice((1, -1))), DIST_ATR * datr[i], 1.0 * k)
+                tot += gf.trade(
+                    d, i, last, int(rng.choice((1, -1))), DIST_ATR * datr[i], 1.0 * k
+                )
             rand_totals[s] += tot
         print(f"{name:14s} 1pt-eq: {line[1.0]} | 3pt-eq: {line[3.0]}")
     r1, r3 = np.concatenate(pooled[1.0]), np.concatenate(pooled[3.0])
     p95 = np.percentile(rand_totals, 95)
     ts = tstat(r1) if len(r1) > 2 else float("nan")
-    print(f"\n10 marches ensemble: 1pt-eq n={len(r1)} gagnants={(r1 > 0).mean() if len(r1) else 0:.0%} net={r1.sum():+.1f}R "
-          f"moy={r1.mean() if len(r1) else 0:+.3f}R t={ts:+.2f} | 3pt-eq net={r3.sum():+.1f}R")
-    print(f"  moities {halves[0]:+.1f}/{halves[1]:+.1f}R | marches positifs {positive}/10 | "
-          f"hasard: mediane {np.median(rand_totals):+.1f}R, 95e centile {p95:+.1f}R")
-    ok = (len(r1) >= MIN_TRADES and r1.sum() > 0 and r3.sum() > 0 and min(halves) > 0
-          and positive >= 6 and r1.sum() > p95 and ts >= T_MIN)
+    print(
+        f"\n10 marches ensemble: 1pt-eq n={len(r1)} gagnants={(r1 > 0).mean() if len(r1) else 0:.0%} net={r1.sum():+.1f}R "
+        f"moy={r1.mean() if len(r1) else 0:+.3f}R t={ts:+.2f} | 3pt-eq net={r3.sum():+.1f}R"
+    )
+    print(
+        f"  moities {halves[0]:+.1f}/{halves[1]:+.1f}R | marches positifs {positive}/10 | "
+        f"hasard: mediane {np.median(rand_totals):+.1f}R, 95e centile {p95:+.1f}R"
+    )
+    ok = (
+        len(r1) >= MIN_TRADES
+        and r1.sum() > 0
+        and r3.sum() > 0
+        and min(halves) > 0
+        and positive >= 6
+        and r1.sum() > p95
+        and ts >= T_MIN
+    )
     print(f"\nRegle fixee avant: {'A SUIVRE SANS ARGENT' if ok else 'REJETEE'}")
 
 

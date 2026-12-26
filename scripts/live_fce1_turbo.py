@@ -38,15 +38,24 @@ def day_extremes(now):
     today = now.tz_convert("Europe/Paris").date()
     hhmm = lambda ts: ts.tz_convert("Europe/Paris").strftime("%Hh%M")
     out = []
-    for label, m in (("depuis 8h", (p.date == today)), ("depuis 9h (cash)", (p.date == today) & (p.hour >= 9))):
+    for label, m in (
+        ("depuis 8h", (p.date == today)),
+        ("depuis 9h (cash)", (p.date == today) & (p.hour >= 9)),
+    ):
         x = all_bars[m]
         if len(x):
-            out.append(f"{label} : haut {x.High.max():.1f} ({hhmm(x.High.idxmax())}), bas {x.Low.min():.1f} ({hhmm(x.Low.idxmin())})")
+            out.append(
+                f"{label} : haut {x.High.max():.1f} ({hhmm(x.High.idxmax())}), bas {x.Low.min():.1f} ({hhmm(x.Low.idxmin())})"
+            )
     prev = sorted(set(d for d in p.date if d < today))
     if prev:
         y = all_bars[p.date == prev[-1]]
         out.append(f"veille : haut {y.High.max():.1f}, bas {y.Low.min():.1f}")
-    return "Extremes : " + " | ".join(out) if out else "Extremes : pas encore de bougie aujourd'hui"
+    return (
+        "Extremes : " + " | ".join(out)
+        if out
+        else "Extremes : pas encore de bougie aujourd'hui"
+    )
 
 
 AUCTION_SLOTS = {"09h00": "ouverture du cash", "17h30": "fixing de cloture"}
@@ -61,11 +70,16 @@ def volume_line(d, sessions=60):
     follows the most traded contract (scripts/volume_normal.py): expiry weeks are left out of the normal, and in
     an expiry week the bar's volume adds the next contract when its bars are cached."""
     from volume_normal import combined_volume, excluded_minute, rank_bar, reference
+
     last_utc = d.index[-1]
     last = last_utc.tz_convert("Europe/Paris")
     slot = last.strftime("%Hh%M")
     bars, note = combined_volume("15m", last.date())
-    v = float(bars.Volume[last_utc]) if last_utc in bars.index else float(d.Volume.iloc[-1])
+    v = (
+        float(bars.Volume[last_utc])
+        if last_utc in bars.index
+        else float(d.Volume.iloc[-1])
+    )
     ref, _ = reference("15m", last.date(), sessions)
     med, rank, n = rank_bar(ref, last, v)
     note = f" ({note})" if note else ""
@@ -81,8 +95,10 @@ def volume_line(d, sessions=60):
         verdict = "ANORMALEMENT FAIBLE pour cette heure"
     else:
         verdict = "normal pour cette heure"
-    return (f"Volume : bougie de {slot} {v:.0f} contrats ; normale du creneau {med:.0f} (mediane de {n} seances "
-            f"hors semaines d'echeance) ; {v / med:.1f}x la normale, {rank:.0f}e centile : {verdict}{note}")
+    return (
+        f"Volume : bougie de {slot} {v:.0f} contrats ; normale du creneau {med:.0f} (mediane de {n} seances "
+        f"hors semaines d'echeance) ; {v / med:.1f}x la normale, {rank:.0f}e centile : {verdict}{note}"
+    )
 
 
 def main():
@@ -108,13 +124,18 @@ def main():
     # the real bar did not already touch. Entries on the sentinel are dropped, exits on it mean "still open".
     sentinel = d.index[-1] + pd.Timedelta(minutes=15)
     c = float(d.Close.iloc[-1])
-    flat = pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c, "Volume": 0}, index=[sentinel])
+    flat = pd.DataFrame(
+        {"Open": c, "High": c, "Low": c, "Close": c, "Volume": 0}, index=[sentinel]
+    )
     t = run("FCE1!", pd.concat([d, flat[d.columns]]), 3.0, **D_KW)
     t = t[t.entry_time < sentinel].copy()
     still_open = t.exit_time == sentinel
     t.loc[still_open, "result"] = "open"
     t.loc[still_open, ["exit_time", "net_r"]] = [pd.NaT, float("nan")]
-    t = t[(t.entry_time.dt.tz_convert("Europe/Paris").dt.date == today) | (t.result == "open")]
+    t = t[
+        (t.entry_time.dt.tz_convert("Europe/Paris").dt.date == today)
+        | (t.result == "open")
+    ]
 
     path = Path(args.state)
     seen = set(json.loads(path.read_text())) if path.exists() else set()
@@ -125,21 +146,41 @@ def main():
         risk_pct = abs(x.entry - x.stop) / x.entry
         if key + "|entree" not in seen:
             seen.add(key + "|entree")
-            out.append(f"ENTREE {side} (sans argent) : bougie close a {paris(x.entry_time + pd.Timedelta(minutes=15))}, "
-                       f"entree {x.entry:.1f}, stop {x.stop:.1f} ({risk_pct:.2%}), cible {x.take:.1f} "
-                       f"({abs(x.take - x.entry) / abs(x.entry - x.stop):.1f}R) ; ordre de {ORDER:.0f} EUR au levier ~{LEVERAGE} : "
-                       f"perte au stop ~{ORDER * LEVERAGE * risk_pct:.1f} EUR ; sortie au plus tard a 21h45")
+            out.append(
+                f"ENTREE {side} (sans argent) : bougie close a {paris(x.entry_time + pd.Timedelta(minutes=15))}, "
+                f"entree {x.entry:.1f}, stop {x.stop:.1f} ({risk_pct:.2%}), cible {x.take:.1f} "
+                f"({abs(x.take - x.entry) / abs(x.entry - x.stop):.1f}R) ; ordre de {ORDER:.0f} EUR au levier ~{LEVERAGE} : "
+                f"perte au stop ~{ORDER * LEVERAGE * risk_pct:.1f} EUR ; sortie au plus tard a 21h45"
+            )
         if x.result != "open" and key + "|sortie" not in seen:
             seen.add(key + "|sortie")
-            why = {"stop": "stop touche", "take": "cible touchee", "eod": "sortie de fin de journee (21h45)"}.get(x.result, x.result)
-            out.append(f"SORTIE {side} entre a {x.entry:.1f} : {why} a {paris(x.exit_time)}, "
-                       f"{x.net_r:+.2f}R soit {x.net_r * ORDER * LEVERAGE * risk_pct:+.1f} EUR (frais de 3 pts compris)")
+            why = {
+                "stop": "stop touche",
+                "take": "cible touchee",
+                "eod": "sortie de fin de journee (21h45)",
+            }.get(x.result, x.result)
+            out.append(
+                f"SORTIE {side} entre a {x.entry:.1f} : {why} a {paris(x.exit_time)}, "
+                f"{x.net_r:+.2f}R soit {x.net_r * ORDER * LEVERAGE * risk_pct:+.1f} EUR (frais de 3 pts compris)"
+            )
     path.write_text(json.dumps(sorted(seen)))
     last = d.index[-1] + pd.Timedelta(minutes=15)
     opened = t[t.result == "open"]
-    state = ("position ouverte : " + ", ".join(f"{'CALL' if x.take > x.entry else 'PUT'} a {x.entry:.1f} (stop {x.stop:.1f}, "
-                                               f"cible {x.take:.1f})" for x in opened.itertuples())) if len(opened) else "aucune position"
-    print(f"FCE1 version turbo, derniere bougie close a {paris(last)} (Paris), dernier cours {d.Close.iloc[-1]:.1f} ; {state}")
+    state = (
+        (
+            "position ouverte : "
+            + ", ".join(
+                f"{'CALL' if x.take > x.entry else 'PUT'} a {x.entry:.1f} (stop {x.stop:.1f}, "
+                f"cible {x.take:.1f})"
+                for x in opened.itertuples()
+            )
+        )
+        if len(opened)
+        else "aucune position"
+    )
+    print(
+        f"FCE1 version turbo, derniere bougie close a {paris(last)} (Paris), dernier cours {d.Close.iloc[-1]:.1f} ; {state}"
+    )
     print(day_extremes(now))
     print(volume_line(d))
     print("\n".join(out) if out else "rien de nouveau")

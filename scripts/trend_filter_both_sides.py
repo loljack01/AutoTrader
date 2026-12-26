@@ -28,7 +28,11 @@ import backtest_liquidity_sweep_buy as bt
 from indicator_combo_search import outcomes
 from setups import session
 
-TREND_TFS = {"1D": pd.Timedelta(days=1), "4h": pd.Timedelta(hours=4), "1h": pd.Timedelta(hours=1)}
+TREND_TFS = {
+    "1D": pd.Timedelta(days=1),
+    "4h": pd.Timedelta(hours=4),
+    "1h": pd.Timedelta(hours=1),
+}
 START = 1000.0
 RISK = 0.01
 
@@ -65,18 +69,34 @@ def main():
     now = pd.Timestamp.now(tz="UTC")
     d = bt.cache.closed_bars(bt.cache.load("FCE1!", args.interval), args.interval, now)
     bar = pd.Timedelta(args.interval.replace("m", "min"))
-    allowed = np.array([session.entry_allowed(session.session_window(t)) for t in d.index.tz_convert("Europe/Paris")])
+    allowed = np.array(
+        [
+            session.entry_allowed(session.session_window(t))
+            for t in d.index.tz_convert("Europe/Paris")
+        ]
+    )
     half = d.index[len(d) // 2]
-    print(f"FCE1! {args.interval} {d.index[0].date()} -> {d.index[-1].date()}, marche {d.Close.iloc[0]:.0f} -> {d.Close.iloc[-1]:.0f}, stop min {args.atr}xATR")
+    print(
+        f"FCE1! {args.interval} {d.index[0].date()} -> {d.index[-1].date()}, marche {d.Close.iloc[0]:.0f} -> {d.Close.iloc[-1]:.0f}, stop min {args.atr}xATR"
+    )
     bt.MIN_RISK_ATR_MULT = args.atr
 
     wanted = args.filters.split(",")
-    filters = {"aucun": np.ones(len(d), dtype=bool)} | {tf: trend_up(d, tf, bar) for tf in TREND_TFS}
+    filters = {"aucun": np.ones(len(d), dtype=bool)} | {
+        tf: trend_up(d, tf, bar) for tf in TREND_TFS
+    }
     filters = {k: v for k, v in filters.items() if k in wanted}
     for name, up in filters.items():
         share = up.mean() if name != "aucun" else float("nan")
         flips = int((np.diff(up.astype(int)) != 0).sum())
-        print(f"\n######## filtre de tendance: {name}" + ("" if name == "aucun" else f" (haussier {share:.0%} du temps, {flips} changements)"))
+        print(
+            f"\n######## filtre de tendance: {name}"
+            + (
+                ""
+                if name == "aucun"
+                else f" (haussier {share:.0%} du temps, {flips} changements)"
+            )
+        )
         for cost in (1.0, 3.0):
             bt.ROUND_TRIP_COST = cost
             if name != "aucun":
@@ -84,26 +104,46 @@ def main():
                 for direction, mask in (("buy", up), ("sell", ~up)):
                     exit_idx, net = outcomes(d, direction, cost)
                     ok = allowed & (exit_idx >= 0)
-                    base.append((np.nanmean(net[ok & mask]), np.nanmean(net[ok & ~mask])))
-                w = np.mean([b[0] for b in base]); a = np.mean([b[1] for b in base])
-                print(f"  cout {cost:.0f}pt | hasard dans le sens de la tendance {w:+.3f}R/trade, contre {a:+.3f}R/trade")
+                    base.append(
+                        (np.nanmean(net[ok & mask]), np.nanmean(net[ok & ~mask]))
+                    )
+                w = np.mean([b[0] for b in base])
+                a = np.mean([b[1] for b in base])
+                print(
+                    f"  cout {cost:.0f}pt | hasard dans le sens de la tendance {w:+.3f}R/trade, contre {a:+.3f}R/trade"
+                )
             for one in (True, False):
                 parts = []
                 for direction in ("buy", "sell"):
-                    mask = None if name == "aucun" else (up if direction == "buy" else ~up)
+                    mask = (
+                        None if name == "aucun" else (up if direction == "buy" else ~up)
+                    )
                     t = bt.backtest(d, one, False, entry_mask=mask, direction=direction)
                     t = t[t.result != "open"].copy()
                     t["side"] = "call" if direction == "buy" else "put"
                     parts.append(t)
-                tt = pd.concat(parts, ignore_index=True).sort_values("entry_time").reset_index(drop=True)
+                tt = (
+                    pd.concat(parts, ignore_index=True)
+                    .sort_values("entry_time")
+                    .reset_index(drop=True)
+                )
                 r = tt.net_r.to_numpy()
-                tstat = r.mean() / (r.std(ddof=1) / np.sqrt(len(r))) if len(r) > 1 else float("nan")
+                tstat = (
+                    r.mean() / (r.std(ddof=1) / np.sqrt(len(r)))
+                    if len(r) > 1
+                    else float("nan")
+                )
                 eq, low = capital(tt)
                 c, p = tt[tt.side == "call"], tt[tt.side == "put"]
-                h1, h2 = tt[tt.entry_time < half].net_r.sum(), tt[tt.entry_time >= half].net_r.sum()
+                h1, h2 = (
+                    tt[tt.entry_time < half].net_r.sum(),
+                    tt[tt.entry_time >= half].net_r.sum(),
+                )
                 lab = "1/balayage" if one else "re-entrees"
-                print(f"    cout {cost:.0f}pt {lab:10s}: n={len(tt):3d} (calls {len(c)} {c.net_r.sum():+5.1f}R, puts {len(p)} {p.net_r.sum():+5.1f}R) net={r.sum():+6.1f}R t={tstat:+.2f}"
-                      f" | moities {h1:+.1f}/{h2:+.1f}R | 1000 EUR -> {eq:.0f} (plus bas {low:.0f})")
+                print(
+                    f"    cout {cost:.0f}pt {lab:10s}: n={len(tt):3d} (calls {len(c)} {c.net_r.sum():+5.1f}R, puts {len(p)} {p.net_r.sum():+5.1f}R) net={r.sum():+6.1f}R t={tstat:+.2f}"
+                    f" | moities {h1:+.1f}/{h2:+.1f}R | 1000 EUR -> {eq:.0f} (plus bas {low:.0f})"
+                )
 
 
 if __name__ == "__main__":
