@@ -10,6 +10,12 @@ Tout se fait en français, avec des niveaux FCE1 ET leur équivalent CAC 40 cash
 
 ## 0. Garde-fous (avant tout)
 
+- **Règle 105 (26/12/2026)** : depuis le 28/12, ne plus citer filtrée, minute, minute + R1, minute + R1 + R7c, V2,
+  union, zonestops + tendance, capitulation, I2, zscible, lentetv ni les versions d'information en perte (balayage,
+  suiveuse, intérieur, origine, cassestops, principeA, lente, r7b, r7c, stopzone, sortie2, r1lente, règlement,
+  niveauxjour, deuxième, attente, extrême, volsec, creux15, bougies, remed). Le tableau du rejeu garde la présentée
+  (bornes) et zonestops ; la colonne V2 et la colonne lente sont retirées.
+
 - C'est une **lecture après coup** : pas un ordre, pas un test (règle 29). Exception (règle 93, 16/12/2026) : sur demande
   pendant la séance, donner les entrées que déclenchent les versions suivies (rejeu causal sur les dernières données :
   heure, sens, entrée, stop, cible, signaux bloqués), comme sortie mécanique des règles, jamais comme conseil d'achat. Ne jamais

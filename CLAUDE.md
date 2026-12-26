@@ -10,6 +10,11 @@ demandent une action de ma part à chaque session :
   compte pas.
 - **Arrêt de la famille de la principale (règle 30)** : si la variante D est abandonnée, je ne lance plus et
   ne commente plus la principale, ses variantes A à D, les tests 8 à 11, le filtre delta ni le pétrole.
+- **Élimination (règle 105, 26/12/2026)** : depuis le 28/12, la principale et sa famille (variantes A à D, tests 8 à 11,
+  filtre delta, pétrole, PAUSE et risk_guard), le simple balayage, les versions rejetées du test 16, V2, union,
+  zonestops + tendance, capitulation, I2, zscible, lentetv et les versions d'information en perte ne sont plus lancées
+  ni commentées. Restent : bornes, zonestops, M1, I1, sansexcl, tests 20, 29 et 30, versions d'information positives,
+  écart continue, swing sans argent, scénarios de l'analyste.
 - **Demande ambiguë** : je pose la question avant de calculer, au lieu de deviner.
 
 Analyse de séance du FCE1 avec tableau de puts et calls : utiliser la skill `analyse-fce1`

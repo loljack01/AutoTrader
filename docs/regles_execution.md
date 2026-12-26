@@ -1169,3 +1169,31 @@
     test 29. Les 5 mouvements de référence de l'utilisateur sont suivis dans `data/mouvements_reference_fce1.csv`
     (relecture, pas un test). Vérifié : le rejeu des séances passées (18/12, 21/12) est identique à l'octet près. Aucun
     argent réel (règle 70).
+
+105. **Élimination de ce qui ne fonctionne pas (décisions de l'utilisateur, samedi 26/12/2026 : « Elimine tout ce qui ne
+    fonctionne pas et garde tout ce qui être amélioré » ; groupe 1 « Donne moi la meilleure solution » (solution retenue :
+    tout éliminer), groupe 2 « Éliminer les négatives », groupe 3 « Arrêter les négatifs »)** : à partir de la séance du
+    lundi 28/12/2026, plus aucun calcul, affichage, enregistrement ni commentaire pour :
+    - **Groupe 1, échecs selon leur propre règle figée** : la stratégie principale (ABANDON au contrôle de 200 trades de
+      la règle séquentielle du 05/11, constaté le 23/12) et toute sa famille au sens de la règle 30 : variantes A à D,
+      tests 8 à 11, filtre delta (REJETÉ par sa règle du 30/10), pétrole ; avec elle la PAUSE et les garde-fous de
+      `risk_guard.py`, qui ne portaient que sur la principale (la révision de la PAUSE du 27/12 devient sans objet). Le
+      simple balayage (ABANDONNÉ le 16/11). Les versions du test 16 rejetées ou en échec à leur jalon : filtrée (REJETÉE
+      à son 100e trade le 24/12), minute, minute + R1, minute + R1 + R7c. minute + R1 + R4 (REJETÉE le 17/12) reste
+      calculée comme référence de sansexcl et socle de bornes, sans commentaire ; la base 15 minutes reste la référence
+      de zonestops.
+    - **Groupe 3, versions jugées arrêtées avant leur verdict (cumul négatif au 24/12)** : V2 (−8,0R, 16 trades sur 30),
+      union (−69,8), zonestops + tendance (−89,5), capitulation (−8,5), I2 (−28), zscible (−57), lentetv (−3,5). Leur
+      cumul final est affiché à part par `verdicts_fce1.py`, sans verdict (arrêt par décision, pas par critère).
+    - **Groupe 2, versions d'information à cumul négatif** : balayage, suiveuse, intérieur, origine, cassestops,
+      principeA, lente, r7c, r7b, stopzone, sortie2, r1lente, règlement, niveauxjour, deuxième, attente, extrême, volsec,
+      creux15, bougies, remed (en plus de celles déjà arrêtées par la règle 71).
+    **Gardé, pour être amélioré** : la version présentée bornes (règle 101), zonestops (jugée, règle 82), M1 et I1
+    (règle 91), sansexcl (règle 94), les tests 29 (ecartouv) et 30 (structure), les 3 candidates du test 20, les versions
+    d'information positives (plusieursmois, aimant, plafond, rebondmeche, limitestops, milieu, r1annonce, balayée) et
+    arbre ; l'écart continue (période 2, verdict à 100 trades), le swing sans argent, les scénarios de l'analyste, la
+    lecture du FCE1 (règle 37) et les niveaux du soir. Mise en œuvre : `scripts/rejeu_fce1.py` (ensemble `STOPPED105`,
+    actif dès le 28/12 ; le rejeu des séances antérieures est identique à l'octet près, vérifié sur les 21/12 et 24/12),
+    `scripts/verdicts_fce1.py` (versions arrêtées à part), routines du matin, du soir et de 22h20 allégées, routine 1
+    minute du filtre delta désactivée. Le code et les données passés ne sont pas effacés. Une version arrêtée ne peut
+    revenir que comme nouveau test (règle 29). Aucun argent réel (règle 70).

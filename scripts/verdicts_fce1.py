@@ -20,7 +20,7 @@ VERSIONS = [
     ("filtree", "2026-12-01", "base", "16", 100),
     ("minute", "2026-12-01", "base", "16", 100),
     ("minute_r1", "2026-12-01", "base", "16 (45)", 100),
-    ("minute_r1_r4", "2026-12-01", "base", "16 (49, presentee)", 100),
+    ("minute_r1_r4", "2026-12-01", "base", "16 (49, reference)", 100),
     ("minute_r1_r7c", "2026-12-01", "base", "16 (54)", 100),
     ("minute_r1_r4_zonestops", "2026-12-02", "base", "82", 100),
     ("v2", "2026-12-11", "minute_r1_r4", "78 (jugement a 30, en R)", 30),
@@ -37,6 +37,11 @@ VERSIONS = [
     ("minute_r1_r4_ecartouv", "2026-12-23", "minute_r1_r4_bornes", "101 (test 29)", 100),
     ("minute_r1_r4_structure", "2026-12-23", "minute_r1_r4_bornes", "104 (test 30)", 100),
 ]
+
+
+# Regle 105 (decision de l'utilisateur du 26/12/2026) : versions arretees, affichees a part avec leur cumul final.
+ARRETEES_105 = {"filtree", "minute", "minute_r1", "minute_r1_r7c", "v2", "minute_r1_r4_union", "minute_r1_r4_zstendance",
+                "minute_r1_r4_capitulation", "minute_r1_r4_zsvwap", "minute_r1_r4_zscible", "minute_r1_r4_lentetv"}
 
 
 def seuil_registre():
@@ -60,7 +65,9 @@ def main():
     seuil, ndec = seuil_registre()
     print(f"Seuils : t >= 2 (criteres figes) et t >= {seuil:g} (registre, {ndec} decisions) ; affichage seulement (regle 99)")
     print(f"{'version':27} {'regle':24} {'trades':>9} {'cumul':>8} {'t trade':>8} {'ref, memes seances':>20} {'t diff':>7}  t>=2 / t>=seuil")
-    for v, start, ref, regle, taille in VERSIONS:
+    for v, start, ref, regle, taille in sorted(VERSIONS, key=lambda r: r[0] in ARRETEES_105):
+        if v in ARRETEES_105 and v == next(r[0] for r in VERSIONS if r[0] in ARRETEES_105):
+            print("-- arretees par la regle 105 le 26/12/2026 (cumul final, plus de suivi) --")
         x = clos[(clos.version == v) & (clos.date >= start)]
         col = "R" if v == "v2" else "net_1pt"
         tt = t_stat(x[col])

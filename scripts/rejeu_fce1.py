@@ -414,6 +414,27 @@ def settlement_before(day):
     return float(prev.Close.iloc[-1]) if len(prev) else None
 STOPPED71 = {"minute_r1_r7", "minute_r1_r7a", "minute_r1_r7b", "minute_r1_r4_r7", "minute_r1_r4_r7a",
              "minute_r1_r4_pause", "minute_r1_r4_rapport1", "minute_r1_r4_r1premier", "minute_r1_r4_f1minute"}
+# Regle 105 (decision de l'utilisateur du samedi 26/12/2026 : « Elimine tout ce qui ne fonctionne pas et garde tout ce qui
+# peut etre ameliore ») : a partir de la seance du 28/12/2026, ces versions ne sont plus affichees ni enregistrees (elles
+# restent calculees quand une autre version en depend ; les seances anterieures sont rejouees a l'identique).
+STOP105_START = "2026-12-28"
+STOPPED105 = {
+    # test 16 : versions rejetees ou en echec a leur jalon
+    "filtree", "minute", "minute_r1", "minute_r1_r7c",
+    # versions jugees arretees avant leur verdict (cumul negatif)
+    "v2", "minute_r1_r4_union", "minute_r1_r4_zstendance", "minute_r1_r4_capitulation", "minute_r1_r4_zsvwap",
+    "minute_r1_r4_zscible", "minute_r1_r4_lentetv",
+    # versions d'information a cumul negatif
+    "minute_r1_r4_balayage", "minute_r1_r4_suiveuse", "minute_r1_r4_interieur", "minute_r1_r4_origine",
+    "minute_r1_r4_cassestops", "minute_r1_r4_principeA", "minute_r1_r4_lente", "minute_r1_r4_r7c", "minute_r1_r4_r7b",
+    "minute_r1_r4_stopzone", "minute_r1_r4_sortie2", "minute_r1_r4_r1lente", "minute_r1_r4_reglement",
+    "minute_r1_r4_niveauxjour", "minute_r1_r4_deuxieme", "minute_r1_r4_attente", "minute_r1_r4_extreme",
+    "minute_r1_r4_volsec", "minute_r1_r4_creux15", "minute_r1_r4_bougies", "minute_r1_r4_remed"}
+
+
+def arretee105(day, lab):
+    """Vrai si la version lab n'est plus affichee ni enregistree a la date day (regle 105)."""
+    return day >= STOP105_START and lab in STOPPED105
 PISTES67 = (("rapport1", "cible au moins egale au stop, regle 67"),
             ("origine", "cassure seulement si le prix vient du bon cote, regle 67"),
             ("plafond", "zone fusionnee avec sa zone de stops, stop au-dela, regle 67"),
@@ -1726,21 +1747,29 @@ def main():
     print("Detection des retournements : " + ("corrigee D1 (regle 61, le prix doit arriver du bon cote de la zone)" if D1 else "ANCIENNE (--avant-d1, avant la regle 61)"))
     print("METHODE DE BASE")
     tb, eb = simulate(d, zday, zmulti, pivots, False, annonces, True)
-    print(f"VERSION FILTREE (test 16 ; F4 {'avec annonces ' + ','.join(annonces) if annonces else 'NON APPLIQUE : annonces non fournies'})")
-    tf, ef = simulate(d, zday, zmulti, pivots, True, annonces, True)
-    print("VERSION MINUTE (test 16 : regles de base evaluees a chaque minute sur une bougie glissante de 15 minutes)")
-    tm, em = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True)
-    print("VERSION MINUTE + R1 (test 16 : version minute sans retournement contre le mouvement de la derniere heure)")
-    tr1, er1 = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True)
+    v105 = day < STOP105_START
+    if v105:
+        print(f"VERSION FILTREE (test 16 ; F4 {'avec annonces ' + ','.join(annonces) if annonces else 'NON APPLIQUE : annonces non fournies'})")
+    tf, ef = simulate(d, zday, zmulti, pivots, True, annonces, v105)
+    if v105:
+        print("VERSION MINUTE (test 16 : regles de base evaluees a chaque minute sur une bougie glissante de 15 minutes)")
+    tm, em = simulate(d, zday, zmulti, pivots, False, annonces, v105, minute=True)
+    if v105:
+        print("VERSION MINUTE + R1 (test 16 : version minute sans retournement contre le mouvement de la derniere heure)")
+    tr1, er1 = simulate(d, zday, zmulti, pivots, False, annonces, v105, minute=True, r1=True)
     print("VERSION MINUTE + R1 + R4 (test 16, resultat presente : minute + R1 sans entree pendant le fixing 17h15-17h45)")
     tr4, er4 = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True, r4=True)
-    print("VERSION MINUTE + R1 + R7c (test 16 : minute + R1 sans cassure au premier passage pres de l'extreme du jour)")
-    tr7, er7 = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True, r7="R7c")
-    for lab, t in (("Base", tb), ("Filtree", tf), ("Minute", tm), ("Minute+R1", tr1), ("Minute+R1+R4", tr4), ("Minute+R1+R7c", tr7)):
+    if v105:
+        print("VERSION MINUTE + R1 + R7c (test 16 : minute + R1 sans cassure au premier passage pres de l'extreme du jour)")
+    tr7, er7 = simulate(d, zday, zmulti, pivots, False, annonces, v105, minute=True, r1=True, r7="R7c")
+    if not v105:
+        print("Regle 105 (depuis le " + STOP105_START + ") : filtree, minute, minute + R1, minute + R1 + R7c, V2, union, "
+              "zonestops + tendance, capitulation, I2, zscible, lentetv et les versions d'information en perte ne sont plus suivies")
+    for lab, t in tuple(x for x in (("Base", tb), ("Filtree", tf), ("Minute", tm), ("Minute+R1", tr1), ("Minute+R1+R4", tr4), ("Minute+R1+R7c", tr7)) if v105 or x[0] in ("Base", "Minute+R1+R4")):
         tot = sum(x["brut"] for x in t)
         print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     tv2 = []
-    if day >= CAND10_START or "--pistes" in args:
+    if (day >= CAND10_START or "--pistes" in args) and not arretee105(day, "v2"):
         print("VERSION V2 (regle 78, jugee a partir du " + CAND10_START + " : zones de stops balayees et reprises, stop au-dela de la poche, "
               "gain >= risque, moitie a la 1re zone)" + ("" if day >= CAND10_START else " -- seance de l'echantillon, non comptee"))
         tv2, _ = simulate(d, zday, zmulti, pivots, False, annonces, True, minute=True, r1=True, r4=True, cand="v2",
@@ -1750,7 +1779,7 @@ def main():
             rr = sum((x["brut"] - COST) / abs(x["prix_entree"] - x["stop"]) for x in t if x["prix_entree"] != x["stop"])
             print(f"{lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets, {rr:+.2f} R nets")
     tun = []
-    if day >= CAND14_START or "--pistes" in args:
+    if (day >= CAND14_START or "--pistes" in args) and not arretee105(day, "minute_r1_r4_union"):
         print("VERSION UNION (regle 86, test 21, jugee a partir du " + CAND14_START + " : V2 si le gain couvre le risque, sinon "
               "presentee hors des zones de stops ; zone de stops seulement balayee et reprise, en V2)"
               + ("" if day >= CAND14_START else " -- seance anterieure, information"))
@@ -1761,7 +1790,7 @@ def main():
         print(f"Union : {len(tun)} trades ({sum(1 for x in tun if x.get('mode') == 'v2')} en V2), {tot:+.2f} points bruts, "
               f"{tot - COST * len(tun):+.2f} nets, {rr:+.2f} R nets")
     tzt = []
-    if day >= CAND15_START or "--pistes" in args:
+    if (day >= CAND15_START or "--pistes" in args) and not arretee105(day, "minute_r1_r4_zstendance"):
         tzt, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
                           cand="zstendance", szones=stop_zones_for(day))
         tot = sum(x["brut"] for x in tzt)
@@ -1769,7 +1798,7 @@ def main():
               f"{'haussiere' if tendance_haussiere(day) else 'non haussiere : calls bloques'}{tendance_note(day)}) : {len(tzt)} trades, "
               f"{tot:+.2f} points bruts, {tot - COST * len(tzt):+.2f} nets")
     tcap = []
-    if day >= CAND16_START or "--pistes" in args:
+    if (day >= CAND16_START or "--pistes" in args) and not arretee105(day, "minute_r1_r4_capitulation"):
         tcap, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
                            cand="capitulation")
         tot = sum(x["brut"] for x in tcap)
@@ -1784,12 +1813,12 @@ def main():
                           cand="zsatr", szones=stop_zones_for(day))
         tvw, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
                           cand="zsvwap", szones=stop_zones_for(day))
-        for lab_, t_ in (("M1 zones de stops calculees", tm1), ("I1 stop et cible ATR", tat), ("I2 ecart VWAP", tvw)):
+        for lab_, t_ in tuple(x for x in (("M1 zones de stops calculees", tm1), ("I1 stop et cible ATR", tat), ("I2 ecart VWAP", tvw)) if not (x[0].startswith("I2") and arretee105(day, "minute_r1_r4_zsvwap"))):
             tot = sum(x["brut"] for x in t_)
             print(f"VERSION {lab_} (regle 91, test 25, jugee a partir du {CAND17_START}) : {len(t_)} trades, "
                   f"{tot:+.2f} points bruts, {tot - COST * len(t_):+.2f} nets")
     tzc = []
-    if day >= CAND18_START or "--pistes" in args:
+    if (day >= CAND18_START or "--pistes" in args) and not arretee105(day, "minute_r1_r4_zscible"):
         tzc, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
                           cand="zscible", szones=stop_zones_for(day))
         tot = sum(x["brut"] for x in tzc)
@@ -1803,7 +1832,7 @@ def main():
         print(f"VERSION SANSEXCL minute + R1 sans exclusions horaires ni R4 (regle 94, test 27, jugee a partir du "
               f"{CAND19_START}) : {len(tse)} trades, {tot:+.2f} points bruts, {tot - COST * len(tse):+.2f} nets")
     tlt = []
-    if day >= CAND20_START or "--pistes" in args:
+    if (day >= CAND20_START or "--pistes" in args) and not arretee105(day, "minute_r1_r4_lentetv"):
         tlt, _ = simulate(d, zday, zmulti, pivots, False, annonces, "--detail" in args, minute=True, r1=True, r4=True,
                           cand="lentetv")
         tot = sum(x["brut"] for x in tlt)
@@ -1949,7 +1978,9 @@ def main():
     print("VERSIONS D'INFORMATION (regles 55, 63, 65, 66, 67, 72, 73, 74, 75, 76, 77, 79, 80 et 81, sans verdict)")
     if day >= STOP71_START:
         print("  (regle 71 : " + ", ".join(sorted(STOPPED71)) + " ne sont plus suivies depuis le " + STOP71_START + ")")
-    for _, lab, t in info:
+    for k_, lab, t in info:
+        if arretee105(day, k_):
+            continue
         tot = sum(x["brut"] for x in t)
         print(f"  {lab} : {len(t)} trades, {tot:+.2f} points bruts, {tot - COST * len(t):+.2f} nets (1 point par trade)")
     if pistes81 and day < CAND13_START:
@@ -2034,6 +2065,8 @@ def main():
                 w.writerow(["date", "version", "entree", "sortie", "sens", "prix_entree", "stop", "cible", "prix_sortie",
                             "raison", "brut", "net_1pt", "f4_applique"])
             for lab, t in (("base", tb), ("filtree", tf), ("minute", tm), ("minute_r1", tr1), ("minute_r1_r4", tr4), ("minute_r1_r7c", tr7)) + ((("v2", tv2),) if day >= CAND10_START else ()) + ((("minute_r1_r4_union", tun),) if day >= CAND14_START else ()) + ((("minute_r1_r4_zstendance", tzt),) if day >= CAND15_START else ()) + ((("minute_r1_r4_capitulation", tcap),) if day >= CAND16_START else ()) + ((("minute_r1_r4_zsm1", tm1), ("minute_r1_r4_zsatr", tat), ("minute_r1_r4_zsvwap", tvw)) if day >= CAND17_START else ()) + ((("minute_r1_r4_zscible", tzc),) if day >= CAND18_START else ()) + ((("minute_r1_sansexcl", tse),) if day >= CAND19_START else ()) + ((("minute_r1_r4_lentetv", tlt),) if day >= CAND20_START else ()) + ((("minute_r1_r4_ecartouv", tec),) if day >= CAND21_START else ()) + ((("minute_r1_r4_structure", [{k: v for k, v in x.items() if k != "source"} for x in tst]),) if day >= CAND22_START else ()) + tuple((k, t) for k, _, t in info):
+                if arretee105(day, lab):
+                    continue
                 for x in t:
                     w.writerow([day, lab, x["entree"], x["sortie"], x["sens"], x["prix_entree"], x["stop"], x["cible"],
                                 x["prix_sortie"], x["raison"], round(x["brut"], 2), round(x["brut"] - COST, 2),
