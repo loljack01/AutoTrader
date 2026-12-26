@@ -36,4 +36,6 @@ deux phases (voir plus bas).
 - **Verdict à 300 trades** : **RÉUSSI** si l'espérance nette > 0, t par jour ≥ seuil du registre (3,46), chaque moitié
   chronologique positive et CALL comme PUT ≥ 0 ; **PROMETTEUR** si l'espérance nette > 0 et 2 ≤ t < seuil ; sinon
   **REJETÉ**. Un rejet ne change aucune autre version sans décision écrite de l'utilisateur.
+- Précision écrite avant le premier calcul (même jour) : le « t par jour » se calcule sur tous les jours éligibles,
+  les jours sans trade comptant pour 0 ; les moitiés chronologiques se coupent au nombre de trades.
 - Aucun argent réel (règle 70).
