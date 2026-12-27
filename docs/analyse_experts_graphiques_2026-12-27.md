@@ -42,3 +42,15 @@ Ligne du 28/12 dans `data/niveaux_cles.csv` : résistance 8408-8414 (zone de sto
 (zone de stops 8425-8430), conversion par le cash ; fixe_le 27/12, avant l'ouverture. Vérifié : le rejeu lit bien la
 zone 8414-8424 et la zone de stops 8425-8430. Les autres niveaux du 28/12 et le jeu de plusieurs mois du 21/12 ne
 changent pas.
+
+## Accord des quatre experts sur « 8400 absorbe tout » (27/12)
+
+Phrase commune (signée par les quatre, une fois leurs formulations rapprochées) : « À l'écran, la zone 8395-8405 a
+arrêté les 11 attaques depuis novembre (7 rejets, 4 faux passages, aucune cassure tenue) et aucune séance n'a été
+réglée au-dessus de 8395 depuis le 12/11. Ce n'est pas un mur absolu : en prix du contrat de janvier, la zone a cédé
+6 fois du 12 au 16/11. Le plafond réel, mesuré par le cash, est 8414-8424 (un CAC cash à 8400 correspond à un FCE1 de
+janvier d'environ 8411). Seule une clôture au-dessus de 8424, puis son maintien, change la lecture. »
+Refusé par les quatre : « jamais » ou « toujours », un filtre « pas de cassure à 8400 » (nouveau test, règle 29), une
+probabilité tirée de 11 cas, les 39 points de baisse moyenne pris comme objectif, tout ordre. Le mot « absorbe » est
+contredit par le volume (Wyckoff : peu de volume au-dessus de 8405, l'arrêt se fait au règlement). Les trois experts
+qui plaçaient le plafond à 8424-8432,5 retiennent 8414-8424.
