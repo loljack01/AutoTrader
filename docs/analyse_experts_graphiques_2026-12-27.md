@@ -35,3 +35,10 @@ est trop bas d'environ 6 à 10 points. L'écart cash du 24/12 est vers +11 (et n
 Justes : niveaux écrits la veille, décision à 15 minutes (test 31), zonestops, R4, revue des sommets et creux égaux.
 
 Scénarios chiffrés de l'analyste smart money enregistrés pour le 28/12 (règle 102) : H au-dessus de 8408, B sous 8388,5.
+
+## Correction appliquée (27/12, décision de l'utilisateur : « Oui corrige le plafond pour lundi »)
+
+Ligne du 28/12 dans `data/niveaux_cles.csv` : résistance 8408-8414 (zone de stops 8415-8422) remplacée par 8414-8424
+(zone de stops 8425-8430), conversion par le cash ; fixe_le 27/12, avant l'ouverture. Vérifié : le rejeu lit bien la
+zone 8414-8424 et la zone de stops 8425-8430. Les autres niveaux du 28/12 et le jeu de plusieurs mois du 21/12 ne
+changent pas.
