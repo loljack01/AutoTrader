@@ -92,3 +92,21 @@ Pistes proposées (une ligne chacune, aucun résultat ; nouveau test seulement p
 R1 jugé sur la structure (dernier sommet plus bas ou creux plus haut confirmé) plutôt que sur 60 minutes (smart money,
 Elliott) ; pas de call sous un sommet plus bas confirmé et sous la VWAP (Dow) ; pas de rebond dans une suite de sommets
 descendants quand la montée se fait sous 0,5x le volume (Wyckoff).
+
+### Ajout : analyste graphique pur (figures chartistes)
+
+Chiffres vérifiés dans les barres 1 minute (seule correction : plus haut après 11:00 = 8416,5, pas 8418,5).
+
+| # | Figure lisible avant | Entrée vue | Rejeu bornes |
+|---|---|---|---|
+| 1 | cassure nocturne du rectangle du 29/12 soir 8402,5-8417,5 (hauteur 15), retest tenu à 8417,5-8418,5 | CALL 08:15 vers 8421,5, stop 8417, objectif 8432,5 (atteint à 1 pt : 8431,5) | aucun niveau entre 8418,5 et 8423 |
+| 2 | double sommet sur deux jours 8430 / 8431,5, fausse cassure | PUT 08:45 vers 8426,5, stop 8432, cible 8418,5 (atteinte 08:58) | CALL 08:42 −8,5 |
+| 3 | double sommet 8431,5 / 8428,5, ligne de cou 8414 cassée à 09:30 | PUT 09:10 vers 8425 (anticipé) ou 09:35 vers 8411 (classique, gain limité) | PUT 09:07 bloqué R1, CALL 09:15 −13 |
+| 4 | avalement haussier 5 min sur le pivot, retour vers la ligne de cou | CALL 09:50 vers 8412, stop 8405,5, cible 8418 (atteinte 10:07) | CALL 09:48 bloqué R1, PUT 10:00 −5 |
+| 5 | 3e sommet plus bas, deux étoiles filantes, rectangle 8414,5-8425 | PUT 11:00 vers 8418, stop 8425,5, objectif 8404 (atteint 11:36) | PUT bloqués R1 x3, CALL 10:45 +3 |
+| 6 | marteau 15 min et avalement 5 min sur 8395-8399,5 | CALL 12:15 vers 8403, stop 8398, cible 8410,5 (atteinte 12:50) | CALL tardif 12:46 −9,5 |
+| 7 | 4e sommet plus bas, étoile filante sous le trou de 11:00 | PUT 13:00 vers 8405,5, stop 8412, objectif 8396,5 (8397 à 13:20) | aucune vente possible (cible ≤ 3 pts) |
+
+Figure d'ensemble : double sommet 8431,5 / 8428,5, ligne de cou 8414, objectif 8396,5 atteint à 0,5 pt (8397 à 13:20) ;
+sur deux jours, triple sommet au plafond d'un rectangle 8395-8431,5. Piste (règle 29, sans calcul) : ne plus appliquer R1
+dans le sens d'une figure de retournement dont la ligne de cou est cassée.
