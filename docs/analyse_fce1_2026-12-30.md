@@ -67,3 +67,28 @@ bloqués par R1.
 Constat : les entrées du matin ont acheté le plafond et les rebonds dans une structure de sommets descendants ; les
 ventes du rejet de 10:35-10:57 étaient bloquées par R1. Constat seulement : en tirer un filtre serait un test (règle 29).
 La séance n'est pas finie : le rejeu de 22h20 fait foi pour la journée complète.
+
+## Synthèse des experts en analyse graphique (13h20-14h, lecture causale, après coup)
+
+Smart money, Dow, Wyckoff et Elliott, sur le même dossier de données exactes. Chiffres revérifiés dans les barres 1 minute
+(833 lots de 09:01 à 09:06 ; 68 puis 53 lots par minute sur le creux 8406 ; aucun call de rebond du rejeu de 12:04 à 12:15).
+La limite Elliott « vague 5 sous 8432 » n'est pas écrite telle quelle dans la fiche du 27/12 (qui donne le plafond 8424-8432,5).
+
+| # | Mouvement | Lecture commune | Entrée vue (accord) | Rejeu bornes | Confiance |
+|---|---|---|---|---|---|
+| 1 | 08:00-08:41 +14 | montée sans volume (0,4x) vers le plafond, RSI 78-81 | aucune (3 sur 4) | aucun signal | faible |
+| 2 | 08:41-09:00 −17,5 | faux passage de 0,5 pt dans la zone de stops 8431-8436, 2e jour de suite | PUT 08:43-08:45 vers 8424,5-8427, stop 8433,5, cible 8418,5 puis 8414 (4 sur 4) | CALL 08:42 à 8430,5, −8,5 | moyenne |
+| 3 | 09:04-09:46 −22,5 | 9h00 à 6x le volume, puis sommet plus bas 8428,5 sur 833 lots | PUT 09:06-09:07 vers 8422-8424, stop 8429,5-8433,5, cible 8408 (4 sur 4) | PUT 09:07 bloqué R1, 09:01 et 09:11 ignorés (cible 2 pts), CALL 09:15 −13 | moyenne à forte |
+| 4 | 09:46-10:31 +19 | ventes épuisées sur le pivot 8402-8408 sans le casser | CALL 09:48-10:00 vers 8408-8412,5, stop 8404-8405, cible 8418,5-8423 (4 sur 4) | CALL 09:48 bloqué R1, PUT 10:00 −5 | faible |
+| 5 | 10:31-12:04 −26,5 | 3e sommet plus bas dans 8423-8430, étoiles filantes 10:30 et 10:45 | PUT 10:45-11:00 vers 8417,5-8419, stop 8426-8427, cible 8408 puis 8399,5 (4 sur 4) | PUT 10:35, 10:38, 10:57 bloqués R1 ; CALL 10:45 +3 | la plus forte |
+| 6 | 12:04-12:51 +13 | marteau de 12:00 sur le support 8395-8399,5, volume qui sèche | CALL 12:15 vers 8403, stop 8396,5-8397, cible 8408-8411,5 (4 sur 4) | pas de call ; PUT ignorés ; CALL tardif 12:46 | faible |
+| 7 | 12:51-13:20 −14,5 | 4e sommet plus bas 8411,5, étoile filante 12:45 sous la VWAP, rebond à 0,4x | PUT 13:00-13:05 vers 8405,5-8406, stop 8412,5-8414, cible 8399,5-8395 (4 sur 4) | CALL 12:46 −9,5 ; CALL 13:13 et 13:15 bloqués R1 (à juste titre) | moyenne |
+
+Fil conducteur (4 sur 4) : faux passage du plafond puis escalier de sommets et creux descendants sous la VWAP ; la version
+bornes lit chaque zone sans le sens de la séance (4 calls sur 5) ; R1 (60 minutes) a bloqué les puts de rejet dans le sens
+de la structure ; les cibles de 3 points ou moins ont écarté les autres.
+
+Pistes proposées (une ligne chacune, aucun résultat ; nouveau test seulement par décision du dimanche, règle 29) :
+R1 jugé sur la structure (dernier sommet plus bas ou creux plus haut confirmé) plutôt que sur 60 minutes (smart money,
+Elliott) ; pas de call sous un sommet plus bas confirmé et sous la VWAP (Dow) ; pas de rebond dans une suite de sommets
+descendants quand la montée se fait sous 0,5x le volume (Wyckoff).
