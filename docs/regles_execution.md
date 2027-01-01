@@ -1205,3 +1205,14 @@
     28/12, verdict à 100 trades) et `docs/test_32_niveaux_veille_automatiques_fige_2026-12-26.md` (B : faux passage du
     plus haut et du plus bas de la veille, niveaux automatiques, phase 1 sur l'historique 1 minute du 17/09 au 24/12,
     phase 2 en avant jusqu'à 300 trades). Aucun argent réel (règle 70).
+
+107. **Trois tests de janvier 2027 (décisions de l'utilisateur, vendredi 01/01/2027 : « Il faut corriger les défauts du
+    30 », choix « Cibles de 3 points ou moins » à lancer le « Dimanche 03/01 » ; puis « il faut corriger les calls contre
+    une séance de baisse et privilégier les puts et voir le défaut de r1 qui bloque les vente » ; au rappel de la règle 29
+    (un test par mois), « Je lève la limite pour 3 tests » ; sens défini « Selon la séance »)** : limite levée pour trois
+    tests séparés, chacun jugé contre bornes sur les mêmes séances : test 33 (cibles de 3 points ou moins : viser la zone
+    suivante), test 34 (pas de call quand la séance est en baisse, pas de put quand elle est en hausse), test 35 (R1 jugé
+    sur la structure au lieu des 60 dernières minutes). Fiches en projet : `docs/test_33_cibles_proches_projet_2027-01-01.md`,
+    `docs/test_34_sens_seance_projet_2027-01-01.md`, `docs/test_35_r1_structure_projet_2027-01-01.md`. Elles ne sont ni
+    figées, ni inscrites au registre, ni calculées avant la validation écrite de l'utilisateur le dimanche 03/01/2027 ;
+    le seuil du registre sera recalculé à l'inscription. Aucune règle figée n'est modifiée. Aucun argent réel (règle 70).
