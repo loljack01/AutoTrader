@@ -37,3 +37,16 @@ moment de la synthèse). Aucun résultat calculé sur l'historique. Calculs du q
    partagés : forte pour Wyckoff et graphique pur, non forte pour Elliott et Dow, plusieurs mois forte pour smart money).
 3. Verdict à 60 séances (quant) ou à 100 trades (fiches).
 4. Garder les trois, ou suivre le quant (34 seul, 33 en février, 35 abandonné).
+
+## Ajout : statisticien (reçu après la synthèse ; chiffres vérifiés avec scipy)
+
+| Point | Avis |
+|---|---|
+| Statistique | Différence journalière appariée : la bonne unité (écart-type ≈ 13 points par séance contre 31 pour bornes seule) ; t de Newey-West (2 séances) ; contrôle par permutation des signes ; liste des séances fixée d'avance (calendrier Euronext, demi-séances comprises) |
+| Seuil | 3,467 (190 décisions, le même pour les trois), lu sur Student : 3,67 à 60 séances, 3,90 à 30 |
+| Preuve que 100 trades ne suffisent pas | La permutation ne peut pas passer le seuil avec moins de 12 séances à écart non nul, toutes positives (2^−12 ≤ 2,63·10⁻⁴) ; environ 48 % des séances ont un écart nul |
+| Taille | 80 % de puissance : 355 séances pour +3 points par séance, 132 pour +5, 55 pour +8 |
+| Proposition | Horizon fixe de 60 séances à partir du 04/01 (fin vers le 30/03/2027) ; jalon unique à 30 séances (REJETÉ si moyenne ≤ 0 ; réussite anticipée si t ≥ 4,90) ; cumul et t masqués d'ici là ; un PROMETTEUR ne prolonge pas l'échantillon |
+| RÉUSSI | t ≥ 3,67 ET permutation p ≤ 2,6·10⁻⁴ ET total net > 0 ; écart nul partout = NON CONCLUANT (rejet) |
+| Registre | Tests 33 et 35 : 1 décision mais 2 hypothèses chacun (avec ou sans la condition ajoutée le 01/01) |
+| Avis | 33 : corriger et garder (définir « forte » mécaniquement ou la retirer) ; 34 : corriger et garder (effet probablement faible, risque de NON CONCLUANT) ; 35 : corriger, premier à abandonner s'il faut en retirer un |
