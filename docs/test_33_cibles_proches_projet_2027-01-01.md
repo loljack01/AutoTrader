@@ -19,6 +19,9 @@ et 12:25 (cible à 1,5 point). Constat sur une séance : pas une preuve.
 - Seul changement : quand la première cible (`target()`) est à 3 points ou moins de l'entrée, la cible devient le bord
   de zone suivant dans le sens du trade (le candidat suivant de `target()` parmi les mêmes zones), s'il est à plus de
   3 points. S'il n'y en a pas, l'entrée reste ignorée comme aujourd'hui.
+- Condition ajoutée le 01/01/2027 (consensus de 4 analystes sur 5, choix de l'utilisateur « Consensus ») : la cible
+  n'est allongée que si la zone sautée n'est pas notée « forte » dans `data/niveaux_cles.csv` (colonne importance,
+  écrite la veille) ; sinon l'entrée reste ignorée.
 - La sortie se fait à cette cible, au stop, ou à la fin de séance (22h00 ; 14h00 les demi-séances).
 
 ## Mesure et verdict (à confirmer dimanche)

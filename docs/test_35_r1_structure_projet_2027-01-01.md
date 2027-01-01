@@ -16,7 +16,10 @@ rebond jusqu'à 8386,5 ; et le 30/12 il a bloqué à juste titre les calls de 13
 - Nouveau R1 : un **put** de retournement est bloqué seulement si le dernier creux confirmé du zigzag 12 points (règle
   79, barres closes) est plus haut que le précédent (structure haussière) ; un **call** de retournement est bloqué
   seulement si le dernier sommet confirmé est plus bas que le précédent (structure baissière).
-- Tant qu'il n'y a pas deux creux (ou deux sommets) confirmés dans la séance, l'ancien R1 (60 minutes) s'applique.
+- Tant qu'il n'y a pas deux sommets confirmés (pour un call) ou deux creux confirmés (pour un put) dans la séance, R1
+  se juge sur la VWAP (condition ajoutée le 01/01/2027, consensus de 3 analystes sur 5, choix « Consensus ») : un call
+  de retournement n'est bloqué que si la clôture de la minute est sous la VWAP du jour, un put que si elle est
+  au-dessus. Marge observée sur les contre-exemples du 31/12 (08:31, 08:43) : 0,9 point seulement.
 - Les cassures ne sont pas concernées (comme aujourd'hui, R1 ne vise que les retournements).
 
 ## Mesure et verdict (à confirmer dimanche)
@@ -26,6 +29,10 @@ phase 2 en avant dès le 04/01/2027 jusqu'à 100 trades ; RÉUSSI si total > bor
 l'inscription, PROMETTEUR si 2 ≤ t < seuil, sinon REJETÉ.
 
 ## Limite connue
+
+Défauts relevés le 01/01/2027 : la règle libère aussi le put du 31/12 à 11:38 (semblable au perdant de 11:44) et
+les calls du 30/12 à 16:34, 16:55 et 18:16 (sommet 8420 au-dessus de 8411,5), tous perdants en lecture approchée.
+
 
 Les tests 34 et 35 utilisent la même structure (zigzag 12 points) : leurs résultats seront liés. Ils restent jugés
 séparément ; une combinaison éventuelle serait un nouveau test (règle 29).
