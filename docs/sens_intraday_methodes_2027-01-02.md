@@ -32,3 +32,17 @@ Exemple commun : la séance du 30/12/2026 lue après coup (plus haut 8431,5 à 8
   12 pts par séance ; une structure « sommets et creux descendants » apparaît souvent par hasard (cela touche les tests 34 et 35).
 - Juger une de ces méthodes serait un nouveau test (règle 29) : juger la prévision des 30 à 60 minutes suivantes, contre
   « toujours range », le simple signe du mouvement et un tirage au hasard, sur des séances futures.
+
+## Ajout : deux analystes graphiques purs (demande de l'utilisateur « Si ce n est pas convaincant ajoutes des purs analystes graphique »)
+
+| Analyste | Outil | Sens | Alerte précoce | Retard | Fausses alertes |
+|---|---|---|---|---|---|
+| Price action (bougies) | Bougie d'impulsion 15 min (corps ≥ 6 pts, plus grand que les 8 précédents, peu de mèche) | Sens de la dernière impulsion tant que son ouverture n'est pas repassée | 2 des 3 dernières bougies avec une longue mèche à 3 pts au plus de l'extrême | Alerte 3-8 pts ; sens 15-20 pts | 1 sur 3 le 30/12 |
+| Lignes et canaux | Ligne de tendance de la jambe en cours (1 min, tracée depuis le dernier pivot du zigzag) et canal 15 min | Sortie du canal en clôture 15 min | Clôture d'une minute au-delà de la ligne de plus d'1 pt | 3-11 pts (gain de 5 à 9 pts seulement) | 3 sur 7 le 30/12 ; 3 sur 4 le 31/12 |
+
+Vérifié sur le cache : bougies 15 min du 30/12 (9h15 et 9h30 corps −7,5 ; 11h00 corps −11,5, clôture 8406 ; 17h45 corps −7,5,
+clôture 8402) ; minutes 8h57 (8421), 9h06 (8422), 10h02 (8416), 10h16 (8417) ; clôture 15 min de 15h15 (8410,5).
+
+Conclusion des deux : le retard baisse un peu, mais les fausses alertes augmentent. Une alerte dit « la jambe s'essouffle »,
+pas « le sens s'inverse ». Tous deux donnent raison au statisticien (le hasard produit les mêmes figures). Seule piste propre
+au graphiste : ne compter une alerte que près d'un bord fixé à l'avance ; non prouvée, ce serait un nouveau test (règle 29).
