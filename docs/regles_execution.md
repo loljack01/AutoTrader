@@ -1225,3 +1225,6 @@
     contrôle en 1 minute du 16/09 au 31/12, au moins 2 trades par semaine, classement par t par séance). Recherche
     exploratoire : ses 3 gagnants sont des candidats ; un suivi en avant demandera une fiche figée et une décision écrite.
     Registre ligne 116. Aucune règle figée n'est modifiée. Aucun argent réel (règle 70).
+    **Résultat (02/01/2027)** : `docs/test_36_resultats_2027-01-02.md`. Aucun candidat : les 3 meilleurs éligibles (double
+    sommet t 0,62 ; repli sur la moyenne 20 t 0,43 ; bougie intérieure t 0,39) ont chacun une moitié négative et ne battent
+    pas nettement le placebo. Rien n'est mis en suivi en avant.

@@ -38,6 +38,6 @@ au-dessus du plus bas de la veille. Définitions exactes : `scripts/recherche_se
 - Affichés à côté, sans changer le classement : total net, gain par trade, % de gagnants, gain en R, chaque moitié de la
   période, le miroir CALL (même code sur les prix inversés), un placebo (mêmes heures, même risque et même cible, séances tirées
   au hasard, graine 36, 500 tirages) et le contrôle en 1 minute.
-- Seuil du registre : 188 décisions, z = 3,465 ; avec 24 setups comparés, aucun n'est attendu au-dessus. Un candidat doit avoir
+- Seuil du registre : 188 décisions, z = 3,464 ; avec 24 setups comparés, aucun n'est attendu au-dessus. Un candidat doit avoir
   un total net > 0 sur chaque moitié et faire mieux que son miroir CALL et que le placebo pour être proposé au suivi en avant.
 - Rien n'est modifié après les résultats : un changement serait un nouveau test.
