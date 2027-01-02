@@ -1,4 +1,9 @@
 import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import urlsplit
 import time
 import click
 import shutil
@@ -6,13 +11,25 @@ import requests
 import autotrader
 
 
-def download_file(url):
-    local_filename = url.split("/")[-1]
-    with requests.get(url, stream=True) as r:
-        r.raise_for_status()
-        with open(local_filename, "wb") as f:
-            for chunk in r.iter_content(chunk_size=8192):
-                f.write(chunk)
+def download_file(url, directory="."):
+    """Fetch a template with bounded network waits and atomic persistence."""
+    parsed = urlsplit(url)
+    local_filename = Path(parsed.path).name
+    if parsed.scheme != "https" or not local_filename or local_filename in (".", ".."):
+        raise ValueError("An HTTPS URL with a filename is required")
+    target = Path(directory) / local_filename
+    temporary = None
+    try:
+        with requests.get(url, stream=True, timeout=(5, 30)) as response:
+            response.raise_for_status()
+            with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as handle:
+                temporary = Path(handle.name)
+                for chunk in response.iter_content(chunk_size=8192):
+                    handle.write(chunk)
+        os.replace(temporary, target)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
     return local_filename
 
 
@@ -79,7 +96,10 @@ def init(strategies, demo, name):
         click.echo("Initialising from demo repository.\n")
 
         demo_url = "https://github.com/kieran-mackle/autotrader-demo"
-        os.system(f"git clone {demo_url} {dir_name}")
+        try:
+            subprocess.run(["git", "clone", "--", demo_url, dir_name], check=True)
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise click.ClickException("Demo repository clone failed") from exc
         click.echo("\nAutoTrader initialisation complete.")
         return
 
@@ -90,7 +110,13 @@ def init(strategies, demo, name):
 
     # Copy keys config
     keys_config_fp = os.path.join(data_dir, "keys.yaml")
-    shutil.copyfile(keys_config_fp, os.path.join(config_dir, "keys.yaml"))
+    keys_target = os.path.join(config_dir, "keys.yaml")
+    if not os.path.exists(keys_target):
+        # Credentials must not be overwritten on reinitialisation or world-readable.
+        with open(keys_config_fp, "rb") as source, os.fdopen(
+            os.open(keys_target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb"
+        ) as target:
+            shutil.copyfileobj(source, target)
 
     # Check if strategy directory exists
     strategy_dir = os.path.join(dir_name, "strategies")
@@ -143,38 +169,32 @@ def init(strategies, demo, name):
                 }
 
             for dir in ["strategies", "config"]:
+                if urls[dir] is None:
+                    continue
                 try:
-                    # Download
-                    filename = download_file(urls[dir])
-
-                    # Move to appropriate directory
-                    move_to = os.path.join(dir_name, dir, filename)
-                    os.rename(filename, move_to)
-
-                except:
-                    pass
+                    download_file(urls[dir], directory=os.path.join(dir_name, dir))
+                except (requests.RequestException, OSError, ValueError) as exc:
+                    raise click.ClickException(
+                        f"Template download failed: {strategy}"
+                    ) from exc
 
     # Print completion message
     click.echo("AutoTrader initialisation complete.")
 
 
 @click.command()
-def demo():
-    """Runs a demo backtest in AutoTrader."""
-    # Download the strategy file and data
-    print("Loading demo files...")
-    branch = "main"
-    strat_filename = download_file(
-        "https://raw.githubusercontent.com/kieran-mackle/"
-        + f"AutoTrader/{branch}/tests/macd_strategy.py"
-    )
-    print("  Done.")
-
-    # Run backtest
-    os.system("python3 macd_strategy.py")
-
-    # Clean up files
-    os.remove(strat_filename)
+@click.option(
+    "--script",
+    required=True,
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    help="Local demo script that you have independently reviewed.",
+)
+def demo(script):
+    """Run an explicitly selected local demo; never fetch and execute remote code."""
+    try:
+        subprocess.run([sys.executable, str(script.resolve())], check=True)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise click.ClickException("Demo script failed") from exc
 
 
 @click.command()

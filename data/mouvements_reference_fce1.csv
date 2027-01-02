@@ -1,0 +1,6 @@
+date,numero,sens,depart,heure_depart,arrivee,heure_arrivee,points,source,pris_par_les_regles
+2026-12-22,1,CALL,8210,2026-12-21 16:21,8329.5,09:17,119.5,utilisateur (relecture),"en partie : ecartouv CALL 8274 -> 8292,5 a 8h15-9h01 (+17,5, test 29 a part) ; bornes 0"
+2026-12-22,2,PUT,8329.5,09:17,8268,14:14,61.5,utilisateur (relecture),"non : 8329,5 sommet forme dans la seance, pas de niveau de la veille ; bornes 0"
+2026-12-22,3,CALL,8277.5,14:26,8304,16:29,26.5,"utilisateur (relecture) ; depart 8279 selon l'utilisateur, creux montants 8268 / 8271,5 / 8277,5","non : aucune zone de la veille ; niveauxjour CALL 8296 -> 8302,5 a 16h16 (+5,5)"
+2026-12-22,4,PUT,8304,16:29,8273.5,17:33,30.5,utilisateur (relecture),"non : niveauxjour PUT 8299,5 -> 8293 a 16h31 (+5,5) ; fixing bloque par R4"
+2026-12-22,5,CALL,8273.5,17:33,8316.5,19:46,43,utilisateur (relecture),"non : creux au fixing (R4) ; plusieursmois CALL 8316,5 a 19h47 stoppe (-13)"

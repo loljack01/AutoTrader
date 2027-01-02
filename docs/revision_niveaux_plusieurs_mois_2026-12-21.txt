@@ -1,0 +1,239 @@
+
+8768.5 resistance : plus haut sur 12 mois
+  sommet   8768.5 07/08/2026 base   10.1 ->  8769.1 (prix = extreme du jour)
+  => niveau 8769 (niveau 8769), ancien 8768.5, ecart +0.5
+
+8580.0 resistance : sommet de juillet
+  sommet   8569.5 06/07/2026 base    7.1 ->  8573.1 (prix = extreme du jour)
+  RETIRE : 8590 le 14/04 : faux cours (barre 1h de 14h a 8590 entre 8299.5 et 8306, cash au plus haut 8336.05)
+  => niveau 8573 (niveau 8573), ancien 8580, ecart -7.0
+
+8410.0 resistance : RESISTANCE PRINCIPALE PLUSIEURS MOIS
+  sommet   8400.5 14/01/2026 base    3.0 ->  8408.2 (prix = extreme du jour)
+  sommet   8408.5 12/11/2026 base    5.6 ->  8413.6 (prix = extreme du jour)
+  RETIRE : 8420 en decembre continu : sans date, non convertible
+  => niveau 8411 (zone 8408-8413.5), ancien 8410, ecart +1.0
+
+8215.0 resistance : sommet du 19/11
+  sommet   8202.0 19/11/2026 base    1.8 ->  8210.9 (prix = extreme du jour)
+  RETIRE : SMA200 8202 et SMA100 8227 du 24/11 : moyennes perimees
+  RETIRE : 8209.5 et 8210.5 : cours du contrat de decembre (le FCE1 continu etait sur novembre, plus haut 8202 a 9h38)
+  => niveau 8211 (niveau 8211), ancien 8215, ecart -4.0
+
+8017.5 support : SUPPORT PRINCIPAL PLUSIEURS MOIS
+  creux    8004.5 11/12/2025 base    5.2 ->  8010.0 (prix = extreme du jour)
+  creux    8011.0 20/01/2026 base   16.4 ->  8005.3 (prix = extreme du jour)
+  creux    8033.0 02/02/2026 base    9.8 ->  8033.9 (prix = extreme du jour)
+  creux    8035.0 15/09/2026 base    4.7 ->  8041.0 (prix = extreme du jour)
+  plafond  8021.0 16/10/2026 base   19.8 ->  8011.9 (prix = extreme du jour)
+  RETIRE : SMA50 8025 du 24/11 : moyenne perimee
+  RETIRE : cours 8043 du 24/11 : pas un contact
+  => niveau 8023 (zone 8005.5-8041), ancien 8017.5, ecart +5.5
+
+7840.0 support : creux du 18/05 et du 20/11
+  creux    7813.0 18/05/2026 base  -21.0 ->  7844.7 (prix = extreme du jour)
+  creux    7866.5 20/11/2026 base    6.8 ->  7870.4 (prix = extreme du jour)
+  RETIRE : 7862.5 le 04/05 : converti 7926.8 (base -53.6, dividendes), hors de la zone
+  => niveau 7857.5 (zone 7844.5-7870.5), ancien 7840, ecart +17.5
+
+7720.0 support : creux d'octobre et de mars
+  creux    7678.5 08/10/2026 base   -0.2 ->  7689.4 (prix = extreme du jour)
+  creux    7744.0 23/10/2026 base   17.2 ->  7737.5 (prix = extreme du jour)
+  creux    7764.0 09/03/2026 base    4.6 ->  7770.1 (prix = extreme du jour)
+  => niveau 7729.5 (zone 7689.5-7770), ancien 7720, ecart +9.5
+
+7509.5 support : plus bas sur 12 mois
+  creux    7509.5 23/03/2026 base    5.8 ->  7514.4 (prix = extreme du jour)
+  => niveau 7514.5 (niveau 7514.5), ancien 7509.5, ecart +5.0
+
+8513.0 resistance : double sommet de fin aout, depart de la chute du 27/08
+  sommet   8521.5 25/08/2026 base   17.8 ->  8514.4 (prix = extreme du jour)
+  sommet   8521.0 26/08/2026 base   16.6 ->  8515.1 (prix = extreme du jour)
+  sommet   8515.5 20/08/2026 base    2.4 ->  8523.8 (prix = extreme du jour)
+  creux    8505.5 18/08/2026 base    4.1 ->  8512.1 (prix = extreme du jour)
+  => niveau 8518 (zone 8512-8524), ancien 8513, ecart +5.0
+
+8453.0 resistance : base du range de fin aout cassee le 27/08
+  creux    8445.5 20/08/2026 base    2.4 ->  8453.8 (prix = extreme du jour)
+  creux    8453.0 25/08/2026 base   17.8 ->  8445.9 (prix = extreme du jour)
+  creux    8460.0 21/08/2026 base   18.1 ->  8452.6 (prix = extreme du jour)
+  creux    8461.0 24/08/2026 base   17.0 ->  8454.7 (prix = extreme du jour)
+  RETIRE : 8437 (28/08) et 8441 (31/08) : rattaches au niveau 8430
+  => niveau 8450.5 (zone 8446-8454.5), ancien 8453, ecart -2.5
+
+8389.0 resistance : TRIPLE SOMMET
+  sommet   8387.0 01/09/2026 base   13.6 ->  8384.1 (prix = extreme du jour)
+  sommet   8393.5 13/11/2026 base    5.1 ->  8399.1 (prix = extreme du jour)
+  sommet   8389.0 02/12/2026 base   10.4 ->  8389.3 (prix = extreme du jour)
+  => niveau 8391.5 (zone 8384-8399), ancien 8389, ecart +2.5
+
+8346.0 support : creux egaux des 12 et 13/11
+  creux    8343.5 12/11/2026 base    5.6 ->  8348.6 (prix = extreme du jour)
+  creux    8343.5 13/11/2026 base    5.1 ->  8349.1 (prix = extreme du jour)
+  creux    8348.5 28/08/2026 base   14.8 ->  8344.4 (prix = extreme du jour)
+  sommet   8348.0 10/11/2026 base    8.4 ->  8350.3 (prix = extreme du jour)
+  => niveau 8347.5 (zone 8344.5-8350.5), ancien 8346, ecart +1.5
+
+8326.0 support : creux egaux de fin aout
+  creux    8320.0 27/08/2026 base   14.6 ->  8316.1 (prix = extreme du jour)
+  creux    8319.5 31/08/2026 base   13.0 ->  8317.2 (prix = extreme du jour)
+  creux    8331.0 16/11/2026 base    4.5 ->  8337.2 (prix = extreme du jour)
+  sommet   8327.0 07/09/2026 base    7.9 ->  8329.9 (prix = extreme du jour)
+  sommet   8330.0 08/09/2026 base    7.0 ->  8333.7 (prix = extreme du jour)
+  sommet   8333.0 17/11/2026 base    4.7 ->  8339.0 (prix = extreme du jour)
+  => niveau 8327.5 (zone 8316-8339), ancien 8326, ecart +1.5
+
+8256.0 support : creux egaux de debut septembre, casses le 09/09
+  creux    8250.0 02/09/2026 base   12.4 ->  8248.3 (prix = extreme du jour)
+  creux    8249.5 03/09/2026 base   10.1 ->  8250.1 (prix = extreme du jour)
+  creux    8256.5 04/09/2026 base    9.7 ->  8257.5 (prix = extreme du jour)
+  creux    8263.0 07/09/2026 base    7.9 ->  8265.9 (prix = extreme du jour)
+  creux    8263.5 08/09/2026 base    7.0 ->  8267.2 (prix = extreme du jour)
+  => niveau 8258 (zone 8248.5-8267), ancien 8256, ecart +2.0
+
+8517.0 resistance : sommets de juin a aout
+  sommet   8512.0 15/06/2026 base    3.0 ->  8519.7 (prix = extreme du jour)
+  sommet   8519.5 19/06/2026 base   11.9 ->  8518.3 (prix = extreme du jour)
+  sommet   8514.5 02/07/2026 base    9.1 ->  8516.1 (prix = extreme du jour)
+  sommet   8529.5 03/07/2026 base    8.4 ->  8531.8 (prix = extreme du jour)
+  sommet   8512.5 28/07/2026 base   16.2 ->  8507.0 (prix = extreme du jour)
+  sommet   8524.0 29/07/2026 base   15.2 ->  8519.5 (prix = extreme du jour)
+  sommet   8530.0 30/07/2026 base   11.9 ->  8528.8 (prix = extreme du jour)
+  sommet   8521.5 25/08/2026 base   17.8 ->  8514.4 (prix = extreme du jour)
+  sommet   8521.0 26/08/2026 base   16.6 ->  8515.1 (prix = extreme du jour)
+  => niveau 8519.5 (zone 8507-8532), ancien 8517, ecart +2.5
+
+8477.0 resistance : sommets de juin-juillet
+  sommet   8490.0 18/06/2026 base    0.0 ->  8500.7 (prix = extreme du jour)
+  sommet   8488.5 22/07/2026 base   18.6 ->  8480.6 (prix = extreme du jour)
+  sommet   8483.0 27/07/2026 base   15.9 ->  8477.8 (prix = extreme du jour)
+  sommet   8467.5 16/06/2026 base    3.2 ->  8475.0 (prix = extreme du jour)
+  creux    8464.5 03/07/2026 base    8.4 ->  8466.8 (prix = extreme du jour)
+  creux    8471.0 06/07/2026 base    7.1 ->  8474.6 (prix = extreme du jour)
+  => niveau 8483.5 (zone 8467-8500.5), ancien 8477, ecart +6.5
+
+8430.0 resistance : sommets de fin juin et de fin aout
+  sommet   8430.5 30/06/2026 base    6.0 ->  8435.2 (prix = extreme du jour)
+  sommet   8428.5 26/06/2026 base    6.1 ->  8433.1 (prix = extreme du jour)
+  sommet   8421.5 01/07/2026 base    8.7 ->  8423.5 (prix = extreme du jour)
+  sommet   8437.0 28/08/2026 base   14.8 ->  8432.9 (prix = extreme du jour)
+  sommet   8441.0 31/08/2026 base   13.0 ->  8438.7 (prix = extreme du jour)
+  creux    8424.0 19/06/2026 base   11.9 ->  8422.8 (prix = extreme du jour)
+  creux    8419.5 30/07/2026 base   11.9 ->  8418.3 (prix = extreme du jour)
+  => niveau 8428.5 (zone 8418.5-8438.5), ancien 8430, ecart -1.5
+
+8370.0 pivot : congestion de juin-juillet
+  creux    8360.5 17/06/2026 base    1.7 ->  8369.5 (prix = extreme du jour)
+  creux    8361.5 22/06/2026 base    7.9 ->  8364.3 (prix = extreme du jour)
+  creux    8364.0 22/07/2026 base   18.6 ->  8356.1 (prix = extreme du jour)
+  creux    8370.0 30/06/2026 base    6.0 ->  8374.7 (prix = extreme du jour)
+  creux    8379.5 25/06/2026 base    6.9 ->  8383.3 (prix = extreme du jour)
+  sommet   8379.5 13/07/2026 base    2.9 ->  8387.4 (prix = extreme du jour)
+  sommet   8378.0 17/07/2026 base   19.2 ->  8369.5 (prix = extreme du jour)
+  => niveau 8371.5 (zone 8356-8387.5), ancien 8370, ecart +1.5
+
+8322.0 support : creux de juin, juillet et aout
+  creux    8311.0 23/06/2026 base    8.3 ->  8313.4 (prix = extreme du jour)
+  creux    8315.0 24/06/2026 base    7.5 ->  8318.2 (prix = extreme du jour)
+  creux    8316.0 21/07/2026 base   16.9 ->  8309.8 (prix = extreme du jour)
+  creux    8320.0 15/07/2026 base   -0.4 ->  8331.1 (prix = extreme du jour)
+  creux    8325.0 01/07/2026 base    8.7 ->  8327.0 (prix = extreme du jour)
+  creux    8320.0 27/08/2026 base   14.6 ->  8316.1 (prix = extreme du jour)
+  creux    8319.5 31/08/2026 base   13.0 ->  8317.2 (prix = extreme du jour)
+  creux    8331.0 16/11/2026 base    4.5 ->  8337.2 (prix = extreme du jour)
+  => niveau 8323.5 (zone 8310-8337), ancien 8322, ecart +1.5
+
+8303.0 pivot : sommets de juin et creux de juillet
+  sommet   8297.0 05/06/2026 base   -0.7 ->  8308.4 (prix = extreme du jour)
+  sommet   8308.5 09/06/2026 base    3.6 ->  8315.6 (prix = extreme du jour)
+  sommet   8300.5 02/12/2026 base   10.4 ->  8300.8 (contact intrajournalier (extreme du jour 8389.0))
+  creux    8301.5 17/07/2026 base   19.2 ->  8293.0 (prix = extreme du jour)
+  creux    8299.5 20/07/2026 base   17.9 ->  8292.3 (prix = extreme du jour)
+  => niveau 8304 (zone 8292.5-8315.5), ancien 8303, ecart +1.0
+
+8275.0 support : creux de juillet
+  creux    8265.5 09/07/2026 base    3.9 ->  8272.3 (prix = extreme du jour)
+  creux    8269.0 13/07/2026 base    2.9 ->  8276.9 (prix = extreme du jour)
+  creux    8276.5 14/07/2026 base    1.6 ->  8285.6 (prix = extreme du jour)
+  creux    8277.0 16/07/2026 base   -0.4 ->  8288.1 (prix = extreme du jour)
+  creux    8280.0 24/07/2026 base   15.7 ->  8275.0 (prix = extreme du jour)
+  creux    8285.5 10/07/2026 base    3.0 ->  8293.2 (prix = extreme du jour)
+  creux    8282.0 02/12/2026 base   10.4 ->  8282.3 (contact intrajournalier (extreme du jour 8215.5))
+  => niveau 8282.5 (zone 8272.5-8293), ancien 8275, ecart +7.5
+
+8244.0 support : creux de juillet et sommets de juin
+  creux    8240.0 08/07/2026 base    4.8 ->  8245.9 (prix = extreme du jour)
+  sommet   8248.0 02/06/2026 base    1.4 ->  8257.3 (prix = extreme du jour)
+  sommet   8244.5 10/06/2026 base    2.7 ->  8252.5 (prix = extreme du jour)
+  sommet   8243.5 01/12/2026 base    9.8 ->  8244.4 (prix = extreme du jour)
+  => niveau 8251 (zone 8244.5-8257.5), ancien 8244, ecart +7.0
+
+8134.0 support : creux de juin, septembre et novembre
+  creux    8128.5 11/06/2026 base    4.2 ->  8135.0 (prix = extreme du jour)
+  creux    8133.0 04/06/2026 base   -0.3 ->  8144.0 (prix = extreme du jour)
+  creux    8135.5 03/06/2026 base    1.1 ->  8145.1 (prix = extreme du jour)
+  creux    8139.0 09/06/2026 base    3.6 ->  8146.1 (prix = extreme du jour)
+  creux    8132.0 09/09/2026 base    6.8 ->  8135.9 (prix = extreme du jour)
+  creux    8138.5 18/11/2026 base    2.2 ->  8147.0 (prix = extreme du jour)
+  => niveau 8141 (zone 8135-8147), ancien 8134, ecart +7.0
+
+8711.0 resistance : sommets et creux de debut aout
+  sommet   8717.0 04/08/2026 base   11.9 ->  8715.8 (prix = extreme du jour)
+  sommet   8722.0 05/08/2026 base   12.7 ->  8720.0 (prix = extreme du jour)
+  creux    8700.5 10/08/2026 base    9.0 ->  8702.2 (prix = extreme du jour)
+  creux    8706.0 11/08/2026 base    8.6 ->  8708.1 (prix = extreme du jour)
+  RETIRE : 8768.5 (07/08) : niveau a part
+  => niveau 8711 (zone 8702-8720), ancien 8711, ecart +0.0
+
+8663.0 resistance : double sommet de fin fevrier et sommets d'aout
+  sommet   8656.0 26/02/2026 base   12.6 ->  8654.1 (prix = extreme du jour)
+  sommet   8663.0 27/02/2026 base   12.8 ->  8661.0 (prix = extreme du jour)
+  sommet   8655.0 03/08/2026 base   12.2 ->  8653.5 (prix = extreme du jour)
+  sommet   8671.5 14/08/2026 base    3.2 ->  8679.0 (prix = extreme du jour)
+  sommet   8663.0 17/08/2026 base    3.4 ->  8670.3 (prix = extreme du jour)
+  => niveau 8666.5 (zone 8653.5-8679), ancien 8663, ecart +3.5
+
+8178.0 pivot : sommets de decembre 2025 et creux d'avril et du 01/12
+  sommet   8170.5 05/12/2025 base    7.3 ->  8173.9 (prix = extreme du jour)
+  sommet   8189.0 19/12/2025 base   10.6 ->  8189.1 (prix = extreme du jour)
+  creux    8166.5 13/04/2026 base    3.5 ->  8173.7 (prix = extreme du jour)
+  creux    8171.5 01/12/2026 base    9.8 ->  8172.4 (prix = extreme du jour)
+  RETIRE : 8190.5 le 23/09 : converti 8211.1 (base -9.9, confirmee par le cash 8199.66), hors de la zone
+  => niveau 8180.5 (zone 8172.5-8189), ancien 8178, ecart +2.5
+
+8079.0 support : sommets de mars et mai, creux de decembre 2025 et juin
+  sommet   8068.0 18/03/2026 base    1.1 ->  8077.6 (prix = extreme du jour)
+  sommet   8082.5 14/05/2026 base   -2.8 ->  8096.0 (prix = extreme du jour)
+  creux    8090.5 24/12/2025 base    6.9 ->  8094.3 (prix = extreme du jour)
+  creux    8089.0 08/06/2026 base    3.2 ->  8096.5 (prix = extreme du jour)
+  => niveau 8087 (zone 8077.5-8096.5), ancien 8079, ecart +8.0
+
+8019.0 support : creux de decembre 2025 a novembre
+  creux    8004.5 11/12/2025 base    5.2 ->  8010.0 (prix = extreme du jour)
+  creux    8011.0 20/01/2026 base   16.4 ->  8005.3 (prix = extreme du jour)
+  creux    8033.0 28/01/2026 base   11.8 ->  8031.9 (prix = extreme du jour)
+  creux    8033.0 02/02/2026 base    9.8 ->  8033.9 (prix = extreme du jour)
+  creux    8035.0 15/09/2026 base    4.7 ->  8041.0 (prix = extreme du jour)
+  creux    8035.0 19/11/2026 base    1.8 ->  8043.9 (prix = extreme du jour)
+  => niveau 8024.5 (zone 8005.5-8044), ancien 8019, ecart +5.5
+
+7864.0 support : creux du 20/11
+  creux    7866.5 20/11/2026 base    6.8 ->  7870.4 (prix = extreme du jour)
+  RETIRE : 7862.5 le 04/05 : converti 7926.8 (base -53.6, dividendes) ; le « creux egal » n'existe pas sur le contrat courant
+  => niveau 7870.5 (niveau 7870.5), ancien 7864, ecart +6.5
+
+7755.0 support : creux de mars et d'octobre
+  creux    7764.0 09/03/2026 base    4.6 ->  7770.1 (prix = extreme du jour)
+  creux    7744.0 23/10/2026 base   17.2 ->  7737.5 (prix = extreme du jour)
+  creux    7765.5 09/10/2026 base   -1.3 ->  7777.5 (prix = extreme du jour)
+  => niveau 7757.5 (zone 7737.5-7777.5), ancien 7755, ecart +2.5
+
+7678.5 support : plus bas des 6 derniers mois
+  creux    7678.5 08/10/2026 base   -0.2 ->  7689.4 (prix = extreme du jour)
+  => niveau 7689.5 (niveau 7689.5), ancien 7678.5, ecart +11.0
+
+7641.0 support : creux du 27/03, rebond apres le plus bas annuel
+  creux    7641.0 27/03/2026 base    3.1 ->  7648.6 (prix = extreme du jour)
+  => niveau 7648.5 (niveau 7648.5), ancien 7641, ecart +7.5
+
+8145.0 RETIRE : SMA20 journaliere du 24/11 (8149) : moyenne perimee, aucun contact de prix
