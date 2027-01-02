@@ -1216,3 +1216,12 @@
     `docs/test_34_sens_seance_projet_2027-01-01.md`, `docs/test_35_r1_structure_projet_2027-01-01.md`. Elles ne sont ni
     figées, ni inscrites au registre, ni calculées avant la validation écrite de l'utilisateur le dimanche 03/01/2027 ;
     le seuil du registre sera recalculé à l'inscription. Aucune règle figée n'est modifiée. Aucun argent réel (règle 70).
+
+108. **Test 36 : recherche des 3 meilleurs setups de PUT intraday sur 2026 (décisions de l'utilisateur, samedi 02/01/2027 :
+    « Je veux vous cherchiez les 3 meilleurs setup qui se répètent plusieurs fois par semaine sur l année 2026 pour les puts » ;
+    au rappel de la règle 29 (4e test de janvier, samedi et non dimanche), « Je lève la limite » ; données « Les deux »,
+    catalogue « Les deux », critère « t par séance, 1 pt de frais »)** : limite levée pour ce 4e test de janvier. Fiche figée
+    avant tout code : `docs/test_36_recherche_setups_put_fige_2027-01-02.md` (24 setups de PUT, 15 minutes du 26/05 au 31/12,
+    contrôle en 1 minute du 16/09 au 31/12, au moins 2 trades par semaine, classement par t par séance). Recherche
+    exploratoire : ses 3 gagnants sont des candidats ; un suivi en avant demandera une fiche figée et une décision écrite.
+    Registre ligne 116. Aucune règle figée n'est modifiée. Aucun argent réel (règle 70).
